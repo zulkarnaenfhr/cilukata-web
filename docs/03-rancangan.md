@@ -3,24 +3,34 @@
 Rujukan aturan: `docs/02-kebutuhan.md` (K1-K9 = kriteria fase 1 nomor 1-9, K10 = fase 2). Repo iOS di `/Users/zulkarnaenfhr/Belajar/Mandarin` hanya dibaca.
 
 ## 1. Teknologi (sesedikit mungkin)
-- **TypeScript + Vite, tanpa framework.** Layar dibuat dari fungsi kecil yang menyusun DOM, dengan router `#/rute`. Alasan: aplikasinya daftar layar dengan logika yang sudah jelas; framework menambah ukuran dan hal yang harus dipelajari developer baru.
+- **React + TypeScript + Vite** (keputusan owner, bagian 13). Halaman dan komponen berupa fungsi React; state aturan tetap di kelas `ProgressStore`/`ModeStore`/`LessonRun` dan dibaca lewat hook kecil (`useSyncExternalStore`). Router `#/rute` kecil buatan sendiri. Tanpa pustaka UI dan tanpa pengelola state besar.
 - **vite-plugin-pwa** (dev-dependency) untuk service worker dan manifest. Alasan: pra-simpan berkas dengan versi dan alur pembaruan sudah teruji; menulis sendiri rawan salah. Tanpa pustaka di sisi pengguna.
-- **vitest + jsdom** untuk tes. Skrip tools memakai Node 20 (`.mjs`); satu skrip Python (`sqlite3` bawaan) hanya untuk memecah kamus.
-- Aturan nama: berkas `kebab-case.ts`; tipe `PascalCase`; fungsi `camelCase` memakai nama yang sama dengan Swift (`ProgressStore`, `LessonRun`, `ContentFilter`) supaya mudah dibandingkan. **Semua kode dan tes diberi komentar Indonesia** (per fungsi). Teks layar Indonesia santai. Kunci simpan `cilukata.<nama>.v<N>`.
+- **vitest + jsdom + Testing Library** untuk tes (Testing Library untuk tes layar). Skrip tools memakai Node 20 (`.mjs`); satu skrip Python (`sqlite3` bawaan) hanya untuk memecah kamus.
+- Aturan nama: berkas `kebab-case` dengan akhiran jenis (`.model.ts`, `.service.ts`, `.resolver.ts`, `.util.ts`, `.constants.ts`, `.message.ts`, `use-x.hook.ts`, `.component.tsx`, `.page.tsx`); tipe dan komponen `PascalCase`; fungsi `camelCase` memakai nama yang sama dengan Swift (`ProgressStore`, `LessonRun`, `ContentFilter`) supaya mudah dibandingkan. **Semua kode dan tes diberi komentar Indonesia** (per fungsi). Teks layar Indonesia santai dan hanya ditulis di `helper/message`. Kunci simpan `cilukata.<nama>.v<N>`.
 
 ## 2. Struktur folder
+Mengikuti gaya proyek Angular milik owner (`acco_webview_web`), komponen disusun dengan atomic design.
 ```
-src/app/        titik masuk, router, session (pemilik data)
-src/models/     tipe materi (Course, Exercise, ...)
-src/services/   aturan tanpa tampilan: progress-store, lesson-run, content-filter, speech, ...
-src/views/      layar, per fitur (peta, lesson, kamus, ...)
-src/ui/ styles/ komponen kecil, tema (warna dan huruf dari satu berkas)
-public/data/    materi hasil salinan + ASAL.json; public/data/kamus/ potongan kamus (fase 2)
-public/sounds/  4 efek wav; public/icons/
-tests/          <nama>.test.ts + tests/data/ (tes isi materi)
-tools/          salin-materi.mjs, periksa-materi.mjs, bangun-kamus.py
-docs/           00-05, techdoc.md, ringkasan/
+src/app/          App.component, app.routes, router, session.provider, main.tsx
+src/base/
+  entity/         tipe dan model data (*.model.ts)
+  security/       penyimpanan: storage, versioned-store, raw-backup (*.service.ts)
+  helper/         constants/ (tema, ikon), message/ (semua teks layar), util/, testing/ (pembantu tes)
+  hooks/          use-*.hook.ts
+  components/     atoms/ molecules/ organisms/ templates/ (satu folder per komponen: .component.tsx, .css, .spec.tsx, index.ts)
+src/service/      aturan tanpa tampilan: progress-store, lesson-run, content-filter, grading, speech, sound-fx, session, ...
+src/resolver/     pemuat data sebelum halaman tampil (*.resolver.ts)
+src/main/         halaman per alur: belajar/{peta, panduan-unit, pelajaran (+ soal/), hasil}, error/{tidak-ada, galat}
+                  (fase 2 menambah: kamus, menulis, kartu-hafalan, buku-kesalahan, ujian, tes-penempatan, ulangan-kosakata)
+src/environments/ environment.ts dan .local/.dev/.prod (dipilih lewat mode Vite, alias @env/environment)
+src/assets/       styles/ (gaya global); fonts/ icons/ image/ dibuat bila dipakai
+public/data/      materi hasil salinan + ASAL.json; public/data/kamus/ potongan kamus (fase 2)
+public/sounds/    4 efek wav (tetap di sini: disalin skrip dan dibaca lewat alamat tetap); public/icons/
+tests/data/       tes isi materi dan acuan Swift
+tools/            salin-materi.mjs, periksa-materi.mjs, bangun-kamus.py
+docs/             00-05, techdoc.md, ringkasan/
 ```
+Tes ada di sebelah berkasnya (`x.service.spec.ts`, `x.page.spec.tsx`). Arah impor komponen: atoms tanpa impor komponen; molecules hanya atoms; organisms atoms dan molecules; templates atoms, molecules, organisms; halaman semuanya. Hook dan service tidak mengimpor komponen atau halaman. Aturan ini dijaga tes `src/base/components/arsitektur.spec.ts`. Penjelasan dan langkah membuat komponen atau halaman baru ada di `docs/techdoc.md`.
 
 ## 3. Materi dari repo iOS
 `tools/salin-materi.mjs` menyalin `course.json`, `course_en.json`, `kamus_anak.json`, `cerita_vc.json` (disiapkan untuk fase 3, belum dipakai), dua daftar saring anak, dan 4 wav. Ia menulis `public/data/ASAL.json`: jalur sumber, commit repo iOS, SHA-256 dan ukuran tiap berkas, tanggal salin. Skrip hanya membaca repo iOS. Materi tidak diedit di sini; perubahan dibuat di iOS lalu disalin ulang.
@@ -93,8 +103,8 @@ Perkiraan token kasar per tugas (tanpa uji penguji): fase 1 sekitar 3,9 juta, fa
 
 ## 13. Keputusan owner: pindah ke React (21 Des 2026)
 Owner memilih React ("Pindah ke React"). Berlaku sejak setelah T14.
-- **Tetap:** `src/models`, `src/services`, `tools/`, `public/data`, dan semua tes aturan (tidak menyentuh tampilan).
-- **Diganti:** `src/views`, `src/ui`, `src/app` (router dan titik masuk) ditulis ulang sebagai komponen React + TypeScript. Tema dan gaya (CSS) dipertahankan.
+- **Tetap:** model (kini `src/base/entity`), service (kini `src/service` dan `src/base/security`), `tools/`, `public/data`, dan semua tes aturan (tidak menyentuh tampilan; hanya jalur impor yang berubah).
+- **Diganti:** `src/views`, `src/ui`, `src/app` (router dan titik masuk) ditulis ulang sebagai komponen React + TypeScript dalam struktur folder bagian 2. Tema dan gaya (CSS) dipertahankan (dipecah per komponen).
 - **Teknologi:** React dan react-dom, `@vitejs/plugin-react`, `@testing-library/react` (tes layar di jsdom). Router hash kecil sendiri atau pustaka router sangat kecil; tanpa pustaka UI atau pengelola state besar (state dari `ProgressStore`/`LessonRun` dibaca lewat hook kecil).
 - **Tugas baru T14b:** pindahkan semua layar T10-T14 (peta, panduan, pelajaran, semua jenis soal, hasil, peringatan suara) ke React; tes layar ditulis ulang; perilaku dan teks layar tidak berubah. Tugas fase 1 berikutnya (T16 Beranda/Profil, T17 PWA) dan fase 2 langsung ditulis dengan React.
 - Aturan komentar Indonesia, `npm run check`, dan struktur folder tetap.

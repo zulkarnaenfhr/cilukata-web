@@ -2,19 +2,55 @@
 
 Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata. Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
 
-Status: fase 1 sedang dibangun. Kelompok A selesai (kerangka, salin dan periksa materi, pemuat materi, penyimpanan berversi); belum ada layar.
+Status: fase 1 sedang dibangun. Sudah ada kerangka, materi, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, dan efek; dibangun dengan React + TypeScript. Beranda, Profil, dan PWA offline menyusul.
 
-## Cara jalan
+## Script
 Butuh Node 20.19 atau lebih baru.
 
 ```
-npm install        # pasang paket (sekali)
-npm run dev        # server pengembangan
-npm test           # semua tes
-npm run check      # typecheck + tes + periksa materi
+npm install           # pasang paket (sekali)
+npm run dev           # server pengembangan (environment.local.ts), alamat http://localhost:5173
+npm test              # semua tes (vitest + Testing Library)
+npm run typecheck     # periksa tipe saja
+npm run check         # typecheck + tes + periksa materi
+npm run build         # bangun ke folder dist/ (environment.prod.ts)
+npm run build:dev     # bangun dengan environment.dev.ts
+npm run preview       # menjalankan hasil bangun
 npm run salin-materi  # salin ulang materi dari repo iOS (hanya bila materi di iOS berubah)
-npm run build      # hasil bangun ke folder dist/
+SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih lama)
 ```
+
+## Struktur
+```
+src/app/          titik masuk, rute, router, sesi
+src/base/         entity, security, helper (constants, message, util), hooks, components (atomic design)
+src/service/      aturan tanpa tampilan (*.service.ts)
+src/resolver/     pemuat data sebelum halaman tampil (*.resolver.ts)
+src/main/         halaman per alur: belajar/{peta, panduan-unit, pelajaran, hasil}, error/
+src/environments/ pengaturan per lingkungan (local, dev, prod)
+src/assets/       gaya global (styles/)
+public/           materi (data/) dan efek suara (sounds/)
+tests/data/       tes isi materi
+```
+Penjelasan lengkap, arti tiap tingkat komponen, dan langkah membuat komponen atau halaman baru ada di [docs/techdoc.md](docs/techdoc.md).
+
+## Catatan
+- Hal yang dipakai bersama (global) ada di `base`; pemuat data awal di `resolver`; **teks dan label layar hanya di `base/helper/message`** (dipanggil lewat `pesan('kunci')`), jangan menulis teks layar langsung di komponen.
+- Komponen mengikuti atomic design: `atoms` -> `molecules` -> `organisms` -> `templates` -> halaman di `src/main`. Impor hanya boleh ke tingkat di bawahnya, tidak boleh terbalik, dan komponen tidak mengimpor dari `src/main`. Aturan ini dijaga tes `src/base/components/arsitektur.spec.ts`.
+- Satu komponen = satu folder: `nama.component.tsx`, `nama.component.css`, `nama.component.spec.tsx`, `index.ts`. Satu halaman = satu folder: `nama.page.tsx`, `nama.page.css`, `nama.page.spec.tsx`.
+- Hook dan service tidak mengimpor komponen atau halaman. Warna hanya lewat variabel tema (`tema.constants.ts`), tidak ada kode warna di CSS.
+- Alias impor: `@app`, `@base`, `@service`, `@resolver`, `@main`, `@assets`, `@tests`, `@env/environment`.
+- Semua kode dan tes diberi komentar Indonesia.
+
+## Halaman dan rute
+| Rute | Halaman | Berkas |
+|---|---|---|
+| `/peta` (bawaan) | Peta belajar | `src/main/belajar/peta/peta.page.tsx` |
+| `/panduan/:unit` | Panduan unit | `src/main/belajar/panduan-unit/panduan-unit.page.tsx` |
+| `/pelajaran/:id` | Pelajaran (soal, umpan balik, lalu hasil) | `src/main/belajar/pelajaran/pelajaran.page.tsx`, hasil di `hasil/hasil.page.tsx` |
+| alamat lain | Tidak ketemu / galat | `src/main/error/` |
+
+Yang menyusul: Beranda dan Profil (T16), PWA offline (T17), lalu fase 2 (kamus, menulis, kartu hafalan, buku kesalahan, ujian, tes penempatan, ulangan kosakata).
 
 ## Dokumen
 - [docs/00-ide.md](docs/00-ide.md) ide dan kesepakatan

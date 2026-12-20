@@ -2,6 +2,8 @@
 
 Tiap tugas mencatat perintah dan hasil aslinya.
 
+Catatan: catatan T2 sampai T14 menyebut nama berkas tes lama (`tests/<nama>.test.ts`). Sejak T14b tes ada di sebelah berkas yang dites (`x.service.spec.ts`, `x.page.spec.tsx`); hanya tes isi materi yang tetap di `tests/data/`. Pemetaannya ada di `docs/techdoc.md`.
+
 ## T1 Kerangka (K: -)
 Perintah: `npm run check` lalu `npm run build`.
 Hasil: typecheck bersih; vitest 1 berkas, 3 tes lulus; `check:data` penanda (belum ada materi); build sukses (`dist/index.html` dan satu berkas js).
@@ -84,6 +86,15 @@ Hasil: 307 tes lulus (23 baru di `tests/suara.test.ts`), 0 gagal; typecheck dan 
 Dicakup: pemilihan suara (kode persis didahulukan, "zh_CN" Android, suara Kanton tidak dipakai untuk Mandarin, suara bawaan perangkat didahulukan); daftar suara dimuat belakangan (`voiceschanged`, batas waktu, daftar kosong dianggap "tidak diketahui" sehingga tidak menuduh); bacaan (suara terpilih, bahasa dari Hanzi, kecepatan normal/pelan, bacaan lama dibatalkan, urutan, galat mesin tidak keluar); `unlock()` hanya sekali dan pendengar ketukan pertama dilepas; efek wav (empat berkas, volume, mulai dari awal, mati bila pengaturan/"tidak bisa dengar", penolakan putar otomatis tidak keluar); peringatan di peta dan pelajaran (tanpa suara Mandarin, tanpa mesin suara; toast sekali per kunjungan); soal dengar diganti soal baca lewat `adapted`; urutan efek benar, salah, selesai saat pelajaran.
 Tombol putar ulang: kartu materi (contoh Hanzi), kartu soal berisi audio, soal dengar (normal dan "Pelan" bertulisan), panduan unit, dan gelembung percakapan sudah punya tombol/ketukan; dicakup `tests/pelajaran.test.ts` dan `tests/peta.test.ts`.
 Belum bisa diuji di sini: bunyi nyata (kualitas suara, `voiceschanged` di browser asli, kunci suara iOS Safari).
+
+## T14b Pindah ke React dan struktur folder baru (K9)
+Perintah: `npm run check`, `npm run build`, `SEMUA_PELAJARAN=1 npx vitest run`, dan `npm run dev -- --port 5199` (server dev dibuka lalu dimatikan sendiri untuk memeriksa alias dan lingkungan).
+Hasil: 363 tes lulus (307 sebelumnya + tes komponen per tingkat, tes arsitektur, resolver, router), 0 gagal; typecheck dan check:data bersih; build sukses (css 20,1 kB, js 295 kB; React menambah ukuran); sapuan penuh 1.057 pelajaran dan Mode Anak juga lulus (sekitar 45 detik). Tidak ada peringatan `act` di keluaran tes.
+Tahap 1 (penataan folder, commit tersendiri): hanya pindah berkas dan ganti impor; 307 tes lama lulus tanpa diubah isinya. Tahap 2 (React): semua layar ditulis ulang, tes layar ditulis ulang dengan Testing Library dengan cakupan yang sama (tiap halaman, tiap jenis soal, menggambar semua 11.122 soal, memainkan pelajaran dari awal sampai hasil lewat DOM).
+Tes baru: tiap komponen punya `*.component.spec.tsx`; `src/base/components/arsitektur.spec.ts` menolak impor terbalik antar tingkat atomic design, impor antar komponen sejajar, impor komponen ke `src/main`, dan hook/service yang mengimpor komponen (sudah dicoba dengan pelanggaran buatan: terdeteksi). Tes CSS (`app.component.spec.tsx`, `tema.constants.spec.ts`) membaca semua berkas CSS; semua aturan CSS lama diperiksa masih ada (hanya `.pelajaran-layar` menjadi `.layar.pelajaran-layar` agar menang atas `.layar`).
+Perubahan kecil yang disengaja: tombol Esc di kotak tanya hanya menutup kotak itu (tidak ikut menutup panel peta di belakangnya).
+Temuan saat uji dev: Vite menolak nama mode `local`, jadi `npm run dev` memakai mode development yang dipetakan ke `environment.local.ts`.
+Belum bisa diuji di sini: tampilan di browser sungguhan (daftar periksa di bawah masih berlaku, karena tampilan ditulis ulang).
 
 ## Daftar periksa browser nyata (T10-T14)
 Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), atau pakai alamat preview yang sedang jalan. Periksa di Chrome desktop, Safari iPhone, dan Chrome Android.
