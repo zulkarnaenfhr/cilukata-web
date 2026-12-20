@@ -69,3 +69,12 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `clock` dan `timeZone` bisa diganti untuk tes. `subscribe(fn)` memberi tahu layar tiap ada perubahan.
 - `resetAll()` menghapus kemajuan; nama, bahasa, mode bebas, dan target harian tetap (sama dengan iOS).
 - Tes: `tests/progress-store.test.ts`.
+
+## LessonRun (T7)
+- `src/services/lesson-run.ts`: `LessonRun` (kelas, tanpa tampilan). Sesi: `lesson`, `review`, `warmup`, `exam`, `placement`; hanya `lesson` memberi XP dan menandai selesai (`save` hanya sekali).
+- Alur: `answer(benar, progress?)` lalu `advance()`. Jawaban salah pada pelajaran dan latihan menambah satu ulangan di akhir antrean (tiap soal diulang sekali); pemanasan dan ujian tidak mengulang. Kartu materi dan percakapan tuntas lewat `advance()`.
+- XP: 10 (5 bila pelajaran sudah pernah selesai) ditambah 5 bila tanpa salah; nilai ulangan dikunci saat sesi dibuka. `accuracy` dibulatkan, 100 bila belum ada jawaban. Tanpa hati: banyak salah tidak menghentikan sesi.
+- Buku kesalahan: lewat `ProgressStore.noteAnswer` hanya untuk soal bernilai bukan pasangkan yang punya `key`; benar pada ulangan tidak dihitung; tes penempatan tidak menyentuh buku tetapi `missed` tetap mencatat.
+- `skip(dengarMati, bicaraMati)` (tombol "tidak bisa dengar/bicara" saat sesi berjalan) mengubah atau melewati soal sekarang dan sisanya; ujian mengganti dari cadangan. Antrean awal memakai `adapted`; pelajaran yang semua soal dinilainya hilang memakai soal asli.
+- `countsForStreak`: pemanggil (layar) memanggil `ProgressStore.recordStudy()` bila true saat sesi selesai.
+- Tes: `tests/lesson-run.test.ts`.
