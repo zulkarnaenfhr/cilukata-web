@@ -62,3 +62,8 @@ Belum bisa diuji di sini: `SpeechGrader` dan pengenalan ucapan nyata (T15), tamp
 ## T10 Kerangka layar (K9)
 Perintah: `npm run check` lalu `npm run build`.
 Hasil: 16 berkas tes, 212 tes lulus (32 baru), 0 gagal; build sukses (css 19 kB, js 22 kB). Dicakup: pencocokan rute dan parameter, pemasangan dan pembersihan layar, balapan pindah alamat, layar tak ditemukan dan galat dengan "Coba lagi", fokus pindah ke judul; kontras semua pasangan warna tema (AA); CSS tanpa kode warna sendiri; markdown ringan aman dari tag HTML; semua ikon pelajaran di materi punya padanan; aturan CSS tata letak (700 px, dua kolom 900 px, sasaran ketuk 44 px, fokus terlihat, kurangi gerakan).
+
+## T11 Peta belajar dan panduan unit (K2)
+Perintah: `npm run check`.
+Hasil: tes baru 20 (peta, panduan, kotak tanya), semuanya lulus. Dicakup: Mode Anak 6 bagian, 69 unit, 580 kartu dan Dewasa 74 unit, 634 kartu; status kartu dan nama untuk pembaca layar; tombol Main; panel mulai (soal, XP, Ulangi); pelajaran terkunci, Esc, fokus kembali; lompat (Batal tidak mengubah, Ya membuka tanpa XP); tombol Panduan hanya di unit yang punya panduan; ganti bahasa (364 kartu Inggris, tingkat CEFR); "Mulai dari bagian ini"; semua selesai; peringatan tak ada suara zh/en; panduan (kartu, contoh, tombol suara, pinyin mati, unit tertutup di Mode Anak); kotak tanya (Esc, fokus berputar).
+Temuan saat uji: `aria-pressed="false"` ikut terhapus oleh pembantu `el` (false = hapus atribut); pilihan bahasa kini menulis teks "false".

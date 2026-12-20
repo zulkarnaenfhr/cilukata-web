@@ -9,6 +9,8 @@ export interface Layar {
   /** Judul tab browser tanpa nama aplikasi. */
   judul?: string;
   destroy?: () => void;
+  /** Dipanggil sekali setelah `el` terpasang di halaman (mis. untuk menggulir ke tempat tertentu). */
+  dipasang?: () => void;
 }
 
 /** Parameter rute, mis. `{ id: "b1-u1-l1" }` untuk `/pelajaran/:id`. */
@@ -121,6 +123,7 @@ export class Router {
     this.layar = layar;
     isi(this.akar, layar.el);
     this.win.document.title = layar.judul ? `${layar.judul} - Cilukata` : 'Cilukata';
+    layar.dipasang?.();
     this.fokus(layar.el);
   }
 
