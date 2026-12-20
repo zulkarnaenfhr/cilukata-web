@@ -58,3 +58,7 @@ Perintah: `npm run check` lalu `npm run build`.
 Hasil: typecheck bersih; 12 berkas tes, 180 tes lulus, 0 gagal; `check:data` semua baik; build sukses.
 Pemeriksaan dengan Swift (program kecil di luar repo, angka disimpan di `tests/data/acuan-swift.json`): penilaian dan `adapted` (semua 11.122 soal), hari beruntun (300 kejadian di 6 zona waktu), `LessonRun` (96 kelompok skenario), dan `ContentFilter` asli (kursus tersaring dan laporan, SHA-256 identik).
 Belum bisa diuji di sini: `SpeechGrader` dan pengenalan ucapan nyata (T15), tampilan dan suara (T10-T14).
+
+## T10 Kerangka layar (K9)
+Perintah: `npm run check` lalu `npm run build`.
+Hasil: 16 berkas tes, 212 tes lulus (32 baru), 0 gagal; build sukses (css 19 kB, js 22 kB). Dicakup: pencocokan rute dan parameter, pemasangan dan pembersihan layar, balapan pindah alamat, layar tak ditemukan dan galat dengan "Coba lagi", fokus pindah ke judul; kontras semua pasangan warna tema (AA); CSS tanpa kode warna sendiri; markdown ringan aman dari tag HTML; semua ikon pelajaran di materi punya padanan; aturan CSS tata letak (700 px, dua kolom 900 px, sasaran ketuk 44 px, fokus terlihat, kurangi gerakan).

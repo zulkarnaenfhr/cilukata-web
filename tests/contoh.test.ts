@@ -7,10 +7,8 @@ describe('kerangka aplikasi', () => {
     expect(sapaan()).toBe('Cilukata');
   });
 
-  it('mulai menulis sapaan ke elemen akar (jsdom tersedia)', () => {
-    const akar = document.createElement('div');
-    mulai(akar);
-    expect(akar.textContent).toBe('Cilukata');
+  it('mulai tanpa elemen akar tidak melakukan apa-apa', () => {
+    expect(mulai(null)).toBeNull();
   });
 
   it('localStorage tersedia di lingkungan tes', () => {

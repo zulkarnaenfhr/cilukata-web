@@ -8,10 +8,12 @@ Catatan versi: Node di mesin ini 20.20, jadi dipakai vite 8, vitest 4, jsdom 27,
 
 ## Struktur folder
 ```
-src/app/        titik masuk (main.ts); router dan session menyusul
+src/app/        main.ts (titik masuk), app.ts (daftar rute), router.ts, session.ts (pemilik data)
 src/models/     tipe materi dan pemuat materi
 src/services/   aturan tanpa tampilan (penyimpanan, kemajuan, ...)
-src/views/ ui/ styles/   layar, komponen, tema (menyusul)
+src/views/      layar (peta, panduan, pelajaran) dan src/views/soal/ (satu berkas per jenis soal)
+src/ui/         dom.ts, ikon.ts, markdown-ringan.ts, panda.ts, komponen.ts (tanpa pengetahuan materi)
+src/styles/     tema.ts (SATU-SATUNYA tempat warna dan huruf) dan app.css (hanya var(--nama))
 public/data/    materi hasil salinan + ASAL.json
 public/sounds/  efek suara wav
 tests/          <nama>.test.ts dan tests/data/
@@ -92,3 +94,12 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `src/services/speech-policy.ts`: `speakingOff(mode, adaPengenalan)`: di Mode Anak (dan belum dipilih) soal bicara selalu mati walau browser punya pengenalan ucapan, tanpa jalur ketik; di Dewasa mati hanya bila browser tidak mendukung. Hasilnya diberikan ke `LessonRun` dan `adapted`.
 - Bahasa tersimpan di `ProgressStore` (`setLanguage`, `cilukata.progress.v1`), sama dengan iOS.
 - Tes: `tests/mode-anak.test.ts`.
+
+## Kerangka layar (T10)
+- **Tanpa framework**: layar = fungsi yang menyusun DOM dengan `el()` (`src/ui/dom.ts`). Teks selalu masuk sebagai teks (bukan HTML); satu-satunya `innerHTML` ada di `ikon.ts` dan `panda.ts` untuk SVG tetap buatan sendiri.
+- **Router** (`src/app/router.ts`): alamat `#/rute`. `Router(akar, rute, bawaan, win)`; `start()`, `stop()`, `go('/peta')`, `ready` (promise layar terakhir terpasang). Sebuah rute membuat `Layar { el, judul?, destroy? }` (boleh async). Layar lama selalu `destroy()` sebelum yang baru dipasang; pindah alamat saat pemuatan membuang layar yang terlambat. Alamat tak dikenal dan galat punya layar sendiri (dengan tombol "Coba lagi"). Fokus pindah ke `h1` (atau elemen `data-fokus`) setiap layar baru; judul tab ikut berganti.
+- **Rute**: `/peta`, `/panduan/:unit`, `/pelajaran/:id` (didaftar di `src/app/app.ts`).
+- **Session** (`src/app/session.ts`): pemilik `ProgressStore`, `ModeStore`, suara (`SpeechPort`), efek (`SoundPort`), pengacak, dan materi siap tampil (`course()`: saring menurut mode, ganti nama, `progress.configure`). `listeningOff` = pelajar menekan "tidak bisa dengar" ATAU perangkat tak punya suara bahasa itu; `speakingOff` mengikuti `speech-policy`. Tes memberi penyimpanan memori, pengambil data dari `public/data`, suara dan efek palsu (`tests/helpers/sesi.ts`).
+- **Tema**: `src/styles/tema.ts` memuat semua warna (sama dengan `Theme.swift`), warna unit (empat warna bergilir), huruf, dan daftar pasangan kontras (WCAG AA, diuji). `pasangTema()` menulis semuanya sebagai variabel CSS di `<html>`; `app.css` hanya memakai `var(--nama)` (tes menolak kode warna di CSS dan variabel yang tak ada di tema). Huruf bawaan perangkat (tanpa unduhan).
+- **Tata letak**: mulai 360 px; isi maksimum 700 px di tengah; mulai 900 px peta jadi dua kolom (daftar 460 px, panel pelajaran di kanan) seperti iPad. Kartu bersudut terlipat dibuat dengan CSS (`.kartu`), ikon dan panda dengan SVG kecil di kode (tanpa gambar).
+- Tes: `tests/tema.test.ts`, `tests/router.test.ts`, `tests/ui-dasar.test.ts`, `tests/tata-letak.test.ts`.
