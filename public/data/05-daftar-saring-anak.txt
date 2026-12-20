@@ -1,0 +1,156 @@
+SARING mandarin unit tertutup: 3
+SARING mandarin pelajaran percakapan: 4
+SARING mandarin pelajaran tanpa soal tersisa: 0
+SARING mandarin soal: 18
+SARING mandarin kartu materi: 0
+SARING mandarin kartu panduan: 0
+SARING mandarin contoh: 14
+SARING mandarin baris: 7
+SARING mandarin opsi salah: 36
+SARING mandarin ubin pengecoh: 3
+SARING mandarin pasangan: 7
+SARING mandarin subjudul: 2
+SARING mandarin | baris | b7g1 | • 从来不 cónglái bù — tidak pernah — 我从来不抽烟。Saya tidak pernah merokok.
+SARING mandarin | baris | b7 | • 从来不 cónglái bù — tidak pernah — 我从来不抽烟。Saya tidak pernah merokok.
+SARING mandarin | contoh | b8g1 | 这儿可以抽烟吗？— 不可以。 = Di sini boleh merokok? — Tidak boleh.
+SARING mandarin | soal | b8g1 | [build] Terjemahkan kalimat ini | Di sini boleh merokok? — Tidak boleh. | 这儿可以抽烟吗不可以 | 这儿可以抽烟吗？— 不可以。  ·  *Zhèr kěyǐ chōuyān ma? — Bù kěyǐ.*
+SARING mandarin | baris | b8g1 | • 瓶 píng — botol — 一瓶水、三瓶啤酒 (bir)
+SARING mandarin | opsi salah | b8g2 | 我要大的，不要小的。: Tambah satu botol bir lagi!
+SARING mandarin | contoh | b8g2 | 再来一瓶啤酒！ = Tambah satu botol bir lagi!
+SARING mandarin | soal | b8g2 | [build] Terjemahkan kalimat ini | Tambah satu botol bir lagi! | 再来一瓶啤酒 | 再来一瓶啤酒！  ·  *Zài lái yì píng píjiǔ!*
+SARING mandarin | soal | b8x | [choice] Isi bagian yang kosong | 三 ____ 啤酒 | 瓶
+SARING mandarin | contoh | b8 | 这儿可以抽烟吗？— 不可以。 = Di sini boleh merokok? — Tidak boleh.
+SARING mandarin | baris | b8 | • 瓶 píng — botol — 一瓶水、三瓶啤酒 (bir)
+SARING mandarin | contoh | b8 | 再来一瓶啤酒！ = Tambah satu botol bir lagi!
+SARING mandarin | soal | rv2a | [build] Terjemahkan kalimat ini | Di sini boleh merokok? — Tidak boleh. | 这儿可以抽烟吗不可以 | 这儿可以抽烟吗？— 不可以。  ·  *Zhèr kěyǐ chōuyān ma? — Bù kěyǐ.*
+SARING mandarin | opsi salah | rv2a | 我要大的，不要小的。: Tambah satu botol bir lagi!
+SARING mandarin | opsi salah | b17v3 | 成绩: pacar (laki-laki)
+SARING mandarin | unit tertutup | b18 | Unit 18 · Kerja Apa? — Pekerjaan dan Kehidupan Kantor (10 pelajaran)
+SARING mandarin | opsi salah | b19v1 | 全身: pacar (perempuan)
+SARING mandarin | opsi salah | b20v4 | 修: mengganti arak dengan teh
+SARING mandarin | contoh | b20p | 有没有不吸烟的房间？ = Ada kamar bebas rokok?
+SARING mandarin | soal | b20p | [listen] Dengarkan. Apa artinya? | 有没有不吸烟的房间？ | Ada kamar bebas rokok? | 有没有不吸烟的房间？  ·  *yǒu méiyǒu bù xīyān de fángjiān*
+SARING mandarin | unit tertutup | b21 | Unit 21 · Menyewa Tempat Tinggal (11 pelajaran)
+SARING mandarin | baris | b22 | • **绿帽子 (topi hijau)**: "memakai topi hijau" (戴绿帽子) berarti pasanganmu berselingkuh — jangan pernah memberi pria topi hijau!
+SARING mandarin | opsi salah | b23v1 | hal baik, kabar baik: 女朋友
+SARING mandarin | opsi salah | b23v1 | tidak bisa tidur: 异地恋
+SARING mandarin | contoh | b23v2 | 女朋友 = pacar (perempuan)
+SARING mandarin | contoh | b23v2 | 男朋友 = pacar (laki-laki)
+SARING mandarin | contoh | b23v2 | 分手 = putus (hubungan)
+SARING mandarin | contoh | b23v2 | 异地恋 = hubungan jarak jauh
+SARING mandarin | opsi salah | b23v2 | hah (desah): 分手
+SARING mandarin | soal | b23v2 | [listen] Dengarkan, lalu pilih yang kamu dengar | 女朋友 | 女朋友
+SARING mandarin | soal | b23v2 | [choice] Pilih kata yang tepat | pacar (laki-laki) | 男朋友
+SARING mandarin | soal | b23v2 | [choice] Apa arti kata ini? | 分手 | 分手 | putus (hubungan)
+SARING mandarin | opsi salah | b23v2 | kuliah di luar negeri: 分手
+SARING mandarin | opsi salah | b23v2 | kuliah di luar negeri: 异地恋
+SARING mandarin | soal | b23v2 | [choice] Apa arti kata ini? | 异地恋 | 异地恋 | hubungan jarak jauh
+SARING mandarin | soal | b23v2 | [speak] Ucapkan kalimat ini | 异地恋 | 异地恋
+SARING mandarin | pasangan | b23v2 | 女朋友 = pacar (perempuan)
+SARING mandarin | pasangan | b23v2 | 女朋友 = nǚpéngyou
+SARING mandarin | pasangan | b23v2 | 男朋友 = nánpéngyou
+SARING mandarin | pasangan | b23v2 | 分手 = fēnshǒu
+SARING mandarin | opsi salah | b23v3 | saudara: 异地恋
+SARING mandarin | opsi salah | b23v3 | bersemangat, gembira: 异地恋
+SARING mandarin | opsi salah | b23v4 | 寂寞: 女朋友
+SARING mandarin | opsi salah | b23v4 | 寂寞: 男朋友
+SARING mandarin | opsi salah | b23v4 | kesal, jengkel: 异地恋
+SARING mandarin | opsi salah | b23v4 | 吃惊: 异地恋
+SARING mandarin | pelajaran percakapan | b23d2 | Percakapan 2: 唉，别提了。我跟女朋友分手了。
+SARING mandarin | soal | b23r | [choice] Apa arti kata ini? | 分手 | 分手 | putus (hubungan)
+SARING mandarin | opsi salah | b23r | kesal, jengkel: 异地恋
+SARING mandarin | soal | b23r | [choice] Pilih kata yang tepat | pacar (laki-laki) | 男朋友
+SARING mandarin | unit tertutup | b26 | Unit 26 · Di Bank dan Kantor Pos (11 pelajaran)
+SARING mandarin | pelajaran percakapan | b30d1 | Percakapan 1: 当然有。对年轻人来说，小城市的工作机会比较少，工资也不高。
+SARING mandarin | opsi salah | b30g1 | 对年轻人来说，工作机会很重要。: Kelebihan pekerjaan ini gajinya tinggi, kekurangannya terlalu sibuk.
+SARING mandarin | opsi salah | b30g2 | 其实我不太喜欢吃辣的。: Kelebihan pekerjaan ini gajinya tinggi, kekurangannya terlalu sibuk.
+SARING mandarin | contoh | b30g2 | 这个工作的优点是工资高，缺点是太忙了。 = Kelebihan pekerjaan ini gajinya tinggi, kekurangannya terlalu sibuk.
+SARING mandarin | soal | b30g2 | [choice] Apa arti kalimat ini? | 这个工作的优点是工资高，缺点是太忙了。 | 这个工作的优点是工资高，缺点是太忙了。 | Kelebihan pekerjaan ini gajinya tinggi, kekurangannya terlalu sibuk.
+SARING mandarin | opsi salah | b30g2 | 网上购物有很多好处，也有一些坏处。: Kelebihan pekerjaan ini gajinya tinggi, kekurangannya terlalu sibuk.
+SARING mandarin | opsi salah | b30r | 说得对！总之，年轻的时候可以在大城市奋斗，老了以后去小城市享受生活。: Tentu ada. Bagi anak muda, peluang kerja di kota kecil relatif sedikit, gajinya juga tidak tinggi.
+SARING mandarin | opsi salah | b30r | 其实我不太喜欢吃辣的。: Kelebihan pekerjaan ini gajinya tinggi, kekurangannya terlalu sibuk.
+SARING mandarin | contoh | b30 | 这个工作的优点是工资高，缺点是太忙了。 = Kelebihan pekerjaan ini gajinya tinggi, kekurangannya terlalu sibuk.
+SARING mandarin | opsi salah | b31v1 | 被: pasangan, pacar
+SARING mandarin | opsi salah | b31v3 | 救命: pacar (laki-laki)
+SARING mandarin | opsi salah | b32v1 | 过奖: 对象
+SARING mandarin | contoh | b32v2 | 对象 = pasangan, pacar
+SARING mandarin | soal | b32v2 | [choice] Pilih kata yang tepat | pasangan, pacar | 对象
+SARING mandarin | opsi salah | b32v3 | 客户: 对象
+SARING mandarin | opsi salah | b32v4 | 热情: 对象
+SARING mandarin | pelajaran percakapan | b32d1 | Percakapan 1: 你多大了？有对象了吗？
+SARING mandarin | ubin pengecoh | b32g1 | 难道你不着急吗: 对象
+SARING mandarin | soal | b32r | [build] Terjemahkan kalimat ini | Umurmu berapa? Sudah punya pasangan? | 你多大了有对象了吗 | 你多大了？有对象了吗？  ·  *Nǐ duō dà le? Yǒu duìxiàng le ma?*
+SARING mandarin | opsi salah | b32r | 客户: 对象
+SARING mandarin | baris | b32 | Orang Tiongkok — terutama generasi yang lebih tua — sering menanyakan hal yang bagi orang Barat terlalu pribadi: **umur, gaji, status pernikahan, jumlah anak, harga rumah**. Ini sebenarnya cara menunjukkan **perhatian dan keakraban**, mirip dengan budaya Indonesia ("Sudah menikah? Kapan nyusul?"). Jawab dengan santai atau bercanda jika tidak ingin menjawab: 保密！(Rahasia!) atau 还早呢！(Masih lama!).
+SARING mandarin | opsi salah | b35v1 | berantakan: 以茶代酒
+SARING mandarin | contoh | b35v2 | 以茶代酒 = mengganti arak dengan teh
+SARING mandarin | soal | b35v2 | [choice] Apa arti kata ini? | 以茶代酒 | 以茶代酒 | mengganti arak dengan teh
+SARING mandarin | opsi salah | b35v2 | 招待: 敬酒
+SARING mandarin | pasangan | b35v2 | 以茶代酒 = mengganti arak dengan teh
+SARING mandarin | pasangan | b35v2 | 以茶代酒 = yǐ chá dài jiǔ
+SARING mandarin | subjudul | b35v2 | 以茶代酒
+SARING mandarin | opsi salah | b35v3 | 慢走: 敬酒
+SARING mandarin | opsi salah | b35v3 | terpaksa harus: 以茶代酒
+SARING mandarin | opsi salah | b35v3 | 客人: 敬酒
+SARING mandarin | opsi salah | b35v3 | 客人: 以茶代酒
+SARING mandarin | opsi salah | b35v3 | 邻居: 敬酒
+SARING mandarin | contoh | b35v4 | 敬酒 = bersulang untuk menghormati
+SARING mandarin | soal | b35v4 | [choice] Pilih kata yang tepat | bersulang untuk menghormati | 敬酒
+SARING mandarin | pasangan | b35v4 | 敬酒 = bersulang untuk menghormati
+SARING mandarin | subjudul | b35v4 | 敬酒
+SARING mandarin | pelajaran percakapan | b35d2 | Percakapan 2: 来，我们干一杯，欢迎安迪！你不喝酒的话，就以茶代酒。
+SARING mandarin | ubin pengecoh | b35g1 | 没有出租车我们只好走回去: 敬酒
+SARING mandarin | ubin pengecoh | b35g2 | 我该走了: 敬酒
+SARING mandarin | soal | b35r | [choice] Siapa yang mengatakan kalimat ini? | 来，我们干一杯，欢迎安迪！你不喝酒的话，就以茶代酒。 | 来，我们干一杯，欢迎安迪！你不喝酒的话，就以茶代酒。 | 李爸爸
+SARING mandarin | opsi salah | b35r | 慢走: 敬酒
+SARING mandarin | baris | b35 | • **Bersulang (敬酒)**: yang muda bersulang untuk yang tua; gelasmu dipegang **lebih rendah** dari gelas orang yang lebih tua/dihormati sebagai tanda hormat. Jika tidak minum alkohol, ucapkan **以茶代酒** — sangat diterima.
+SARING english unit tertutup: 6
+SARING english pelajaran percakapan: 2
+SARING english pelajaran tanpa soal tersisa: 0
+SARING english soal: 7
+SARING english kartu materi: 0
+SARING english kartu panduan: 0
+SARING english contoh: 8
+SARING english baris: 3
+SARING english opsi salah: 9
+SARING english ubin pengecoh: 0
+SARING english pasangan: 2
+SARING english subjudul: 1
+SARING english | baris | en-b4 | • Pertanyaan tentang **umur, gaji, agama** dan **status pernikahan** dianggap terlalu pribadi untuk orang yang baru dikenal. Lebih aman bertanya *What do you do?* atau *Where are you from?*
+SARING english | opsi salah | en-b9v3 | near: putus (hubungan)
+SARING english | contoh | en-b10g1 | You can't smoke in the house. = Kamu tidak boleh merokok di dalam rumah.
+SARING english | opsi salah | en-b10g1 | Can you help me, please?: Kamu tidak boleh merokok di dalam rumah.
+SARING english | soal | en-b10g1 | [build] Terjemahkan kalimat ini | Kamu tidak boleh merokok di dalam rumah. | You can't smoke in the house | You can't smoke in the house.
+SARING english | opsi salah | en-b10g1 | There's a small garden behind the house.: Kamu tidak boleh merokok di dalam rumah.
+SARING english | opsi salah | en-b10g2 | The cat is under the bed.: Kamu tidak boleh merokok di dalam rumah.
+SARING english | soal | en-b10r | [build] Terjemahkan kalimat ini | Kamu tidak boleh merokok di dalam rumah. | You can't smoke in the house | You can't smoke in the house.
+SARING english | opsi salah | en-b10r | Can you help me, please?: Kamu tidak boleh merokok di dalam rumah.
+SARING english | contoh | en-b10 | You can't smoke in the house. = Kamu tidak boleh merokok di dalam rumah.
+SARING english | opsi salah | en-b20v1 | grilled: alcohol
+SARING english | contoh | en-b20v2 | alcohol = alkohol
+SARING english | soal | en-b20v2 | [listen] Dengarkan, lalu pilih yang kamu dengar | alcohol | alcohol
+SARING english | pasangan | en-b20v2 | alcohol = alkohol
+SARING english | opsi salah | en-b20v3 | undercooked: alcohol
+SARING english | pelajaran percakapan | en-b20d1 | Percakapan 1: Sounds good. Does the sauce have any alcohol in it?
+SARING english | contoh | en-b20g2 | Does it contain nuts / pork / alcohol? = Apakah mengandung kacang / babi / alkohol?
+SARING english | contoh | en-b20 | Does it contain nuts / pork / alcohol? = Apakah mengandung kacang / babi / alkohol?
+SARING english | unit tertutup | en-b22 | Unit 22 · Pekerjaan & Wawancara Kerja (9 pelajaran)
+SARING english | pelajaran percakapan | en-b23d1 | Percakapan 1: Yes, but they must leave by eleven p.m. And you mustn't smoke inside the building.
+SARING english | soal | en-b23x | [choice] Pilih jawaban yang tepat | You ____ smoke here. It's forbidden. | mustn't | You mustn't smoke here. It's forbidden.
+SARING english | opsi salah | en-b26v2 | lonely: break up
+SARING english | contoh | en-b26v3 | break up = putus (hubungan)
+SARING english | opsi salah | en-b26v3 | berbaikan: break up
+SARING english | soal | en-b26v3 | [choice] Apa arti kata ini? | break up | break up | putus (hubungan)
+SARING english | pasangan | en-b26v3 | break up = putus (hubungan)
+SARING english | subjudul | en-b26v3 | break up
+SARING english | contoh | en-b26g1 | Lisa and Tom broke up last month. = Lisa dan Tom putus bulan lalu.
+SARING english | contoh | en-b26 | Lisa and Tom broke up last month. = Lisa dan Tom putus bulan lalu.
+SARING english | soal | en-rv4b | [choice] Pilih jawaban yang tepat | You ____ smoke here. It's forbidden. | mustn't | You mustn't smoke here. It's forbidden.
+SARING english | unit tertutup | en-b29 | Unit 29 · Rapat & Presentasi (9 pelajaran)
+SARING english | unit tertutup | en-b30 | Unit 30 · Email Profesional — Bahasa Formal (9 pelajaran)
+SARING english | unit tertutup | en-b34 | Unit 34 · Negosiasi & Memecahkan Masalah (10 pelajaran)
+SARING english | soal | en-b35x | [choice] Pilih jawaban yang tepat | She ____ the job offer because the salary was low. | turned down | She turned down the job offer because the salary was low.
+SARING english | unit tertutup | en-b36 | Unit 36 · Wawancara Lanjutan & Basa-basi (10 pelajaran)
+SARING english | baris | en-b38g2 | • **would rather + orang lain + past simple** = ingin orang lain melakukan sesuatu: *I'd rather you didn't smoke here.*
+SARING english | baris | en-b38 | • **would rather + orang lain + past simple** = ingin orang lain melakukan sesuatu: *I'd rather you didn't smoke here.*
+SARING english | unit tertutup | en-b41 | Unit 41 · Memimpin & Memberi Umpan Balik — Modal Perfect untuk Spekulasi (10 pelajaran)

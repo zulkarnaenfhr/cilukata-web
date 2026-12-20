@@ -32,3 +32,10 @@ docs/           dokumen proyek
 
 ## Aturan penulisan
 Berkas `kebab-case.ts`, tipe `PascalCase`, fungsi `camelCase`. Semua kode dan tes memakai komentar Indonesia per fungsi. Kunci simpan `cilukata.<nama>.v<N>`.
+
+## Materi (T2)
+Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Mandarin`), lalu jalankan `npm run salin-materi` (opsi `--sumber <folder>`). Skrip hanya membaca repo iOS.
+- `tools/salin-materi.mjs` menyalin `course.json`, `course_en.json` (ditulis ringkas dan diberi kolom `key` tiap soal), `kamus_anak.json`, `cerita_vc.json` (fase 3), dua daftar saring (`05-`, `06-` di `public/data/`), dan 4 wav (`public/sounds/`). Ia menulis `public/data/ASAL.json`: commit iOS, tanggal, SHA-256 dan ukuran sumber serta salinan, dan penanda bila berkas sumber belum di-commit.
+- `tools/kunci-soal.mjs` berisi rumus `key` (sama dengan `Exercise.contentKey`). Sudah dicocokkan dengan kode Swift untuk semua 11.122 soal; 22 contoh disimpan di `tests/data/kunci-swift.json` sebagai bukti.
+- `tools/periksa-materi.mjs` (`npm run check:data`, juga dipanggil tes): jumlah (zh 6/74/634/6.907, en 6/50/423/4.215), id unik, kolom wajib tiap jenis soal, opsi pertama ada dan tidak ganda, key benar, hash cocok dengan `ASAL.json`, header wav.
+- Tes: `tests/data/materi.test.ts`.

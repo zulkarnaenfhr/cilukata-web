@@ -1,0 +1,108 @@
+{
+  "catatan": "Dibuat oleh tools/salin-materi.mjs. Jangan diedit; ubah materi di repo iOS lalu salin ulang. sumberSha256 = berkas asli; sha256 = berkas salinan di sini (berbeda hanya bila diubah = diberi key).",
+  "sumberRepo": "Mandarin (repo iOS Cilukata)",
+  "commit": "4cfdb87b731f921249c633d0b58069df3f0431f1",
+  "tanggal": "2026-12-21",
+  "berkas": [
+    {
+      "dari": "MandarinApp/Sources/Resources/course.json",
+      "ke": "public/data/course.json",
+      "sumberSha256": "abcfa734ef72c21ba05361c16196bf02cf70d03e98514d4bcf8f53704404f3ba",
+      "sumberUkuran": 3611034,
+      "sha256": "86b8c3b6c5c199fcf0a7d12ef51fa96a737da6599a30c85594cb42de64b52523",
+      "ukuran": 2404109,
+      "diubah": true,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "MandarinApp/Sources/Resources/course_en.json",
+      "ke": "public/data/course_en.json",
+      "sumberSha256": "68cfd1dbdfb2936b97d51ddf18f8d6653ba3a8d0a2001af744e9c6fad97c9d07",
+      "sumberUkuran": 2022758,
+      "sha256": "2f8d45a16573203b6c46a941aa55ca83e983297c8878aecf90c9fee67a3bd026",
+      "ukuran": 1341441,
+      "diubah": true,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "MandarinApp/Sources/Resources/kamus_anak.json",
+      "ke": "public/data/kamus_anak.json",
+      "sumberSha256": "3e16e99bd7661fa50d54f0c75dfea4c3504539c4ff3736e9689206a9f5ee0f52",
+      "sumberUkuran": 68758,
+      "sha256": "3e16e99bd7661fa50d54f0c75dfea4c3504539c4ff3736e9689206a9f5ee0f52",
+      "ukuran": 68758,
+      "diubah": false,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "MandarinApp/Sources/Resources/cerita_vc.json",
+      "ke": "public/data/cerita_vc.json",
+      "sumberSha256": "032cf83df05e872a57ac3287f2e59020938233061f25dae6fb7d0f6a941e8bd6",
+      "sumberUkuran": 41693,
+      "sha256": "032cf83df05e872a57ac3287f2e59020938233061f25dae6fb7d0f6a941e8bd6",
+      "ukuran": 41693,
+      "diubah": false,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "docs/05-daftar-saring-anak.txt",
+      "ke": "public/data/05-daftar-saring-anak.txt",
+      "sumberSha256": "1cdff80abe20b20138a283ed4809331c9a4d9760a0933580d6b7f2ea07acdc9e",
+      "sumberUkuran": 14580,
+      "sha256": "1cdff80abe20b20138a283ed4809331c9a4d9760a0933580d6b7f2ea07acdc9e",
+      "ukuran": 14580,
+      "diubah": false,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "docs/06-daftar-saring-kamus.txt",
+      "ke": "public/data/06-daftar-saring-kamus.txt",
+      "sumberSha256": "f768d6daaa5e21582707a747130ecf2d4a6df985d7eefdb46e8331d3136624e9",
+      "sumberUkuran": 75672,
+      "sha256": "f768d6daaa5e21582707a747130ecf2d4a6df985d7eefdb46e8331d3136624e9",
+      "ukuran": 75672,
+      "diubah": false,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "MandarinApp/Sources/Resources/Sounds/complete.wav",
+      "ke": "public/sounds/complete.wav",
+      "sumberSha256": "7ae3800c36d3edf27391c7ee74091b53860ff7cf4124278e8f8a6bf0af81874d",
+      "sumberUkuran": 172032,
+      "sha256": "7ae3800c36d3edf27391c7ee74091b53860ff7cf4124278e8f8a6bf0af81874d",
+      "ukuran": 172032,
+      "diubah": false,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "MandarinApp/Sources/Resources/Sounds/correct.wav",
+      "ke": "public/sounds/correct.wav",
+      "sumberSha256": "6bc99131c8bd7556f58d1e4f9fc45706c880aae6668420e670bddfef7bd891e7",
+      "sumberUkuran": 70602,
+      "sha256": "6bc99131c8bd7556f58d1e4f9fc45706c880aae6668420e670bddfef7bd891e7",
+      "ukuran": 70602,
+      "diubah": false,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "MandarinApp/Sources/Resources/Sounds/match.wav",
+      "ke": "public/sounds/match.wav",
+      "sumberSha256": "28f159f1840ddfa6cf6fce11dac1f92d60bc15ff249b672acf78e599941e26fb",
+      "sumberUkuran": 23858,
+      "sha256": "28f159f1840ddfa6cf6fce11dac1f92d60bc15ff249b672acf78e599941e26fb",
+      "ukuran": 23858,
+      "diubah": false,
+      "bersihDiSumber": true
+    },
+    {
+      "dari": "MandarinApp/Sources/Resources/Sounds/wrong.wav",
+      "ke": "public/sounds/wrong.wav",
+      "sumberSha256": "f38828ac6bf2210fad00d90501d826029a3427de335c4b0a471c3bc701246323",
+      "sumberUkuran": 56492,
+      "sha256": "f38828ac6bf2210fad00d90501d826029a3427de335c4b0a471c3bc701246323",
+      "ukuran": 56492,
+      "diubah": false,
+      "bersihDiSumber": true
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "b2": {"judul": "Teman Baru", "babak": [
+    {"judul": "Halo!", "baris": [
+      {"speaker": "tokoh", "hz": "老师，早上好！", "py": "Lǎoshī, zǎoshang hǎo!", "id": "Selamat pagi, Guru!"},
+      {"speaker": "pelajar", "hz": "早上好！我不是老师。", "py": "Zǎoshang hǎo! Wǒ bú shì lǎoshī.", "id": "Pagi! Aku bukan guru, lho."},
+      {"speaker": "tokoh", "hz": "对不起！你也是学生吗？", "py": "Duìbuqǐ! Nǐ yě shì xuésheng ma?", "id": "Eh, maaf! Kamu murid juga?"},
+      {"speaker": "pelajar", "hz": "没关系！我也是学生。", "py": "Méi guānxi! Wǒ yě shì xuésheng.", "id": "Nggak apa-apa! Iya, aku juga murid."},
+      {"speaker": "tokoh", "hz": "那我们是同学！你好吗？", "py": "Nà wǒmen shì tóngxué! Nǐ hǎo ma?", "id": "Berarti kita teman sekelas! Apa kabar?"},
+      {"speaker": "pelajar", "hz": "我很好，谢谢！你呢？", "py": "Wǒ hěn hǎo, xièxie! Nǐ ne?", "id": "Baik, makasih! Kamu gimana?"},
+      {"speaker": "tokoh", "hz": "我也很好！请问，那是老师吗？", "py": "Wǒ yě hěn hǎo! Qǐngwèn, nà shì lǎoshī ma?", "id": "Aku juga baik! Eh, kalau yang itu guru, ya?"},
+      {"speaker": "pelajar", "hz": "不是，那也是学生。", "py": "Bú shì, nà yě shì xuésheng.", "id": "Bukan, itu juga murid."},
+      {"speaker": "tokoh", "hz": "哈哈，对不起！你们都是学生！", "py": "Hāhā, duìbuqǐ! Nǐmen dōu shì xuésheng!", "id": "Haha, maaf! Ternyata kalian semua murid!"}
+    ]},
+    {"judul": "Siapa namamu?", "baris": [
+      {"speaker": "tokoh", "hz": "同学，你叫什么名字？", "py": "Tóngxué, nǐ jiào shénme míngzi?", "id": "Hai, nama kamu siapa?"},
+      {"speaker": "pelajar", "hz": "我叫安迪。你呢？", "py": "Wǒ jiào Āndí. Nǐ ne?", "id": "Namaku Andi. Kamu?"},
+      {"speaker": "tokoh", "hz": "我是{tokoh}，是新来的。", "py": "Wǒ shì {tokoh}, shì xīn lái de.", "id": "Aku {tokoh}, anak baru di sini."},
+      {"speaker": "pelajar", "hz": "欢迎你！认识你很高兴！", "py": "Huānyíng nǐ! Rènshi nǐ hěn gāoxìng!", "id": "Selamat datang! Senang kenal kamu!"},
+      {"speaker": "tokoh", "hz": "谢谢你，{salah}！我也很高兴！", "py": "Xièxie nǐ, {salah}! Wǒ yě hěn gāoxìng!", "id": "Makasih, {salah}! Aku juga senang!"},
+      {"speaker": "pelajar", "hz": "谁是{salah}？我不认识！", "py": "Shéi shì {salah}? Wǒ bú rènshi!", "id": "{salah} itu siapa? Aku nggak kenal!"},
+      {"speaker": "tokoh", "hz": "哈哈，{salah}是你的名字！", "py": "Hāhā, {salah} shì nǐ de míngzi!", "id": "Haha, {salah} kan nama kamu!"},
+      {"speaker": "pelajar", "hz": "什么？我叫{salah}吗？", "py": "Shénme? Wǒ jiào {salah} ma?", "id": "Hah? Namaku {salah}?"},
+      {"speaker": "tokoh", "hz": "对！你的名字很好听！", "py": "Duì! Nǐ de míngzi hěn hǎotīng!", "id": "Iya! Nama kamu bagus, deh!"}
+    ]},
+    {"judul": "Oh, begitu!", "baris": [
+      {"speaker": "tokoh", "hz": "{salah}，你是我的新朋友！", "py": "{salah}, nǐ shì wǒ de xīn péngyou!", "id": "{salah}, kamu teman baruku!"},
+      {"speaker": "pelajar", "hz": "对不起，我不叫{salah}。", "py": "Duìbuqǐ, wǒ bú jiào {salah}.", "id": "Maaf, namaku bukan {salah}."},
+      {"speaker": "tokoh", "hz": "什么？那你叫什么？", "py": "Shénme? Nà nǐ jiào shénme?", "id": "Hah? Terus, nama kamu siapa?"},
+      {"speaker": "pelajar", "hz": "我的名字是安迪。", "py": "Wǒ de míngzi shì Āndí.", "id": "Namaku Andi."},
+      {"speaker": "tokoh", "hz": "安迪！对不起，我听错了！", "py": "Āndí! Duìbuqǐ, wǒ tīngcuò le!", "id": "Oh, Andi! Maaf, aku salah dengar!"},
+      {"speaker": "pelajar", "hz": "没关系！{salah}也很好听。", "py": "Méi guānxi! {salah} yě hěn hǎotīng.", "id": "Nggak apa-apa! {salah} juga bagus, kok."},
+      {"speaker": "tokoh", "hz": "哈哈！那谁是{salah}？", "py": "Hāhā! Nà shéi shì {salah}?", "id": "Haha! Terus, {salah} itu siapa, dong?"},
+      {"speaker": "pelajar", "hz": "{salah}是你的新朋友！", "py": "{salah} shì nǐ de xīn péngyou!", "id": "{salah} itu teman barumu!"},
+      {"speaker": "tokoh", "hz": "不对！安迪，你是我的新朋友！", "py": "Bú duì! Āndí, nǐ shì wǒ de xīn péngyou!", "id": "Salah! Teman baruku itu kamu, Andi!"}
+    ]},
+    {"judul": "Kamu dari mana?", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，你是哪国人？", "py": "Āndí, nǐ shì nǎ guó rén?", "id": "Andi, kamu orang mana?"},
+      {"speaker": "pelajar", "hz": "我是印尼人。你呢？", "py": "Wǒ shì Yìnní rén. Nǐ ne?", "id": "Aku orang Indonesia. Kamu?"},
+      {"speaker": "tokoh", "hz": "我是中国人。我会说中文，也会说英语！", "py": "Wǒ shì Zhōngguó rén. Wǒ huì shuō Zhōngwén, yě huì shuō Yīngyǔ!", "id": "Aku orang Tiongkok. Aku bisa bahasa Mandarin, bahasa Inggris juga!"},
+      {"speaker": "pelajar", "hz": "真的吗？你会说什么？", "py": "Zhēn de ma? Nǐ huì shuō shénme?", "id": "Serius? Kamu bisa bilang apa?"},
+      {"speaker": "tokoh", "hz": "我会说“你好”！", "py": "Wǒ huì shuō \"nǐ hǎo\"!", "id": "Aku bisa bilang “nǐ hǎo”!"},
+      {"speaker": "pelajar", "hz": "“你好”是中文，不是英语！", "py": "\"Nǐ hǎo\" shì Zhōngwén, bú shì Yīngyǔ!", "id": "“Nǐ hǎo” itu bahasa Mandarin, bukan bahasa Inggris!"},
+      {"speaker": "tokoh", "hz": "哈哈，对！我的英语不好。", "py": "Hāhā, duì! Wǒ de Yīngyǔ bù hǎo.", "id": "Haha, iya juga! Bahasa Inggrisku memang belum bagus."},
+      {"speaker": "pelajar", "hz": "没关系，我的中文也不好。", "py": "Méi guānxi, wǒ de Zhōngwén yě bù hǎo.", "id": "Nggak apa-apa, bahasa Mandarinku juga belum bagus."},
+      {"speaker": "tokoh", "hz": "不，你的中文真好！", "py": "Bù, nǐ de Zhōngwén zhēn hǎo!", "id": "Nggak, bahasa Mandarinmu bagus banget!"}
+    ]},
+    {"judul": "Sampai besok", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，那是谁？也是学生吗？", "py": "Āndí, nà shì shéi? Yě shì xuésheng ma?", "id": "Andi, itu siapa? Murid juga?"},
+      {"speaker": "pelajar", "hz": "不是，那是中文老师！", "py": "Bú shì, nà shì Zhōngwén lǎoshī!", "id": "Bukan, itu guru bahasa Mandarin!"},
+      {"speaker": "tokoh", "hz": "哈哈，是老师，不是学生！认识你们，我真高兴！", "py": "Hāhā, shì lǎoshī, bú shì xuésheng! Rènshi nǐmen, wǒ zhēn gāoxìng!", "id": "Haha, ternyata guru, bukan murid! Aku senang banget kenal kalian!"},
+      {"speaker": "pelajar", "hz": "我也很高兴！你明天来吗？", "py": "Wǒ yě hěn gāoxìng! Nǐ míngtiān lái ma?", "id": "Aku juga senang! Besok kamu datang?"},
+      {"speaker": "tokoh", "hz": "来！我们明天早上见！", "py": "Lái! Wǒmen míngtiān zǎoshang jiàn!", "id": "Datang, dong! Sampai ketemu besok pagi!"},
+      {"speaker": "pelajar", "hz": "好！明天你叫我什么？", "py": "Hǎo! Míngtiān nǐ jiào wǒ shénme?", "id": "Oke! Besok kamu panggil aku apa?"},
+      {"speaker": "tokoh", "hz": "{salah}！哈哈，不对，是安迪！", "py": "{salah}! Hāhā, bú duì, shì Āndí!", "id": "{salah}! Haha, salah, Andi!"},
+      {"speaker": "pelajar", "hz": "对！明天见，{tokoh}！", "py": "Duì! Míngtiān jiàn, {tokoh}!", "id": "Nah, benar! Sampai besok, {tokoh}!"},
+      {"speaker": "tokoh", "hz": "明天见，我的好朋友！", "py": "Míngtiān jiàn, wǒ de hǎo péngyou!", "id": "Sampai besok, sahabatku!"}
+    ]}
+  ]},
+  "b4": {"judul": "Foto Keluarga", "babak": [
+    {"judul": "Foto siapa ini?", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，晚上好！你在做什么？", "py": "Āndí, wǎnshang hǎo! Nǐ zài zuò shénme?", "id": "Malam, Andi! Lagi ngapain?"},
+      {"speaker": "pelajar", "hz": "晚上好，{tokoh}！我在看照片。", "py": "Wǎnshang hǎo, {tokoh}! Wǒ zài kàn zhàopiàn.", "id": "Malam, {tokoh}! Aku lagi lihat foto."},
+      {"speaker": "tokoh", "hz": "谁的照片？我也想看！", "py": "Shéi de zhàopiàn? Wǒ yě xiǎng kàn!", "id": "Foto siapa? Aku juga mau lihat!"},
+      {"speaker": "pelajar", "hz": "你看！这是我的家人。", "py": "Nǐ kàn! Zhè shì wǒ de jiārén.", "id": "Nih, lihat! Ini keluargaku."},
+      {"speaker": "tokoh", "hz": "真热闹！你们在哪儿？", "py": "Zhēn rènao! Nǐmen zài nǎr?", "id": "Ramai banget! Kalian lagi di mana?"},
+      {"speaker": "pelajar", "hz": "在我家！这是我妈妈。", "py": "Zài wǒ jiā! Zhè shì wǒ māma.", "id": "Di rumahku! Yang ini mamaku."},
+      {"speaker": "tokoh", "hz": "你妈妈真漂亮！那你在哪儿？", "py": "Nǐ māma zhēn piàoliang! Nà nǐ zài nǎr?", "id": "Mamamu cantik, ya! Terus, kamu di mana?"},
+      {"speaker": "pelajar", "hz": "我在妈妈旁边。", "py": "Wǒ zài māma pángbiān.", "id": "Aku di sebelah Mama."},
+      {"speaker": "tokoh", "hz": "哈哈，是你！我想认识你的家人！", "py": "Hāhā, shì nǐ! Wǒ xiǎng rènshi nǐ de jiārén!", "id": "Haha, itu kamu! Aku mau kenal keluargamu, dong!"}
+    ]},
+    {"judul": "Ada berapa orang?", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，你家有几口人？", "py": "Āndí, nǐ jiā yǒu jǐ kǒu rén?", "id": "Andi, keluargamu ada berapa orang?"},
+      {"speaker": "pelajar", "hz": "我家有六口人。", "py": "Wǒ jiā yǒu liù kǒu rén.", "id": "Keluargaku ada enam orang."},
+      {"speaker": "tokoh", "hz": "一、二、三、四、五。不对，是五个人！", "py": "Yī, èr, sān, sì, wǔ. Bú duì, shì wǔ gè rén!", "id": "Satu, dua, tiga, empat, lima. Salah, ini lima orang!"},
+      {"speaker": "pelajar", "hz": "有爸爸、妈妈、姐姐、妹妹和我。", "py": "Yǒu bàba, māma, jiějie, mèimei hé wǒ.", "id": "Ada Papa, Mama, kakak perempuan, adik perempuan, dan aku."},
+      {"speaker": "tokoh", "hz": "那也是五个人！还有谁？", "py": "Nà yě shì wǔ gè rén! Hái yǒu shéi?", "id": "Itu juga lima orang! Siapa lagi?"},
+      {"speaker": "pelajar", "hz": "还有一个弟弟！", "py": "Hái yǒu yí gè dìdi!", "id": "Masih ada satu adik laki-laki!"},
+      {"speaker": "tokoh", "hz": "弟弟？他在哪儿？不在家吗？", "py": "Dìdi? Tā zài nǎr? Bú zài jiā ma?", "id": "Adik laki-laki? Dia di mana? Lagi nggak di rumah?"},
+      {"speaker": "pelajar", "hz": "他在家！你找一找！", "py": "Tā zài jiā! Nǐ zhǎo yi zhǎo!", "id": "Dia di rumah, kok! Coba kamu cari!"},
+      {"speaker": "tokoh", "hz": "好！我来找你弟弟！", "py": "Hǎo! Wǒ lái zhǎo nǐ dìdi!", "id": "Oke! Aku cari adikmu, ya!"}
+    ]},
+    {"judul": "Kakak atau adik?", "baris": [
+      {"speaker": "tokoh", "hz": "我看一看。她是你姐姐吗？", "py": "Wǒ kàn yi kàn. Tā shì nǐ jiějie ma?", "id": "Coba kulihat. Dia kakakmu?"},
+      {"speaker": "pelajar", "hz": "不是，她是我妹妹！", "py": "Bú shì, tā shì wǒ mèimei!", "id": "Bukan, dia adikku!"},
+      {"speaker": "tokoh", "hz": "对不起！那她是姐姐，对吗？", "py": "Duìbuqǐ! Nà tā shì jiějie, duì ma?", "id": "Eh, maaf! Berarti yang ini kakakmu, kan?"},
+      {"speaker": "pelajar", "hz": "对！姐姐是高中生。", "py": "Duì! Jiějie shì gāozhōngshēng.", "id": "Iya! Kakakku anak SMA."},
+      {"speaker": "tokoh", "hz": "那他呢？他是你弟弟吗？", "py": "Nà tā ne? Tā shì nǐ dìdi ma?", "id": "Kalau yang ini? Dia adik laki-lakimu?"},
+      {"speaker": "pelajar", "hz": "哈哈，不是！他是我爸爸！", "py": "Hāhā, bú shì! Tā shì wǒ bàba!", "id": "Haha, bukan! Itu papaku!"},
+      {"speaker": "tokoh", "hz": "爸爸，对不起！那弟弟呢？", "py": "Bàba, duìbuqǐ! Nà dìdi ne?", "id": "Aduh, maaf ya, Papa! Terus, adikmu mana?"},
+      {"speaker": "pelajar", "hz": "你看一看，他很可爱！", "py": "Nǐ kàn yi kàn, tā hěn kě'ài!", "id": "Coba lihat lagi, dia lucu banget!"},
+      {"speaker": "tokoh", "hz": "你们都很可爱！弟弟太难找了！", "py": "Nǐmen dōu hěn kě'ài! Dìdi tài nán zhǎo le!", "id": "Kalian semua lucu! Adikmu susah banget dicari!"}
+    ]},
+    {"judul": "Keluargamu bagaimana?", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，我不找了，太难了！", "py": "Āndí, wǒ bù zhǎo le, tài nán le!", "id": "Andi, aku nyerah, susah banget!"},
+      {"speaker": "pelajar", "hz": "哈哈！那你家有几口人？", "py": "Hāhā! Nà nǐ jiā yǒu jǐ kǒu rén?", "id": "Haha! Kalau keluargamu ada berapa orang?"},
+      {"speaker": "tokoh", "hz": "四口人。爸爸、妈妈、哥哥和我。", "py": "Sì kǒu rén. Bàba, māma, gēge hé wǒ.", "id": "Empat orang. Papa, Mama, kakak laki-laki, dan aku."},
+      {"speaker": "pelajar", "hz": "你哥哥做什么工作？", "py": "Nǐ gēge zuò shénme gōngzuò?", "id": "Kakakmu kerja apa?"},
+      {"speaker": "tokoh", "hz": "他是医生，工作很忙，晚上也不在家。", "py": "Tā shì yīshēng, gōngzuò hěn máng, wǎnshang yě bú zài jiā.", "id": "Dia dokter. Kerjanya sibuk, malam juga nggak di rumah."},
+      {"speaker": "pelajar", "hz": "你想哥哥吗？", "py": "Nǐ xiǎng gēge ma?", "id": "Kamu kangen kakakmu?"},
+      {"speaker": "tokoh", "hz": "很想！可是明天他在家，我真高兴！", "py": "Hěn xiǎng! Kěshì míngtiān tā zài jiā, wǒ zhēn gāoxìng!", "id": "Kangen banget! Tapi besok dia di rumah, aku senang!"},
+      {"speaker": "pelajar", "hz": "真好！家人在一起很热闹！", "py": "Zhēn hǎo! Jiārén zài yìqǐ hěn rènao!", "id": "Asyik! Kumpul sama keluarga memang seru!"},
+      {"speaker": "tokoh", "hz": "对！我哥哥也想认识你弟弟！", "py": "Duì! Wǒ gēge yě xiǎng rènshi nǐ dìdi!", "id": "Iya! Kakakku juga pasti mau kenal adikmu!"}
+    ]},
+    {"judul": "Satu lagi!", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，你说吧！弟弟在哪儿？", "py": "Āndí, nǐ shuō ba! Dìdi zài nǎr?", "id": "Andi, kasih tahu, dong! Adikmu di mana?"},
+      {"speaker": "pelajar", "hz": "你看，他在我旁边！", "py": "Nǐ kàn, tā zài wǒ pángbiān!", "id": "Lihat, dia di sebelahku!"},
+      {"speaker": "tokoh", "hz": "你旁边？那不是人，是猫！", "py": "Nǐ pángbiān? Nà bú shì rén, shì māo!", "id": "Di sebelahmu? Itu bukan orang, itu kucing!"},
+      {"speaker": "pelajar", "hz": "对！猫也是我的家人！", "py": "Duì! Māo yě shì wǒ de jiārén!", "id": "Iya! Kucing juga keluargaku!"},
+      {"speaker": "tokoh", "hz": "哈哈，弟弟是猫！他叫什么名字？", "py": "Hāhā, dìdi shì māo! Tā jiào shénme míngzi?", "id": "Haha, adikmu ternyata kucing! Siapa namanya?"},
+      {"speaker": "pelajar", "hz": "他叫猫先生。", "py": "Tā jiào Māo xiānsheng.", "id": "Namanya Tuan Kucing."},
+      {"speaker": "tokoh", "hz": "猫先生，你好！你会说中文吗？", "py": "Māo xiānsheng, nǐ hǎo! Nǐ huì shuō Zhōngwén ma?", "id": "Halo, Tuan Kucing! Kamu bisa bahasa Mandarin?"},
+      {"speaker": "pelajar", "hz": "不会，他会说“喵”！", "py": "Bú huì, tā huì shuō \"miāo\"!", "id": "Nggak bisa, dia bisanya bilang “meong”!"},
+      {"speaker": "tokoh", "hz": "喵！对，你家有六口人！晚安，安迪！", "py": "Miāo! Duì, nǐ jiā yǒu liù kǒu rén! Wǎn'ān, Āndí!", "id": "Meong! Benar, keluargamu ada enam! Selamat tidur, Andi!"}
+    ]}
+  ]},
+  "b8": {"judul": "Pesanan Tertukar", "babak": [
+    {"judul": "Selamat datang", "baris": [
+      {"speaker": "tokoh", "hz": "欢迎光临！请问，几位？", "py": "Huānyíng guānglín! Qǐngwèn, jǐ wèi?", "id": "Selamat datang! Untuk berapa orang?"},
+      {"speaker": "pelajar", "hz": "一位。我很饿！", "py": "Yí wèi. Wǒ hěn è!", "id": "Satu orang. Aku lapar banget!"},
+      {"speaker": "tokoh", "hz": "好，请进！我是服务员{tokoh}。", "py": "Hǎo, qǐng jìn! Wǒ shì fúwùyuán {tokoh}.", "id": "Oke, silakan masuk! Aku {tokoh}, pelayan di sini."},
+      {"speaker": "pelajar", "hz": "你好，{tokoh}！有菜单吗？", "py": "Nǐ hǎo, {tokoh}! Yǒu càidān ma?", "id": "Halo, {tokoh}! Ada menunya?"},
+      {"speaker": "tokoh", "hz": "有！这是菜单，请看。", "py": "Yǒu! Zhè shì càidān, qǐng kàn.", "id": "Ada! Ini menunya, silakan dilihat."},
+      {"speaker": "pelajar", "hz": "啊？这个菜没有名字！", "py": "A? Zhège cài méiyǒu míngzi!", "id": "Lho? Masakan yang ini nggak ada namanya!"},
+      {"speaker": "tokoh", "hz": "对，这是我们的招牌菜！", "py": "Duì, zhè shì wǒmen de zhāopáicài!", "id": "Betul, itu menu andalan kami!"},
+      {"speaker": "pelajar", "hz": "招牌菜？那是什么菜？", "py": "Zhāopáicài? Nà shì shénme cài?", "id": "Menu andalan? Itu masakan apa?"},
+      {"speaker": "tokoh", "hz": "你想知道吗？哈哈，我现在不能说！", "py": "Nǐ xiǎng zhīdào ma? Hāhā, wǒ xiànzài bù néng shuō!", "id": "Penasaran, ya? Haha, sekarang aku belum boleh bilang!"}
+    ]},
+    {"judul": "Mau makan apa?", "baris": [
+      {"speaker": "tokoh", "hz": "想好了吗？你要吃什么？", "py": "Xiǎng hǎo le ma? Nǐ yào chī shénme?", "id": "Sudah kepikiran? Mau makan apa?"},
+      {"speaker": "pelajar", "hz": "请问，招牌菜是牛肉吗？", "py": "Qǐngwèn, zhāopáicài shì niúròu ma?", "id": "Mau tanya, menu andalannya daging sapi, ya?"},
+      {"speaker": "tokoh", "hz": "不是牛肉，也不是羊肉。是白的！", "py": "Bú shì niúròu, yě bú shì yángròu. Shì bái de!", "id": "Bukan daging sapi, bukan daging kambing juga. Warnanya putih!"},
+      {"speaker": "pelajar", "hz": "白的？我知道了，是米饭！", "py": "Bái de? Wǒ zhīdào le, shì mǐfàn!", "id": "Putih? Aku tahu, nasi!"},
+      {"speaker": "tokoh", "hz": "哈哈，不对！你要招牌菜吗？", "py": "Hāhā, bú duì! Nǐ yào zhāopáicài ma?", "id": "Haha, salah! Jadi, kamu mau menu andalannya?"},
+      {"speaker": "pelajar", "hz": "要一个！招牌菜辣吗？", "py": "Yào yí gè! Zhāopáicài là ma?", "id": "Mau satu! Menu andalannya pedas, nggak?"},
+      {"speaker": "tokoh", "hz": "有点儿辣。你能吃辣吗？", "py": "Yǒudiǎnr là. Nǐ néng chī là ma?", "id": "Agak pedas. Kamu bisa makan pedas?"},
+      {"speaker": "pelajar", "hz": "不能！请不要放辣椒。", "py": "Bù néng! Qǐng bú yào fàng làjiāo.", "id": "Nggak bisa! Tolong jangan pakai cabai, ya."},
+      {"speaker": "tokoh", "hz": "没问题！一个招牌菜，不放辣椒！", "py": "Méi wèntí! Yí gè zhāopáicài, bú fàng làjiāo!", "id": "Siap! Satu menu andalan, tanpa cabai!"}
+    ]},
+    {"judul": "Minumnya?", "baris": [
+      {"speaker": "tokoh", "hz": "你渴吗？想喝什么？", "py": "Nǐ kě ma? Xiǎng hē shénme?", "id": "Kamu haus? Mau minum apa?"},
+      {"speaker": "pelajar", "hz": "有点儿渴。你们有什么？", "py": "Yǒudiǎnr kě. Nǐmen yǒu shénme?", "id": "Agak haus. Di sini ada apa saja?"},
+      {"speaker": "tokoh", "hz": "有可乐、绿茶，还有水。", "py": "Yǒu kělè, lǜchá, hái yǒu shuǐ.", "id": "Ada kola, teh hijau, sama air putih."},
+      {"speaker": "pelajar", "hz": "绿茶是冰的吗？", "py": "Lǜchá shì bīng de ma?", "id": "Teh hijaunya dingin?"},
+      {"speaker": "tokoh", "hz": "对，是冰的！你要几杯？", "py": "Duì, shì bīng de! Nǐ yào jǐ bēi?", "id": "Iya, dingin! Mau berapa gelas?"},
+      {"speaker": "pelajar", "hz": "我要一杯冰绿茶。", "py": "Wǒ yào yì bēi bīng lǜchá.", "id": "Aku mau satu gelas teh hijau dingin."},
+      {"speaker": "tokoh", "hz": "好！你要米饭吗？", "py": "Hǎo! Nǐ yào mǐfàn ma?", "id": "Oke! Mau nasi juga?"},
+      {"speaker": "pelajar", "hz": "要一碗！招牌菜是鱼吗？", "py": "Yào yì wǎn! Zhāopáicài shì yú ma?", "id": "Mau semangkuk! Menu andalannya ikan, bukan?"},
+      {"speaker": "tokoh", "hz": "啊？我，我很忙！你稍等！", "py": "A? Wǒ, wǒ hěn máng! Nǐ shāo děng!", "id": "Hah? Aku, aku lagi sibuk! Tunggu sebentar, ya!"}
+    ]},
+    {"judul": "Ini bukan pesananku", "baris": [
+      {"speaker": "tokoh", "hz": "你的招牌菜来了！请看！", "py": "Nǐ de zhāopáicài lái le! Qǐng kàn!", "id": "Menu andalannya datang! Silakan dilihat!"},
+      {"speaker": "pelajar", "hz": "红的？招牌菜不是白的吗？", "py": "Hóng de? Zhāopáicài bú shì bái de ma?", "id": "Kok merah? Bukannya menu andalannya putih?"},
+      {"speaker": "tokoh", "hz": "对，是白的！啊，这不是鱼，是牛肉！", "py": "Duì, shì bái de! A, zhè bú shì yú, shì niúròu!", "id": "Iya, putih! Eh, ini bukan ikan, ini daging sapi!"},
+      {"speaker": "pelajar", "hz": "鱼？招牌菜真的是鱼！", "py": "Yú? Zhāopáicài zhēn de shì yú!", "id": "Ikan? Ternyata menu andalannya memang ikan!"},
+      {"speaker": "tokoh", "hz": "哈哈，我说了！不过，这是谁的牛肉？", "py": "Hāhā, wǒ shuō le! Búguò, zhè shì shéi de niúròu?", "id": "Haha, aku keceplosan! Tapi, ini daging sapi siapa, ya?"},
+      {"speaker": "pelajar", "hz": "不是我的。请问，我的鱼呢？", "py": "Bú shì wǒ de. Qǐngwèn, wǒ de yú ne?", "id": "Bukan punyaku. Permisi, ikanku mana, ya?"},
+      {"speaker": "tokoh", "hz": "真对不起！你的鱼在那位先生那儿。", "py": "Zhēn duìbuqǐ! Nǐ de yú zài nà wèi xiānsheng nàr.", "id": "Maaf banget! Ikanmu ada di meja bapak itu."},
+      {"speaker": "pelajar", "hz": "啊？他吃了我的鱼？", "py": "A? Tā chī le wǒ de yú?", "id": "Hah? Dia makan ikanku?"},
+      {"speaker": "tokoh", "hz": "对，他说很好吃！你稍等，我们再做一个！", "py": "Duì, tā shuō hěn hǎochī! Nǐ shāo děng, wǒmen zài zuò yí gè!", "id": "Iya, katanya enak! Tunggu sebentar, kami masak satu lagi!"}
+    ]},
+    {"judul": "Enak sekali!", "baris": [
+      {"speaker": "tokoh", "hz": "鱼来了！是白的，没有辣椒，对吗？", "py": "Yú lái le! Shì bái de, méiyǒu làjiāo, duì ma?", "id": "Ikannya datang! Putih, tanpa cabai, benar?"},
+      {"speaker": "pelajar", "hz": "对，这是我的鱼！真漂亮！", "py": "Duì, zhè shì wǒ de yú! Zhēn piàoliang!", "id": "Benar, ini ikanku! Cantik banget!"},
+      {"speaker": "tokoh", "hz": "你先吃一口！怎么样？", "py": "Nǐ xiān chī yì kǒu! Zěnmeyàng?", "id": "Coba makan sesuap dulu! Gimana?"},
+      {"speaker": "pelajar", "hz": "太好吃了！为什么没有名字？", "py": "Tài hǎochī le! Wèi shénme méiyǒu míngzi?", "id": "Enak banget! Kenapa nggak ada namanya?"},
+      {"speaker": "tokoh", "hz": "这是新菜，还没有名字。你说，叫什么好？", "py": "Zhè shì xīn cài, hái méiyǒu míngzi. Nǐ shuō, jiào shénme hǎo?", "id": "Ini menu baru, belum punya nama. Menurutmu, bagusnya dinamai apa?"},
+      {"speaker": "pelajar", "hz": "叫“安迪鱼”吧！我叫安迪。", "py": "Jiào \"Āndí yú\" ba! Wǒ jiào Āndí.", "id": "Namanya “Ikan Andi” saja! Namaku Andi."},
+      {"speaker": "tokoh", "hz": "“安迪鱼”？太好了！我写在菜单上！", "py": "\"Āndí yú\"? Tài hǎo le! Wǒ xiě zài càidān shàng!", "id": "“Ikan Andi”? Bagus banget! Aku tulis di menu, ya!"},
+      {"speaker": "pelajar", "hz": "哈哈，谢谢！买单，多少钱？", "py": "Hāhā, xièxie! Mǎidān, duōshao qián?", "id": "Haha, makasih! Aku mau bayar, berapa?"},
+      {"speaker": "tokoh", "hz": "米饭和绿茶十块。“安迪鱼”，我请客！", "py": "Mǐfàn hé lǜchá shí kuài. \"Āndí yú\", wǒ qǐngkè!", "id": "Nasi dan teh hijaunya sepuluh yuan. “Ikan Andi”-nya aku yang traktir!"}
+    ]}
+  ]},
+  "b9": {"judul": "Uangnya Kurang", "babak": [
+    {"judul": "Mau beli apa?", "baris": [
+      {"speaker": "tokoh", "hz": "你好，我是{tokoh}！你想买什么？", "py": "Nǐ hǎo, wǒ shì {tokoh}! Nǐ xiǎng mǎi shénme?", "id": "Halo, aku {tokoh}! Mau beli apa?"},
+      {"speaker": "pelajar", "hz": "你好！我叫安迪。我想买水果。", "py": "Nǐ hǎo! Wǒ jiào Āndí. Wǒ xiǎng mǎi shuǐguǒ.", "id": "Halo! Namaku Andi. Aku mau beli buah."},
+      {"speaker": "tokoh", "hz": "欢迎你，安迪！水果给谁吃？", "py": "Huānyíng nǐ, Āndí! Shuǐguǒ gěi shéi chī?", "id": "Selamat datang, Andi! Buahnya buat siapa?"},
+      {"speaker": "pelajar", "hz": "给家人吃。你的水果新鲜吗？", "py": "Gěi jiārén chī. Nǐ de shuǐguǒ xīnxiān ma?", "id": "Buat keluargaku. Buahnya segar, nggak?"},
+      {"speaker": "tokoh", "hz": "都很新鲜！你看，苹果真红！", "py": "Dōu hěn xīnxiān! Nǐ kàn, píngguǒ zhēn hóng!", "id": "Segar semua! Lihat, apelnya merah banget!"},
+      {"speaker": "pelajar", "hz": "这个西瓜真大！多少钱？", "py": "Zhège xīguā zhēn dà! Duōshao qián?", "id": "Semangka ini besar banget! Berapa harganya?"},
+      {"speaker": "tokoh", "hz": "这个不卖！你猜，西瓜几斤？猜对了，送给你！", "py": "Zhège bú mài! Nǐ cāi, xīguā jǐ jīn? Cāi duì le, sòng gěi nǐ!", "id": "Yang ini nggak dijual! Coba tebak, beratnya berapa jin (1 jin = setengah kilo)? Kalau benar, buat kamu!"},
+      {"speaker": "pelajar", "hz": "真的吗？我猜十斤！", "py": "Zhēn de ma? Wǒ cāi shí jīn!", "id": "Serius? Aku tebak sepuluh jin!"},
+      {"speaker": "tokoh", "hz": "好，十斤！你先买别的，最后再看！", "py": "Hǎo, shí jīn! Nǐ xiān mǎi bié de, zuìhòu zài kàn!", "id": "Oke, sepuluh jin! Kamu beli yang lain dulu, nanti terakhir kita cek!"}
+    ]},
+    {"judul": "Berapa harganya?", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，你要什么水果？", "py": "Āndí, nǐ yào shénme shuǐguǒ?", "id": "Andi, kamu mau buah apa?"},
+      {"speaker": "pelajar", "hz": "请问，苹果怎么卖？", "py": "Qǐngwèn, píngguǒ zěnme mài?", "id": "Mau tanya, apelnya berapaan?"},
+      {"speaker": "tokoh", "hz": "苹果八块一斤，很好吃！", "py": "Píngguǒ bā kuài yì jīn, hěn hǎochī!", "id": "Apel delapan yuan satu jin, enak banget!"},
+      {"speaker": "pelajar", "hz": "香蕉呢？也是八块吗？", "py": "Xiāngjiāo ne? Yě shì bā kuài ma?", "id": "Kalau pisang? Delapan yuan juga?"},
+      {"speaker": "tokoh", "hz": "不是，香蕉很便宜，五块一斤！", "py": "Bú shì, xiāngjiāo hěn piányi, wǔ kuài yì jīn!", "id": "Bukan, pisang murah, lima yuan satu jin!"},
+      {"speaker": "pelajar", "hz": "那橙子多少钱一斤？", "py": "Nà chéngzi duōshao qián yì jīn?", "id": "Kalau jeruk, satu jin berapa?"},
+      {"speaker": "tokoh", "hz": "橙子六块一斤。你最想吃什么？", "py": "Chéngzi liù kuài yì jīn. Nǐ zuì xiǎng chī shénme?", "id": "Jeruk enam yuan satu jin. Kamu paling pengin makan yang mana?"},
+      {"speaker": "pelajar", "hz": "我都想吃！也想吃大西瓜！", "py": "Wǒ dōu xiǎng chī! Yě xiǎng chī dà xīguā!", "id": "Aku pengin semuanya! Semangka besar itu juga!"},
+      {"speaker": "tokoh", "hz": "哈哈，别着急！西瓜最后看！", "py": "Hāhā, bié zháojí! Xīguā zuìhòu kàn!", "id": "Haha, sabar dulu! Semangkanya dicek terakhir!"}
+    ]},
+    {"judul": "Terlalu mahal!", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，苹果你要几斤？", "py": "Āndí, píngguǒ nǐ yào jǐ jīn?", "id": "Andi, apelnya mau berapa jin?"},
+      {"speaker": "pelajar", "hz": "两斤。太贵了，便宜一点儿吧！", "py": "Liǎng jīn. Tài guì le, piányi yìdiǎnr ba!", "id": "Dua jin. Mahal banget, kurangi sedikit, ya!"},
+      {"speaker": "tokoh", "hz": "贵吗？我的苹果最新鲜！", "py": "Guì ma? Wǒ de píngguǒ zuì xīnxiān!", "id": "Mahal? Apelku paling segar, lho!"},
+      {"speaker": "pelajar", "hz": "七块一斤，可以吗？我下次还来！", "py": "Qī kuài yì jīn, kěyǐ ma? Wǒ xià cì hái lái!", "id": "Tujuh yuan satu jin, boleh? Nanti aku ke sini lagi!"},
+      {"speaker": "tokoh", "hz": "哈哈，你真会买东西！好，七块！", "py": "Hāhā, nǐ zhēn huì mǎi dōngxi! Hǎo, qī kuài!", "id": "Haha, kamu jago belanja, ya! Oke, tujuh yuan!"},
+      {"speaker": "pelajar", "hz": "谢谢{tokoh}！两斤十四块，对吗？", "py": "Xièxie {tokoh}! Liǎng jīn shísì kuài, duì ma?", "id": "Makasih, {tokoh}! Dua jin jadi empat belas yuan, kan?"},
+      {"speaker": "tokoh", "hz": "对！香蕉和橙子呢？你要几斤？", "py": "Duì! Xiāngjiāo hé chéngzi ne? Nǐ yào jǐ jīn?", "id": "Betul! Pisang sama jeruknya? Mau berapa jin?"},
+      {"speaker": "pelajar", "hz": "香蕉一斤，橙子也一斤。", "py": "Xiāngjiāo yì jīn, chéngzi yě yì jīn.", "id": "Pisang satu jin, jeruk juga satu jin."},
+      {"speaker": "tokoh", "hz": "没问题！不过，别的不能再便宜了！", "py": "Méi wèntí! Búguò, bié de bù néng zài piányi le!", "id": "Siap! Tapi yang lain nggak bisa kurang lagi, ya!"}
+    ]},
+    {"judul": "Aduh, kurang", "baris": [
+      {"speaker": "tokoh", "hz": "十四加五，再加六，一共二十五块！", "py": "Shísì jiā wǔ, zài jiā liù, yígòng èrshíwǔ kuài!", "id": "Empat belas tambah lima, tambah enam lagi, totalnya dua puluh lima yuan!"},
+      {"speaker": "pelajar", "hz": "好！啊？我只有二十块！", "py": "Hǎo! A? Wǒ zhǐ yǒu èrshí kuài!", "id": "Oke! Lho? Uangku cuma dua puluh yuan!"},
+      {"speaker": "tokoh", "hz": "还差五块。你再找一找！", "py": "Hái chà wǔ kuài. Nǐ zài zhǎo yi zhǎo!", "id": "Masih kurang lima yuan. Coba dicari lagi!"},
+      {"speaker": "pelajar", "hz": "没有了！我的钱不够！", "py": "Méiyǒu le! Wǒ de qián bú gòu!", "id": "Sudah nggak ada! Uangku nggak cukup!"},
+      {"speaker": "tokoh", "hz": "没关系，你可以少买一点儿。", "py": "Méi guānxi, nǐ kěyǐ shǎo mǎi yìdiǎnr.", "id": "Nggak apa-apa, belanjanya bisa dikurangi sedikit."},
+      {"speaker": "pelajar", "hz": "那我不要香蕉了。", "py": "Nà wǒ bú yào xiāngjiāo le.", "id": "Kalau begitu, pisangnya nggak jadi."},
+      {"speaker": "tokoh", "hz": "好！现在一共二十块，你的钱够了！", "py": "Hǎo! Xiànzài yígòng èrshí kuài, nǐ de qián gòu le!", "id": "Oke! Sekarang totalnya dua puluh yuan, uangmu cukup!"},
+      {"speaker": "pelajar", "hz": "太好了！可是家人都想吃香蕉。", "py": "Tài hǎo le! Kěshì jiārén dōu xiǎng chī xiāngjiāo.", "id": "Asyik! Tapi keluargaku semua pengin pisang."},
+      {"speaker": "tokoh", "hz": "还有西瓜呢！你猜十斤，对吧？", "py": "Hái yǒu xīguā ne! Nǐ cāi shí jīn, duì ba?", "id": "Kan masih ada semangka! Tebakanmu sepuluh jin, kan?"}
+    ]},
+    {"judul": "Bonus satu", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，你先给钱，还是先看西瓜？", "py": "Āndí, nǐ xiān gěi qián, háishi xiān kàn xīguā?", "id": "Andi, mau bayar dulu atau cek semangka dulu?"},
+      {"speaker": "pelajar", "hz": "先给钱！给你二十块。", "py": "Xiān gěi qián! Gěi nǐ èrshí kuài.", "id": "Bayar dulu! Ini dua puluh yuan."},
+      {"speaker": "tokoh", "hz": "谢谢！来，看西瓜！啊，十一斤！", "py": "Xièxie! Lái, kàn xīguā! A, shíyī jīn!", "id": "Makasih! Ayo, kita cek semangkanya! Yah, sebelas jin!"},
+      {"speaker": "pelajar", "hz": "不对！老板，你的手在西瓜上！", "py": "Bú duì! Lǎobǎn, nǐ de shǒu zài xīguā shàng!", "id": "Salah! Bos, tanganmu ada di atas semangka!"},
+      {"speaker": "tokoh", "hz": "哈哈，对不起！我们再看。啊，十斤！", "py": "Hāhā, duìbuqǐ! Wǒmen zài kàn. A, shí jīn!", "id": "Haha, maaf! Kita cek lagi. Wah, sepuluh jin!"},
+      {"speaker": "pelajar", "hz": "十斤！我猜对了！", "py": "Shí jīn! Wǒ cāi duì le!", "id": "Sepuluh jin! Tebakanku benar!"},
+      {"speaker": "tokoh", "hz": "你真厉害！这个大西瓜送给你！", "py": "Nǐ zhēn lìhai! Zhège dà xīguā sòng gěi nǐ!", "id": "Kamu hebat! Semangka besar ini buat kamu!"},
+      {"speaker": "pelajar", "hz": "谢谢！没有香蕉，可是有大西瓜！", "py": "Xièxie! Méiyǒu xiāngjiāo, kěshì yǒu dà xīguā!", "id": "Makasih! Nggak ada pisang, tapi dapat semangka besar!"},
+      {"speaker": "tokoh", "hz": "哈哈，下次我们猜香蕉！再见，安迪！", "py": "Hāhā, xià cì wǒmen cāi xiāngjiāo! Zàijiàn, Āndí!", "id": "Haha, lain kali kita tebak berat pisang! Dadah, Andi!"}
+    ]}
+  ]},
+  "b14": {"judul": "Cari Hobi yang Sama", "babak": [
+    {"judul": "Lagi apa?", "baris": [
+      {"speaker": "tokoh", "hz": "喂，安迪！我是{tokoh}。你在做什么？", "py": "Wéi, Āndí! Wǒ shì {tokoh}. Nǐ zài zuò shénme?", "id": "Halo, Andi! Ini {tokoh}. Lagi ngapain?"},
+      {"speaker": "pelajar", "hz": "你好，{tokoh}！我在弹吉他。", "py": "Nǐ hǎo, {tokoh}! Wǒ zài tán jítā.", "id": "Halo, {tokoh}! Aku lagi main gitar."},
+      {"speaker": "tokoh", "hz": "真好！今天下雨，我在家很无聊。", "py": "Zhēn hǎo! Jīntiān xià yǔ, wǒ zài jiā hěn wúliáo.", "id": "Enak banget! Hari ini hujan, aku bosan di rumah."},
+      {"speaker": "pelajar", "hz": "那你听一听我的歌吧！", "py": "Nà nǐ tīng yi tīng wǒ de gē ba!", "id": "Kalau begitu, coba dengar laguku!"},
+      {"speaker": "tokoh", "hz": "好啊！真好听！这是谁的歌？", "py": "Hǎo a! Zhēn hǎotīng! Zhè shì shéi de gē?", "id": "Boleh! Wah, enak didengar! Ini lagu siapa?"},
+      {"speaker": "pelajar", "hz": "这是我写的歌！", "py": "Zhè shì wǒ xiě de gē!", "id": "Ini lagu buatanku!"},
+      {"speaker": "tokoh", "hz": "你写的？太厉害了！啊，怎么停了？", "py": "Nǐ xiě de? Tài lìhai le! A, zěnme tíng le?", "id": "Buatanmu? Hebat banget! Lho, kok berhenti?"},
+      {"speaker": "pelajar", "hz": "还差最后一句，我想不出来！", "py": "Hái chà zuìhòu yí jù, wǒ xiǎng bù chūlái!", "id": "Masih kurang satu baris terakhir, aku buntu!"},
+      {"speaker": "tokoh", "hz": "最后一句？别着急，我们一起想！", "py": "Zuìhòu yí jù? Bié zháojí, wǒmen yìqǐ xiǎng!", "id": "Baris terakhir? Tenang, kita pikirkan bareng!"}
+    ]},
+    {"judul": "Apa hobimu?", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，你的爱好就是音乐吗？", "py": "Āndí, nǐ de àihào jiù shì yīnyuè ma?", "id": "Andi, hobimu memang musik, ya?"},
+      {"speaker": "pelajar", "hz": "对，我从小就喜欢唱歌。你呢？", "py": "Duì, wǒ cóngxiǎo jiù xǐhuan chàng gē. Nǐ ne?", "id": "Iya, dari kecil aku suka nyanyi. Kalau kamu?"},
+      {"speaker": "tokoh", "hz": "我喜欢拍照片，也喜欢钓鱼。", "py": "Wǒ xǐhuan pāi zhàopiàn, yě xǐhuan diàoyú.", "id": "Aku suka memotret, suka mancing juga."},
+      {"speaker": "pelajar", "hz": "钓鱼？你钓得怎么样？", "py": "Diàoyú? Nǐ diào de zěnmeyàng?", "id": "Mancing? Kamu jago, nggak?"},
+      {"speaker": "tokoh", "hz": "很一般！我钓了一天，只钓到一个杯子！", "py": "Hěn yìbān! Wǒ diào le yì tiān, zhǐ diào dào yí gè bēizi!", "id": "Biasa saja! Seharian mancing, dapatnya cuma satu gelas!"},
+      {"speaker": "pelajar", "hz": "哈哈！最后一句就写杯子吧！", "py": "Hāhā! Zuìhòu yí jù jiù xiě bēizi ba!", "id": "Haha! Baris terakhirnya soal gelas saja!"},
+      {"speaker": "tokoh", "hz": "别写杯子！你的歌是写什么的？", "py": "Bié xiě bēizi! Nǐ de gē shì xiě shénme de?", "id": "Jangan soal gelas! Memangnya lagumu tentang apa?"},
+      {"speaker": "pelajar", "hz": "是写朋友的。好吧，不写杯子。", "py": "Shì xiě péngyou de. Hǎo ba, bù xiě bēizi.", "id": "Tentang teman. Ya sudah, nggak jadi soal gelas."},
+      {"speaker": "tokoh", "hz": "写朋友的？那最后一句一定要特别！", "py": "Xiě péngyou de? Nà zuìhòu yí jù yídìng yào tèbié!", "id": "Tentang teman? Berarti baris terakhirnya harus istimewa!"}
+    ]},
+    {"judul": "Aku tidak bisa", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，你再唱一次吧！我想听。", "py": "Āndí, nǐ zài chàng yí cì ba! Wǒ xiǎng tīng.", "id": "Andi, nyanyikan sekali lagi, dong! Aku mau dengar."},
+      {"speaker": "pelajar", "hz": "好！你也跟我一起唱吧！", "py": "Hǎo! Nǐ yě gēn wǒ yìqǐ chàng ba!", "id": "Oke! Kamu ikut nyanyi bareng aku, ya!"},
+      {"speaker": "tokoh", "hz": "我？不，不！我唱得不好听！", "py": "Wǒ? Bù, bù! Wǒ chàng de bù hǎotīng!", "id": "Aku? Nggak, nggak! Suaraku nggak enak didengar!"},
+      {"speaker": "pelajar", "hz": "真的吗？我想听你唱！", "py": "Zhēn de ma? Wǒ xiǎng tīng nǐ chàng!", "id": "Masa, sih? Aku mau dengar kamu nyanyi!"},
+      {"speaker": "tokoh", "hz": "我一唱歌，家人就都去外边了！", "py": "Wǒ yí chàng gē, jiārén jiù dōu qù wàibian le!", "id": "Tiap aku nyanyi, orang rumah langsung pergi ke luar semua!"},
+      {"speaker": "pelajar", "hz": "哈哈！那你会弹吉他吗？", "py": "Hāhā! Nà nǐ huì tán jítā ma?", "id": "Haha! Kalau main gitar, bisa?"},
+      {"speaker": "tokoh", "hz": "也不会！我只学了一天，太难了！", "py": "Yě bú huì! Wǒ zhǐ xué le yì tiān, tài nán le!", "id": "Nggak bisa juga! Aku cuma belajar sehari, susah banget!"},
+      {"speaker": "pelajar", "hz": "没关系，我一开始也弹得不好。", "py": "Méi guānxi, wǒ yì kāishǐ yě tán de bù hǎo.", "id": "Nggak apa-apa, awalnya aku juga belum jago."},
+      {"speaker": "tokoh", "hz": "真的吗？你现在弹得真好！那我也能学会吗？", "py": "Zhēn de ma? Nǐ xiànzài tán de zhēn hǎo! Nà wǒ yě néng xuéhuì ma?", "id": "Serius? Sekarang kamu jago banget! Berarti aku juga bisa, dong?"}
+    ]},
+    {"judul": "Aku ajari", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，我想学！可是我没有吉他。", "py": "Āndí, wǒ xiǎng xué! Kěshì wǒ méiyǒu jítā.", "id": "Andi, aku mau belajar! Tapi aku nggak punya gitar."},
+      {"speaker": "pelajar", "hz": "不用吉他，我先教你拍手！", "py": "Bú yòng jítā, wǒ xiān jiāo nǐ pāi shǒu!", "id": "Nggak perlu gitar, aku ajari tepuk tangan dulu!"},
+      {"speaker": "tokoh", "hz": "拍手？这个容易！怎么拍？", "py": "Pāi shǒu? Zhège róngyì! Zěnme pāi?", "id": "Tepuk tangan? Itu gampang! Tepuknya gimana?"},
+      {"speaker": "pelajar", "hz": "我唱歌，你跟我一起拍！", "py": "Wǒ chàng gē, nǐ gēn wǒ yìqǐ pāi!", "id": "Aku nyanyi, kamu ikut tepuk tangan!"},
+      {"speaker": "tokoh", "hz": "好！一、二、三！一、三、二！啊，不对！", "py": "Hǎo! Yī, èr, sān! Yī, sān, èr! A, bú duì!", "id": "Oke! Satu, dua, tiga! Satu, tiga, dua! Eh, salah!"},
+      {"speaker": "pelajar", "hz": "别着急，慢一点儿，再来！", "py": "Bié zháojí, màn yìdiǎnr, zài lái!", "id": "Santai, pelan-pelan saja, ulang lagi!"},
+      {"speaker": "tokoh", "hz": "一、二、三！我会了！哈哈，哈哈！", "py": "Yī, èr, sān! Wǒ huì le! Hāhā, hāhā!", "id": "Satu, dua, tiga! Aku bisa! Haha, haha!"},
+      {"speaker": "pelajar", "hz": "等一等！你再笑一次！", "py": "Děng yi děng! Nǐ zài xiào yí cì!", "id": "Tunggu! Coba kamu ketawa sekali lagi!"},
+      {"speaker": "tokoh", "hz": "再笑一次？好，哈哈，哈哈！怎么了？", "py": "Zài xiào yí cì? Hǎo, hāhā, hāhā! Zěnme le?", "id": "Ketawa lagi? Oke, haha, haha! Memangnya kenapa?"}
+    ]},
+    {"judul": "Akhir pekan ini", "baris": [
+      {"speaker": "tokoh", "hz": "安迪，你为什么想听我笑？", "py": "Āndí, nǐ wèishénme xiǎng tīng wǒ xiào?", "id": "Andi, kenapa kamu mau dengar aku ketawa?"},
+      {"speaker": "pelajar", "hz": "最后一句就是“哈哈哈哈”！", "py": "Zuìhòu yí jù jiù shì \"hāhāhāhā\"!", "id": "Soalnya itu baris terakhir laguku: “hahahaha”!"},
+      {"speaker": "tokoh", "hz": "我的“哈哈哈哈”？那我也会写歌了！", "py": "Wǒ de \"hāhāhāhā\"? Nà wǒ yě huì xiě gē le!", "id": "“Hahahaha”-ku? Berarti aku juga bisa bikin lagu, dong!"},
+      {"speaker": "pelajar", "hz": "对！周末我们一起唱吧！", "py": "Duì! Zhōumò wǒmen yìqǐ chàng ba!", "id": "Iya! Akhir pekan ini kita nyanyi bareng, yuk!"},
+      {"speaker": "tokoh", "hz": "好啊！星期六上午去公园，怎么样？", "py": "Hǎo a! Xīngqīliù shàngwǔ qù gōngyuán, zěnmeyàng?", "id": "Ayo! Sabtu pagi ke taman, gimana?"},
+      {"speaker": "pelajar", "hz": "没问题！十点在公园门口见！", "py": "Méi wèntí! Shí diǎn zài gōngyuán ménkǒu jiàn!", "id": "Siap! Ketemu jam sepuluh di gerbang taman, ya!"},
+      {"speaker": "tokoh", "hz": "好！你弹吉他，我拍手，也拍照片！", "py": "Hǎo! Nǐ tán jítā, wǒ pāi shǒu, yě pāi zhàopiàn!", "id": "Oke! Kamu main gitar, aku tepuk tangan sambil memotret!"},
+      {"speaker": "pelajar", "hz": "别忘了你的“哈哈哈哈”！", "py": "Bié wàng le nǐ de \"hāhāhāhā\"!", "id": "Jangan lupa “hahahaha”-mu, ya!"},
+      {"speaker": "tokoh", "hz": "没问题！我现在不无聊了！星期六见，安迪！", "py": "Méi wèntí! Wǒ xiànzài bù wúliáo le! Xīngqīliù jiàn, Āndí!", "id": "Beres! Sekarang aku nggak bosan lagi! Sampai Sabtu, Andi!"}
+    ]}
+  ]}
+}

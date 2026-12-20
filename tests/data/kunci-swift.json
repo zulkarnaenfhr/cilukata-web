@@ -1,0 +1,508 @@
+[
+ {
+  "bahasa": "zh",
+  "indeks": 0,
+  "soal": {
+   "type": "info",
+   "title": "Suku kata Mandarin",
+   "body": "Setiap suku kata terdiri dari **bunyi awal** + **bunyi akhir** + **nada**.\n\nContoh: **mā** = m + a + nada 1. **zhōng** = zh + ong + nada 1.\n\nKetuk tombol suara untuk mendengarkan.",
+   "examples": [
+    {
+     "hz": "妈",
+     "py": "mā",
+     "id": "ibu"
+    },
+    {
+     "hz": "中",
+     "py": "zhōng",
+     "id": "tengah"
+    }
+   ]
+  },
+  "keySwift": "zh:dca4b4d2496d398b"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 2,
+  "soal": {
+   "type": "listen",
+   "prompt": "Dengarkan, lalu pilih yang kamu dengar",
+   "audio": "爸",
+   "options": [
+    "bà",
+    "pà"
+   ],
+   "explanation": "爸 bà (ayah): b tanpa hembusan."
+  },
+  "keySwift": "zh:17ed0ba022062033"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 4,
+  "soal": {
+   "type": "choice",
+   "prompt": "Bunyi mana yang diucapkan dengan hembusan udara kuat?",
+   "options": [
+    "p",
+    "b"
+   ]
+  },
+  "keySwift": "zh:add76403fe03df7d"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 7,
+  "soal": {
+   "type": "listen",
+   "prompt": "Dengarkan, lalu pilih yang kamu dengar",
+   "audio": "看",
+   "options": [
+    "kàn",
+    "gàn"
+   ]
+  },
+  "keySwift": "zh:bb570e4cd79ddf0e"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 9,
+  "soal": {
+   "type": "match",
+   "prompt": "Pasangkan Hanzi dengan pinyin-nya",
+   "pairs": [
+    [
+     "爸",
+     "bà"
+    ],
+    [
+     "怕",
+     "pà"
+    ],
+    [
+     "大",
+     "dà"
+    ],
+    [
+     "他",
+     "tā"
+    ],
+    [
+     "看",
+     "kàn"
+    ]
+   ]
+  },
+  "keySwift": "zh:03f7cc8ffc6ec640"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 55,
+  "soal": {
+   "type": "speak",
+   "prompt": "Ucapkan dengan nada 1 (tinggi datar)",
+   "question": "妈",
+   "questionSub": "mā",
+   "body": "ibu",
+   "audio": "妈"
+  },
+  "keySwift": "zh:85469012093bd72a"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 114,
+  "soal": {
+   "type": "build",
+   "prompt": "Susun angka ini dalam Hanzi",
+   "question": "23",
+   "answer": [
+    "二",
+    "十",
+    "三"
+   ],
+   "distractors": [
+    "四",
+    "百"
+   ]
+  },
+  "keySwift": "zh:f6f3929972ccb910"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 193,
+  "soal": {
+   "type": "dialog",
+   "title": "Di depan asrama, pagi hari",
+   "lines": [
+    {
+     "speaker": "安迪",
+     "hz": "你好！",
+     "py": "Nǐ hǎo!",
+     "id": "Halo!"
+    },
+    {
+     "speaker": "王明",
+     "hz": "你好！",
+     "py": "Nǐ hǎo!",
+     "id": "Halo!"
+    },
+    {
+     "speaker": "安迪",
+     "hz": "我是安迪。",
+     "py": "Wǒ shì Āndí.",
+     "id": "Saya Andi."
+    },
+    {
+     "speaker": "王明",
+     "hz": "我是王明。你好吗？",
+     "py": "Wǒ shì Wáng Míng. Nǐ hǎo ma?",
+     "id": "Saya Wang Ming. Apa kabar?"
+    },
+    {
+     "speaker": "安迪",
+     "hz": "我很好，谢谢。你呢？",
+     "py": "Wǒ hěn hǎo, xièxie. Nǐ ne?",
+     "id": "Saya baik, terima kasih. Kamu?"
+    },
+    {
+     "speaker": "王明",
+     "hz": "我也很好。",
+     "py": "Wǒ yě hěn hǎo.",
+     "id": "Saya juga baik."
+    }
+   ]
+  },
+  "keySwift": "zh:5f3994fdce915286"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 1507,
+  "soal": {
+   "type": "choice",
+   "prompt": "Siapa yang mengatakan kalimat ini?",
+   "options": [
+    "售票员",
+    "安迪"
+   ],
+   "question": "有八点的和十点半的。",
+   "questionSub": "Ada yang jam delapan dan jam setengah sebelas.",
+   "audio": "有八点的和十点半的。"
+  },
+  "keySwift": "zh:e80618580383b94c"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 3007,
+  "soal": {
+   "type": "build",
+   "prompt": "Terjemahkan kalimat ini",
+   "question": "Dia berjalan turun dari lantai atas (ke arahku).",
+   "answer": [
+    "他",
+    "从",
+    "楼",
+    "上",
+    "走",
+    "下",
+    "来",
+    "了"
+   ],
+   "distractors": [
+    "行李箱",
+    "回来",
+    "假期"
+   ],
+   "explanation": "他从楼上走下来了。  ·  *Tā cóng lóushàng zǒu xiàlai le.*"
+  },
+  "keySwift": "zh:7b5beb6354460ef2"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 4507,
+  "soal": {
+   "type": "choice",
+   "prompt": "Pilih kata yang tepat",
+   "options": [
+    "粗心",
+    "细心",
+    "信任",
+    "互相"
+   ],
+   "optionsSub": [
+    "cūxīn",
+    "xìxīn",
+    "xìnrèn",
+    "hùxiāng"
+   ],
+   "question": "ceroboh"
+  },
+  "keySwift": "zh:5723964aaff64c9f"
+ },
+ {
+  "bahasa": "zh",
+  "indeks": 6007,
+  "soal": {
+   "type": "choice",
+   "prompt": "Apa arti kata ini?",
+   "options": [
+    "kantong plastik",
+    "kamar mandi",
+    "boleh, bisa",
+    "meringankan"
+   ],
+   "question": "塑料袋",
+   "questionSub": "sùliàodài",
+   "audio": "塑料袋"
+  },
+  "keySwift": "zh:3d185344a3c21bc8"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 0,
+  "soal": {
+   "type": "info",
+   "title": "Kata baru",
+   "body": "Ketuk tombol suara untuk mendengarkan, lalu hafalkan artinya.",
+   "examples": [
+    {
+     "hz": "letter",
+     "py": "LÉ-tər",
+     "id": "huruf"
+    },
+    {
+     "hz": "word",
+     "py": "wërd",
+     "id": "kata"
+    },
+    {
+     "hz": "name",
+     "py": "neim",
+     "id": "nama"
+    },
+    {
+     "hz": "first name",
+     "py": "fërst neim",
+     "id": "nama depan"
+    },
+    {
+     "hz": "last name",
+     "py": "last neim",
+     "id": "nama belakang, nama keluarga"
+    },
+    {
+     "hz": "spell",
+     "py": "spel",
+     "id": "mengeja"
+    },
+    {
+     "hz": "sound",
+     "py": "saund",
+     "id": "bunyi, suara"
+    },
+    {
+     "hz": "say",
+     "py": "sei",
+     "id": "mengucapkan, berkata"
+    }
+   ]
+  },
+  "keySwift": "en:dca4b4d2496d398b"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 1,
+  "soal": {
+   "type": "choice",
+   "prompt": "Apa arti kata ini?",
+   "options": [
+    "huruf",
+    "kakek",
+    "nyaman",
+    "peron"
+   ],
+   "question": "letter",
+   "questionSub": "LÉ-tər",
+   "audio": "letter"
+  },
+  "keySwift": "en:a92251f14755398c"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 2,
+  "soal": {
+   "type": "listen",
+   "prompt": "Dengarkan, lalu pilih yang kamu dengar",
+   "audio": "word",
+   "options": [
+    "word",
+    "sheep",
+    "ship",
+    "three"
+   ]
+  },
+  "keySwift": "en:9251d332f1097b4f"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 7,
+  "soal": {
+   "type": "choice",
+   "prompt": "Apa arti kata ini?",
+   "options": [
+    "bunyi, suara",
+    "mencari tahu",
+    "nanti",
+    "mencari (di kamus/internet)"
+   ],
+   "question": "sound",
+   "questionSub": "saund",
+   "audio": "sound"
+  },
+  "keySwift": "en:e1a3ffe0b64bab15"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 9,
+  "soal": {
+   "type": "speak",
+   "prompt": "Ucapkan kalimat ini",
+   "question": "last name",
+   "body": "nama belakang, nama keluarga",
+   "audio": "last name",
+   "questionSub": "last neim"
+  },
+  "keySwift": "en:031841541b1a53cc"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 10,
+  "soal": {
+   "type": "match",
+   "prompt": "Pasangkan kata dengan artinya",
+   "pairs": [
+    [
+     "letter",
+     "huruf"
+    ],
+    [
+     "word",
+     "kata"
+    ],
+    [
+     "name",
+     "nama"
+    ],
+    [
+     "first name",
+     "nama depan"
+    ],
+    [
+     "last name",
+     "nama belakang, nama keluarga"
+    ]
+   ]
+  },
+  "keySwift": "en:eca330d457b378a6"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 24,
+  "soal": {
+   "type": "dialog",
+   "title": "Mengeja nama di resepsionis",
+   "lines": [
+    {
+     "speaker": "Receptionist",
+     "hz": "Good morning. What's your name, please?",
+     "py": "",
+     "id": "Selamat pagi. Siapa nama Anda?"
+    },
+    {
+     "speaker": "Andi",
+     "hz": "My name is Andi Pratama.",
+     "py": "",
+     "id": "Nama saya Andi Pratama."
+    },
+    {
+     "speaker": "Receptionist",
+     "hz": "How do you spell your last name?",
+     "py": "",
+     "id": "Bagaimana mengeja nama belakang Anda?"
+    },
+    {
+     "speaker": "Andi",
+     "hz": "P-R-A-T-A-M-A.",
+     "py": "",
+     "id": "P-R-A-T-A-M-A."
+    },
+    {
+     "speaker": "Receptionist",
+     "hz": "Thank you. And your first name?",
+     "py": "",
+     "id": "Terima kasih. Dan nama depan Anda?"
+    },
+    {
+     "speaker": "Andi",
+     "hz": "A-N-D-I. Andi.",
+     "py": "",
+     "id": "A-N-D-I. Andi."
+    },
+    {
+     "speaker": "Receptionist",
+     "hz": "Perfect. Thank you, Mr. Pratama.",
+     "py": "",
+     "id": "Sempurna. Terima kasih, Pak Pratama."
+    }
+   ]
+  },
+  "keySwift": "en:5f3994fdce915286"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 25,
+  "soal": {
+   "type": "build",
+   "prompt": "Terjemahkan kalimat ini",
+   "question": "Selamat pagi. Siapa nama Anda?",
+   "answer": [
+    "Good",
+    "morning",
+    "What's",
+    "your",
+    "name",
+    "please"
+   ],
+   "distractors": [
+    "Perfect",
+    "Thank",
+    "sound"
+   ],
+   "explanation": "Good morning. What's your name, please?"
+  },
+  "keySwift": "en:aa7968df71336979"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 1507,
+  "soal": {
+   "type": "speak",
+   "prompt": "Ucapkan kalimat ini",
+   "question": "You look pale. Are you OK?",
+   "body": "Kamu kelihatan pucat. Kamu baik-baik saja?",
+   "audio": "You look pale. Are you OK?"
+  },
+  "keySwift": "en:de34528164c5a8a9"
+ },
+ {
+  "bahasa": "en",
+  "indeks": 3007,
+  "soal": {
+   "type": "speak",
+   "prompt": "Ucapkan kalimat ini",
+   "question": "claim",
+   "body": "mengklaim",
+   "audio": "claim",
+   "questionSub": "kleim"
+  },
+  "keySwift": "en:7b1c03c27d979ce1"
+ }
+]
