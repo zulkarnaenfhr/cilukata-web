@@ -54,3 +54,9 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - Nama kunci lewat `storageKey(nama)` = `cilukata.<nama>.v1`. Akhiran `.v1` adalah generasi amplop (naik hanya bila bentuk `{v, data}` berubah); versi isi ada di dalam amplop.
 - Dipakai oleh `ProgressStore` (T6), pilihan mode dan bahasa (T9), `LibraryStore` (fase 2).
 - Tes: `tests/versioned-store.test.ts`, `tests/raw-backup.test.ts`, `tests/key-value-store.test.ts`.
+
+## Penilaian jawaban (T5)
+- `src/services/grading.ts`: fungsi murni padanan penilaian di `Course.swift`: `isCorrectChoice` (opsi pertama di data = benar), `isCorrectTiles` (spasi diabaikan, kosong salah), `isMatch`, `correctAnswerText`, `canBecomeReading`, dan `adapted(soal, listeningOff, speakingOff)`.
+- `adapted`: soal bicara dilewati (`null`) saat bicara mati; soal dengar diubah menjadi soal pilihan "Apa arti kalimat ini?" bila memenuhi syarat `canBecomeReading`, kalau tidak dilewati. `key` tetap sama.
+- Soal bicara dinilai lewat `isCorrectHeard(soal, hasilDengar, penilai)`. Penilai (`SpeechJudge`) disuntikkan; `SpeechGrader` yang sebenarnya dibuat di T15. Jawaban ketik untuk soal bicara (`TypedAnswer` iOS) tidak dibawa: di web soal bicara Mode Anak mati total, tanpa jalur ketik.
+- Tes: `tests/grading.test.ts`, pembantu `tests/helpers/materi.ts`, angka acuan Swift di `tests/data/acuan-swift.json`.

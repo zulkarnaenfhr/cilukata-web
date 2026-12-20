@@ -1,0 +1,7 @@
+{
+  "keterangan": "Angka acuan dari program Swift kecil (salinan kode Course.swift: correctAnswerText, canBecomeReading, adapted) yang dijalankan pada public/data/course*.json. Dibuat di T5; untuk pemeriksaan saja, program Swift tidak ada di repo ini.",
+  "penilaian": {
+    "mandarin": { "sha": "25a760beff7cbe70f61178cafabaafdcb8b4ba3af76807ffe86fd3c865e80f6e", "soal": 6907, "diubah": 589, "dilewati": 819, "bicaraDilewati": 529 },
+    "english": { "sha": "028c9ea825aa855d9ac1abd52770a17a7f3eec0eb74a5df77b3c981aa017e779", "soal": 4215, "diubah": 326, "dilewati": 403, "bicaraDilewati": 320 }
+  }
+}

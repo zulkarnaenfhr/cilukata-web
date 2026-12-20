@@ -26,3 +26,9 @@ Hasil: 7 berkas tes, 83 tes lulus (28 baru untuk T4), 0 gagal. Yang dicakup: tul
 Perintah: `npm run check` lalu `npm run build`.
 Hasil: typecheck bersih; 7 berkas tes, 83 tes lulus, 0 gagal, 0 dilewati; `check:data` semua baik; build sukses.
 Belum bisa diuji di sini (tanpa browser): tampilan, suara, pemasangan; layar belum ada. Persistensi `localStorage` di browser sungguhan baru diuji lewat jsdom.
+
+## T5 Penilaian jawaban (K3)
+Perintah: `npm test` (berkas `tests/grading.test.ts`).
+Hasil: 17 tes lulus. Dicakup: aturan tiap jenis soal; semua 6.907 soal zh dan 4.215 soal en bisa dijawab (benar dinilai benar, opsi salah dinilai salah, susunan terbalik/kosong/tambahan salah, pasangan silang salah); `adapted` untuk dengar mati, bicara mati, dan keduanya (tiap pelajaran tetap bisa dimainkan).
+Pencocokan Swift: program Swift kecil (salinan kode `correctAnswerText`, `canBecomeReading`, `adapted`, di luar repo) dijalankan pada materi yang sama; SHA-256 dari seluruh keluaran per soal identik dengan TypeScript. zh: 589 soal dengar diubah jadi baca, 819 dilewati, 529 soal bicara dilewati; en: 326, 403, 320. Uji sabotase: mengubah pemisah " · " membuat 2 tes gagal (lalu dikembalikan).
+Catatan: penilaian ucapan memakai penilai palsu di tes; `SpeechGrader` nyata menyusul di T15.
