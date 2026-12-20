@@ -1,0 +1,27 @@
+{
+  "name": "cilukata-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cilukata versi web (PWA): belajar Mandarin dan Inggris",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check:data": "node tools/periksa-materi.mjs",
+    "check": "npm run typecheck && npm test && npm run check:data",
+    "salin-materi": "node tools/salin-materi.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "jsdom": "^27.4.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12"
+  }
+}
