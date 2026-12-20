@@ -90,3 +90,11 @@ Perkiraan token kasar per tugas (tanpa uji penguji): fase 1 sekitar 3,9 juta, fa
 - Ekspor/impor cadangan kemajuan tetap dibuat (menutup risiko data browser terhapus).
 - Tugas dikerjakan berkelompok (A: T1-T4, B: T5-T9, C: T10-T14, D: T15-T18, lalu fase 2) supaya hemat kuota.
 - Pertanyaan soal materi bisa diunduh siapa pun berlaku saat terbit; dibahas dengan owner sebelum menerbitkan.
+
+## 13. Keputusan owner: pindah ke React (21 Des 2026)
+Owner memilih React ("Pindah ke React"). Berlaku sejak setelah T14.
+- **Tetap:** `src/models`, `src/services`, `tools/`, `public/data`, dan semua tes aturan (tidak menyentuh tampilan).
+- **Diganti:** `src/views`, `src/ui`, `src/app` (router dan titik masuk) ditulis ulang sebagai komponen React + TypeScript. Tema dan gaya (CSS) dipertahankan.
+- **Teknologi:** React dan react-dom, `@vitejs/plugin-react`, `@testing-library/react` (tes layar di jsdom). Router hash kecil sendiri atau pustaka router sangat kecil; tanpa pustaka UI atau pengelola state besar (state dari `ProgressStore`/`LessonRun` dibaca lewat hook kecil).
+- **Tugas baru T14b:** pindahkan semua layar T10-T14 (peta, panduan, pelajaran, semua jenis soal, hasil, peringatan suara) ke React; tes layar ditulis ulang; perilaku dan teks layar tidak berubah. Tugas fase 1 berikutnya (T16 Beranda/Profil, T17 PWA) dan fase 2 langsung ditulis dengan React.
+- Aturan komentar Indonesia, `npm run check`, dan struktur folder tetap.
