@@ -39,3 +39,10 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `tools/kunci-soal.mjs` berisi rumus `key` (sama dengan `Exercise.contentKey`). Sudah dicocokkan dengan kode Swift untuk semua 11.122 soal; 22 contoh disimpan di `tests/data/kunci-swift.json` sebagai bukti.
 - `tools/periksa-materi.mjs` (`npm run check:data`, juga dipanggil tes): jumlah (zh 6/74/634/6.907, en 6/50/423/4.215), id unik, kolom wajib tiap jenis soal, opsi pertama ada dan tidak ganda, key benar, hash cocok dengan `ASAL.json`, header wav.
 - Tes: `tests/data/materi.test.ts`.
+
+## Model dan pemuat materi (T3)
+- `src/models/app-language.ts`: `AppLanguage` (`'mandarin' | 'english'`) dan `languageInfo()` (berkas kursus, awalan key, kode suara, label romanisasi).
+- `src/models/course.ts`: tipe `Course > CourseSection > CourseUnit > Lesson > Exercise` (mengikuti nama kolom JSON), `allLessons`, `isGraded`, `isRecorded`.
+- `src/models/learner-name.ts`: `makeLearnerName(nama, hanzi?, pinyinOf?)` dan `applyLearnerName`. Penggantian satu kali jalan lewat satu pola (Hanzi, pinyin, kata "Andi" utuh), jadi nama seperti "Andi Putra" tidak diganti dua kali. Pengubah Hanzi ke pinyin disuntikkan pemanggil; tabel pinyin dibuat di T15.
+- `src/services/course-loader.ts`: `loadCourse(bahasa, {learner, filter}, fetcher?)`. Alur: ambil `data/<berkas>.json` (cache per bahasa) lalu periksa bentuk, saring (hook `filter`, diisi `ContentFilter` di T8), lalu ganti nama. Materi asli di cache tidak pernah diubah; ganti nama membuat salinan baru. `key` soal sudah ada di berkas, jadi tidak berubah karena saringan atau nama.
+- Tes: `tests/course-loader.test.ts`, `tests/learner-name.test.ts` (memakai materi nyata lewat pengambil palsu, tanpa jaringan).
