@@ -60,3 +60,12 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `adapted`: soal bicara dilewati (`null`) saat bicara mati; soal dengar diubah menjadi soal pilihan "Apa arti kalimat ini?" bila memenuhi syarat `canBecomeReading`, kalau tidak dilewati. `key` tetap sama.
 - Soal bicara dinilai lewat `isCorrectHeard(soal, hasilDengar, penilai)`. Penilai (`SpeechJudge`) disuntikkan; `SpeechGrader` yang sebenarnya dibuat di T15. Jawaban ketik untuk soal bicara (`TypedAnswer` iOS) tidak dibawa: di web soal bicara Mode Anak mati total, tanpa jalur ketik.
 - Tes: `tests/grading.test.ts`, pembantu `tests/helpers/materi.ts`, angka acuan Swift di `tests/data/acuan-swift.json`.
+
+## ProgressStore (T6)
+- `src/services/progress-store.ts`: `ProgressStore`, `dayKey`, `dayNumber`, `validateProgress`. Disimpan di `cilukata.progress.v1` lewat `VersionedStore` (isi versi 1; kolom baru nanti harus opsional). Setiap perubahan langsung ditulis; bila penulisan gagal `saveOk` menjadi false dan aplikasi tetap jalan.
+- Isi: pelajaran selesai (id -> kali), dilompati, XP, XP harian, hari beruntun, buku kesalahan (maks 200), nama (Latin dan Hanzi), bahasa, mode bebas, target harian. Ujian, ulangan kosakata, dan video call (fase 2/3) belum ada; hati tak terbatas (`hearts` selalu penuh).
+- Penguncian: `configure(course)` memberi urutan pelajaran yang tampil (sesudah saringan mode). `isUnlocked`, `currentLesson`, `status` ('selesai', 'sekarang', 'terbuka', 'dilewati', 'terkunci'), `lessonsToSkip`, `jump` (hanya pelajaran yang tampil ditandai dilewati, tanpa XP). Pelajaran dikenali lewat `id`, jadi objek pelajaran boleh dibuat ulang.
+- Hari beruntun: memakai tanggal "yyyy-MM-dd" menurut zona waktu perangkat (bukan jam), jadi pindah zona tidak memutus; terbang ke zona yang masih "kemarin" tidak menghitung hari dua kali. `recordStudy()` untuk kegiatan tanpa XP; `displayStreak` bernilai 0 bila kemarin tidak belajar.
+- `clock` dan `timeZone` bisa diganti untuk tes. `subscribe(fn)` memberi tahu layar tiap ada perubahan.
+- `resetAll()` menghapus kemajuan; nama, bahasa, mode bebas, dan target harian tetap (sama dengan iOS).
+- Tes: `tests/progress-store.test.ts`.
