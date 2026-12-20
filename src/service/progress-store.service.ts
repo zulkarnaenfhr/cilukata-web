@@ -1,0 +1,392 @@
+// Kemajuan belajar: pelajaran selesai, XP, hari beruntun, penguncian, lompat, dan buku kesalahan.
+// Padanan `ProgressStore` di iOS (aturannya sama persis, termasuk perbaikan hari beruntun lintas zona waktu).
+// Perbedaan sengaja: hati tidak dipakai (tak terbatas), tanpa akun online, dan tanpa fitur fase 2/3
+// (ujian, ulangan kosakata, video call); kolom baru nanti ditambahkan sebagai kolom opsional.
+import type { AppLanguage } from '@base/entity/app-language.model';
+import { isAppLanguage } from '@base/entity/app-language.model';
+import type { Course, CourseUnit, Lesson } from '@base/entity/course.model';
+import { allLessons } from '@base/entity/course.model';
+import { DEFAULT_NAME, makeLearnerName, type LearnerName, type PinyinOf } from '@base/entity/learner-name.model';
+import { defaultStorage, type KeyValueStore } from '@base/security/storage.service';
+import { storageKey, VersionedStore } from '@base/security/versioned-store.service';
+
+/** Status kartu pelajaran di peta belajar. Selalu ditampilkan sebagai ikon dan tulisan. */
+export type LessonStatus = 'selesai' | 'sekarang' | 'terbuka' | 'dilewati' | 'terkunci';
+
+/** Satu soal di buku kesalahan. Isi soal tidak disimpan, hanya dicari lewat `Exercise.key`. */
+export interface Mistake {
+  /** Berapa kali salah. */
+  wrong: number;
+  /** Benar beruntun sejak salah terakhir. */
+  right: number;
+  /** Detik Unix saat salah terakhir. */
+  lastWrong: number;
+}
+
+/** Yang dikenali dari sebuah pelajaran: cukup id-nya (objek pelajaran dibuat ulang bila materi disaring). */
+export type LessonRef = Pick<Lesson, 'id'>;
+
+/** Bentuk data yang disimpan di `cilukata.progress.v1` (isi versi 1). Kolom baru harus opsional. */
+export interface ProgressData {
+  /** id pelajaran -> berapa kali selesai. */
+  completed: Record<string, number>;
+  /** id pelajaran yang dilompati. */
+  skipped: string[];
+  xp: number;
+  streak: number;
+  /** Tanggal belajar terakhir, "yyyy-MM-dd" menurut zona waktu perangkat. */
+  lastStudyKey: string | null;
+  /** "yyyy-MM-dd" -> XP hari itu. */
+  dailyXP: Record<string, number>;
+  dailyGoal: number;
+  freeMode: boolean;
+  userName: string;
+  chineseName: string;
+  language: AppLanguage;
+  mistakes: Record<string, Mistake>;
+}
+
+/** Nilai awal untuk pelajar baru. */
+export function defaultProgress(): ProgressData {
+  return {
+    completed: {}, skipped: [], xp: 0, streak: 0, lastStudyKey: null, dailyXP: {}, dailyGoal: 30,
+    freeMode: false, userName: DEFAULT_NAME, chineseName: '', language: 'mandarin', mistakes: {},
+  };
+}
+
+/** True bila nilai adalah objek biasa. */
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+/** True bila bilangan bulat tak negatif. */
+function isCount(v: unknown): v is number {
+  return typeof v === 'number' && Number.isInteger(v) && v >= 0;
+}
+
+/** Memeriksa peta teks -> bilangan; null bila bentuknya salah. */
+function countMap(v: unknown): Record<string, number> | null {
+  if (!isRecord(v)) return null;
+  const out: Record<string, number> = {};
+  for (const [k, n] of Object.entries(v)) {
+    if (!isCount(n)) return null;
+    out[k] = n;
+  }
+  return out;
+}
+
+/** Memeriksa data tersimpan dan melengkapi kolom yang belum ada. null bila tidak masuk akal. */
+export function validateProgress(raw: unknown): ProgressData | null {
+  if (!isRecord(raw)) return null;
+  const d = defaultProgress();
+  const completed = countMap(raw.completed ?? {});
+  const dailyXP = countMap(raw.dailyXP ?? {});
+  if (!completed || !dailyXP) return null;
+  const skipped = raw.skipped ?? [];
+  if (!Array.isArray(skipped) || !skipped.every((s) => typeof s === 'string')) return null;
+  if (!isCount(raw.xp ?? 0) || !isCount(raw.streak ?? 0)) return null;
+  const last = raw.lastStudyKey ?? null;
+  if (last !== null && (typeof last !== 'string' || dayNumber(last) === null)) return null;
+  const mistakes: Record<string, Mistake> = {};
+  if (raw.mistakes !== undefined) {
+    if (!isRecord(raw.mistakes)) return null;
+    for (const [k, m] of Object.entries(raw.mistakes)) {
+      if (!isRecord(m) || !isCount(m.wrong) || !isCount(m.right) || !isCount(m.lastWrong)) return null;
+      mistakes[k] = { wrong: m.wrong, right: m.right, lastWrong: m.lastWrong };
+    }
+  }
+  return {
+    completed, skipped: [...new Set(skipped as string[])], dailyXP, mistakes, lastStudyKey: last,
+    xp: (raw.xp as number | undefined) ?? 0,
+    streak: (raw.streak as number | undefined) ?? 0,
+    dailyGoal: isCount(raw.dailyGoal) && raw.dailyGoal > 0 ? raw.dailyGoal : d.dailyGoal,
+    freeMode: raw.freeMode === true,
+    userName: typeof raw.userName === 'string' ? raw.userName : d.userName,
+    chineseName: typeof raw.chineseName === 'string' ? raw.chineseName : d.chineseName,
+    language: isAppLanguage(raw.language) ? raw.language : d.language,
+  };
+}
+
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
+/** Kunci tanggal "yyyy-MM-dd" untuk sebuah saat di zona waktu tertentu (tidak bergantung bahasa perangkat). */
+export function dayKey(date: Date, timeZone: string): string {
+  let f = formatters.get(timeZone);
+  if (!f) {
+    f = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+    formatters.set(timeZone, f);
+  }
+  const parts = f.formatToParts(date);
+  const part = (type: string): string => parts.find((p) => p.type === type)?.value ?? '';
+  return `${part('year').padStart(4, '0')}-${part('month')}-${part('day')}`;
+}
+
+/** Nomor urut hari dari "yyyy-MM-dd", dihitung di UTC agar tiap hari tepat 24 jam. null bila bukan tanggal sah. */
+export function dayNumber(key: string): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+  if (!m) return null;
+  const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const back = new Date(ms);
+  // Tanggal mustahil seperti 2026-02-31 bergeser; tolak.
+  if (back.getUTCFullYear() !== Number(m[1]) || back.getUTCMonth() !== Number(m[2]) - 1 || back.getUTCDate() !== Number(m[3])) return null;
+  return Math.round(ms / 86_400_000);
+}
+
+/** Pilihan membuat `ProgressStore`. */
+export interface ProgressStoreOptions {
+  /** Tempat simpan; bawaan localStorage (atau memori bila dilarang). */
+  storage?: KeyValueStore;
+  /** Jam; tes menggantinya. */
+  clock?: () => Date;
+  /** Zona waktu perangkat; tes menggantinya. */
+  timeZone?: () => string;
+}
+
+/** Menyimpan kemajuan belajar. Setiap perubahan langsung ditulis ke penyimpanan. */
+export class ProgressStore {
+  /** Batas hati bila suatu hari dipakai. */
+  static readonly maxHearts = 100;
+  /** Hati tak terbatas: salah jawab tidak mengurangi apa pun. */
+  static readonly unlimitedHearts = true;
+  /** Paling banyak soal di buku kesalahan. */
+  static readonly mistakeLimit = 200;
+
+  /** Jam dan zona waktu bisa diganti (tes). */
+  clock: () => Date;
+  timeZone: () => string;
+  /** False bila penulisan terakhir gagal (mis. ruang penuh); aplikasi tetap jalan tetapi tidak tersimpan. */
+  saveOk = true;
+  /** Hasil membaca data saat dibuka ('kosong', 'ok', 'rusak', ...), untuk pesan ke pelajar. */
+  readonly loadStatus: string;
+
+  private data: ProgressData;
+  private readonly store: VersionedStore<ProgressData>;
+  private readonly listeners = new Set<() => void>();
+  /** Urutan semua pelajaran yang sedang tampil (sesudah saringan mode). */
+  private order: Lesson[] = [];
+  /** id pelajaran -> id pelajaran sebelumnya. */
+  private prevOf = new Map<string, string>();
+
+  /** Membuka kemajuan dari penyimpanan. Data rusak disalin dulu (lihat VersionedStore), lalu mulai kosong. */
+  constructor(options: ProgressStoreOptions = {}) {
+    this.clock = options.clock ?? (() => new Date());
+    this.timeZone = options.timeZone ?? (() => Intl.DateTimeFormat().resolvedOptions().timeZone);
+    this.store = new VersionedStore<ProgressData>({
+      key: storageKey('progress'), version: 1, validate: validateProgress, storage: options.storage ?? defaultStorage(),
+    });
+    const loaded = this.store.load();
+    this.loadStatus = loaded.status;
+    this.data = loaded.data ?? defaultProgress();
+  }
+
+  // MARK: Pembaca sederhana
+
+  get xp(): number { return this.data.xp; }
+  get streak(): number { return this.data.streak; }
+  get dailyGoal(): number { return this.data.dailyGoal; }
+  get freeMode(): boolean { return this.data.freeMode; }
+  get language(): AppLanguage { return this.data.language; }
+  get userName(): string { return this.data.userName; }
+  get chineseName(): string { return this.data.chineseName; }
+  /** Kunci tanggal terakhir belajar, atau null. */
+  get lastStudyKey(): string | null { return this.data.lastStudyKey; }
+  /** Hati selalu penuh karena tak terbatas. */
+  get hearts(): number { return ProgressStore.maxHearts; }
+  /** Buku kesalahan (salinan; jangan diubah dari luar). */
+  get mistakes(): Readonly<Record<string, Mistake>> { return this.data.mistakes; }
+
+  /** Nama tokoh utama pengganti "Andi". Pengubah Hanzi ke pinyin menyusul di T15. */
+  learnerName(pinyinOf?: PinyinOf): LearnerName {
+    return makeLearnerName(this.data.userName, this.data.chineseName, pinyinOf);
+  }
+
+  /** Mendaftar pendengar perubahan (untuk layar). Mengembalikan fungsi berhenti. */
+  subscribe(listener: () => void): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  // MARK: Pengaturan
+
+  /** Mengganti nama pelajar (Latin). */
+  setUserName(name: string): void { this.data.userName = name; this.save(); }
+  /** Mengganti nama Mandarin (Hanzi, opsional). */
+  setChineseName(name: string): void { this.data.chineseName = name; this.save(); }
+  /** Mengganti bahasa yang dipelajari. */
+  setLanguage(language: AppLanguage): void { this.data.language = language; this.save(); }
+  /** Mode bebas: semua pelajaran terbuka tanpa harus berurutan. */
+  setFreeMode(on: boolean): void { this.data.freeMode = on; this.save(); }
+
+  // MARK: Pelajaran
+
+  /** Menyimpan urutan pelajaran materi yang tampil, untuk menentukan mana yang terbuka. */
+  configure(course: Course): void {
+    this.order = allLessons(course);
+    this.prevOf = new Map();
+    this.order.forEach((l, i) => { if (i > 0) this.prevOf.set(l.id, this.order[i - 1]!.id); });
+  }
+
+  /** Sudah berapa kali diselesaikan. */
+  timesCompleted(lesson: LessonRef): number { return this.data.completed[lesson.id] ?? 0; }
+
+  /** Apakah pelajaran sudah pernah diselesaikan. */
+  isCompleted(lesson: LessonRef): boolean { return this.timesCompleted(lesson) > 0; }
+
+  /** Semua pelajaran selesai di bahasa yang sedang dipelajari, termasuk yang sedang tidak tampil di Mode Anak. */
+  get completedInLanguage(): number {
+    const english = this.data.language === 'english';
+    return Object.entries(this.data.completed).filter(([id, n]) => n > 0 && id.startsWith('en-') === english).length;
+  }
+
+  /** Dilompati dan belum pernah diselesaikan. */
+  isSkipped(lesson: LessonRef): boolean { return this.data.skipped.includes(lesson.id) && !this.isCompleted(lesson); }
+
+  /** Selesai atau dilompati: cukup untuk membuka pelajaran berikutnya. */
+  private isPassed(id: string): boolean { return (this.data.completed[id] ?? 0) > 0 || this.data.skipped.includes(id); }
+
+  /** Pelajaran yang ikut dilompati bila pelajar langsung ke `lesson` (hanya yang tampil dan belum lulus). */
+  lessonsToSkip(lesson: LessonRef): Lesson[] {
+    const idx = this.order.findIndex((l) => l.id === lesson.id);
+    if (idx < 0) return [];
+    return this.order.slice(0, idx).filter((l) => !this.isPassed(l.id));
+  }
+
+  /** Lompat langsung ke `lesson`: semua pelajaran sebelumnya yang belum lulus ditandai "dilewati" (tanpa XP). */
+  jump(lesson: LessonRef): void {
+    for (const l of this.lessonsToSkip(lesson)) if (!this.data.skipped.includes(l.id)) this.data.skipped.push(l.id);
+    this.save();
+  }
+
+  /** Terbuka bila mode bebas, sudah lulus atau dilewati, atau pelajaran sebelumnya lulus. Yang pertama selalu terbuka. */
+  isUnlocked(lesson: LessonRef): boolean {
+    // Yang sudah selesai tidak terkunci lagi, walau pelajaran sebelumnya baru tampil setelah mode berganti.
+    if (this.data.freeMode || this.isPassed(lesson.id)) return true;
+    const prev = this.prevOf.get(lesson.id);
+    return prev === undefined ? true : this.isPassed(prev);
+  }
+
+  /** Pelajaran berikutnya yang harus dikerjakan (tombol "Main"); undefined bila semua sudah lulus. */
+  currentLesson(): Lesson | undefined {
+    return this.order.find((l) => !this.isPassed(l.id));
+  }
+
+  /** Status pelajaran untuk peta belajar. */
+  status(lesson: Lesson): LessonStatus {
+    if (this.isCompleted(lesson)) return 'selesai';
+    if (this.isSkipped(lesson)) return 'dilewati';
+    if (!this.isUnlocked(lesson)) return 'terkunci';
+    return this.currentLesson()?.id === lesson.id ? 'sekarang' : 'terbuka';
+  }
+
+  /** Belum punya XP dan belum menyelesaikan pelajaran apa pun. */
+  get isNewLearner(): boolean { return this.data.xp === 0 && Object.keys(this.data.completed).length === 0; }
+
+  /** Jumlah pelajaran selesai di satu unit. */
+  completedCount(unit: CourseUnit): number { return unit.lessons.filter((l) => this.isCompleted(l)).length; }
+
+  /** Menutup sesi pelajaran: tambah XP, hitungan selesai, dan hari beruntun. */
+  finish(lesson: LessonRef, earnedXP: number): void {
+    this.data.completed[lesson.id] = (this.data.completed[lesson.id] ?? 0) + 1;
+    this.data.xp += earnedXP;
+    this.data.dailyXP[this.todayKey] = (this.data.dailyXP[this.todayKey] ?? 0) + earnedXP;
+    this.updateStreak();
+    this.save();
+  }
+
+  /** XP dari kegiatan selain pelajaran. */
+  addXP(amount: number): void {
+    this.data.xp += amount;
+    this.data.dailyXP[this.todayKey] = (this.data.dailyXP[this.todayKey] ?? 0) + amount;
+    this.updateStreak();
+    this.save();
+  }
+
+  /** XP yang didapat hari ini. */
+  get todayXP(): number { return this.data.dailyXP[this.todayKey] ?? 0; }
+
+  // MARK: Buku kesalahan
+
+  /**
+   * Mencatat hasil satu soal. Salah: dicatat. Benar: hanya berarti bila soalnya ada di buku;
+   * dua kali benar beruntun mengeluarkannya. Paling banyak 200 soal; yang paling lama tidak salah dibuang.
+   */
+  noteAnswer(key: string, correct: boolean): void {
+    const book = this.data.mistakes;
+    if (correct) {
+      const m = book[key];
+      if (!m) return;
+      m.right += 1;
+      if (m.right >= 2) delete book[key];
+    } else {
+      const m = book[key] ?? { wrong: 0, right: 0, lastWrong: 0 };
+      m.wrong += 1;
+      m.right = 0;
+      m.lastWrong = Math.trunc(this.clock().getTime() / 1000);
+      book[key] = m;
+      // Yang paling lama tidak salah dibuang, bukan yang baru masuk.
+      while (Object.keys(book).length > ProgressStore.mistakeLimit) {
+        const oldest = Object.entries(book)
+          .filter(([k]) => k !== key)
+          .sort(([ka, a], [kb, b]) => a.lastWrong - b.lastWrong || (ka < kb ? -1 : ka > kb ? 1 : 0))[0];
+        if (!oldest) break;
+        delete book[oldest[0]];
+      }
+    }
+    this.save();
+  }
+
+  // MARK: Hari beruntun
+
+  /** Dipanggil oleh kegiatan belajar yang tidak memberi XP (mis. latihan), atau sebelum XP-nya diterima. */
+  recordStudy(): void {
+    this.updateStreak();
+    this.save();
+  }
+
+  /** Hari beruntun yang tampil: 0 bila kemarin tidak belajar. */
+  get displayStreak(): number {
+    const diff = this.daysSinceStudy();
+    if (diff === null) return 0;
+    return diff <= 1 ? this.data.streak : 0;
+  }
+
+  /** Hari beruntun naik bila belajar kemarin, kembali ke 1 bila terputus; satu hari dihitung sekali. */
+  private updateStreak(): void {
+    const diff = this.daysSinceStudy();
+    if (diff !== null) {
+      if (diff === 1) this.data.streak += 1;
+      else if (diff > 1) this.data.streak = 1;
+      if (this.data.streak === 0) this.data.streak = 1;
+      // Terbang ke zona yang masih "kemarin": hari itu jangan dihitung dua kali.
+      if (diff === -1) return;
+    } else {
+      this.data.streak = 1;
+    }
+    this.data.lastStudyKey = this.todayKey;
+  }
+
+  /** Selisih tanggal hari ini dan tanggal belajar terakhir. Memakai tanggalnya, bukan jamnya, supaya pindah zona waktu tidak mengubah hari. */
+  private daysSinceStudy(): number | null {
+    const last = this.data.lastStudyKey === null ? null : dayNumber(this.data.lastStudyKey);
+    const today = dayNumber(this.todayKey);
+    return last === null || today === null ? null : today - last;
+  }
+
+  /** Tanggal hari ini menurut zona waktu perangkat. */
+  private get todayKey(): string { return dayKey(this.clock(), this.timeZone()); }
+
+  // MARK: Atur ulang dan simpan
+
+  /** Menghapus seluruh kemajuan. Nama, bahasa, dan mode bebas dipertahankan (sama dengan iOS). */
+  resetAll(): void {
+    const { userName, chineseName, language, freeMode, dailyGoal } = this.data;
+    this.data = { ...defaultProgress(), userName, chineseName, language, freeMode, dailyGoal };
+    this.save();
+  }
+
+  /** Menulis ke penyimpanan lalu memberi tahu pendengar. */
+  private save(): void {
+    this.saveOk = this.store.save(this.data);
+    for (const l of [...this.listeners]) l();
+  }
+}

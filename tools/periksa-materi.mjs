@@ -1,5 +1,5 @@
 // Memeriksa materi di public/ (hasil salin-materi.mjs): jumlah, id unik, kolom wajib tiap jenis soal,
-// key soal, dan kecocokan hash dengan ASAL.json. Juga dipanggil oleh tes (tests/data/materi.test.ts).
+// key soal, dan kecocokan hash dengan ASAL.json. Juga dipanggil oleh tes (tests/data/materi.spec.ts).
 //
 // Pemakaian:  node tools/periksa-materi.mjs   (keluar dengan kode 1 bila ada galat)
 import fs from 'node:fs';

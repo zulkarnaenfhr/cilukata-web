@@ -3,6 +3,16 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "paths": {
+      "@app/*": ["./src/app/*"],
+      "@base/*": ["./src/base/*"],
+      "@service/*": ["./src/service/*"],
+      "@resolver/*": ["./src/resolver/*"],
+      "@main/*": ["./src/main/*"],
+      "@assets/*": ["./src/assets/*"],
+      "@tests/*": ["./tests/*"],
+      "@env/environment": ["./src/environments/environment.ts"]
+    },
     "lib": [
       "ES2022",
       "DOM",

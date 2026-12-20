@@ -1,9 +1,9 @@
 // Titik masuk aplikasi: memasang tema, membuat sesi, dan menjalankan router di elemen `#app`.
-import '../styles/app.css';
-import { pasangTema } from '../styles/tema';
-import { buatAplikasi } from './app';
+import '@assets/styles/app.css';
+import { pasangTema } from '@base/helper/constants/tema.constants';
+import { buatAplikasi } from './app.routes';
 import type { Router } from './router';
-import { buatSesiBrowser } from './sesi-browser';
+import { buatSesiBrowser } from '@service/browser-session.service';
 
 /** Teks sapaan awal, dipisah supaya bisa dites tanpa membuka halaman. */
 export function sapaan(): string {

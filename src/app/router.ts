@@ -1,7 +1,7 @@
 // Router sederhana berbasis alamat `#/rute`. Tiap rute membuat satu layar; layar lama dibersihkan
 // sebelum yang baru dipasang. Alamat berbasis hash dipilih supaya hasil bangun bisa ditaruh di folder mana pun
 // dan tombol kembali browser tetap bekerja.
-import { el, isi } from '../ui/dom';
+import { el, isi } from '@base/helper/util/dom.util';
 
 /** Satu layar: elemen yang dipasang dan fungsi pembersih (mematikan pendengar dan penghitung waktu). */
 export interface Layar {

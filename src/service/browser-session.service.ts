@@ -1,0 +1,57 @@
+// Menyusun sesi untuk browser sungguhan: penyimpanan localStorage, suara bawaan perangkat, dan efek wav.
+// Dipisah dari `main.ts` supaya bisa dites dengan mesin suara dan pemutar palsu.
+import { defaultStorage, type KeyValueStore } from '@base/security/storage.service';
+import { SoundFX, type PemutarBerkas } from './sound-fx.service';
+import { SpeechService, type MesinSuara, type UcapanBrowser } from './speech.service';
+import { Session } from './session.service';
+
+/** Bahan yang bisa diganti saat membuat sesi browser (tes memberi tiruan). */
+export interface BahanBrowser {
+  storage?: KeyValueStore;
+  mesin?: MesinSuara | null;
+  /** Pembuat ucapan; bawaan `new SpeechSynthesisUtterance`. */
+  buatUcapan?: (teks: string) => UcapanBrowser;
+  buatPemutar?: (url: string) => PemutarBerkas;
+  /** Awalan alamat efek wav. */
+  dasarEfek?: string;
+  /** Jendela tempat pembuka kunci suara dipasang. */
+  win?: Window;
+  batasMs?: number;
+}
+
+/** Sesi browser beserta fungsi memasang pembuka kunci suara (ketukan pertama). */
+export interface SesiBrowser {
+  session: Session;
+  /** Memasang pendengar sekali jalan: ketukan atau tombol pertama membuka kunci suara (aturan iOS Safari). */
+  pasangPembukaSuara(): void;
+}
+
+/** Membuat sesi untuk browser. */
+export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
+  const win = bahan.win ?? window;
+  // `session` dipakai oleh pembaca bahasa dan penentu izin di bawah, yang baru dipanggil sesudah sesi jadi.
+  let session!: Session;
+  const speech = new SpeechService({
+    ...(bahan.mesin !== undefined ? { mesin: bahan.mesin } : {}),
+    ...(bahan.buatUcapan ? { buatUcapan: bahan.buatUcapan } : {}),
+    ...(bahan.batasMs !== undefined ? { batasMs: bahan.batasMs } : {}),
+    bahasaBawaan: () => session.voiceLanguage,
+    autoAktif: () => !session.listeningOff,
+  });
+  const sound = new SoundFX({
+    dasar: bahan.dasarEfek ?? `${import.meta.env?.BASE_URL ?? './'}sounds/`,
+    ...(bahan.buatPemutar ? { buat: bahan.buatPemutar } : {}),
+    aktif: () => session.soundEffectsOn && !session.listeningOff,
+  });
+  session = new Session({ storage: bahan.storage ?? defaultStorage(), speech, sound });
+  return {
+    session,
+    pasangPembukaSuara() {
+      const buka = (): void => {
+        speech.unlock();
+        for (const j of ['pointerdown', 'keydown', 'touchend']) win.removeEventListener(j, buka, true);
+      };
+      for (const j of ['pointerdown', 'keydown', 'touchend']) win.addEventListener(j, buka, true);
+    },
+  };
+}
