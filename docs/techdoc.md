@@ -8,9 +8,9 @@ Catatan versi: Node di mesin ini 20.20, jadi dipakai vite 8, vitest 4, jsdom 27,
 
 ## Struktur folder
 ```
-src/app/        main.ts (titik masuk), app.ts (daftar rute), router.ts, session.ts (pemilik data)
+src/app/        main.ts (titik masuk), sesi-browser.ts (sesi untuk browser), app.ts (daftar rute), router.ts, session.ts (pemilik data)
 src/models/     tipe materi dan pemuat materi
-src/services/   aturan tanpa tampilan (penyimpanan, kemajuan, ...)
+src/services/   aturan tanpa tampilan (penyimpanan, kemajuan, suara speech.ts, efek sound-fx.ts, ...)
 src/views/      layar (peta, panduan, pelajaran) dan src/views/soal/ (satu berkas per jenis soal)
 src/ui/         dom.ts, ikon.ts, markdown-ringan.ts, panda.ts, komponen.ts (tanpa pengetahuan materi)
 src/styles/     tema.ts (SATU-SATUNYA tempat warna dan huruf) dan app.css (hanya var(--nama))
@@ -129,3 +129,13 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `soal/index.ts`: `PEMBUAT` bertipe `Record<ExerciseType, ...>`, jadi jenis soal baru tanpa tampilan tidak lolos typecheck; tes juga membandingkan dengan jenis di materi (info, choice, listen, build, match, dialog, speak).
 - Panel umpan balik (`umpan-balik.ts`): benar = pujian acak ("Nah, ketahuan!", "Kena!", "Tepat.", "Pas."), salah = "Hampir. Nanti kita coba lagi." (akan diulang) atau "Belum kena. Ini jawabannya." (sudah ulangan), jawaban benar, penjelasan (markdown), panda senang/berpikir, fokus ke judul, teks "Benar."/"Salah." tersembunyi untuk pembaca layar.
 - Tes: `tests/soal.test.ts`, termasuk menggambar semua 11.122 soal, dan memainkan pelajaran lewat DOM (tiap 5 pelajaran di Dewasa, tiap 7 pelajaran di Mode Anak tanpa suara). `SEMUA_PELAJARAN=1 npm test` memainkan seluruh 1.057 pelajaran dan 580 pelajaran Mode Anak (sekitar 12 detik).
+
+## Suara bawaan, efek wav, tombol putar ulang (T14)
+- `src/services/speech.ts` (`SpeechService`, mengikuti `SpeechPort`): memakai `speechSynthesis` perangkat (tanpa unduhan, tanpa server). `pilihSuara(daftar, bahasa)` memilih suara: kode persis (zh-CN/en-US) didahulukan, "zh_CN" Android dikenali, suara Kanton (zh-HK, yue) tidak pernah dipakai untuk Mandarin, suara bawaan perangkat sedikit didahulukan. Kecepatan normal 0,9 dan pelan 0,55. Bahasa bacaan: teks berHanzi selalu `zh-CN`, selain itu bahasa yang sedang dipelajari.
+- Daftar suara dimuat belakangan di banyak browser: `ready()` selesai saat daftar ada, saat `voiceschanged`, atau setelah batas 1,5 detik. Sebelum siap `hasVoice` menjawab "ada" (jangan menuduh dulu); daftar yang sama sekali kosong juga dianggap ada karena sebagian browser tetap bisa bicara. Hanya daftar yang berisi tetapi tanpa bahasa itu yang dianggap "tidak ada suara".
+- Aturan ketukan pengguna (iOS Safari): `unlock()` membunyikan ucapan senyap sekali; `buatSesiBrowser().pasangPembukaSuara()` memasangnya pada ketukan/tombol pertama (`pointerdown`, `keydown`, `touchend`, fase tangkap) dan melepasnya sesudahnya. Tombol putar ulang selalu dari ketukan, jadi selalu boleh bunyi; bacaan otomatis saat soal muncul bisa belum bunyi sebelum ketukan pertama.
+- `src/services/sound-fx.ts` (`SoundFX`): empat efek (`correct`, `wrong`, `match`, `complete`) dari `public/sounds/*.wav`, dimuat di awal, volume sama dengan iOS. Tidak bunyi bila `session.soundEffectsOn` mati atau pelajar tidak bisa mendengar; galat putar otomatis diabaikan.
+- `src/app/sesi-browser.ts` (`buatSesiBrowser`): menyusun `Session` dengan `localStorage`, `SpeechService`, dan `SoundFX`; semua bahan bisa diganti tiruan di tes. `src/app/main.ts` memakainya.
+- Tanpa suara Mandarin: `Session.voiceMissing` benar, `listeningOff` benar, `LessonRun` memakai `adapted` (soal dengar menjadi "Apa arti kalimat ini?" atau dilewati). Peta menampilkan peringatan (`.peringatan`) setelah `speech.ready()`; layar pelajaran menampilkan toast sekali per kunjungan (`Session.voiceWarningShown`). Teks di `src/views/peringatan-suara.ts` (ada teks khusus bila browser tak punya mesin suara: `SpeechPort.supported`).
+- Tombol putar ulang: `tombolSuara` di `src/ui/komponen.ts` (ukuran, `pelan` bertulisan "Pelan" bila cukup besar). Ada di kartu materi dan panduan (`ui/contoh.ts`, Hanzi saja di kursus Mandarin), kartu soal berisi audio (`soal/umum.ts`), soal dengar (normal dan pelan, `soal/pilihan.ts`), dan gelembung percakapan (ketuk). Pengaturan efek suara dan jenis suara di Profil dikerjakan di T16.
+- Tes: `tests/suara.test.ts` (mesin suara dan pemutar palsu; berkas wav dicek ada).

@@ -2,7 +2,7 @@
 // dan satu tombol "Main" di bawah. Di layar lebar (>= 900 px) daftar di kiri dan panel mulai di kanan,
 // di layar sempit panel menjadi lembar bawah. Padanan `HomeView` di iOS (tanpa tes penempatan, ujian, buku
 // kesalahan, dan ulangan kosakata: itu fitur fase 2).
-import { ALL_LANGUAGES, languageInfo, type AppLanguage } from '../models/app-language';
+import { ALL_LANGUAGES, languageInfo } from '../models/app-language';
 import type { Course, CourseSection, CourseUnit, Lesson } from '../models/course';
 import type { LessonStatus } from '../services/progress-store';
 import { warnaUnit } from '../styles/tema';
@@ -16,6 +16,7 @@ import type { Layar, Router } from '../app/router';
 import type { Session } from '../app/session';
 import { kataIntip } from './bantu-unit';
 import { panelMulai, pesanLompat } from './mulai-pelajaran';
+import { teksPeringatanSuara } from './peringatan-suara';
 import { statistik } from './statistik';
 
 /** Tulisan dan ikon tiap status pelajaran (sama dengan `LessonStatus` di iOS). */
@@ -32,13 +33,6 @@ interface Pilihan {
   lesson: Lesson;
   unit: CourseUnit;
   warna: string;
-}
-
-/** Peringatan bila perangkat tidak punya suara bahasa yang dipelajari. */
-function teksPeringatanSuara(bahasa: AppLanguage): string {
-  const nama = bahasa === 'english' ? 'Inggris' : 'Mandarin';
-  return `Perangkat ini belum punya suara bahasa ${nama}, jadi soal dengar diganti soal baca. ` +
-    `Pasang suara ${nama} di pengaturan perangkat kalau mau mendengar.`;
 }
 
 /** Membuat layar peta. Materi dimuat dulu; galat dimuat ditangani router. */
@@ -249,7 +243,7 @@ export async function petaLayar(session: Session, router: Router): Promise<Layar
 
   /** Peringatan tidak ada suara untuk bahasa ini. */
   const gambarPeringatan = (): void => {
-    isi(peringatanSlot, session.voiceMissing ? el('p', { kelas: 'peringatan', role: 'status' }, teksPeringatanSuara(session.language)) : null);
+    isi(peringatanSlot, session.voiceMissing ? el('p', { kelas: 'peringatan', role: 'status' }, teksPeringatanSuara(session.language, session.speech.supported)) : null);
   };
 
   /** Menggambar ulang yang berubah saat kemajuan berubah (mis. sesudah melompat), tanpa menggeser gulir. */

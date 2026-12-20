@@ -6,6 +6,8 @@ export type NamaEfek = 'correct' | 'wrong' | 'match' | 'complete';
 
 /** Suara bawaan perangkat (membaca teks dengan keras). */
 export interface SpeechPort {
+  /** Browser punya mesin suara sama sekali. */
+  readonly supported: boolean;
   /** Membaca teks; `pelan` untuk kecepatan lambat. Harus dipanggil dari ketukan pengguna (aturan iOS Safari). */
   speak(teks: string, opsi?: { pelan?: boolean; bahasa?: string }): void;
   /** Membaca otomatis saat soal muncul (hanya bila diizinkan). */
@@ -29,6 +31,7 @@ export interface SoundPort {
 
 /** Suara kosong: tidak mengeluarkan bunyi apa pun (bawaan sebelum suara nyata dipasang, dan untuk tes). */
 export const SUARA_KOSONG: SpeechPort = {
+  supported: true,
   speak() {},
   speakAuto() {},
   speakSequence() {},

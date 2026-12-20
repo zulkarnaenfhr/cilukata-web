@@ -17,6 +17,7 @@ export function acakTetap(benih = 7): () => number {
 export class SuaraPalsu implements SpeechPort {
   /** Catatan: "speak:teks", "pelan:teks", "auto:teks", "urut:a|b", "stop". */
   catatan: string[] = [];
+  supported = true;
   /** Bahasa yang dianggap punya suara. */
   suara = new Set<string>(['zh-CN', 'en-US']);
   speak(teks: string, opsi?: { pelan?: boolean }): void { this.catatan.push(`${opsi?.pelan ? 'pelan' : 'speak'}:${teks}`); }

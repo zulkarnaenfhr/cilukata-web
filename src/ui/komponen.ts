@@ -71,7 +71,9 @@ export function tombolSuara(speech: SpeechPort, teks: string, pilihan: PilihanSu
     kelas: 'tombol-suara',
     'aria-label': pilihan.pelan ? 'Putar pelan' : 'Putar audio',
     style: `width:${sisi}px;height:${sisi}px`,
-  }, ikon(pilihan.pelan ? 'kura' : 'speaker', Math.round(sisi * 0.42)));
+  }, ikon(pilihan.pelan ? 'kura' : 'speaker', Math.round(sisi * 0.42)),
+  // Tombol pelan cukup besar diberi keterangan tertulis, karena ikon kura-kura kecil kurang jelas.
+  pilihan.pelan && sisi >= 56 ? el('span', { kelas: 'tombol-suara__teks', 'aria-hidden': 'true' }, 'Pelan') : null);
   b.addEventListener('click', () => speech.speak(teks, { pelan: pilihan.pelan, bahasa: pilihan.bahasa }));
   return b;
 }

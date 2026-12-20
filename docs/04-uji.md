@@ -77,3 +77,25 @@ Bug yang ketahuan oleh tes: (1) pesan toast tidak pernah hilang karena pewaktuny
 Perintah: `npm run check`; sapuan penuh: `SEMUA_PELAJARAN=1 npx vitest run tests/soal.test.ts`.
 Hasil: 284 tes lulus (26 baru di `tests/soal.test.ts`), 0 gagal. Dicakup: susun (ubin masuk/keluar, hantu di bank, ubin kembar, benar/salah, Hanzi tanpa spasi dan Inggris dengan spasi, jawaban dibacakan setelah 0,55 detik, ulang di akhir), pasangkan (cocok/keliru/kedip 0,5 detik, ganti pilihan, Lanjut hanya setelah semua, dihitung benar tanpa ulangan, kursus Inggris), percakapan (baris bertahap, putar semua, sakelar, kiri/kanan, ganti nama pelajar, satu baris), soal bicara (bacaan, "Lagi tidak bisa bicara"), semua jenis soal di materi punya tampilan, semua 6.907 + 4.215 soal bisa digambar dengan draf awal yang benar, dan pelajaran dimainkan sampai hasil lewat DOM.
 Sapuan penuh: seluruh 634 pelajaran Mandarin dan 423 Inggris (Dewasa, soal bicara mati) selesai sampai layar hasil; seluruh 580 pelajaran Mode Anak tanpa suara (soal dengar diganti) juga selesai.
+
+## T14 Suara bawaan, efek wav, tombol putar ulang (K5)
+Perintah: `npm run check`, `npm run build`, dan sapuan penuh `SEMUA_PELAJARAN=1 npx vitest run`.
+Hasil: 307 tes lulus (23 baru di `tests/suara.test.ts`), 0 gagal; typecheck dan check:data bersih; build sukses (css 19,8 kB, js 63,9 kB; `dist/sounds/` berisi empat wav); sapuan penuh 1.057 pelajaran juga lulus.
+Dicakup: pemilihan suara (kode persis didahulukan, "zh_CN" Android, suara Kanton tidak dipakai untuk Mandarin, suara bawaan perangkat didahulukan); daftar suara dimuat belakangan (`voiceschanged`, batas waktu, daftar kosong dianggap "tidak diketahui" sehingga tidak menuduh); bacaan (suara terpilih, bahasa dari Hanzi, kecepatan normal/pelan, bacaan lama dibatalkan, urutan, galat mesin tidak keluar); `unlock()` hanya sekali dan pendengar ketukan pertama dilepas; efek wav (empat berkas, volume, mulai dari awal, mati bila pengaturan/"tidak bisa dengar", penolakan putar otomatis tidak keluar); peringatan di peta dan pelajaran (tanpa suara Mandarin, tanpa mesin suara; toast sekali per kunjungan); soal dengar diganti soal baca lewat `adapted`; urutan efek benar, salah, selesai saat pelajaran.
+Tombol putar ulang: kartu materi (contoh Hanzi), kartu soal berisi audio, soal dengar (normal dan "Pelan" bertulisan), panduan unit, dan gelembung percakapan sudah punya tombol/ketukan; dicakup `tests/pelajaran.test.ts` dan `tests/peta.test.ts`.
+Belum bisa diuji di sini: bunyi nyata (kualitas suara, `voiceschanged` di browser asli, kunci suara iOS Safari).
+
+## Daftar periksa browser nyata (T10-T14)
+Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), atau pakai alamat preview yang sedang jalan. Periksa di Chrome desktop, Safari iPhone, dan Chrome Android.
+1. Tampilan (T10): lebar 360 px nyaman tanpa gulir samping; layar >= 900 px peta dua kolom; sasaran ketuk tidak terlalu kecil; fokus papan ketik terlihat; Tab/Enter/Esc jalan; pengaturan "kurangi gerakan" dihormati.
+2. Peta (T11): bilah statistik, kartu bagian/unit, spanduk unit menempel saat gulir; ketuk pelajaran membuka panel (lembar bawah di layar sempit, kolom kanan di layar lebar); pelajaran terkunci menawarkan "Lompat ke sini"; tombol Panduan; ganti bahasa Mandarin/Inggris.
+3. Pelajaran (T12-T13): kartu materi terbaca; pilihan, dengar, susun, pasangkan, percakapan bisa dimainkan dengan jari; panel benar/salah dan hasil muncul; tombol x menanyakan "Keluar dulu?".
+4. Suara (T14), ketuk tombol speaker tiap kali:
+   - Soal dengar: bunyi otomatis sekitar 0,4 detik setelah soal muncul; tombol besar membaca ulang; tombol "Pelan" jelas lebih lambat.
+   - Kartu materi, kartu soal, panduan unit, dan gelembung percakapan: tombol/ketukan membaca Hanzi (kursus Mandarin) atau kalimat (kursus Inggris).
+   - Suara Mandarin terdengar Mandarin (bukan Kanton) dan suara Inggris terdengar Inggris.
+   - iPhone Safari: muat ulang halaman, JANGAN mengetuk apa pun lalu masuk ke soal dengar lewat alamat; bunyi otomatis boleh belum keluar, tetapi sesudah ketukan pertama bacaan otomatis jalan. Tombol putar ulang selalu bunyi.
+   - Efek: ada bunyi benar, salah, cocok (pasangkan), dan selesai; bunyi tidak terpotong dan tidak hilang di ketukan pertama.
+   - Perangkat tanpa suara Mandarin (mis. Chrome Linux tanpa paket suara): tampil peringatan di peta dan toast sekali di pelajaran; soal dengar berubah menjadi "Apa arti kalimat ini?".
+   - Mode senyap perangkat/volume nol: aplikasi tidak error.
+5. Catat browser dan versi untuk tiap hal yang gagal.

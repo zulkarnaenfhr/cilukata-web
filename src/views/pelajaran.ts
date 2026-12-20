@@ -10,6 +10,7 @@ import { el, isi } from '../ui/dom';
 import { ikon } from '../ui/ikon';
 import { batangKemajuan, tombol } from '../ui/komponen';
 import { cariPelajaran } from './bantu-unit';
+import { teksPeringatanSuara } from './peringatan-suara';
 import { layarHasil } from './hasil';
 import { buatTampilanSoal } from './soal';
 import { DRAF_KOSONG, type Draf, type KonteksSoal, type TampilanSoal } from './soal/tipe';
@@ -174,6 +175,11 @@ export async function pelajaranLayar(session: Session, router: Router, lessonId:
   }
 
   tampilkan();
+  // Sekali per kunjungan: pelajar diberi tahu mengapa soal dengar berubah menjadi soal baca.
+  if (session.voiceMissing && !session.voiceWarningShown) {
+    session.voiceWarningShown = true;
+    toast(teksPeringatanSuara(session.language, session.speech.supported));
+  }
 
   return {
     judul: lesson.title,

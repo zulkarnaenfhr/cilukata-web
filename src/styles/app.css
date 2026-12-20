@@ -187,7 +187,8 @@ img, svg { max-width: 100%; }
 .materi__kotak { padding: 16px; border-radius: 16px; background: var(--pilihan-muda); font-size: 17px; line-height: 1.55; }
 .materi { display: flex; flex-direction: column; gap: 16px; }
 .materi__kepala { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.tombol-suara { display: inline-grid; place-items: center; flex: none; border: 0; border-radius: 16px; background: var(--pilihan); color: var(--putih); }
+.tombol-suara__teks { font-size: 12px; font-weight: 700; line-height: 1; margin-top: -4px; }
+.tombol-suara { display: inline-grid; place-items: center; align-content: center; flex: none; border: 0; border-radius: 16px; background: var(--pilihan); color: var(--putih); }
 .dengar { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 8px 0; }
 .dengar__catatan { text-align: center; color: var(--teks-kedua); font-size: 15px; }
 

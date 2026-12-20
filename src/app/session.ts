@@ -38,6 +38,10 @@ export class Session {
   userListeningOff = false;
   /** Pelajar menekan "Lagi tidak bisa bicara": soal bicara dilewati selama halaman terbuka. */
   userSpeakingOff = false;
+  /** Efek suara menyala (pengaturannya di Profil, T16). */
+  soundEffectsOn = true;
+  /** Peringatan "tidak ada suara" di layar pelajaran sudah ditampilkan sekali. */
+  voiceWarningShown = false;
   private readonly fetcher: DataFetcher | undefined;
   private readonly recognition: () => boolean;
   /** Materi siap tampil menurut bahasa, mode, dan nama (diganti bila salah satunya berubah). */

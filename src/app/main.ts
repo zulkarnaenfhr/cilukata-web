@@ -1,10 +1,9 @@
 // Titik masuk aplikasi: memasang tema, membuat sesi, dan menjalankan router di elemen `#app`.
 import '../styles/app.css';
-import { defaultStorage } from '../services/key-value-store';
 import { pasangTema } from '../styles/tema';
 import { buatAplikasi } from './app';
 import type { Router } from './router';
-import { Session } from './session';
+import { buatSesiBrowser } from './sesi-browser';
 
 /** Teks sapaan awal, dipisah supaya bisa dites tanpa membuka halaman. */
 export function sapaan(): string {
@@ -15,7 +14,9 @@ export function sapaan(): string {
 export function mulai(akar: HTMLElement | null = document.getElementById('app')): Router | null {
   if (!akar) return null;
   pasangTema();
-  const router = buatAplikasi(akar, new Session({ storage: defaultStorage() }));
+  const { session, pasangPembukaSuara } = buatSesiBrowser();
+  pasangPembukaSuara();
+  const router = buatAplikasi(akar, session);
   router.start();
   return router;
 }
