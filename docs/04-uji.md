@@ -17,3 +17,12 @@ Catatan: kartu info boleh punya `body` kosong bila ada `examples` (35 kartu di z
 Perintah: `npm test` (lalu `npm run check` di akhir kelompok).
 Hasil: 4 berkas tes, 55 tes lulus, 0 gagal. Yang dicakup: muat Mandarin (6/74/634/6.907, key zh) dan Inggris (6/50/423/4.215, tingkat CEFR, key en); id pelajaran unik dan awalan `en-`; cache sekali ambil; berkas gagal tidak masuk cache; bentuk materi salah ditolak; ganti nama (Hanzi, pinyin, kata Andi utuh, pembicara dialog, tanda kutip dan `$` di nama) tanpa mengubah materi asli di cache dan tanpa mengubah key; saringan dijalankan sebelum ganti nama; contoh nama dari tes iOS.
 Perbedaan sengaja dari iOS: ganti nama satu kali jalan, jadi "Andi Putra" tidak menjadi "Andi Putra Putra" di baris Hanzi (di iOS terjadi karena penggantian berurutan).
+
+## T4 Penyimpanan berversi (K7)
+Perintah: `npm test`.
+Hasil: 7 berkas tes, 83 tes lulus (28 baru untuk T4), 0 gagal. Yang dicakup: tulis-baca amplop `{v, data}`; migrasi v1 ke v3 dua langkah dan sebagian; migrasi yang melempar galat dianggap rusak; 13 jenis data rusak (bukan JSON, bukan objek, tanpa `v`, `v` salah, tanpa `data`, isi tak masuk akal, kosong) tiap-tiapnya disalin ke `.rusak` sebelum dipakai dan salinan tetap ada setelah menyimpan; salinan pertama tidak pernah ditimpa, data rusak berikutnya masuk `.terbaru`, isi sama tidak disalin dua kali; data dari versi lebih baru disalin dan tidak dibaca; ruang penuh dan penyimpanan terlarang tidak melempar galat; `localStorage` jsdom antar-instansi; `requestPersistence`.
+
+## Akhir kelompok A (T1-T4)
+Perintah: `npm run check` lalu `npm run build`.
+Hasil: typecheck bersih; 7 berkas tes, 83 tes lulus, 0 gagal, 0 dilewati; `check:data` semua baik; build sukses.
+Belum bisa diuji di sini (tanpa browser): tampilan, suara, pemasangan; layar belum ada. Persistensi `localStorage` di browser sungguhan baru diuji lewat jsdom.
