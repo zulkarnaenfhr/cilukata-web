@@ -85,3 +85,10 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - Aturan: unit tertutup dibuang; pelajaran dengan percakapan bermasalah dibuang utuh; soal dengan kata pemicu dibuang; opsi salah, ubin pengecoh, dan pasangan bermasalah dibuang bila sisanya cukup (opsi dan pasangan minimal 2); baris dan contoh bermasalah di kartu dan panduan dibuang; kata pemicu di subjudul dibuang. Pola pemicu memakai `\p{L}` dan lookbehind (flag `iu`).
 - Catatan: `public/data/05-daftar-saring-anak.txt` (salinan dokumen iOS) lebih tua dari kode Swift (belum memuat unit b59 dan b60), jadi bukan acuan angka; acuannya keluaran Swift asli di `tests/data/acuan-swift.json`.
 - Tes: `tests/content-filter.test.ts`.
+
+## Mode Anak (T9)
+- `src/models/app-mode.ts`: `AppMode` (`'belumDipilih' | 'anak' | 'dewasa'`), `isRestricted(mode)`: hanya Dewasa yang tidak dibatasi; belum dipilih diperlakukan sebagai Anak.
+- `src/services/mode-store.ts`: `ModeStore` menyimpan pilihan di `cilukata.mode.v1` (`chooseKids()`, `chooseAdult()`, `mode`, `restricted`, `hasChosen`, `subscribe`). Data rusak atau tak dikenal disalin dulu, lalu mode menjadi belum dipilih (Anak). Tanpa PIN: mode bisa diganti bebas (keputusan proyek web). `filterForMode(mode)` memberi saringan untuk `loadCourse` (saringan anak, atau `undefined` untuk Dewasa).
+- `src/services/speech-policy.ts`: `speakingOff(mode, adaPengenalan)`: di Mode Anak (dan belum dipilih) soal bicara selalu mati walau browser punya pengenalan ucapan, tanpa jalur ketik; di Dewasa mati hanya bila browser tidak mendukung. Hasilnya diberikan ke `LessonRun` dan `adapted`.
+- Bahasa tersimpan di `ProgressStore` (`setLanguage`, `cilukata.progress.v1`), sama dengan iOS.
+- Tes: `tests/mode-anak.test.ts`.
