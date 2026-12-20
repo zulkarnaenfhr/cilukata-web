@@ -1,5 +1,6 @@
 // Menyusun aplikasi: daftar rute dan pemasangan router ke elemen akar.
 import { panduanLayar } from '../views/panduan';
+import { pelajaranLayar } from '../views/pelajaran';
 import { petaLayar } from '../views/peta';
 import { Router, type Rute } from './router';
 import type { Session } from './session';
@@ -8,6 +9,7 @@ import type { Session } from './session';
 export function ruteAplikasi(session: Session): Rute[] {
   return [
     { pola: '/peta', buat: (_param, router) => petaLayar(session, router) },
+    { pola: '/pelajaran/:id', buat: (param, router) => pelajaranLayar(session, router, param.id ?? '') },
     { pola: '/panduan/:unit', buat: (param, router) => panduanLayar(session, router, param.unit ?? '') },
   ];
 }

@@ -36,6 +36,8 @@ export class Session {
   showPinyin = true;
   /** Pelajar menekan "Lagi tidak bisa dengar": soal dengar diubah selama halaman terbuka. */
   userListeningOff = false;
+  /** Pelajar menekan "Lagi tidak bisa bicara": soal bicara dilewati selama halaman terbuka. */
+  userSpeakingOff = false;
   private readonly fetcher: DataFetcher | undefined;
   private readonly recognition: () => boolean;
   /** Materi siap tampil menurut bahasa, mode, dan nama (diganti bila salah satunya berubah). */
@@ -65,8 +67,8 @@ export class Session {
   /** Perangkat dipastikan tidak punya suara untuk bahasa yang dipelajari. */
   get voiceMissing(): boolean { return !this.speech.hasVoice(this.voiceLanguage); }
 
-  /** Soal bicara mati: Mode Anak selalu, Dewasa bila browser tidak punya pengenalan ucapan. */
-  get speakingOff(): boolean { return speakingOff(this.modes.mode, this.recognition()); }
+  /** Soal bicara mati: Mode Anak selalu, Dewasa bila browser tidak punya pengenalan ucapan, atau pelajar memintanya. */
+  get speakingOff(): boolean { return this.userSpeakingOff || speakingOff(this.modes.mode, this.recognition()); }
 
   /** Nama pembicara tokoh utama di dialog (Hanzi di kursus Mandarin, nama Latin di kursus Inggris). */
   get speaker(): string { return speakerName(this.progress.learnerName(), this.language); }
@@ -89,6 +91,7 @@ export class Session {
   /** Mengganti bahasa belajar (tersimpan). */
   setLanguage(bahasa: AppLanguage): void {
     this.userListeningOff = false;
+    this.userSpeakingOff = false;
     this.progress.setLanguage(bahasa);
   }
 

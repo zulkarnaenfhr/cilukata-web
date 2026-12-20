@@ -64,7 +64,9 @@ export class Router {
   ready: Promise<void> = Promise.resolve();
   private layar: Layar | null = null;
   private nomor = 0;
-  private readonly pendengar = (): void => { this.ready = this.render(); };
+  /** Alamat layar yang sedang tampil (kejadian `hashchange` untuk alamat yang sama diabaikan). */
+  private terakhir: string | null = null;
+  private readonly pendengar = (): void => { if (this.path !== this.terakhir) this.muatUlang(); };
 
   /**
    * @param akar elemen tempat layar dipasang
@@ -82,13 +84,19 @@ export class Router {
   /** Mulai mendengarkan perubahan alamat dan memasang layar untuk alamat sekarang. */
   start(): void {
     this.win.addEventListener('hashchange', this.pendengar);
-    this.pendengar();
+    this.muatUlang();
+  }
+
+  /** Membuat layar untuk alamat sekarang dari awal (juga bila alamatnya sama). */
+  muatUlang(): void {
+    this.ready = this.render();
   }
 
   /** Berhenti mendengarkan dan membersihkan layar. */
   stop(): void {
     this.win.removeEventListener('hashchange', this.pendengar);
     this.nomor += 1;
+    this.terakhir = null;
     this.layar?.destroy?.();
     this.layar = null;
   }
@@ -101,7 +109,7 @@ export class Router {
   /** Pindah ke alamat lain (menambah riwayat). Bila sama dengan sekarang, layar dibuat ulang. */
   go(path: string): void {
     const tujuan = '#' + (path.startsWith('/') ? path : '/' + path);
-    if (this.win.location.hash === tujuan) this.pendengar();
+    if (this.win.location.hash === tujuan) this.muatUlang();
     else this.win.location.hash = tujuan;
   }
 
@@ -109,6 +117,7 @@ export class Router {
   private async render(): Promise<void> {
     const saya = ++this.nomor;
     const path = this.path;
+    this.terakhir = path;
     if (dariHash(this.win.location.hash) === '') this.win.history.replaceState(null, '', '#' + path);
     isi(this.akar, el('div', { kelas: 'memuat', role: 'status' }, 'Sebentar, lagi disiapkan...'));
     let layar: Layar;
@@ -151,7 +160,7 @@ export class Router {
   /** Layar saat membuat layar lain gagal (mis. materi tidak bisa dimuat). */
   private layarGalat(galat: unknown): Layar {
     const tombol = el('button', { type: 'button', kelas: 'btn btn--utama' }, 'Coba lagi');
-    tombol.addEventListener('click', () => this.pendengar());
+    tombol.addEventListener('click', () => this.muatUlang());
     const pesan = galat instanceof Error ? galat.message : String(galat);
     return {
       judul: 'Ada masalah',
