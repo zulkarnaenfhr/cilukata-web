@@ -1,0 +1,13 @@
+/* Gaya komponen kartu. Warna hanya lewat variabel tema. */
+.kartu {
+  position: relative; background: var(--kartu); color: var(--teks);
+  border: 2px solid var(--garis); border-radius: 18px;
+}
+.kartu::after {
+  content: ""; position: absolute; top: -2px; right: -2px; width: 22px; height: 22px;
+  border-top-right-radius: 4px;
+  background: linear-gradient(to bottom left, var(--latar) 0 calc(50% - 1px), var(--garis) calc(50% - 1px) calc(50% + 1px), var(--pilihan-muda) calc(50% + 1px));
+  pointer-events: none;
+}
+.kartu--sekarang { background: var(--pilihan-muda); border: 3px solid var(--pilihan); }
+.kartu--sekarang::after { top: -3px; right: -3px; background: linear-gradient(to bottom left, var(--latar) 0 calc(50% - 1px), var(--pilihan) calc(50% - 1px) calc(50% + 1px), var(--kartu) calc(50% + 1px)); }

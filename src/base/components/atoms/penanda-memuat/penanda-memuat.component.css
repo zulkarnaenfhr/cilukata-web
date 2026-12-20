@@ -1,0 +1,2 @@
+/* Gaya komponen penanda-memuat. Warna hanya lewat variabel tema. */
+.memuat { padding: 48px 16px; text-align: center; color: var(--teks-kedua); }

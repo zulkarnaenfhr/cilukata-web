@@ -1,0 +1,12 @@
+/* Gaya komponen panel-umpan. Warna hanya lewat variabel tema. */
+.umpan { display: flex; flex-direction: column; gap: 10px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+.umpan--benar { background: var(--benar-muda); color: var(--benar-tua); }
+.umpan--salah { background: var(--salah-muda); color: var(--salah-tua); }
+.umpan__baris { display: flex; align-items: center; gap: 12px; }
+.umpan__tanda { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; color: var(--putih); }
+.umpan--benar .umpan__tanda { background: var(--benar); }
+.umpan--salah .umpan__tanda { background: var(--salah); }
+.umpan__judul { flex: 1; font-family: var(--huruf-judul); font-size: 20px; font-weight: 800; }
+.umpan__judul:focus { outline: none; }
+.umpan__jawaban { font-size: 17px; font-weight: 600; }
+.umpan__jawaban .hanzi { font-size: 20px; }

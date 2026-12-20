@@ -1,0 +1,4 @@
+/* Gaya komponen daftar-unit. Warna hanya lewat variabel tema. */
+.unit { padding-bottom: 4px; }
+.pelajaran { list-style: none; margin: 0; padding: 0; }
+.pelajaran > li { padding: 6px 16px; }

@@ -1,0 +1,2 @@
+/* Gaya komponen ikon. Warna hanya lewat variabel tema. */
+.ikon { display: inline-flex; vertical-align: middle; flex: none; }

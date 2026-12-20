@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
 
 /** Folder proyek. */
@@ -16,11 +17,18 @@ const ALIAS: Record<string, string> = {
   '@tests': 'tests',
 };
 
+/** Nama mode Vite yang dipetakan ke nama berkas lingkungan ("local" tidak boleh jadi nama mode di Vite karena bentrok dengan `.env.local`). */
+const BERKAS_LINGKUNGAN: Record<string, string> = { development: 'local' };
+
 // Pengaturan Vite (bangun dan server dev) dan vitest (tes) dalam satu berkas.
 export default defineConfig(({ mode }) => {
-  // `@env/environment` menunjuk ke `environment.<mode>.ts` bila ada (mis. --mode prod), kalau tidak ke `environment.ts`.
-  const berkasLingkungan = fs.existsSync(path.join(akar, `src/environments/environment.${mode}.ts`)) ? `environment.${mode}.ts` : 'environment.ts';
+  // `@env/environment` menunjuk ke `environment.<nama>.ts` bila ada, kalau tidak ke `environment.ts`.
+  // `npm run dev` (mode development) memakai `environment.local.ts`; `--mode dev` dan `--mode prod` memakai berkasnya sendiri.
+  const nama = BERKAS_LINGKUNGAN[mode] ?? mode;
+  const berkasLingkungan = fs.existsSync(path.join(akar, `src/environments/environment.${nama}.ts`)) ? `environment.${nama}.ts` : 'environment.ts';
   return {
+    // Plugin React: mengubah JSX (berkas .tsx) saat bangun, server dev, dan tes.
+    plugins: [react()],
     resolve: {
       alias: [
         { find: /^@env\/environment$/, replacement: path.join(akar, 'src/environments', berkasLingkungan) },
@@ -33,6 +41,8 @@ export default defineConfig(({ mode }) => {
     test: {
       // jsdom menyediakan localStorage dan DOM untuk tes layar dan penyimpanan.
       environment: 'jsdom',
+      // Fungsi global (afterEach dll.) dibutuhkan Testing Library untuk membersihkan layar dan mengatur lingkungan `act`.
+      globals: true,
       // Tes ditaruh di sebelah berkas yang dites (`x.service.spec.ts`); `tests/` hanya untuk tes isi materi.
       include: ['src/**/*.spec.{ts,tsx}', 'tests/**/*.spec.{ts,tsx}'],
     },

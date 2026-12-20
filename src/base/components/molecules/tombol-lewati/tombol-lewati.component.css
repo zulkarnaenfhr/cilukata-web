@@ -1,0 +1,2 @@
+/* Gaya komponen tombol-lewati. Warna hanya lewat variabel tema. */
+.lewati { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; background: transparent; color: var(--teks-kedua); font-size: 15px; font-weight: 700; }

@@ -8,7 +8,7 @@ import { MemoryStorage } from '@base/security/storage.service';
 import { EFEK, SoundFX, type PemutarBerkas } from './sound-fx.service';
 import { KECEPATAN, SpeechService, pilihSuara, type MesinSuara, type SuaraBrowser, type UcapanBrowser } from './speech.service';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
-import { bukaAlamat, klik, opsi, petunjukSekarang, tombolBerteks, tutupSemua } from '@base/helper/testing/main-soal.testing';
+import { bukaAlamat, ketuk, klik, opsi, petunjukSekarang, tombolBerteks, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { materiNyata } from '@base/helper/testing/materi.testing';
 import { tunggu } from '@base/helper/testing/sesi.testing';
 
@@ -340,7 +340,7 @@ describe('peringatan dan penggantian soal dengar di layar', () => {
     expect(akar.querySelector('.dengar')).toBeNull();
     expect(akar.querySelector('.kartu-soal__isi')?.textContent).toBe('你好');
     expect(tombolBerteks(akar, 'Lagi tidak bisa dengar')).toBeNull();
-    opsi(akar, 'Halo').click();
+    ketuk(opsi(akar, 'Halo'));
     klik(akar, 'Periksa');
     klik(akar, 'Lanjut');
     expect(petunjukSekarang(akar)).toBe('Arti?');
@@ -362,10 +362,10 @@ describe('peringatan dan penggantian soal dengar di layar', () => {
     });
     session.modes.chooseAdult();
     const { akar } = await bukaAlamat(session, '/pelajaran/x-1');
-    opsi(akar, 'B').click();
+    ketuk(opsi(akar, 'B'));
     klik(akar, 'Periksa');
     klik(akar, 'Lanjut');
-    opsi(akar, 'A').click();
+    ketuk(opsi(akar, 'A'));
     klik(akar, 'Periksa');
     klik(akar, 'Lanjut');
     expect(diputar).toEqual(['wrong.wav', 'correct.wav', 'complete.wav']);

@@ -1,0 +1,6 @@
+/* Gaya komponen lencana. Warna hanya lewat variabel tema. */
+.lencana { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.2; }
+.lencana--pilihan { background: var(--pilihan-muda); color: var(--pilihan); }
+.lencana--benar { background: var(--benar-muda); color: var(--benar-tua); }
+.lencana--hadiah { background: var(--aksi); color: var(--teks); }
+.lencana--nonaktif { background: var(--nonaktif); color: var(--teks-nonaktif); }

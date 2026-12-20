@@ -1,0 +1,8 @@
+/* Gaya halaman Panduan unit. */
+.panduan__bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
+.panduan__isi { display: flex; flex-direction: column; gap: 16px; padding: 0 16px 32px; }
+.panduan__spanduk { padding: 20px; border-radius: 20px; color: var(--putih); background: var(--warna-unit); display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.panduan__label { font-size: 14px; font-weight: 700; }
+.panduan__hiasan { font-family: var(--huruf-hanzi); font-weight: 900; font-size: 40px; opacity: 0.25; }
+.kartu-panduan { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.kartu-panduan h2 { font-family: var(--huruf-judul); font-size: 20px; font-weight: 800; }

@@ -1,0 +1,7 @@
+/* Gaya komponen kartu-soal. Warna hanya lewat variabel tema. */
+.kartu-soal { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--kartu); border: 2px solid var(--garis); border-radius: 16px; }
+.kartu-soal__teks { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kartu-soal__isi { font-size: 19px; font-weight: 500; }
+.kartu-soal__isi--hanzi { font-family: var(--huruf-hanzi); font-size: 24px; }
+.kartu-soal__isi--besar { font-size: 36px; }
+.kartu-soal__sub { color: var(--pilihan); font-weight: 600; font-size: 15px; }

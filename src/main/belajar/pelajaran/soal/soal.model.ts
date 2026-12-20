@@ -1,9 +1,9 @@
-// Tipe bersama tampilan soal. Setiap jenis soal punya satu berkas yang membuat `TampilanSoal`;
-// layar pelajaran hanya bicara lewat tipe ini (jawaban dilaporkan lewat `ubahDraf`).
-import type { Session } from '@service/session.service';
+// Tipe bersama tampilan soal. Setiap jenis soal punya satu komponen yang menggambar soalnya;
+// halaman Pelajaran hanya bicara lewat tipe ini (jawaban dilaporkan lewat `ubahDraf`).
 import type { Exercise } from '@base/entity/course.model';
+import type { Session } from '@service/session.service';
 
-/** Keadaan jawaban yang dilaporkan soal ke layar pelajaran (padanan `AnswerDraft` di iOS). */
+/** Keadaan jawaban yang dilaporkan soal ke halaman pelajaran (padanan `AnswerDraft` di iOS). */
 export interface Draf {
   /** Jawaban sudah cukup untuk diperiksa (tombol Periksa/Lanjut aktif). */
   siap: boolean;
@@ -16,25 +16,12 @@ export interface Draf {
 /** Draf awal: belum bisa diperiksa. */
 export const DRAF_KOSONG: Draf = { siap: false, benar: false, jawabanBenar: '' };
 
-/** Yang disediakan layar pelajaran untuk setiap soal. */
-export interface KonteksSoal {
+/** Yang diberikan halaman pelajaran kepada setiap komponen soal. */
+export interface PropsSoal {
+  soal: Exercise;
   session: Session;
   /** Dipanggil soal tiap kali jawabannya berubah. */
-  ubahDraf(draf: Draf): void;
-  /** Menjadwalkan kerja nanti; semuanya dibatalkan saat soal berganti atau layar ditutup. */
-  tunda(ms: number, fn: () => void): void;
-  /** Mengacak daftar dengan pengacak sesi (tetap di tes). */
-  acak<T>(daftar: readonly T[]): T[];
-}
-
-/** Tampilan satu soal. */
-export interface TampilanSoal {
-  el: HTMLElement;
+  ubahDraf: (draf: Draf) => void;
   /** Jawaban sudah diperiksa: tunjukkan mana yang benar dan salah, lalu kunci. */
-  periksa(): void;
-  /** Membersihkan pendengar dan penghitung waktu milik soal. */
-  destroy(): void;
+  diperiksa: boolean;
 }
-
-/** Pembuat tampilan untuk satu jenis soal. */
-export type PembuatTampilan = (soal: Exercise, ctx: KonteksSoal) => TampilanSoal;

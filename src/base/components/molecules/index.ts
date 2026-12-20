@@ -1,0 +1,11 @@
+// Molecules: gabungan beberapa atom (tombol suara, opsi jawaban, kartu pelajaran, ...). Hanya boleh memakai atoms.
+export * from './chip-statistik';
+export * from './gelembung-percakapan';
+export * from './kartu-pelajaran';
+export * from './kepala-pelajaran';
+export * from './kotak-tanya';
+export * from './opsi-jawaban';
+export * from './sakelar';
+export * from './spanduk-unit';
+export * from './tombol-lewati';
+export * from './tombol-suara';

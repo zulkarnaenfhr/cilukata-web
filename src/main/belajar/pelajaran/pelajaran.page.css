@@ -1,0 +1,22 @@
+/* Gaya semua jenis soal di halaman Pelajaran (susun, pasangkan, percakapan, dan lainnya). */
+.soal { display: flex; flex-direction: column; gap: 22px; }
+.soal__petunjuk { font-family: var(--huruf-judul); font-size: 22px; font-weight: 800; line-height: 1.25; }
+.soal__petunjuk:focus { outline: none; }
+.materi__kotak { padding: 16px; border-radius: 16px; background: var(--pilihan-muda); font-size: 17px; line-height: 1.55; }
+.materi { display: flex; flex-direction: column; gap: 16px; }
+.materi__kepala { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.dengar { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 8px 0; }
+.dengar__catatan { text-align: center; color: var(--teks-kedua); font-size: 15px; }
+.opsi-daftar { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+.opsi-daftar--dua { grid-template-columns: 1fr 1fr; }
+.susun__jawab { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; min-height: 112px; padding: 8px 0; border-top: 2px solid var(--garis); border-bottom: 2px solid var(--garis); background-image: linear-gradient(var(--garis) 0 0); background-size: 100% 2px; background-position: 0 54px; background-repeat: no-repeat; }
+.susun__bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-top: 8px; }
+.pasang { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.pasang__kolom { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.pasang .opsi { min-height: 60px; padding: 4px 6px; font-size: 16px; font-weight: 600; }
+.pasang .opsi--hanzi { font-family: var(--huruf-hanzi); font-size: 24px; }
+.dialog__alat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dialog__alat .spasi { flex: 1; }
+.putar-semua { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--pilihan); color: var(--putih); font-size: 14px; font-weight: 700; }
+.dialog__daftar { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.bicara__catatan { padding: 12px 14px; border-radius: 14px; background: var(--pilihan-muda); }

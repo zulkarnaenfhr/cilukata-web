@@ -1,7 +1,6 @@
 // Tes tema (T10): warna dari satu berkas, kontras, dan variabel CSS.
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { cssSemua } from '@base/helper/testing/css.testing';
 import { HURUF, PASANGAN_KONTRAS, WARNA, WARNA_UNIT, pasangTema, rasioKontras, warnaUnit } from './tema.constants';
 
 describe('tema', () => {
@@ -36,7 +35,7 @@ describe('tema', () => {
   });
 
   it('berkas CSS tidak memuat kode warna sendiri: semua warna lewat variabel tema', () => {
-    const css = fs.readFileSync(path.join(process.cwd(), 'src/assets/styles/app.css'), 'utf8');
+    const css = cssSemua();
     expect(css.match(/#[0-9a-fA-F]{3,8}\b/g)).toBeNull();
     // Setiap variabel yang dipakai CSS harus ada di tema (kecuali yang diisi per elemen lewat style).
     const diisiPerElemen = new Set(['--warna-unit', '--warna-avatar', '--warna-konfeti']);

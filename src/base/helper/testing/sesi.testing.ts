@@ -1,4 +1,5 @@
 // Pembantu tes layar: sesi dengan penyimpanan memori, materi nyata tanpa jaringan, suara palsu, dan acak tetap.
+import { act } from '@testing-library/react';
 import { Session, type SessionDeps } from '@service/session.service';
 import { MemoryStorage } from '@base/security/storage.service';
 import type { NamaEfek, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
@@ -50,7 +51,7 @@ export function sesiUji(deps: SessionDeps = {}): Session & { suara: SuaraPalsu; 
   return Object.assign(sesi, { suara, efek });
 }
 
-/** Menunggu antrean tugas kecil (promise dan pewaktu 0) selesai. */
+/** Menunggu `ms` milidetik (waktu nyata) di dalam `act`, supaya gambar ulang React yang terjadi selama itu ikut selesai. */
 export async function tunggu(ms = 0): Promise<void> {
-  await new Promise((r) => setTimeout(r, ms));
+  await act(async () => { await new Promise((r) => setTimeout(r, ms)); });
 }

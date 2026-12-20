@@ -1,0 +1,8 @@
+/* Gaya komponen baris-contoh. Warna hanya lewat variabel tema. */
+.contoh { display: flex; align-items: flex-start; gap: 12px; padding: 10px; border-radius: 12px; background: var(--pilihan-muda); }
+.contoh--kartu { background: var(--kartu); border: 2px solid var(--garis); border-radius: 14px; padding: 12px; align-items: center; }
+.contoh__teks { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.contoh__hz { font-family: var(--huruf-hanzi); font-size: 20px; font-weight: 500; }
+.contoh--kartu .contoh__hz { font-size: 26px; }
+.contoh__py { color: var(--pilihan); font-weight: 600; font-size: 15px; }
+.contoh__id { color: var(--teks-kedua); }

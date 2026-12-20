@@ -1,0 +1,4 @@
+/* Gaya komponen chip-statistik. Warna hanya lewat variabel tema. */
+.statistik__item { display: inline-flex; align-items: center; gap: 7px; font-size: 16px; font-weight: 800; white-space: nowrap; }
+.statistik__redup { color: var(--teks-kedua); }
+.statistik__xp { color: var(--pilihan); }

@@ -1,0 +1,11 @@
+/* Gaya komponen gelembung-percakapan. Warna hanya lewat variabel tema. */
+.avatar { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; color: var(--putih); font-weight: 800; background: var(--warna-avatar); }
+.gelembung { max-width: calc(100% - 92px); display: flex; flex-direction: column; gap: 3px; padding: 10px 14px; text-align: left; background: var(--kartu); border: 2px solid var(--garis); border-radius: 18px; }
+.gelembung--kanan { background: var(--pilihan-muda); border-color: var(--pilihan); text-align: right; }
+.gelembung__nama { font-size: 13px; font-weight: 700; color: var(--warna-avatar); }
+.gelembung__hz { font-family: var(--huruf-hanzi); font-size: 20px; font-weight: 500; }
+.gelembung__py { color: var(--pilihan); font-weight: 600; font-size: 15px; }
+.gelembung__id { color: var(--teks-kedua); }
+.gelembung-baris { display: flex; align-items: flex-end; gap: 8px; }
+.gelembung-baris--kanan { flex-direction: row-reverse; }
+.gelembung-baris::before { content: ""; flex: none; width: 0; }

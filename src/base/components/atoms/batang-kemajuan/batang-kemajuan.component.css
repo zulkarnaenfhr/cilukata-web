@@ -1,0 +1,8 @@
+/* Gaya komponen batang-kemajuan. Warna hanya lewat variabel tema. */
+.batang { flex: 1; height: 16px; border-radius: 999px; background: var(--nonaktif); overflow: hidden; }
+.batang__isi { height: 100%; border-radius: 999px; background: var(--benar); transition: width 0.4s ease; }
+.batang--aksi { background: rgba(255, 255, 255, 0.3); }
+.batang--aksi .batang__isi { background: var(--aksi); }
+@media (prefers-reduced-motion: reduce) {
+  .batang__isi { transition: none; }
+}

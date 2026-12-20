@@ -1,0 +1,15 @@
+/* Gaya komponen panel-mulai. Warna hanya lewat variabel tema. */
+.mulai { background: var(--latar); }
+.mulai__kepala { position: relative; display: flex; align-items: center; gap: 14px; padding: 20px; color: var(--putih); background: var(--warna-unit); }
+.mulai__nama { flex: 1; min-width: 0; padding-right: 36px; }
+.mulai__tutup { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--putih); }
+.mulai__ikon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); flex: none; }
+.mulai__unit { font-size: 13px; font-weight: 700; }
+.mulai__isi { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.mulai__lencana { display: flex; flex-wrap: wrap; gap: 10px; }
+.mulai__kunci { display: flex; align-items: center; gap: 6px; color: var(--teks-nonaktif); font-size: 14px; font-weight: 700; }
+.mulai__konfirmasi { padding: 14px; border-radius: 14px; background: var(--pilihan-muda); display: flex; flex-direction: column; gap: 10px; }
+.mulai__kosong { color: var(--teks-kedua); text-align: center; padding: 24px; }
+@media (min-width: 900px) {
+  .mulai__tutup { display: none; }
+}

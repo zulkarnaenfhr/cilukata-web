@@ -1,0 +1,54 @@
+// Kartu satu pelajaran di peta: judul, status, dan kata intipan atau ikon. Mengetuknya membuka panel mulai.
+import { Ikon, Kartu, Lencana, Panda, type GayaLencana } from '@base/components/atoms';
+import type { Lesson } from '@base/entity/course.model';
+import { ikonDariMateri } from '@base/helper/constants/ikon.constants';
+import { pesan, type KunciPesan } from '@base/helper/message/id.message';
+import { adaHanzi } from '@base/helper/util/teks.util';
+import type { LessonStatus } from '@service/progress-store.service';
+import './kartu-pelajaran.component.css';
+
+/** Tulisan, ikon, dan warna lencana tiap status pelajaran (sama dengan `LessonStatus` di iOS). */
+const STATUS: Record<LessonStatus, { label: KunciPesan; ikon: string; gaya: GayaLencana }> = {
+  selesai: { label: 'status.selesai', ikon: 'periksa', gaya: 'benar' },
+  sekarang: { label: 'status.sekarang', ikon: 'main', gaya: 'hadiah' },
+  terbuka: { label: 'status.terbuka', ikon: 'kunciTerbuka', gaya: 'pilihan' },
+  dilewati: { label: 'status.dilewati', ikon: 'lompat', gaya: 'nonaktif' },
+  terkunci: { label: 'status.terkunci', ikon: 'kunci', gaya: 'nonaktif' },
+};
+
+/** Pilihan kartu pelajaran. */
+export interface PropsKartuPelajaran {
+  lesson: Pick<Lesson, 'id' | 'title' | 'icon'>;
+  status: LessonStatus;
+  /** Kata yang diintipkan (satu kata dari contoh pelajaran), atau null. */
+  kata: string | null;
+  /** Pelajar baru: panda hanya di sapaan, bukan di kartu "Sekarang". */
+  pelajarBaru: boolean;
+  onPilih: () => void;
+}
+
+/** Kartu pelajaran. */
+export function KartuPelajaran({ lesson, status, kata, pelajarBaru, onPilih }: PropsKartuPelajaran) {
+  const info = STATUS[status];
+  const label = pesan(info.label);
+  const nama = status === 'selesai' && kata
+    ? pesan('peta.kartu.namaKata', { judul: lesson.title, status: label.toLowerCase(), kata })
+    : pesan('peta.kartu.nama', { judul: lesson.title, status: label.toLowerCase() });
+  return (
+    <Kartu tag="button" kelas="kartu-pelajaran" sekarang={status === 'sekarang'} data-pelajaran={lesson.id} data-status={status} aria-label={nama} onClick={onPilih}>
+      {/* Panda hanya satu di peta: di sapaan untuk pelajar baru, selain itu di kartu "sekarang". */}
+      {status === 'sekarang' && !pelajarBaru ? <Panda ukuran={54} /> : null}
+      <span className="kartu-pelajaran__teks">
+        <span className="kartu-pelajaran__judul">{lesson.title}</span>
+        <Lencana gaya={info.gaya}><Ikon nama={info.ikon} ukuran={14} />{label}</Lencana>
+      </span>
+      <span className="kartu-pelajaran__kanan">
+        {kata ? (
+          <span className={`kata-intip${adaHanzi(kata) ? ' kata-intip--hanzi' : ''}${status !== 'selesai' ? ' kata-intip--tutup' : ''}`} aria-hidden="true">{kata}</span>
+        ) : (
+          <Ikon nama={ikonDariMateri(lesson.icon)} ukuran={26} />
+        )}
+      </span>
+    </Kartu>
+  );
+}

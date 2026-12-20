@@ -1,0 +1,7 @@
+/* Gaya halaman Peta belajar (sapaan dan pilihan bahasa). */
+.bahasa { display: inline-flex; border: 2px solid var(--garis); border-radius: 999px; overflow: hidden; }
+.bahasa button { border: 0; background: var(--kartu); min-height: 36px; min-width: 44px; padding: 4px 10px; font-size: 14px; font-weight: 700; }
+.bahasa button[aria-pressed="true"] { background: var(--pilihan); color: var(--putih); }
+.sapaan { display: flex; align-items: center; gap: 14px; padding: 16px 16px 0; }
+.sapaan .judul { font-size: 20px; }
+.peta__penutup { padding: 24px; text-align: center; color: var(--teks-kedua); }

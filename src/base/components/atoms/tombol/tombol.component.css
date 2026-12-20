@@ -1,0 +1,16 @@
+/* Gaya komponen tombol. Warna hanya lewat variabel tema. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 52px; padding: 8px 16px;
+  border: 2px solid; border-radius: 16px;
+  font-family: var(--huruf-judul); font-size: 17px; font-weight: 700; text-align: center;
+}
+.btn--utama { background: var(--aksi); color: var(--teks); border-color: var(--teks); }
+.btn--kedua { background: var(--kartu); color: var(--teks); border-color: var(--garis); }
+.btn--berbahaya { background: var(--kartu); color: var(--salah-tua); border-color: var(--salah); }
+.btn:disabled { background: var(--nonaktif); color: var(--teks-nonaktif); border-color: var(--nonaktif); cursor: not-allowed; }
+.btn--kecil { width: auto; min-height: 44px; padding: 6px 14px; font-size: 15px; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled) { transform: none; }
+}

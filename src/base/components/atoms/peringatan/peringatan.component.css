@@ -1,0 +1,3 @@
+/* Gaya komponen peringatan. Warna hanya lewat variabel tema. */
+.peringatan { margin: 10px 16px 0; padding: 10px 14px; border-radius: 14px; background: var(--salah-muda); color: var(--salah-tua); font-size: 15px; }
+.peringatan--info { background: var(--pilihan-muda); color: var(--teks); }

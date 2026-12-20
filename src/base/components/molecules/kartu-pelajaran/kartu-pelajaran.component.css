@@ -1,0 +1,14 @@
+/* Gaya komponen kartu-pelajaran. Warna hanya lewat variabel tema. */
+.kartu-pelajaran { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 92px; padding: 14px; text-align: left; }
+.kartu-pelajaran__teks { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+.kartu-pelajaran__judul { font-size: 17px; font-weight: 800; }
+.kartu-pelajaran__kanan { flex: none; display: grid; place-items: center; min-width: 60px; max-width: 116px; padding-right: 10px; color: var(--pilihan); }
+.kata-intip { position: relative; display: inline-block; padding: 4px 6px; border-radius: 8px; overflow: hidden; color: var(--teks); font-weight: 700; font-size: 19px; white-space: nowrap; }
+.kata-intip--hanzi { font-family: var(--huruf-hanzi); font-size: 28px; font-weight: 600; }
+.kata-intip--tutup::after { content: ""; position: absolute; inset: 0; background: var(--pilihan); clip-path: polygon(46% 0, 100% 0, 100% 100%, 30% 100%); }
+.kartu-pelajaran[data-status="terkunci"] .kata-intip--tutup::after { background: var(--garis); }
+.kartu-pelajaran:active { transform: scale(0.97); }
+.kartu-pelajaran[data-status="terkunci"] .kartu-pelajaran__kanan, .kartu-pelajaran[data-status="dilewati"] .kartu-pelajaran__kanan { color: var(--teks-nonaktif); }
+@media (prefers-reduced-motion: reduce) {
+  .kartu-pelajaran:active { transform: none; }
+}
