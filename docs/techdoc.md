@@ -78,3 +78,10 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `skip(dengarMati, bicaraMati)` (tombol "tidak bisa dengar/bicara" saat sesi berjalan) mengubah atau melewati soal sekarang dan sisanya; ujian mengganti dari cadangan. Antrean awal memakai `adapted`; pelajaran yang semua soal dinilainya hilang memakai soal asli.
 - `countsForStreak`: pemanggil (layar) memanggil `ProgressStore.recordStudy()` bila true saat sesi selesai.
 - Tes: `tests/lesson-run.test.ts`.
+
+## ContentFilter (T8)
+- `src/services/content-filter.ts`: `ContentFilter.kids(course)` mengembalikan `{course, report}`; `ContentFilter.hasTrigger(teks)`; `ContentFilter.closedUnits` (11 unit: b18, b21, b26, b59, b60, en-b22, en-b29, en-b30, en-b34, en-b36, en-b41). Urutan pemeriksaan dan teks laporan sama dengan `ContentFilter.swift`.
+- Dipakai lewat pemuat: `loadCourse(bahasa, { filter: (c) => ContentFilter.kids(c).course, learner })`. Saringan jalan sebelum nama diganti; materi asli di cache tidak berubah.
+- Aturan: unit tertutup dibuang; pelajaran dengan percakapan bermasalah dibuang utuh; soal dengan kata pemicu dibuang; opsi salah, ubin pengecoh, dan pasangan bermasalah dibuang bila sisanya cukup (opsi dan pasangan minimal 2); baris dan contoh bermasalah di kartu dan panduan dibuang; kata pemicu di subjudul dibuang. Pola pemicu memakai `\p{L}` dan lookbehind (flag `iu`).
+- Catatan: `public/data/05-daftar-saring-anak.txt` (salinan dokumen iOS) lebih tua dari kode Swift (belum memuat unit b59 dan b60), jadi bukan acuan angka; acuannya keluaran Swift asli di `tests/data/acuan-swift.json`.
+- Tes: `tests/content-filter.test.ts`.
