@@ -31,6 +31,9 @@ export const WARNA = {
 /** Warna unit menurut urutan, lalu berulang: ungu, biru, magenta, nila. Semuanya terbaca dengan teks putih. */
 export const WARNA_UNIT: readonly string[] = ['#6B3FE0', '#2563C9', '#B82C7C', '#2A1E5C'];
 
+/** Warna avatar pembicara di percakapan: terbaca sebagai huruf putih di lingkaran dan sebagai nama di gelembung putih. */
+export const WARNA_AVATAR: readonly string[] = ['#2563C9', '#B82C7C', '#075E55', '#962519', '#8A5200', '#2A1E5C'];
+
 /** Keluarga huruf (huruf bawaan perangkat, tanpa unduhan). */
 export const HURUF = {
   /** Judul: tebal dan membulat. */
@@ -59,6 +62,7 @@ export const PASANGAN_KONTRAS: ReadonlyArray<readonly [teks: string, latar: stri
   [WARNA.putih, WARNA.salah, 4.5],
   [WARNA.aksi, WARNA.teks, 4.5],
   ...WARNA_UNIT.map((w) => [WARNA.putih, w, 4.5] as const),
+  ...WARNA_AVATAR.flatMap((w) => [[WARNA.putih, w, 4.5], [w, WARNA.kartu, 4.5], [w, WARNA.pilihanMuda, 4.5]] as const),
 ];
 
 /** Mengubah "camelCase" menjadi "kebab-case" untuk nama variabel CSS. */
@@ -75,6 +79,13 @@ export function pasangTema(akar: HTMLElement = document.documentElement): void {
 /** Warna unit ke-`urutan` (dihitung dari awal materi; warna di berkas materi diabaikan seperti di iOS). */
 export function warnaUnit(urutan: number): string {
   return WARNA_UNIT[urutan % WARNA_UNIT.length]!;
+}
+
+/** Warna avatar tetap untuk satu nama pembicara; tokoh utama (`saya`) selalu memakai warna pilihan. */
+export function warnaAvatar(nama: string, saya: string): string {
+  if (nama === saya) return WARNA.pilihan;
+  const h = [...nama].reduce((jumlah, ch) => jumlah + ch.codePointAt(0)!, 0);
+  return WARNA_AVATAR[h % WARNA_AVATAR.length]!;
 }
 
 /** Luminans relatif satu warna "#RRGGBB" menurut WCAG. */

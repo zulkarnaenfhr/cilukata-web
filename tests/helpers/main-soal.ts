@@ -98,9 +98,51 @@ export function jawab(akar: HTMLElement, soal: Exercise, benar: boolean): void {
       klik(akar, 'Lanjut');
       return;
     }
-    default:
-      throw new Error(`jawab belum mengenal jenis ${soal.type}`);
+    case 'build': {
+      const potongan = soal.answer ?? [];
+      // Salah dengan sengaja: hanya satu pengecoh (atau urutan terbalik bila tak ada pengecoh).
+      const isiSusunan = benar ? potongan : (soal.distractors?.length ? [soal.distractors[0]!] : [...potongan].reverse());
+      for (const t of isiSusunan) ubinBank(akar, t).click();
+      klik(akar, 'Periksa');
+      klik(akar, 'Lanjut');
+      return;
+    }
+    case 'match': {
+      const [kiri, kanan] = akar.querySelectorAll('.pasang__kolom');
+      for (const [l, r] of soal.pairs ?? []) {
+        kotakPasang(kiri!, l!).click();
+        kotakPasang(kanan!, r!).click();
+      }
+      klik(akar, 'Lanjut');
+      return;
+    }
+    case 'dialog': {
+      for (let i = 0; i < 100 && [...akar.querySelectorAll('button')].some((b) => b.textContent?.startsWith('Baris berikutnya')); i++) {
+        [...akar.querySelectorAll('button')].find((b) => b.textContent?.startsWith('Baris berikutnya'))!.click();
+      }
+      klik(akar, 'Lanjut');
+      return;
+    }
+    case 'speak':
+      // Sebelum penilaian ucapan ada (T15) soal bicara hanya bacaan: Periksa langsung aktif.
+      klik(akar, 'Periksa');
+      klik(akar, 'Lanjut');
+      return;
   }
+}
+
+/** Ubin di bank susunan yang teksnya `teks` dan masih bisa dipakai. */
+export function ubinBank(akar: ParentNode, teks: string): HTMLButtonElement {
+  const b = [...akar.querySelectorAll<HTMLButtonElement>('.susun__bank .ubin')].find((x) => !x.disabled && x.textContent === teks);
+  if (!b) throw new Error(`Ubin "${teks}" tidak ada di bank`);
+  return b;
+}
+
+/** Kotak pasangan di sebuah kolom yang teksnya `teks` dan belum terpasang. */
+export function kotakPasang(kolom: ParentNode, teks: string): HTMLButtonElement {
+  const b = [...kolom.querySelectorAll<HTMLButtonElement>('.opsi')].find((x) => !x.disabled && x.textContent === teks);
+  if (!b) throw new Error(`Kotak "${teks}" tidak ada`);
+  return b;
 }
 
 /** Petunjuk sebuah soal tanpa tanda markdown, untuk dibandingkan dengan yang tampil. */
