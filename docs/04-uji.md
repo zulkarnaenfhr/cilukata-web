@@ -52,3 +52,9 @@ Temuan: dokumen `docs/05-daftar-saring-anak.txt` di repo iOS sudah tertinggal da
 ## T9 Mode Anak (K1, K6)
 Perintah: `npm test` (berkas `tests/mode-anak.test.ts`).
 Hasil: 12 tes lulus. Dicakup: belum dipilih dibatasi seperti Anak; soal bicara tidak ada di satu pun sesi pelajaran Mode Anak maupun belum dipilih (semua pelajaran kedua bahasa, walau pengenalan ucapan dinyatakan ada), setiap sesi tetap punya soal bernilai; Dewasa menyalakan soal bicara hanya bila browser mendukung; tidak ada jalur PIN; saringan sesuai mode (580 Mandarin dan 364 Inggris untuk Anak dan belum dipilih, 634 untuk Dewasa); mode dan bahasa tersimpan dan terbaca setelah dibuka ulang; empat jenis data mode rusak disalin lalu dianggap belum dipilih; penyimpanan penuh tidak melempar galat.
+
+## Akhir kelompok B (T5-T9)
+Perintah: `npm run check` lalu `npm run build`.
+Hasil: typecheck bersih; 12 berkas tes, 180 tes lulus, 0 gagal; `check:data` semua baik; build sukses.
+Pemeriksaan dengan Swift (program kecil di luar repo, angka disimpan di `tests/data/acuan-swift.json`): penilaian dan `adapted` (semua 11.122 soal), hari beruntun (300 kejadian di 6 zona waktu), `LessonRun` (96 kelompok skenario), dan `ContentFilter` asli (kursus tersaring dan laporan, SHA-256 identik).
+Belum bisa diuji di sini: `SpeechGrader` dan pengenalan ucapan nyata (T15), tampilan dan suara (T10-T14).
