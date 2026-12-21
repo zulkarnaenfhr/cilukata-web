@@ -1,0 +1,132 @@
+{
+  "versi": 1,
+  "asal": "Ditulis langsung untuk Cilukata web (tidak ada di kode iOS). Belum diperiksa penutur asli. Kanji diberi furigana dengan format 漢字[かな]; romaji di kolom py; arti Indonesia di kolom id. Pelajar bernama Andi, pelajar dari Indonesia, 12 tahun.",
+  "tokoh": [
+    {
+      "id": "yui",
+      "nama": "Yui",
+      "hz": "結衣",
+      "peran": "Teman sekelas · Tokyo",
+      "warna": "#E0559B",
+      "kulit": "#F6D2B0",
+      "rambut": "#2B1B12",
+      "baju": "#FFFFFF",
+      "rambutPanjang": true,
+      "kacamata": false,
+      "panda": false,
+      "nada": 1.1
+    },
+    {
+      "id": "kenta",
+      "nama": "Kenta",
+      "hz": "健太",
+      "peran": "Teman sekamar · Osaka",
+      "warna": "#2F80ED",
+      "kulit": "#F3C9A0",
+      "rambut": "#1B1B1B",
+      "baju": "#F2994A",
+      "rambutPanjang": false,
+      "kacamata": false,
+      "panda": false,
+      "nada": 0.95
+    },
+    {
+      "id": "sensei",
+      "nama": "Sensei Sato",
+      "hz": "佐藤先生",
+      "peran": "Guru bahasa Jepang",
+      "warna": "#6FCF97",
+      "kulit": "#F6D2B0",
+      "rambut": "#8C8C8C",
+      "baju": "#27AE60",
+      "rambutPanjang": false,
+      "kacamata": true,
+      "panda": false,
+      "nada": 0.9
+    },
+    {
+      "id": "momo",
+      "nama": "Momo",
+      "hz": "モモ",
+      "peran": "Maskot panda · super ceria",
+      "warna": "#333333",
+      "kulit": "#FFFFFF",
+      "rambut": "#111111",
+      "baju": "#F2C94C",
+      "rambutPanjang": false,
+      "kacamata": false,
+      "panda": true,
+      "nada": 1.3
+    }
+  ],
+  "skenario": {
+    "giliran": { "hz": "どうぞ。", "py": "Douzo.", "id": "Silakan." },
+    "ulangi": { "hz": "うーん、もう一度[いちど]言[い]ってみてください。", "py": "Uun, mou ichido itte mite kudasai.", "id": "Hmm, coba ucapkan sekali lagi." },
+    "pamit": { "hz": "またね！", "py": "Mata ne!", "id": "Sampai jumpa!" },
+    "bebas": []
+  },
+  "mintaUlang": ["もう一度", "もういちど", "もう一回", "聞こえません", "わかりません", "もう少し", "ゆっくり"],
+  "topik": [
+    {
+      "id": "ja-perkenalan",
+      "judul": "Perkenalan",
+      "keterangan": "Nama, asal, dan umur",
+      "unitId": "ja-b11",
+      "percakapan": [
+        { "speaker": "teman", "hz": "はじめまして。よろしくお願[ねが]いします。", "py": "Hajimemashite. Yoroshiku onegaishimasu.", "id": "Salam kenal. Mohon bantuannya." },
+        { "speaker": "Andi", "hz": "はじめまして。わたしはアンディです。", "py": "Hajimemashite. Watashi wa Andi desu.", "id": "Salam kenal. Aku Andi." },
+        { "speaker": "teman", "hz": "あなたはどこの国[くに]の人[ひと]ですか？", "py": "Anata wa doko no kuni no hito desu ka?", "id": "Kamu orang negara mana?" },
+        { "speaker": "Andi", "hz": "わたしはインドネシア人[じん]です。", "py": "Watashi wa Indonesia-jin desu.", "id": "Aku orang Indonesia." },
+        { "speaker": "teman", "hz": "何歳[なんさい]ですか？", "py": "Nan-sai desu ka?", "id": "Kamu umurnya berapa?" },
+        { "speaker": "Andi", "hz": "十二歳[じゅうにさい]です。", "py": "Juu-ni-sai desu.", "id": "Aku dua belas tahun." },
+        { "speaker": "teman", "hz": "あなたは学生[がくせい]ですか？", "py": "Anata wa gakusei desu ka?", "id": "Kamu pelajar?" },
+        { "speaker": "Andi", "hz": "はい、学生[がくせい]です。", "py": "Hai, gakusei desu.", "id": "Ya, aku pelajar." }
+      ]
+    },
+    {
+      "id": "ja-belanja",
+      "judul": "Di toko",
+      "keterangan": "Membeli barang dan membayar",
+      "unitId": "ja-b13",
+      "percakapan": [
+        { "speaker": "teman", "hz": "いらっしゃいませ。このペンは百円[ひゃくえん]です。", "py": "Irasshaimase. Kono pen wa hyaku-en desu.", "id": "Selamat datang. Pulpen ini seratus yen." },
+        { "speaker": "Andi", "hz": "じゃあ、これをください。", "py": "Jaa, kore o kudasai.", "id": "Kalau begitu, tolong yang ini." },
+        { "speaker": "teman", "hz": "お会計[かいけい]は百円[ひゃくえん]です。", "py": "Okaikei wa hyaku-en desu.", "id": "Totalnya seratus yen." },
+        { "speaker": "Andi", "hz": "はい、百円[ひゃくえん]です。", "py": "Hai, hyaku-en desu.", "id": "Ini, seratus yen." },
+        { "speaker": "teman", "hz": "ありがとうございました。またどうぞ。", "py": "Arigatou gozaimashita. Mata dozo.", "id": "Terima kasih. Silakan datang lagi." },
+        { "speaker": "Andi", "hz": "はい、また来[き]ます。", "py": "Hai, mata kimasu.", "id": "Ya, aku akan datang lagi." }
+      ]
+    },
+    {
+      "id": "ja-sekolah",
+      "judul": "Sekolah dan jam",
+      "keterangan": "Jam mulai dan selesai pelajaran",
+      "unitId": "ja-b14",
+      "percakapan": [
+        { "speaker": "teman", "hz": "おはよう。明日[あした]は七時半[しちじはん]に来[き]てください。", "py": "Ohayou. Ashita wa shichiji-han ni kite kudasai.", "id": "Selamat pagi. Besok datanglah jam setengah delapan." },
+        { "speaker": "Andi", "hz": "はい、分[わ]かりました。", "py": "Hai, wakarimashita.", "id": "Ya, aku mengerti." },
+        { "speaker": "teman", "hz": "八時[はちじ]から授業[じゅぎょう]が始[はじ]まります。", "py": "Hachiji kara jugyou ga hajimarimasu.", "id": "Pelajarannya mulai jam delapan." },
+        { "speaker": "Andi", "hz": "はい、八時[はちじ]からですね。", "py": "Hai, hachiji kara desu ne.", "id": "Ya, mulai jam delapan, ya." },
+        { "speaker": "teman", "hz": "授業[じゅぎょう]は三時[さんじ]に終[お]わります。", "py": "Jugyou wa sanji ni owarimasu.", "id": "Pelajarannya selesai jam tiga." },
+        { "speaker": "Andi", "hz": "はい、三時[さんじ]ですね。", "py": "Hai, sanji desu ne.", "id": "Ya, jam tiga, ya." },
+        { "speaker": "teman", "hz": "じゃあ、また明日[あした]。", "py": "Jaa, mata ashita.", "id": "Kalau begitu, sampai besok." },
+        { "speaker": "Andi", "hz": "はい、また明日[あした]。", "py": "Hai, mata ashita.", "id": "Ya, sampai besok." }
+      ]
+    },
+    {
+      "id": "ja-keluarga",
+      "judul": "Keluarga dan hobi",
+      "keterangan": "Anggota keluarga dan kesukaan",
+      "unitId": "ja-b16",
+      "percakapan": [
+        { "speaker": "teman", "hz": "こんにちは。わたしの家族[かぞく]は五人[ごにん]です。あなたの家族[かぞく]は何人[なんにん]ですか？", "py": "Konnichiwa. Watashi no kazoku wa gonin desu. Anata no kazoku wa nannin desu ka?", "id": "Halo. Keluargaku lima orang. Keluargamu berapa orang?" },
+        { "speaker": "Andi", "hz": "わたしの家族[かぞく]は四人[よにん]です。", "py": "Watashi no kazoku wa yonin desu.", "id": "Keluargaku empat orang." },
+        { "speaker": "teman", "hz": "お姉[ねえ]さんがいますか？", "py": "Onee-san ga imasu ka?", "id": "Kamu punya kakak perempuan?" },
+        { "speaker": "Andi", "hz": "はい、います。", "py": "Hai, imasu.", "id": "Ya, ada." },
+        { "speaker": "teman", "hz": "趣味[しゅみ]は何[なん]ですか？", "py": "Shumi wa nan desu ka?", "id": "Hobimu apa?" },
+        { "speaker": "Andi", "hz": "サッカーが好[す]きです。", "py": "Sakkaa ga suki desu.", "id": "Aku suka sepak bola." },
+        { "speaker": "teman", "hz": "いいですね。わたしは音楽[おんがく]が好[す]きです。", "py": "Ii desu ne. Watashi wa ongaku ga suki desu.", "id": "Bagus, ya. Aku suka musik." }
+      ]
+    }
+  ]
+}

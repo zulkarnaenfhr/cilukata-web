@@ -30,13 +30,13 @@ export interface LanguageInfo {
   /** Huruf penanda bahasa di cincin target dan di Profil. */
   simbol: string;
   /** Tab yang belum ada untuk bahasa ini (tidak tampil di navigasi). */
-  tanpaTab: readonly ('menulis' | 'panggilan')[];
+  tanpaTab: readonly 'menulis'[];
 }
 
 const INFO: Record<AppLanguage, LanguageInfo> = {
   mandarin: { name: 'Mandarin', courseFile: 'course.json', keyPrefix: 'zh', voiceLanguage: 'zh-CN', speechLocale: 'zh-CN', readingLabel: 'Pinyin', isEnglish: false, simbol: '中', tanpaTab: [] },
   english: { name: 'Inggris', courseFile: 'course_en.json', keyPrefix: 'en', voiceLanguage: 'en-US', speechLocale: 'en-US', readingLabel: 'Cara baca', isEnglish: true, simbol: 'En', tanpaTab: ['menulis'] },
-  japanese: { name: 'Jepang', courseFile: 'course_ja.json', keyPrefix: 'ja', voiceLanguage: 'ja-JP', speechLocale: 'ja-JP', readingLabel: 'Cara baca', isEnglish: false, simbol: 'あ', tanpaTab: ['panggilan'] },
+  japanese: { name: 'Jepang', courseFile: 'course_ja.json', keyPrefix: 'ja', voiceLanguage: 'ja-JP', speechLocale: 'ja-JP', readingLabel: 'Cara baca', isEnglish: false, simbol: 'あ', tanpaTab: [] },
 };
 
 /** Keterangan sebuah bahasa. */

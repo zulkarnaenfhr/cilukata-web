@@ -10,7 +10,6 @@ import { useHalaman, useLangganan, usePemuat, useRouter, useSession } from '@bas
 import { resolvePanggilan, type MuatanPanggilan, type TopikTampil } from '@resolver/panggilan.resolver';
 import { pilihanBabak } from '@service/panggilan.service';
 import { useState } from 'react';
-import { PanggilanBelumAda } from '../belum-ada.component';
 import { PilihCerita } from './pilih-cerita.component';
 import './hub.page.css';
 
@@ -18,15 +17,16 @@ import './hub.page.css';
 export function HubPanggilanPage() {
   const session = useSession();
   useLangganan(session.progress);
-  return session.language === 'japanese' ? <PanggilanBelumAda /> : <HubSiap />;
-}
-
-/** Hub untuk bahasa yang sudah punya Video Call. */
-function HubSiap() {
-  const session = useSession();
   const muatan = usePemuat(() => resolvePanggilan(session), [session, session.language, session.modes.mode]);
   if (!muatan) return <TataLetakBertab aktif="panggilan"><PenandaMemuat /></TataLetakBertab>;
   return <Hub muatan={muatan} />;
+}
+
+/** Keterangan status sesuai bahasa: Mode Anak, Mandarin, Inggris, atau Jepang. */
+function keteranganStatus(anak: boolean, bahasa: string): string {
+  if (anak) return pesan('panggilan.status.anak.isi');
+  if (bahasa === 'english') return pesan('panggilan.status.isiInggris');
+  return pesan(bahasa === 'japanese' ? 'panggilan.status.isiJepang' : 'panggilan.status.isi');
 }
 
 /** Keterangan suara dan mikrofon yang sedang tidak dipakai. */
@@ -44,7 +44,6 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
   const [idTokoh, setIdTokoh] = useState(session.tokohPanggilan);
   const [pilihan, setPilihan] = useState<TopikTampil | null>(null);
   const tokoh: Tokoh = muatan.tokoh.find((t) => t.id === idTokoh) ?? muatan.tokoh[0]!;
-  const inggris = muatan.bahasa === 'english';
   const anak = session.modes.restricted;
   const progress = session.progress;
   // Di Mode Anak mikrofon memang tidak dipakai dan sudah dijelaskan di kartu status.
@@ -96,7 +95,7 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
         </div>
         <Kartu kelas="hub__status">
           <h2 className="hub__status-judul">{pesan(anak ? 'panggilan.status.anak.judul' : 'panggilan.status.judul')}</h2>
-          <p className="teks-kedua">{pesan(anak ? 'panggilan.status.anak.isi' : inggris ? 'panggilan.status.isiInggris' : 'panggilan.status.isi')}</p>
+          <p className="teks-kedua">{keteranganStatus(anak, muatan.bahasa)}</p>
         </Kartu>
         {mati ? <p className="hub__mati">{mati}</p> : null}
 

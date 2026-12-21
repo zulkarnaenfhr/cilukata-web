@@ -1,13 +1,15 @@
 // Lawan bicara tanpa AI yang mengikuti naskah: percakapan unit materi, obrolan bebas sederhana,
 // atau satu babak cerita panjang. Padanan `ScriptedConversationEngine` di iOS. Semuanya di perangkat.
-import type { BahasaIos } from '@base/entity/app-language.model';
+import type { AppLanguage } from '@base/entity/app-language.model';
 import type { DialogLine } from '@base/entity/course.model';
 import { applyLearnerName, speakerName, type LearnerName } from '@base/entity/learner-name.model';
 import { PEMBICARA_PELAJAR, type CeritaPanjang, type DataPanggilan, type Giliran, type Kalimat, type MesinPercakapan, type Tokoh, type Topik } from '@base/entity/panggilan.model';
 import type { PinyinTable } from '@base/entity/pinyin-table.model';
 import { pesan } from '@base/helper/message/id.message';
+import { tulisanJepang } from '@base/helper/util/furigana.util';
 import { adaHanzi } from '@base/helper/util/teks.util';
 import { babakSah, barisBabak } from './cerita-panjang.service';
+import { cocokJepang } from './japanese-grader.service';
 import { SpeechGrader } from './speech-grader.service';
 import { isPinyin, jawabanKosong, mintaUlang } from './teks-panggilan.service';
 
@@ -48,7 +50,7 @@ export function gantiTokoh(dialog: readonly DialogLine[], tokoh: Tokoh, saya: st
 /** Bahan bersama semua naskah. */
 export interface BahanNaskah {
   tokoh: Tokoh;
-  bahasa: BahasaIos;
+  bahasa: AppLanguage;
   pelajar: LearnerName;
   data: DataPanggilan;
   tabel: PinyinTable;
@@ -63,6 +65,8 @@ export class NaskahPercakapan implements MesinPercakapan {
   readonly jenis = 'skenario';
   private readonly penilai: SpeechGrader;
   private readonly inggris: boolean;
+  /** Jepang: jawaban dinilai dari bunyi (kanji, kana, atau romaji), dan kalimat memakai furigana. */
+  private readonly jepang: boolean;
   private baris: readonly DialogLine[] = [];
   private peranPelajar = '';
   private posisi = 0;
@@ -75,6 +79,7 @@ export class NaskahPercakapan implements MesinPercakapan {
   constructor(private readonly bahan: BahanNaskah & { topik?: Topik; cerita?: CeritaPanjang; babak?: number }) {
     this.penilai = new SpeechGrader(bahan.tabel);
     this.inggris = bahan.bahasa === 'english';
+    this.jepang = bahan.bahasa === 'japanese';
     if (bahan.cerita) {
       this.cerita = bahan.cerita;
       this.babak = babakSah(bahan.cerita, bahan.babak ?? 1);
@@ -134,16 +139,19 @@ export class NaskahPercakapan implements MesinPercakapan {
     const harap = this.diharapkan;
     if (!harap) return this.pamit([], [], []);
     const { data } = this.bahan;
-    if (mintaUlang(teks, data.mintaUlang) && !mintaUlang(harap.hz, data.mintaUlang) && this.terakhir) {
+    const minta = this.jepang ? data.mintaUlang : { zh: data.mintaUlang.zh, en: data.mintaUlang.en };
+    if (mintaUlang(teks, minta) && !mintaUlang(harap.hz, minta) && this.terakhir) {
       return { ...this.terakhir, tugas: pesan('panggilan.tugas', { arti: harap.id }) };
     }
-    if (jawabanCocok(this.penilai, teks, harap.hz) || this.ketikanPinyin(teks, harap)) {
+    if (this.cocok(teks, harap) || this.ketikanPinyin(teks, harap)) {
       this.percobaan = 0;
       this.posisi++;
       return this.maju();
     }
     this.percobaan++;
-    const jawaban = harap.py ? `${harap.hz} (${harap.py})` : harap.hz;
+    // Tulisan tanpa furigana untuk ditampilkan (kanji dan kana), seperti yang diketik pelajar.
+    const tulisan = this.jepang ? tulisanJepang(harap.hz) : harap.hz;
+    const jawaban = harap.py ? `${tulisan} (${harap.py})` : tulisan;
     if (this.percobaan >= 2) {
       this.percobaan = 0;
       this.posisi++;
@@ -161,9 +169,15 @@ export class NaskahPercakapan implements MesinPercakapan {
     };
   }
 
+  /** Jawaban cocok dengan baris yang diharapkan. Jepang dinilai dari bunyinya, bahasa lain seperti biasa. */
+  private cocok(teks: string, harap: DialogLine): boolean {
+    if (this.jepang) return cocokJepang(teks, harap.hz);
+    return jawabanCocok(this.penilai, teks, harap.hz);
+  }
+
   /** Di Mode Anak pinyin boleh diketik tanpa spasi, untuk seluruh kalimat atau satu bagiannya. */
   private ketikanPinyin(teks: string, harap: DialogLine): boolean {
-    if (!this.bahan.dibatasi || this.inggris || adaHanzi(teks)) return false;
+    if (!this.bahan.dibatasi || this.inggris || this.jepang || adaHanzi(teks)) return false;
     return isPinyin(teks, harap.hz, harap.py ?? '', this.penilai)
       || bagian(this.penilai, harap.hz).some((k) => isPinyin(teks, k, '', this.penilai));
   }

@@ -125,7 +125,7 @@ describe('layar', () => {
     clearCourseCache();
   });
 
-  it('pilih Jepang dari peta: unit tampil, tab Menulis ada, tanpa tab Video Call, peringatan bila tak ada suara', async () => {
+  it('pilih Jepang dari peta: unit tampil, tab Menulis dan Video Call ada, peringatan bila tak ada suara', async () => {
     const sesi = sesiUji();
     const { akar } = await bukaAlamat(sesi, '/peta');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Jepang' })); });
@@ -133,17 +133,16 @@ describe('layar', () => {
     expect(sesi.language).toBe('japanese');
     expect(akar.textContent).toContain('Hiragana: あ sampai そ');
     expect(screen.getByRole('link', { name: 'Menulis' })).toBeTruthy();
-    expect(screen.queryByRole('link', { name: 'Video Call' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Video Call' })).toBeTruthy();
     expect(screen.getByRole('link', { name: 'Kamus' })).toBeTruthy();
     expect(akar.textContent).toContain('suara bahasa Jepang');
     expect(document.documentElement.dataset.bahasa).toBe('japanese');
   });
 
-  it.each([
-    ['/panggilan', 'panggilan.jepang.belum'], ['/panggilan/a/b', 'panggilan.jepang.belum'],
-  ] as const)('%s menjelaskan bahwa fiturnya belum ada', async (alamat, kunci) => {
-    const { akar } = await bukaAlamat(sesiJepang(), alamat);
-    expect(akar.textContent).toContain(pesan(kunci));
+  it('/panggilan di bahasa Jepang menampilkan topik Video Call Jepang (tidak ada keterangan belum ada)', async () => {
+    const { akar } = await bukaAlamat(sesiJepang(), '/panggilan');
+    expect(akar.textContent).toContain('Perkenalan');
+    expect(akar.textContent).not.toContain('belum ada');
   });
 
   it('peta: hanya bagian N2 dan N1 yang berlabel beta', async () => {

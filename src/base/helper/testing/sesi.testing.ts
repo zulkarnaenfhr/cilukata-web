@@ -6,7 +6,7 @@ import type { PwaPort, StatusPwa } from '@base/entity/pwa-port.model';
 import type { HasilDengar, NamaEfek, RecognitionPort, SesiDengar, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
 import { kamusNyata } from './kamus.testing';
 import { berkasMateri, materiNyata, pinyinNyataMentah } from './materi.testing';
-import { ceritaNyata, panggilanNyata } from './panggilan.testing';
+import { ceritaNyata, jepangNyata, panggilanDasarNyata } from './panggilan.testing';
 
 /** Pengacak tetap (LCG) supaya urutan opsi di tes selalu sama. */
 export function acakTetap(benih = 7): () => number {
@@ -89,7 +89,8 @@ export class PwaPalsu implements PwaPort {
 /** Isi berkas data nyata untuk satu alamat (selain potongan kamus). */
 export function berkasUji(url: string): unknown {
   if (url.includes('pinyin')) return pinyinNyataMentah();
-  if (url.includes('panggilan')) return panggilanNyata();
+  if (url.includes('panggilan_ja')) return jepangNyata();
+  if (url.includes('panggilan')) return panggilanDasarNyata();
   if (url.includes('cerita_vc')) return ceritaNyata();
   if (url.includes('kamus_ja')) return berkasMateri('kamus_ja.json');
   if (url.includes('goresan_ja')) return berkasMateri('goresan_ja.json');

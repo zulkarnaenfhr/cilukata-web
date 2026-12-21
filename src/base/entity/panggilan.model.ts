@@ -1,6 +1,7 @@
 // Tipe data Video Call: isi `panggilan.json` (hasil `tools/ekstrak-panggilan.mjs` dari kode Swift iOS),
 // cerita panjang `cerita_vc.json`, topik, dan satu giliran bicara tokoh.
 // Kalimat bahasa Inggris memakai kolom yang sama: `hz` berisi teks Inggris dan `py` kosong (sama dengan iOS).
+import type { AppLanguage } from './app-language.model';
 import type { DialogLine } from './course.model';
 
 /** Satu kalimat: teks yang dipelajari, pinyin, dan arti Indonesia. */
@@ -151,41 +152,96 @@ export interface DataPelatih {
   minKataUlang: number;
 }
 
-/** Isi `panggilan.json`. Kolom `adegan` disimpan sebagai data; di iOS hanya dipakai mesin AI. */
+/** Topik Video Call bahasa Jepang (`panggilan_ja.json`): satu percakapan pendek per topik, dinilai dari bunyi. */
+export interface TopikJepangBerkas {
+  id: string;
+  judul: string;
+  keterangan: string;
+  /** Unit materi asal topik (untuk membuka topik berikutnya lewat kemajuan pelajaran). */
+  unitId: string;
+  /** Satu percakapan: giliran tokoh dan pelajar bergantian. Kanji memakai furigana `漢字[かな]`. */
+  percakapan: DialogLine[];
+}
+
+/** Isi `panggilan_ja.json`: tokoh, kalimat penggerak, kata minta ulang, dan topik. */
+export interface DataJepang {
+  versi: number;
+  tokoh: Tokoh[];
+  skenario: DataSkenario;
+  mintaUlang: string[];
+  topik: TopikJepangBerkas[];
+}
+
+/** Isi `panggilan.json` dan `panggilan_ja.json` setelah digabung. Kolom `adegan` disimpan sebagai data; di iOS hanya dipakai mesin AI. */
 export interface DataPanggilan {
   versi: number;
-  tokoh: { mandarin: Tokoh[]; english: Tokoh[] };
+  /** Tokoh per bahasa; Jepang dari `panggilan_ja.json`. */
+  tokoh: Record<AppLanguage, Tokoh[]>;
   /** Nama tokoh di naskah materi -> pinyin dan nama Latinnya. */
   nama: Record<string, { py: string; id: string }>;
-  skenario: { mandarin: DataSkenario; english: DataSkenario };
+  skenario: Record<AppLanguage, DataSkenario>;
   obrolan: DataObrolan;
   ceritaInggris: CeritaInggris[];
   pelatih: DataPelatih;
-  mintaUlang: { zh: string[]; en: string[] };
+  mintaUlang: { zh: string[]; en: string[]; ja: string[] };
   /** Nama yang salah didengar tokoh di cerita panjang: utama, lalu cadangan bila sama dengan nama pelajar. */
   salahDengar: Kalimat[];
   /** Kalimat tokoh latihan bercerita saat jawaban terlalu singkat atau minta diulang. */
   bercerita: { mintaLagi: Kalimat; awalanUlang: Kalimat };
+  /** Topik Video Call Jepang, sudah dalam bentuk `Topik` (satu percakapan). */
+  topikJepang: Topik[];
 }
+
+/** Bentuk `panggilan.json` (hasil ekstraksi iOS), sebelum bagian Jepang ditambahkan. */
+type DataDasar = Omit<DataPanggilan, 'tokoh' | 'skenario' | 'mintaUlang' | 'topikJepang'> & {
+  tokoh: { mandarin: Tokoh[]; english: Tokoh[] };
+  skenario: { mandarin: DataSkenario; english: DataSkenario };
+  mintaUlang: { zh: string[]; en: string[] };
+};
 
 /** True bila objek biasa. */
 function objek(x: unknown): x is Record<string, unknown> {
   return typeof x === 'object' && x !== null && !Array.isArray(x);
 }
 
-/** Memeriksa bentuk `panggilan.json`. Galat bila rusak supaya layar tidak setengah jalan. */
-export function periksaPanggilan(data: unknown): DataPanggilan {
+/** Memeriksa bentuk `panggilan_ja.json`. Galat bila rusak supaya layar tidak setengah jalan. */
+export function periksaJepang(data: unknown): DataJepang {
+  const rusak = (apa: string): never => { throw new Error(`Data panggilan Jepang tidak valid: ${apa}`); };
+  if (!objek(data)) return rusak('bukan objek');
+  if (data.versi !== 1) rusak('versi tidak dikenal');
+  const d = data as unknown as DataJepang;
+  if (!Array.isArray(d.tokoh) || d.tokoh.length === 0) rusak('tokoh kosong');
+  if (!objek(d.skenario) || !['giliran', 'ulangi', 'pamit'].every((k) => objek(d.skenario[k as keyof DataSkenario]))) rusak('kalimat penggerak hilang');
+  if (!Array.isArray(d.mintaUlang) || d.mintaUlang.length === 0) rusak('kata minta ulang kosong');
+  if (!Array.isArray(d.topik) || d.topik.length === 0) rusak('topik kosong');
+  for (const t of d.topik) {
+    if (!objek(t) || typeof t.id !== 'string' || typeof t.judul !== 'string' || typeof t.unitId !== 'string' || !Array.isArray(t.percakapan) || t.percakapan.length === 0) {
+      rusak(`topik rusak: ${objek(t) ? String(t.id) : '?'}`);
+    }
+  }
+  return d;
+}
+
+/** Memeriksa bentuk `panggilan.json` dan `panggilan_ja.json`, lalu menggabungkannya menjadi satu `DataPanggilan`. */
+export function periksaPanggilan(data: unknown, jepang: unknown): DataPanggilan {
   const rusak = (apa: string): never => { throw new Error(`Data panggilan tidak valid: ${apa}`); };
   if (!objek(data)) return rusak('bukan objek');
   if (data.versi !== 1) rusak('versi tidak dikenal');
   for (const k of ['tokoh', 'nama', 'skenario', 'obrolan', 'pelatih', 'mintaUlang', 'bercerita']) if (!objek(data[k])) rusak(`"${k}" hilang`);
-  const d = data as unknown as DataPanggilan;
+  const d = data as unknown as DataDasar;
   if (!Array.isArray(d.tokoh.mandarin) || d.tokoh.mandarin.length === 0 || !Array.isArray(d.tokoh.english) || d.tokoh.english.length === 0) rusak('tokoh kosong');
   if (!Array.isArray(d.ceritaInggris)) rusak('cerita Inggris hilang');
   if (!Array.isArray(d.salahDengar) || d.salahDengar.length !== 2) rusak('nama salah dengar hilang');
   if (!Array.isArray(d.obrolan.pertanyaan) || d.obrolan.pertanyaan.length === 0) rusak('pertanyaan obrolan kosong');
   if (!Array.isArray(d.skenario.mandarin?.bebas) || !Array.isArray(d.skenario.english?.bebas)) rusak('naskah bebas hilang');
-  return d;
+  const ja = periksaJepang(jepang);
+  return {
+    ...d,
+    tokoh: { ...d.tokoh, japanese: ja.tokoh },
+    skenario: { ...d.skenario, japanese: ja.skenario },
+    mintaUlang: { ...d.mintaUlang, ja: ja.mintaUlang },
+    topikJepang: ja.topik.map((t) => ({ id: t.id, judul: t.judul, keterangan: t.keterangan, unitId: t.unitId, percakapan: [t.percakapan] })),
+  };
 }
 
 /** Memeriksa bentuk `cerita_vc.json`: tiap cerita 5 babak berisi baris. */

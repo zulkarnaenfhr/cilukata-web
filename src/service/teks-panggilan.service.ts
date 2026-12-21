@@ -16,9 +16,10 @@ export function sepertiTanya(teks: string): boolean {
   return ['吗', '呢', '什么', '多少', '几点', '几口', '几个', '几岁', '哪', '怎么', '谁', '多大', '为什么'].some((k) => teks.includes(k));
 }
 
-/** Pelajar minta diulang (Mandarin atau Inggris). Daftar katanya disalin dari iOS lewat `panggilan.json`. */
-export function mintaUlang(teks: string, daftar: { zh: readonly string[]; en: readonly string[] }): boolean {
+/** Pelajar minta diulang (Mandarin, Inggris, atau Jepang). Daftar Mandarin dan Inggris disalin dari iOS lewat `panggilan.json`; Jepang dari `panggilan_ja.json`. */
+export function mintaUlang(teks: string, daftar: { zh: readonly string[]; en: readonly string[]; ja?: readonly string[] }): boolean {
   if (daftar.zh.some((k) => teks.includes(k))) return true;
+  if (daftar.ja?.some((k) => teks.includes(k))) return true;
   const kecil = teks.toLowerCase();
   return daftar.en.some((k) => kecil.includes(k)) || kecil.replace(/^[\p{P}\s]+|[\p{P}\s]+$/gu, '') === 'sorry';
 }

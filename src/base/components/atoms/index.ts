@@ -13,5 +13,6 @@ export * from './saklar-geser';
 export * from './sr-saja';
 export * from './teks-markdown';
 export * from './toast';
+export * from './teks-furigana';
 export * from './tokoh-panggilan';
 export * from './tombol';

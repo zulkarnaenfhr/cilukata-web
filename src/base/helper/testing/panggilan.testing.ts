@@ -10,9 +10,19 @@ function baca(jalur: string): unknown {
   return JSON.parse(fs.readFileSync(path.join(process.cwd(), jalur), 'utf8'));
 }
 
-/** Isi nyata `panggilan.json`. */
+/** Isi `panggilan.json` apa adanya (sebelum digabung dengan bagian Jepang). */
+export function panggilanDasarNyata(): unknown {
+  return baca('public/data/panggilan.json');
+}
+
+/** Isi `panggilan_ja.json` apa adanya. */
+export function jepangNyata(): unknown {
+  return baca('public/data/panggilan_ja.json');
+}
+
+/** Isi nyata `panggilan.json` dan `panggilan_ja.json`, digabung seperti saat aplikasi berjalan. */
 export function panggilanNyata(): DataPanggilan {
-  return periksaPanggilan(baca('public/data/panggilan.json'));
+  return periksaPanggilan(panggilanDasarNyata(), jepangNyata());
 }
 
 /** Isi nyata `cerita_vc.json`. */

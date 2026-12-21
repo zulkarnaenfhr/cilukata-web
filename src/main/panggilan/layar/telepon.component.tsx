@@ -1,10 +1,11 @@
 // Layar telepon: berdering, percakapan (tokoh, teks ucapan, dan cara menjawab), jeda babak, dan ringkasan.
 // Tanpa kamera. Mikrofon hanya muncul bila pengenalan ucapan boleh dipakai (tidak pernah di Mode Anak).
-import { Ikon, TeksMarkdown, TokohPanggilan, Tombol } from '@base/components/atoms';
+import { Ikon, TeksFurigana, TeksMarkdown, TokohPanggilan, Tombol } from '@base/components/atoms';
 import { TombolMik, TombolSuara } from '@base/components/molecules';
 import { BawahPelajaran, IsiPelajaran, TataLetakPelajaran } from '@base/components/templates';
 import { languageInfo } from '@base/entity/app-language.model';
 import { pesan } from '@base/helper/message/id.message';
+import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
 import { gayaVar } from '@base/helper/util/css.util';
 import { useHalaman, useRouter } from '@base/hooks';
 import { xpPanggilan } from '@service/panggilan.service';
@@ -14,6 +15,9 @@ import { JedaBabak } from './jeda-babak.component';
 import { KartuUcapan } from './kartu-ucapan.component';
 import { Ringkasan } from './ringkasan.component';
 import { useTelepon, type BahanTelepon, type Telepon } from './telepon.hook';
+
+/** Kalimat perpisahan di ringkasan, menurut bahasa. */
+const DADAH = { mandarin: 'panggilan.dadah', english: 'panggilan.dadahInggris', japanese: 'panggilan.dadahJepang' } as const;
 
 /** Lama panggilan (detik) menjadi mm:ss. */
 function jamTelepon(detik: number): string {
@@ -114,7 +118,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
             judul={pesan(t.cerita?.tamat ? 'panggilan.tamat' : 'panggilan.usai')}
             catatan={belumTamat
               ? pesan('panggilan.belumTamat', { n: session.progress.storyChapter(topik.id) ?? 1 })
-              : pesan(muatan.bahasa === 'english' ? 'panggilan.dadahInggris' : 'panggilan.dadah')}
+              : pesan(DADAH[muatan.bahasa])}
             koreksi={penutup ? g.koreksi : ''} penutup={penutup ? kartu() : null}
             rangkuman={g?.rangkuman ?? []} lama={jamTelepon(lama)} jumlah={t.jumlah} onSelesai={selesai}
           />
@@ -154,6 +158,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
       <BawahPelajaran>
         <Jawab
           telepon={t} bahasa={pesan(`suara.bahasa.${muatan.bahasa}`)} bahasaSuara={bahasaSuara} session={session}
+          jepang={muatan.bahasa === 'japanese'}
           onAkhiri={() => { if (!t.akhiri()) keDaftar(); }}
         />
       </BawahPelajaran>
@@ -162,8 +167,8 @@ export function LayarTelepon(bahan: BahanTelepon) {
 }
 
 /** Bagian bawah: contoh jawaban, mikrofon, dan kolom ketik. */
-function Jawab({ telepon: t, bahasa, bahasaSuara, session, onAkhiri }: {
-  telepon: Telepon; bahasa: string; bahasaSuara: string; session: BahanTelepon['session']; onAkhiri: () => void;
+function Jawab({ telepon: t, bahasa, bahasaSuara, session, jepang, onAkhiri }: {
+  telepon: Telepon; bahasa: string; bahasaSuara: string; session: BahanTelepon['session']; jepang: boolean; onAkhiri: () => void;
 }) {
   const [bantuan, setBantuan] = useState(false);
   const [ketik, setKetik] = useState(false);
@@ -190,19 +195,23 @@ function Jawab({ telepon: t, bahasa, bahasaSuara, session, onAkhiri }: {
         <section className="telepon__bantuan" aria-label={pesan('panggilan.bantuan.judul')}>
           <h2 className="telepon__label">{pesan('panggilan.bantuan.judul')}</h2>
           <ul>
-            {saran.map((s) => (
-              <li key={s.hz} className="telepon__contoh">
-                <span className="telepon__contoh-teks">
-                  <span className="hanzi" lang={bahasaSuara}>{s.hz}</span>
-                  {s.py && session.showPinyin ? <span className="teks-kedua">{s.py}</span> : null}
-                  <span className="teks-kedua">{s.id}</span>
-                </span>
-                {session.listeningOff ? null : <TombolSuara speech={session.speech} teks={s.hz} ukuran={44} bahasa={bahasaSuara} />}
-                <Tombol kelas="btn--kecil" gaya="kedua" label={pesan('panggilan.pakaiContoh', { teks: s.hz })} onKlik={() => t.kirim(s.hz)}>
-                  {pesan('panggilan.pakai')}
-                </Tombol>
-              </li>
-            ))}
+            {saran.map((s) => {
+              // Jawaban yang dikirim dan dibacakan memakai tulisan biasa (Jepang: tanpa bacaan kanji).
+              const tulisan = jepang ? tulisanJepang(s.hz) : s.hz;
+              return (
+                <li key={s.hz} className="telepon__contoh">
+                  <span className="telepon__contoh-teks">
+                    <span className="hanzi" lang={bahasaSuara}><TeksFurigana teks={s.hz} /></span>
+                    {s.py && session.showPinyin ? <span className="teks-kedua">{s.py}</span> : null}
+                    <span className="teks-kedua">{s.id}</span>
+                  </span>
+                  {session.listeningOff ? null : <TombolSuara speech={session.speech} teks={jepang ? bacaanJepang(s.hz) : s.hz} ukuran={44} bahasa={bahasaSuara} />}
+                  <Tombol kelas="btn--kecil" gaya="kedua" label={pesan('panggilan.pakaiContoh', { teks: tulisan })} onKlik={() => t.kirim(tulisan)}>
+                    {pesan('panggilan.pakai')}
+                  </Tombol>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ) : null}

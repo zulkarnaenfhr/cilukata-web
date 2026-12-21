@@ -10,7 +10,6 @@ import { cariTopik, resolvePanggilan, type MuatanPanggilan, type TopikTampil } f
 import { pilihanBabak } from '@service/panggilan.service';
 import type { Session } from '@service/session.service';
 import { useState } from 'react';
-import { PanggilanBelumAda } from '../belum-ada.component';
 import { LayarTelepon } from './telepon.component';
 import './layar.page.css';
 
@@ -44,12 +43,6 @@ function periksa(muatan: MuatanPanggilan, session: Session, alamat: PropsLayarPa
 
 /** Halaman telepon. */
 export function LayarPanggilanPage(alamat: PropsLayarPanggilan) {
-  const session = useSession();
-  return session.language === 'japanese' ? <PanggilanBelumAda /> : <LayarSiap {...alamat} />;
-}
-
-/** Telepon untuk bahasa yang sudah punya Video Call. */
-function LayarSiap(alamat: PropsLayarPanggilan) {
   const session = useSession();
   const muatan = usePemuat(() => resolvePanggilan(session), [session, session.language, session.modes.mode]);
   if (!muatan) return <TataLetakPelajaran><PenandaMemuat /></TataLetakPelajaran>;

@@ -19,14 +19,18 @@ export function clearPanggilanCache(): void {
 }
 
 /** Alamat satu berkas data relatif terhadap halaman. */
-export function panggilanUrl(nama: 'panggilan.json' | 'cerita_vc.json'): string {
+export function panggilanUrl(nama: 'panggilan.json' | 'panggilan_ja.json' | 'cerita_vc.json'): string {
   return `${import.meta.env?.BASE_URL ?? './'}${environment.folderData}${nama}`;
 }
 
 /** Memuat data Video Call (dari cache bila sudah pernah). Gagal memuat melempar galat; hasil gagal tidak disimpan. */
 export async function loadPanggilan(fetcher: DataFetcher = fetchJson): Promise<{ data: DataPanggilan; cerita: DaftarCerita }> {
   if (cache) return cache;
-  const [data, cerita] = await Promise.all([fetcher(panggilanUrl('panggilan.json')), fetcher(panggilanUrl('cerita_vc.json'))]);
-  cache = { data: periksaPanggilan(data), cerita: periksaCeritaPanjang(cerita) };
+  const [data, jepang, cerita] = await Promise.all([
+    fetcher(panggilanUrl('panggilan.json')),
+    fetcher(panggilanUrl('panggilan_ja.json')),
+    fetcher(panggilanUrl('cerita_vc.json')),
+  ]);
+  cache = { data: periksaPanggilan(data, jepang), cerita: periksaCeritaPanjang(cerita) };
   return cache;
 }

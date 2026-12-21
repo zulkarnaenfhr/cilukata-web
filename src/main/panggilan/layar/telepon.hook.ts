@@ -12,6 +12,8 @@ import { buatMesin, JAWABAN_SELESAI } from '@service/panggilan.service';
 import type { Session } from '@service/session.service';
 import { SpeechGrader } from '@service/speech-grader.service';
 import { jawabanKosong, MAKS_JAWABAN } from '@service/teks-panggilan.service';
+import { nilaiJepang, sasaranJepang } from '@service/japanese-grader.service';
+import { bacaanJepang } from '@base/helper/util/furigana.util';
 import { useEffect, useRef, useState } from 'react';
 
 /** Lama nada dering (md). */
@@ -41,7 +43,10 @@ function perkiraanBaca(teks: string, inggris: boolean): number {
 /** Keadaan dan tindakan satu panggilan. */
 export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepon) {
   const inggris = muatan.bahasa === 'english';
+  const jepang = muatan.bahasa === 'japanese';
   const bahasa = languageInfo(muatan.bahasa);
+  /** Teks yang dibacakan suara: kanji Jepang dibacakan lewat bacaan kana, bahasa lain apa adanya. */
+  const teksSuara = (teks: string): string => (jepang ? bacaanJepang(teks) : teks);
   const [{ mesin, cerita }] = useState(() => {
     const panjang = muatan.cerita[topik.id];
     return {
@@ -95,8 +100,8 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
       tunda(JEDA_TANPA_SUARA, usai);
       return;
     }
-    session.speech.speak(g.hz, { bahasa: bahasa.voiceLanguage, nada: tokoh.nada, selesai: usai });
-    tunda(perkiraanBaca(g.hz, inggris), usai);
+    session.speech.speak(teksSuara(g.hz), { bahasa: bahasa.voiceLanguage, nada: tokoh.nada, selesai: usai });
+    tunda(perkiraanBaca(teksSuara(g.hz), inggris), usai);
   };
 
   useEffect(() => {
@@ -145,11 +150,16 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
       sesi.current = null;
       setMerekam(false);
       if (h.status === 'ok') {
-        const penilai = new SpeechGrader(session.pinyinTable);
         const target = (giliran?.saran ?? []).map((x) => x.hz);
-        const utama = h.heard[0] ?? '';
-        // Ngobrol bebas tidak boleh "dibetulkan" jauh dari yang diucapkan.
-        kirim(mesin.jenis === 'obrolan' ? penilai.pick(utama, h.heard, target) : penilai.best(h.heard, target) ?? utama);
+        if (jepang) {
+          // Jepang: transkripsi yang paling mirip dengan kalimat sasaran (tulisan atau kana) yang dikirim.
+          kirim(nilaiJepang(h.heard, target.flatMap(sasaranJepang)).terbaik);
+        } else {
+          const penilai = new SpeechGrader(session.pinyinTable);
+          const utama = h.heard[0] ?? '';
+          // Ngobrol bebas tidak boleh "dibetulkan" jauh dari yang diucapkan.
+          kirim(mesin.jenis === 'obrolan' ? penilai.pick(utama, h.heard, target) : penilai.best(h.heard, target) ?? utama);
+        }
       } else if (h.status === 'tidakAda') setGalat('panggilan.tidakAda');
       else if (h.status === 'ditolak') {
         setMikDitolak(true);
@@ -160,7 +170,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
 
   /** Mendengar lagi kalimat tokoh. */
   const ulang = (): void => {
-    if (giliran) session.speech.speak(giliran.hz, { bahasa: bahasa.voiceLanguage, nada: tokoh.nada });
+    if (giliran) session.speech.speak(teksSuara(giliran.hz), { bahasa: bahasa.voiceLanguage, nada: tokoh.nada });
   };
 
   /** Lanjut ke babak berikutnya. */

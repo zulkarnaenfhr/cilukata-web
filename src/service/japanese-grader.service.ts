@@ -3,6 +3,7 @@
 // disamakan lewat tabel konversi lalu dibandingkan per bunyi (mora). Kanji yang tidak ada di daftar sasaran tidak bisa
 // dibaca, jadi dinilai belum cocok (keterbatasan yang dicatat di docs/06-jepang.md).
 import { keRomaji } from '@base/helper/util/kana.util.mjs';
+import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
 
 /** Bagian bunyi sasaran yang harus terdengar. */
 const AMBANG = 0.7;
@@ -59,4 +60,32 @@ export function nilaiJepang(didengar: readonly string[], sasaran: readonly strin
     if (n > nilai) { terbaik = d; nilai = n; }
   }
   return { lulus: nilai >= (sasaran.some((s) => bunyi(s).length === 3) ? 0.66 : AMBANG), terbaik };
+}
+
+/** Bentuk sasaran satu kalimat berfurigana: tulisan (kanji) dan bacaan kana. Keduanya diterima. */
+export function sasaranJepang(hz: string): string[] {
+  return [...new Set([tulisanJepang(hz), bacaanJepang(hz)])];
+}
+
+/**
+ * Kemiripan dua arah (0 sampai 1, seperti F1 atas bunyi): bunyi yang sama dihitung dua kali, jadi jawaban yang
+ * jauh lebih panjang atau yang berbeda di bagian isinya (mis. jam lain) tidak lolos, sementara kata tambahan kecil masih boleh.
+ */
+function kemiripan(didengar: string, sasaran: string): number {
+  const d = bunyi(didengar);
+  const s = bunyi(sasaran);
+  if (d.length + s.length === 0) return 0;
+  return (2 * sama(d, s)) / (d.length + s.length);
+}
+
+/** Batas kemiripan dua arah untuk Video Call (lebih ketat dari penilai ucapan biasa). */
+const AMBANG_KEMIRIPAN = 0.8;
+
+/**
+ * Jawaban Video Call (ucapan, atau ketikan dalam kanji, kana, atau romaji) cocok dengan kalimat sasaran:
+ * penilai ucapan Jepang harus lulus, dan kemiripan dua arah dengan salah satu bentuk sasaran cukup.
+ */
+export function cocokJepang(ucap: string, hz: string): boolean {
+  const sasaran = sasaranJepang(hz);
+  return nilaiJepang([ucap], sasaran).lulus && sasaran.some((s) => kemiripan(ucap, s) >= AMBANG_KEMIRIPAN);
 }
