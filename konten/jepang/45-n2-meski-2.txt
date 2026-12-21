@@ -1,0 +1,164 @@
+# Bagian 21 · Meski dan berlawanan (N2), unit 146-148: ながらも, といっても, からといって.
+
+@unit ja-b146 | ながらも | Walaupun begitu
+@panduan ながらも
+**ながらも** berarti **walaupun**: **狭いながらも、居心地のいい部屋です** (walaupun sempit, kamarnya nyaman).
+@panduan Bukan sambil
+**ながら** yang sudah kamu pelajari berarti **sambil**. Dengan **も** sesudah kata sifat atau keadaan, artinya menjadi **walaupun**.
+@kata Tempat tinggal
+住[す]まい | tempat tinggal
+一軒家[いっけんや] | rumah yang berdiri sendiri
+下宿[げしゅく] | indekos
+間取[まど]り | tata ruang rumah
+和室[わしつ] | kamar gaya Jepang
+洋室[ようしつ] | kamar gaya Barat
+寝室[しんしつ] | kamar tidur
+客間[きゃくま] | ruang tamu
+ベランダ | beranda
+障子[しょうじ] | pintu geser kertas tipis
+@kata Isi rumah
+ふすま | pintu geser berlapis kertas tebal
+柱[はしら] | tiang
+座敷[ざしき] | ruang beralas tatami untuk tamu
+じゅうたん | karpet
+照明[しょうめい] | penerangan lampu
+家具[かぐ] | perabot
+食卓[しょくたく] | meja makan
+寝具[しんぐ] | perlengkapan tidur
+置物[おきもの] | pajangan
+風鈴[ふうりん] | genta angin
+@kata Cara hidup
+生計[せいけい] | penghidupan sehari-hari
+質素[しっそ] | sederhana dan hemat
+贅沢[ぜいたく] | mewah
+倹約[けんやく] | hidup irit
+日当[ひあ]たり | sinar matahari yang masuk
+風通[かぜとお]し | aliran udara
+居心地[いごこち] | rasa nyaman di suatu tempat
+手狭[てぜま] | agak sempit
+手入[てい]れ | perawatan
+改装[かいそう] | renovasi ruangan
+@kalimat Ada kurangnya
+狭[せま]い ながら~も、~居心地[いごこち]~の いい 部屋[へや] です 。 | Walaupun sempit, kamarnya nyaman.
+古[ふる]い ながら~も、~手入[てい]れ~の いい 家具[かぐ] です 。 | Walaupun tua, perabot ini terawat baik.
+質素[しっそ] ながら~も、~幸[しあわ]せ~な~生活[せいかつ] です 。 | Walaupun sederhana, hidupnya bahagia.
+この~部屋[へや]~は~日当[ひあ]たり~と~風通[かぜとお]し~が いい です 。 | Kamar ini dapat sinar matahari dan udaranya lancar.
+和室[わしつ]~に~座布団[ざぶとん]~を 並[なら]べました 。 | Saya menata bantal duduk di kamar gaya Jepang.
+ベランダ~で~花[はな]~を 育[そだ]てて います 。 | Saya menanam bunga di beranda.
+? Isi yang kosong: "Walaupun sempit, kamarnya nyaman." | 狭[せま]い ＿ 、 居心地[いごこち] の いい 部屋[へや] です 。 | ながら も | とおりに | ついでに
+@dialog Percakapan: Kamar kos baru | Kecil tapi enak
+Yumi: 新[あたら]しい~下宿[げしゅく]~は どう です か 。 | Bagaimana kos barumu?
+Andi: 手狭[てぜま] ながら~も 、~便利[べんり] です 。 | Walaupun agak sempit, praktis.
+Yumi: 日当[ひあ]たり は いい です か 。 | Kena sinar matahari?
+Andi: はい 。 朝[あさ] は とても 明[あか]るい です 。 | Iya. Pagi hari terang sekali.
+Yumi: 家具[かぐ] は ありました か 。 | Sudah ada perabotnya?
+Andi: 机[つくえ] と 本棚[ほんだな] が 置[お]いて ありました 。 | Sudah ada meja dan rak buku.
+
+@unit ja-b147 | といっても | Dibilang begitu, tetapi
+@panduan といっても
+**といっても** berarti **walaupun disebut begitu**, sebenarnya tidak sehebat yang dibayangkan: **料理といっても、簡単なものです**.
+@panduan Meluruskan bayangan
+Dipakai untuk merendah atau meluruskan dugaan lawan bicara tentang kata yang baru saja diucapkan.
+@kata Teknik dapur
+揚[あ]げます | menggoreng dalam minyak banyak
+和[あ]えます | mencampur sayur dengan bumbu
+浸[ひた]します | merendam sebentar
+漬[つ]けます | memeram dalam garam atau cuka
+裏返[うらがえ]します | membalik
+すりおろします | memarut
+ほぐします | mengurai daging
+練[ね]ります | menguleni
+絞[しぼ]ります | memeras
+丸[まる]めます | membentuk bulatan
+@kata Urusan api
+強火[つよび] | api besar
+中火[ちゅうび] | api sedang
+弱火[よわび] | api kecil
+火加減[ひかげん] | pengaturan besar api
+沸騰[ふっとう] | mendidih
+余熱[よねつ] | panas yang tersisa
+焦[こ]げ目[め] | bagian yang kecokelatan
+あく | buih kotor rebusan
+隠[かく]し味[あじ] | bumbu rahasia sedikit saja
+目分量[めぶんりょう] | takaran kira-kira
+@kata Masakan rumah
+即席[そくせき] | instan
+冷凍食品[れいとうしょくひん] | makanan beku
+缶詰[かんづめ] | makanan kaleng
+惣菜[そうざい] | lauk siap beli
+自炊[じすい] | memasak untuk diri sendiri
+手料理[てりょうり] | masakan buatan sendiri
+作[つく]り置[お]き | masak banyak untuk disimpan
+得意料理[とくいりょうり] | masakan andalan
+残[のこ]り物[もの] | sisa makanan
+レシピ | resep
+@kalimat Tidak sehebat itu
+料理[りょうり] と~いっても、~簡単[かんたん]な~もの です 。 | Disebut masakan pun, ini hanya yang sederhana.
+自炊[じすい] と~いっても、~惣菜[そうざい]~を 温[あたた]める だけ です 。 | Katanya masak sendiri, tetapi cuma menghangatkan lauk beli.
+弱火[よわび]~で~二十分[にじゅっぷん] 煮[に]て ください 。 | Rebus dengan api kecil selama dua puluh menit.
+お湯[ゆ]~が 沸騰[ふっとう]したら、~野菜[やさい]~を 入[い]れます 。 | Kalau airnya mendidih, masukkan sayur.
+魚[さかな]~を 裏返[うらがえ]して、~焦[こ]げ目[め]~を つけます 。 | Ikannya dibalik supaya kecokelatan.
+この~きゅうり~は~一晩[ひとばん] 漬[つ]けました 。 | Mentimun ini saya peram semalam.
+? Isi yang kosong: "Disebut masakan pun, ini hanya yang sederhana." | 料理[りょうり] ＿ 、 簡単[かんたん] な もの です 。 | と いっても | に よって | と ともに
+@dialog Percakapan: Bisa masak | Kari andalan
+Yumi: アンディ~さん~は~料理[りょうり]~が できます か 。 | Andi bisa masak?
+Andi: できる と~いっても 、~カレー~だけ です 。 | Dibilang bisa pun, cuma kari.
+Yumi: 隠[かく]し味[あじ] は あります か 。 | Ada bumbu rahasianya?
+Andi: はい 。 りんご を すりおろして 入[い]れます 。 | Ada. Saya masukkan apel parut.
+Yumi: いい 香[かお]り が しそう です ね 。 | Wah, pasti harum.
+Andi: 今度[こんど] 作[つく]って あげます よ 。 | Lain kali saya buatkan.
+
+@unit ja-b148 | からといって | Bukan berarti
+@panduan からといって
+**からといって** berarti **hanya karena ... , bukan berarti**: **若いからといって、病気にならないわけではありません**.
+@panduan Ujungnya menyangkal
+Kalimatnya biasa diakhiri penyangkalan atau larangan: **わけではありません**, **てはいけません**, **ないでください**.
+@kata Organ tubuh
+内臓[ないぞう] | organ dalam
+胃[い] | lambung
+腸[ちょう] | usus
+肺[はい] | paru-paru
+血液[けつえき] | darah
+血圧[けつあつ] | tekanan darah
+関節[かんせつ] | sendi
+神経[しんけい] | saraf
+脳[のう] | otak
+皮膚[ひふ] | kulit
+@kata Keadaan badan
+免疫[めんえき] | kekebalan tubuh
+体質[たいしつ] | bawaan tubuh seseorang
+疲労[ひろう] | keletihan
+ストレス | stres
+肥満[ひまん] | kegemukan
+貧血[ひんけつ] | kurang darah
+近視[きんし] | rabun jauh
+食中毒[しょくちゅうどく] | keracunan makanan
+感染[かんせん] | penularan
+発熱[はつねつ] | naiknya suhu badan
+@kata Menjaga badan
+適度[てきど] | pas, secukupnya
+過度[かど] | melewati batas
+摂取[せっしゅ] | asupan
+消化[しょうか] | pencernaan
+吸収[きゅうしゅう] | penyerapan
+改善[かいぜん] | perbaikan keadaan
+維持[いじ] | menjaga agar tetap
+悪化[あっか] | keadaan memburuk
+自己流[じこりゅう] | cara sendiri tanpa petunjuk
+万全[ばんぜん] | sangat siap
+@kalimat Belum tentu
+若[わか]い から~と~いって、~病気[びょうき]~に ならない わけ で~は ありません 。 | Masih muda bukan berarti tidak bisa sakit.
+体[からだ]~に いい から~と~いって、~食[た]べすぎて は いけません 。 | Walaupun baik untuk badan, tidak boleh makan berlebihan.
+熱[ねつ]~が ない から~と~いって、~油断[ゆだん]しないで ください 。 | Jangan lengah hanya karena tidak demam.
+適度[てきど]な~運動[うんどう]~は~健康[けんこう]~に いい です 。 | Olahraga secukupnya baik untuk kesehatan.
+ゆっくり~食[た]べる と~消化[しょうか]~に いい です 。 | Makan pelan-pelan baik untuk pencernaan.
+ストレス~が~胃[い]~に 影響[えいきょう]する こと も あります 。 | Stres kadang berpengaruh pada lambung.
+? Isi yang kosong: "Masih muda bukan berarti tidak bisa sakit." | 若[わか]い ＿ 、 病気[びょうき] に ならない わけ で は ありません 。 | から と いって | おかげ で | に 応[おう]じて
+@dialog Percakapan: Susah tidur | Di ruang dokter
+Dokter: 最近[さいきん] 、~よく 眠[ねむ]れます か 。 | Belakangan ini tidurmu nyenyak?
+Andi: いいえ 。 胃[い]~も 少[すこ]し 痛[いた]い です 。 | Tidak. Lambung saya juga agak sakit.
+Dokter: ストレス が 原因[げんいん] かもしれません ね 。 | Mungkin penyebabnya stres.
+Andi: まだ 若[わか]い から 大丈夫[だいじょうぶ] だ と 思[おも]って いました 。 | Saya kira tidak apa-apa karena masih muda.
+Dokter: 若[わか]い から~と~いって 、 油断[ゆだん]して は いけません 。 | Masih muda bukan berarti boleh lengah.
+Andi: わかりました 。 今夜[こんや] は 早[はや]く 寝[ね]ます 。 | Baik. Malam ini saya tidur cepat.
+
