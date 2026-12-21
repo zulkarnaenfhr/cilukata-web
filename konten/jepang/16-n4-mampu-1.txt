@@ -47,7 +47,7 @@ Dengan bentuk "bisa", benda yang dibicarakan biasanya ditandai **が**: **漢字
 窓[まど]~から~海[うみ] が 見[み]えます 。 | Dari jendela terlihat laut.
 明日[あした]~は 来[こ]られます か 。 | Bisakah kamu datang besok?
 ? Bentuk "bisa" dari 読みます: | | 読[よ]めます | 読[よ]みます | 読[よ]みられます
-? Bentuk "bisa" dari 食べます: | | 食[た]べられます | 食[た]べえます | 食[た]べります
+? Bentuk "bisa" dari 食べます: | | 食[た]べられます | 食[た]べけます | 食[た]べります
 @dialog Percakapan: Bahasa | Kamu bisa bahasa apa?
 Yumi: アンディ~さん~は~外国語[がいこくご] が できます か 。 | Andi, apakah kamu bisa bahasa asing?
 Andi: はい 、 英語[えいご]~と~日本語[にほんご]~が~少[すこ]し 話[はな]せます 。 | Ya, saya bisa sedikit bahasa Inggris dan Jepang.
@@ -84,7 +84,7 @@ Yumi: とても 上手[じょうず] です よ 。 | Kamu pandai sekali, kok.
 増[ふ]えます | bertambah
 減[へ]ります | berkurang
 変[か]わります | berubah
-伸[の]びます | bertambah panjang atau tinggi
+伸[の]びます | memanjang, meninggi
 育[そだ]ちます | tumbuh
 咲[さ]きます | mekar
 散[ち]ります | berguguran
@@ -98,7 +98,7 @@ Yumi: とても 上手[じょうず] です よ 。 | Kamu pandai sekali, kok.
 天気[てんき] が よく なりました 。 | Cuacanya sudah membaik.
 公園[こうえん]~の~桜[さくら] が 咲[さ]きました 。 | Bunga sakura di taman sudah mekar.
 ? Mana yang berarti "menjadi panas"? | | 暑[あつ]く なります | 暑[あつ]い に なります | 暑[あつ] に なります
-? Mana yang berarti "menjadi pandai"? | | 上手[じょうず] に なります | 上手[じょうず]く なります | 上手[じょうず] な なります
+? Mana yang berarti "menjadi pandai"? | | 上手[じょうず] に なります | 上手[じょうず]で なります | 上手[じょうず] な なります
 @dialog Percakapan: Lama tidak bertemu | Kamu sudah besar
 Obasan: アンディ~くん 、 大[おお]きく なりました ね 。 | Andi, kamu sudah besar, ya.
 Andi: はい 、 中学生[ちゅうがくせい] に なりました 。 | Ya, saya sudah jadi siswa SMP.

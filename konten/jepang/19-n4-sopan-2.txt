@@ -1,0 +1,161 @@
+# Bagian 8 · Hubungan dan sopan santun (N4), unit 64-66: pasif, menyuruh, keigo dasar (penutup N4).
+
+@unit ja-b64 | うけみ | Bentuk pasif
+@panduan Membuat bentuk pasif
+Kata kerja yang berubah bunyi: ubah bunyi i menjadi a, lalu **れます**: **呼びます → 呼ばれます** (dipanggil).
+Kata kerja yang cukup ganti **ます**: tambahkan **られます**: **褒めます → 褒められます** (dipuji).
+Pelaku ditandai **に**: **先生に褒められました**.
+@panduan します dan 来ます
+**します → されます** (**招待されます**), **来ます → 来られます**.
+@kata Di-...
+褒[ほ]められます | dipuji
+叱[しか]られます | dimarahi
+呼[よ]ばれます | dipanggil
+聞[き]かれます | ditanyai
+頼[たの]まれます | dimintai tolong
+招待[しょうたい]されます | diundang
+選[えら]ばれます | terpilih
+笑[わら]われます | ditertawakan
+踏[ふ]まれます | terinjak
+@kata Membangun dan mengumumkan
+建[た]てます | mendirikan bangunan
+行[おこな]います | menyelenggarakan
+発表[はっぴょう]します | mengumumkan
+発見[はっけん]します | menemukan hal baru
+招[まね]きます | mengundang
+輸出[ゆしゅつ]します | mengekspor
+建物[たてもの] | gedung, bangunan
+時代[じだい] | zaman
+世紀[せいき] | abad
+@kata Karya dan budaya
+物語[ものがたり] | kisah, cerita
+小説[しょうせつ] | novel
+俳句[はいく] | puisi pendek Jepang
+作品[さくひん] | hasil karya
+作者[さくしゃ] | pencipta karya
+文化[ぶんか] | budaya
+伝統[でんとう] | tradisi
+世界中[せかいじゅう] | seluruh dunia
+人気[にんき] | disukai banyak orang
+@kalimat Yang dialami
+私[わたし]~は~先生[せんせい] に 褒[ほ]められました 。 | Saya dipuji guru.
+母[はは] に 叱[しか]られました 。 | Saya dimarahi ibu.
+電車[でんしゃ]~で~足[あし] を 踏[ふ]まれました 。 | Kaki saya terinjak di kereta.
+この~お寺[てら]~は~古[ふる]い~時代[じだい] に 建[た]てられました 。 | Kuil ini didirikan pada zaman dahulu.
+この 本[ほん]~は~世界中[せかいじゅう]~で 読[よ]まれています 。 | Buku ini dibaca di seluruh dunia.
+友[とも]だち~の~誕生日[たんじょうび]~パーティー に 招待[しょうたい]されました 。 | Saya diundang ke pesta ulang tahun teman.
+? Mana yang berarti "dipuji"? | | 褒[ほ]められました | 褒[ほ]めました | 褒[ほ]めて いました
+? Isi yang kosong: "Saya dimarahi guru." | 先生[せんせい] ＿ 叱[しか]られました 。 | に | を | で
+@dialog Percakapan: Terpilih | Wakil kelas
+Yumi: アンディ~さん 、 嬉[うれ]しそう です ね 。 | Andi, kamu kelihatan gembira.
+Andi: はい 、 クラス~の~代表[だいひょう]~に 選[えら]ばれました 。 | Ya, saya terpilih menjadi wakil kelas.
+Yumi: すごい です ね 。 | Hebat.
+Andi: 先生[せんせい]~に~も スピーチ~を 頼[たの]まれました 。 | Saya juga diminta guru berpidato.
+Yumi: 大変[たいへん] です ね 。 手伝[てつだ]いましょう か 。 | Repot, ya. Mau saya bantu?
+Andi: ありがとう 。 助[たす]かります 。 | Terima kasih. Itu sangat membantu.
+
+@unit ja-b65 | しえき | Menyuruh dan minta izin
+@panduan Membuat bentuk menyuruh
+Kata kerja yang berubah bunyi: ubah bunyi i menjadi a, lalu **せます**: **行きます → 行かせます** (menyuruh pergi). Kata kerja yang cukup ganti **ます**: tambahkan **させます**: **食べます → 食べさせます**. **します → させます**.
+@panduan させてください
+Bentuk て dari bentuk ini ditambah **ください** adalah cara sopan meminta izin: **帰らせてください** (izinkan saya pulang).
+@kata Menyuruh dan membuat
+行[い]かせます | menyuruh pergi
+待[ま]たせます | membuat orang menunggu
+食[た]べさせます | menyuruh makan
+手伝[てつだ]わせます | menyuruh membantu
+勉強[べんきょう]させます | menyuruh belajar
+笑[わら]わせます | membuat orang tertawa
+休[やす]ませて ください | izinkan saya beristirahat
+帰[かえ]らせて ください | izinkan saya pulang
+使[つか]わせて ください | izinkan saya memakai
+@kata Pekerjaan rumah
+お使[つか]い | disuruh berbelanja sebentar
+洗濯物[せんたくもの] | cucian
+食器[しょっき] | peralatan makan
+掃除機[そうじき] | penyedot debu
+ほこり | debu
+水[みず]やり | menyiram tanaman
+ごみ出[だ]し | membawa sampah ke luar
+干[ほ]します | menjemur
+たたみます | melipat
+@kata Aturan dan sikap
+ルール | aturan main
+許可[きょか] | izin
+禁止[きんし] | larangan
+門限[もんげん] | batas jam pulang
+自分[じぶん] で | sendiri, tanpa dibantu
+我慢[がまん]します | menahan diri
+反省[はんせい]します | merenungkan kesalahan
+許[ゆる]します | memaafkan
+わがまま | mau menang sendiri
+@kalimat Di rumah dan di sekolah
+母[はは]~は~弟[おとうと] に 野菜[やさい]~を~食[た]べさせます 。 | Ibu menyuruh adik laki-laki makan sayur.
+父[ちち]~は~私[わたし] に 車[くるま]~を~洗[あら]わせました 。 | Ayah menyuruh saya mencuci mobil.
+遅[おく]れて 、 友[とも]だち~を~待[ま]たせました 。 | Saya terlambat sehingga teman menunggu.
+すみません 、 今日[きょう]~は~早[はや]く~帰[かえ]らせて ください 。 | Maaf, hari ini izinkan saya pulang cepat.
+この パソコン~を~使[つか]わせて ください 。 | Izinkan saya memakai komputer ini.
+弟[おとうと]~は いつも~みんな~を~笑[わら]わせます 。 | Adik laki-laki saya selalu membuat semua orang tertawa.
+? Mana yang berarti "izinkan saya pulang"? | | 帰[かえ]らせて ください | 帰[かえ]って ください | 帰[かえ]らないで ください
+? Mana yang berarti "menyuruh makan"? | | 食[た]べさせます | 食[た]べられます | 食[た]べて みます
+@dialog Percakapan: Minta izin | Pulang lebih cepat
+Andi: 先生[せんせい] 、 今日[きょう]~は~早[はや]く~帰[かえ]らせて ください 。 | Bu Guru, hari ini izinkan saya pulang cepat.
+Guru: どう しました か 。 | Ada apa?
+Andi: 熱[ねつ] が ある かもしれません 。 | Mungkin saya demam.
+Guru: それ は いけません ね 。 無理[むり] しないで ください 。 | Wah, gawat. Jangan memaksakan diri.
+Andi: はい 。 ありがとう ございます 。 | Baik. Terima kasih.
+Guru: お母[かあ]さん に 迎[むか]え に 来[き]て もらいましょう 。 | Ayo kita minta ibumu menjemput.
+
+@unit ja-b66 | けいご | Bahasa hormat dasar
+@panduan Dua arah sopan
+**尊敬語** meninggikan orang yang dibicarakan: **先生がいらっしゃいます**. **謙譲語** merendahkan diri sendiri: **私は田中と申します**. Jangan memakai bahasa hormat untuk diri sendiri.
+@panduan Bentuk yang sering didengar
+**お** + kata kerja tanpa ます + **になります** (hormat): **お読みになります**. **お** + kata kerja tanpa ます + **します** (merendah): **お持ちします**.
+@panduan Selamat, N4 selesai
+Kamu sudah belajar bentuk ない, た, kamus, potensial, pengandaian, pasif, menyuruh, dan bahasa hormat dasar. Ulangi pelajaran lama dari waktu ke waktu supaya tidak lupa.
+@kata Hormat dan merendah
+いらっしゃいます | ada, datang (hormat)
+おっしゃいます | berkata (hormat)
+召[め]し上[あ]がります | makan (hormat)
+ご覧[らん] に なります | melihat (hormat)
+なさいます | melakukan (hormat)
+参[まい]ります | pergi (merendah)
+申[もう]します | bernama (merendah)
+おります | berada (merendah)
+拝見[はいけん]します | melihat (merendah)
+@kata Ungkapan sopan
+少々[しょうしょう]~お待[ま]ちください | mohon tunggu sebentar
+かしこまりました | baik, siap dilaksanakan
+失礼[しつれい]します | permisi, saya mohon diri
+お邪魔[じゃま]します | permisi, saya bertamu
+お読[よ]み に なります | membaca (hormat)
+お帰[かえ]り に なります | pulang (hormat)
+お持[も]ちします | saya bawakan
+お手伝[てつだ]いします | saya bantu
+よろしい です か | apakah berkenan
+@kata Tata krama
+お客様[きゃくさま] | tamu, pelanggan
+皆様[みなさま] | hadirin sekalian
+どなた | siapa (sopan)
+いかが | bagaimana (sopan)
+こちら | sebelah sini (sopan)
+敬語[けいご] | ragam bahasa hormat
+礼儀[れいぎ] | tata krama
+挨拶[あいさつ] | salam, sapaan
+お辞儀[じぎ] | membungkuk memberi hormat
+@kalimat Berbicara sopan
+先生[せんせい]~は~教室[きょうしつ] に いらっしゃいます 。 | Bapak Guru ada di kelas.
+何[なに]~を~召[め]し上[あ]がります か 。 | Mau makan apa? (hormat)
+私[わたし]~は~田中[たなか] と 申[もう]します 。 | Nama saya Tanaka. (merendah)
+荷物[にもつ] を お持[も]ちします 。 | Saya bawakan barangnya.
+お名前[なまえ]~は~何[なん]~と おっしゃいます か 。 | Siapa nama Anda? (hormat)
+お客様[きゃくさま]~は~もう お帰[かえ]り に なりました 。 | Tamunya sudah pulang. (hormat)
+? Bahasa hormat untuk "makan" (dipakai untuk tamu): | | 召[め]し上[あ]がります | 参[まい]ります | 拝見[はいけん]します
+? Bahasa merendah saat menyebut nama sendiri: | | 申[もう]します | おっしゃいます | いらっしゃいます
+@dialog Percakapan: Bertamu | Di rumah guru
+Andi: ごめん~ください 。~アンディ と 申[もう]します 。 | Permisi. Nama saya Andi.
+Okusan: いらっしゃい 。~どうぞ お上[あ]がり ください 。 | Selamat datang. Silakan masuk.
+Andi: お邪魔[じゃま]します 。 先生[せんせい] は いらっしゃいます か 。 | Permisi. Apakah Bapak Guru ada?
+Okusan: はい 、 すぐ 参[まい]ります 。 お茶[ちゃ] は いかが です か 。 | Ada, sebentar lagi datang. Mau minum teh?
+Andi: ありがとう ございます 。 いただきます 。 | Terima kasih. Saya terima.
+Sensei: よく 来[き]ました ね 。 ゆっくり して ください 。 | Senang kamu datang. Santai saja.

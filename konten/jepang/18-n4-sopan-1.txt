@@ -112,10 +112,10 @@ Sebagian kata kerja berpasangan. Dengan **を**, ada yang melakukan: **ドアを
 @panduan ています dan てあります
 **開いています** menyatakan keadaan: sedang terbuka. **書いてあります** berarti sudah ditulis oleh seseorang dan masih ada.
 @kata Terbuka dan menyala
-開[あ]きます | terbuka
-閉[し]まります | tertutup
-つきます | menyala
-消[き]えます | padam
+開[あ]きます | membuka sendiri
+閉[し]まります | menutup sendiri
+つきます | mulai menyala
+消[き]えます | menjadi padam
 開[あ]いています | dalam keadaan terbuka
 閉[し]まっています | dalam keadaan tertutup
 消[き]えています | dalam keadaan padam
