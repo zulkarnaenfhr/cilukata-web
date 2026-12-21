@@ -1,0 +1,166 @@
+# Bagian 20 · Dasar dan patokan (N2), unit 137-139: に基づいて, をもとに, に沿って.
+
+@bagian ja-s20 | Bagian 20 · Dasar dan patokan | 基準と根拠 | Mengatakan apa yang menjadi dasar, patokan, dan pusatnya | N2
+
+@unit ja-b137 | にもとづいて | Berdasarkan
+@panduan に基づいて
+**に基づいて** berarti **berdasarkan** data, fakta, atau aturan: **調査の結果に基づいて**.
+@panduan に基づいた
+Di depan kata benda dipakai **に基づいた**: **事実に基づいた話** (cerita yang berdasarkan fakta).
+@kata Data
+数値[すうち] | angka hasil ukur
+事実[じじつ] | fakta
+根拠[こんきょ] | landasan bukti
+分析[ぶんせき] | analisis
+集計[しゅうけい] | penghitungan rekap
+回答[かいとう] | jawaban atas angket
+アンケート | angket
+推定[すいてい] | perkiraan dari data
+実態[じったい] | keadaan yang sebenarnya
+図[ず] | diagram
+@kata Ilmu alam
+科学[かがく] | ilmu pengetahuan alam
+理論[りろん] | teori
+仮説[かせつ] | dugaan sementara
+法則[ほうそく] | hukum alam
+現象[げんしょう] | gejala alam
+物質[ぶっしつ] | zat
+液体[えきたい] | benda cair
+固体[こたい] | benda padat
+蒸発[じょうはつ] | penguapan
+重力[じゅうりょく] | gaya tarik bumi
+@kata Patokan resmi
+基準[きじゅん] | tolok ukur
+規定[きてい] | ketentuan
+制度[せいど] | sistem aturan
+条例[じょうれい] | peraturan daerah
+公表[こうひょう] | pengumuman kepada umum
+証明[しょうめい] | pembuktian
+判定[はんてい] | penetapan hasil
+測定[そくてい] | pengukuran
+客観的[きゃっかんてき] | objektif
+明[あき]らか | jelas terbukti
+@kalimat Berdasarkan itu
+調査[ちょうさ]~の~結果[けっか]~に 基[もと]づいて、~報告書[ほうこくしょ]~を 作[つく]りました 。 | Saya membuat laporan berdasarkan hasil survei.
+法律[ほうりつ]~に 基[もと]づいて、~判断[はんだん]します 。 | Saya memutuskan berdasarkan undang-undang.
+事実[じじつ]~に 基[もと]づいた~話[はなし] です 。 | Ini cerita yang berdasarkan fakta.
+この~数値[すうち]~に~は~根拠[こんきょ]~が あります 。 | Angka ini ada landasan buktinya.
+水[みず]~が 蒸発[じょうはつ]して、~空気[くうき]~に なります 。 | Air menguap lalu menjadi udara.
+アンケート~の~回答[かいとう]~を 集計[しゅうけい]して います 。 | Saya sedang merekap jawaban angket.
+? Isi yang kosong: "Laporan dibuat berdasarkan hasil survei." | 結果[けっか] に ＿ 、 報告書[ほうこくしょ] を 作[つく]りました 。 | 基[もと]づいて | とって | つれて
+@dialog Percakapan: Laporan kelas | Dari mana angkanya
+Sensei: この~レポート~は~何[なに]~に 基[もと]づいて 書[か]きました か 。 | Laporan ini kamu tulis berdasarkan apa?
+Andi: クラス~の~アンケート~に 基[もと]づいて 書[か]きました 。 | Berdasarkan angket di kelas.
+Sensei: 何人[なんにん] が 回答[かいとう]しました か 。 | Berapa orang yang menjawab?
+Andi: 三十人[さんじゅうにん] です 。 | Tiga puluh orang.
+Sensei: 図[ず] も ある と 分[わ]かりやすい です よ 。 | Kalau ada diagramnya, lebih mudah dipahami.
+Andi: はい 、 図[ず] も 書[か]きます 。 | Baik, saya gambar diagramnya juga.
+
+@unit ja-b138 | をもとに | Bertolak dari
+@panduan をもとに
+**をもとに** berarti **bertolak dari** suatu bahan untuk membuat sesuatu: **実話をもとに、映画が作られました**.
+@panduan Bahan atau patokan
+**をもとに** menyebut bahan yang diolah. **に基づいて** menyebut patokan yang diikuti dengan ketat.
+@kata Isi cerita
+原作[げんさく] | karya asli
+実話[じつわ] | kisah nyata
+あらすじ | ringkasan cerita
+登場人物[とうじょうじんぶつ] | para tokoh dalam cerita
+主人公[しゅじんこう] | tokoh utama
+悪役[あくやく] | tokoh jahat
+展開[てんかい] | jalannya cerita
+結末[けつまつ] | akhir cerita
+教訓[きょうくん] | pesan moral
+挿絵[さしえ] | gambar ilustrasi
+@kata Tentang buku
+著者[ちょしゃ] | penulis buku
+出版[しゅっぱん] | penerbitan
+出版社[しゅっぱんしゃ] | perusahaan penerbit
+目次[もくじ] | daftar isi
+表紙[ひょうし] | sampul depan
+章[しょう] | bab
+文章[ぶんしょう] | karangan
+随筆[ずいひつ] | esai ringan
+文庫本[ぶんこぼん] | buku saku
+書籍[しょせき] | buku (istilah resmi)
+@kata Membuat karya
+構想[こうそう] | rancangan gagasan
+発想[はっそう] | ide awal
+工夫[くふう] | akal kreatif
+執筆[しっぴつ] | kegiatan menulis naskah
+描写[びょうしゃ] | penggambaran
+引用[いんよう] | kutipan
+参考[さんこう] | bahan acuan
+加[くわ]えます | menambahkan
+省[はぶ]きます | menghilangkan bagian
+書[か]き直[なお]します | menulis ulang
+@kalimat Dibuat dari itu
+実話[じつわ]~を もと~に、~映画[えいが]~が 作[つく]られました 。 | Film itu dibuat dari kisah nyata.
+この~アニメ~は~漫画[まんが]~を もと~に して います 。 | Anime ini bertolak dari sebuah komik.
+主人公[しゅじんこう]~は~十二歳[じゅうにさい]~の 中学生[ちゅうがくせい] です 。 | Tokoh utamanya murid SMP berumur dua belas tahun.
+最後[さいご]~の~章[しょう]~を 書[か]き直[なお]しました 。 | Saya menulis ulang bab terakhir.
+自分[じぶん]~の~経験[けいけん]~を もと~に、~作文[さくぶん]~を 書[か]きました 。 | Saya menulis karangan dari pengalaman sendiri.
+結末[けつまつ]~は~まだ 決[き]まって いません 。 | Akhir ceritanya belum ditentukan.
+? Isi yang kosong: "Film itu dibuat dari kisah nyata." | 実話[じつわ] を ＿ 、 映画[えいが] が 作[つく]られました 。 | もと に | ため に | あまり
+@dialog Percakapan: Buku apa itu | Jangan bocorkan akhirnya
+Yumi: その~本[ほん]~は どんな 話[はなし] です か 。 | Buku itu ceritanya seperti apa?
+Andi: 昔[むかし]~の~伝説[でんせつ]~を もと~に した~話[はなし] です 。 | Cerita yang bertolak dari legenda lama.
+Yumi: 主人公[しゅじんこう] は 誰[だれ] です か 。 | Siapa tokoh utamanya?
+Andi: 勇気[ゆうき] の ある 漁師[りょうし] です 。 | Seorang nelayan yang berani.
+Yumi: 結末[けつまつ] を 教[おし]えて ください 。 | Kasih tahu akhirnya, dong.
+Andi: だめ です 。 自分[じぶん] で 読[よ]んだ ほうが おもしろい です よ 。 | Tidak boleh. Lebih seru kalau kamu baca sendiri.
+
+@unit ja-b139 | にそって | Sepanjang dan sesuai
+@panduan に沿って
+**に沿って** berarti **menyusuri** (川に沿って) atau **mengikuti, sesuai** (予定に沿って).
+@panduan Garis yang diikuti
+Bayangkan ada garis: sungai, rel, tanda panah, atau rencana. Kita bergerak mengikuti garis itu.
+@kata Arah jalan
+道順[みちじゅん] | urutan jalan yang dilalui
+方角[ほうがく] | arah mata angin
+東[ひがし] | timur
+西[にし] | barat
+南[みなみ] | selatan
+北[きた] | utara
+線路[せんろ] | rel kereta
+川沿[かわぞ]い | sepanjang tepi sungai
+一方通行[いっぽうつうこう] | jalan satu arah
+突[つ]き当[あ]たり | ujung jalan yang buntu
+@kata Saat berjalan
+曲[ま]がり角[かど] | tikungan
+目印[めじるし] | penanda
+矢印[やじるし] | tanda panah
+経路[けいろ] | jalur perjalanan
+横切[よこぎ]ります | memotong jalan
+通[とお]り過[す]ぎます | melewati
+引[ひ]き返[かえ]します | berbalik kembali
+直進[ちょくしん] | jalan lurus
+右折[うせつ] | belok kanan
+左折[させつ] | belok kiri
+@kata Mengikuti rencana
+予定表[よていひょう] | daftar rencana kegiatan
+指針[ししん] | pedoman
+企画[きかく] | rancangan acara
+段階[だんかい] | tahap
+日課[にっか] | rutinitas harian
+行程[こうてい] | rangkaian perjalanan
+進路[しんろ] | arah masa depan
+たどります | menelusuri
+合[あ]わせます | menyesuaikan
+ずれます | bergeser dari tempatnya
+@kalimat Ikuti garisnya
+川[かわ]~に 沿[そ]って、~さくら~が 並[なら]んで います 。 | Pohon sakura berjajar sepanjang sungai.
+線路[せんろ]~に 沿[そ]って 歩[ある]きました 。 | Saya berjalan menyusuri rel.
+矢印[やじるし]~に 沿[そ]って 進[すす]んで ください 。 | Silakan maju mengikuti tanda panah.
+予定表[よていひょう]~に 沿[そ]って、~準備[じゅんび]~を します 。 | Kami bersiap sesuai daftar rencana.
+突[つ]き当[あ]たり~を 左折[させつ]して ください 。 | Di ujung jalan, silakan belok kiri.
+学校[がっこう]~の~前[まえ]~を 通[とお]り過[す]ぎました 。 | Saya melewati depan sekolah.
+? Isi yang kosong: "Silakan maju mengikuti tanda panah." | 矢印[やじるし] に ＿ 進[すす]んで ください 。 | 沿[そ]って | とって | くらべて
+@dialog Percakapan: Jalan ke museum | Bertanya arah
+Andi: すみません 、 美術館[びじゅつかん] まで の 道順[みちじゅん] を 教[おし]えて ください 。 | Permisi, tolong beri tahu jalan ke museum seni.
+Obasan: この~川[かわ]~に 沿[そ]って 直進[ちょくしん]して ください 。 | Jalan lurus saja menyusuri sungai ini.
+Andi: どこ で 曲[ま]がります か 。 | Belok di mana?
+Obasan: 橋[はし] が 目印[めじるし] です 。 そこ を 右折[うせつ]して ください 。 | Patokannya jembatan. Belok kanan di situ.
+Andi: 歩[ある]いて どのくらい かかります か 。 | Jalan kaki berapa lama?
+Obasan: 十分[じゅっぷん] ぐらい です よ 。 | Kira-kira sepuluh menit.
+
