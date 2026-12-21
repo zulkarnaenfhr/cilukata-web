@@ -1,0 +1,109 @@
+# Bagian 27 · Seketika dan berurutan (N1), unit 181-182: なり, そばから.
+
+@unit ja-b181 | なり | Baru sampai, langsung
+@panduan なり
+Bentuk kamus ditambah **なり** berarti **begitu ... langsung**: **部屋に入るなり、寝てしまいました** (begitu masuk kamar, langsung tertidur).
+@panduan Pelakunya sama
+Kedua perbuatan dilakukan orang yang sama, biasanya sesuatu yang membuat heran. Tidak dipakai untuk diri sendiri.
+@kata Di kamar
+寝転[ねころ]びます | merebahkan diri
+寝[ね]そべります | berbaring santai telentang atau tengkurap
+うたた寝[ね] | tertidur sebentar tanpa sengaja
+ごろ寝[ね] | tidur rebahan tanpa menggelar kasur
+二度寝[にどね] | tidur lagi sesudah terbangun
+寝息[ねいき] | suara napas orang tidur
+寝[ね]ぼけます | masih linglung karena mengantuk
+朝寝坊[あさねぼう] | bangun kesiangan
+脱[ぬ]ぎ捨[す]てます | melepas lalu mencampakkan
+投[な]げ捨[す]てます | membuang dengan cara dilempar
+@kata Wajah kesal
+ふくれっ面[つら] | wajah cemberut dengan pipi menggembung
+仏頂面[ぶっちょうづら] | wajah masam tanpa senyum
+しかめ面[つら] | wajah mengernyit
+不機嫌[ふきげん] | suasana hati sedang jelek
+ぷいと | membuang muka mendadak
+押[お]し黙[だま]ります | bungkam seribu bahasa
+すねます | merajuk
+ふてくされます | ngambek dan tidak mau tahu
+言[い]い放[はな]ちます | melontarkan kata dengan tegas
+わめきます | berteriak-teriak
+@kata Makan terburu-buru
+頬張[ほおば]ります | memasukkan makanan memenuhi mulut
+かぶりつきます | menggigit dengan lahap
+丸[まる]のみ | menelan bulat-bulat
+一気飲[いっきの]み | minum sekali teguk sampai habis
+あくび | menguap
+身支度[みじたく] | bersiap dan berpakaian
+倒[たお]れ込[こ]みます | ambruk
+駆[か]け込[こ]みます | berlari masuk
+言[い]い捨[す]てます | berkata lalu pergi begitu saja
+怒鳴[どな]ります | membentak
+@kalimat Langsung saja
+弟[おとうと]~は~帰[かえ]る なり、~冷蔵庫[れいぞうこ]~を~開[あ]けました 。 | Adik saya, begitu pulang, langsung membuka kulkas.
+彼[かれ]~は~ベッド~に~倒[たお]れ込[こ]む なり、~寝[ね]て しまいました 。 | Begitu ambruk di kasur, dia langsung tertidur.
+妹[いもうと]~は~ケーキ~を~見[み]る なり、~かぶりつきました 。 | Begitu melihat kue, adik saya langsung melahapnya.
+先生[せんせい]~は~部屋[へや]~を~見[み]る なり、~笑[わら]い出[だ]しました 。 | Begitu melihat kamarnya, guru langsung tertawa.
+靴下[くつした]~を~脱[ぬ]ぎ捨[す]てない で ください 。 | Tolong jangan mencampakkan kaus kaki.
+休[やす]み~の~日[ひ]は~つい~二度寝[にどね] して しまいます 。 | Pada hari libur saya selalu saja tidur lagi.
+? Isi yang kosong: "Begitu pulang, adik langsung membuka kulkas." | 弟[おとうと] は 帰[かえ]る ＿ 、 冷蔵庫[れいぞうこ] を 開[あ]けました 。 | なり | にわたって | をはじめ
+@dialog Percakapan: Adik yang mengantuk | Sore hari
+Yumi: 弟[おとうと]さん は どこ です か 。 | Adikmu di mana?
+Andi: ソファー で 寝[ね]て います よ 。 | Dia sedang tidur di sofa.
+Yumi: もう 寝[ね]た の です か 。 | Sudah tidur?
+Andi: 帰[かえ]って くる なり 、~ごろ寝[ね] した ん です 。 | Begitu pulang, dia langsung rebahan.
+Yumi: よほど 疲[つか]れて いた の でしょう ね 。 | Pasti dia capek sekali.
+Andi: 起[お]こす と 不機嫌[ふきげん] に なります よ 。 | Kalau dibangunkan, dia jadi kesal.
+
+@unit ja-b182 | そばから | Baru beres, sudah lagi
+@panduan そばから
+Bentuk kamus atau bentuk た ditambah **そばから** berarti **baru saja ... sudah lagi**: **片づけるそばから、散らかします** (baru dibereskan, sudah diberantakkan lagi).
+@panduan Berulang-ulang
+Dipakai untuk hal yang terjadi berkali-kali dan membuat usaha terasa sia-sia.
+@kata Beres-beres
+ひっくり返[かえ]します | menjungkirbalikkan
+後片付[あとかたづ]け | beres-beres sesudah kegiatan
+食[た]べこぼし | remah makanan yang tercecer
+戸棚[とだな] | lemari rak berpintu
+埃[ほこり] | debu
+乱雑[らんざつ] | acak-acakan
+衣替[ころもが]え | ganti pakaian simpanan menurut musim
+模様替[もようが]え | mengubah tata ruang
+片[かた]っ端[ぱし]から | satu per satu tanpa sisa
+から拭[ぶ]き | mengelap dengan kain kering
+@kata Usaha sia-sia
+いたちごっこ | kejar-kejaran tanpa ujung
+堂々巡[どうどうめぐ]り | berputar di tempat yang sama
+徒労[とろう] | jerih payah yang sia-sia
+空回[からまわ]り | sibuk tetapi tidak ada hasil
+焼[や]け石[いし]に水[みず] | usaha kecil yang tidak ada artinya
+元[もと]の木阿弥[もくあみ] | kembali lagi ke keadaan semula
+水[みず]の泡[あわ] | lenyap sia-sia
+骨折[ほねお]り損[ぞん] | capek tanpa hasil
+うろ覚[おぼ]え | ingatan samar-samar
+おさらい | mengulang pelajaran
+@kata Belajar dan ingatan
+聞[き]き流[なが]します | mendengar sambil lalu
+右[みぎ]から左[ひだり] | masuk kuping kiri keluar kuping kanan
+身[み]につきます | meresap menjadi kemampuan
+定着[ていちゃく] | melekat mantap
+習熟[しゅうじゅく] | menjadi mahir karena terbiasa
+体得[たいとく] | menguasai lewat pengalaman sendiri
+言[い]い聞[き]かせます | menasihati baik-baik
+唱[とな]えます | mengucapkan berulang dengan bersuara
+要領[ようりょう] | cara cerdik mengerjakan
+コツコツ | sedikit demi sedikit dengan tekun
+@kalimat Lagi-lagi
+片[かた]づける そばから、~弟[おとうと]~が 散[ち]らかします 。 | Baru dibereskan, adik saya sudah memberantakkannya lagi.
+漢字[かんじ]~は~覚[おぼ]える そばから~忘[わす]れて しまいます 。 | Kanji, baru dihafal sudah lupa lagi.
+雑草[ざっそう]~は~抜[ぬ]く そばから~生[は]えて きます 。 | Rumput liar, baru dicabut sudah tumbuh lagi.
+洗[あら]う そばから、~子犬[こいぬ]~が~汚[よご]します 。 | Baru dicuci, anak anjing itu sudah mengotorinya lagi.
+毎日[まいにち]~コツコツ~おさらい~する こと が 大切[たいせつ] です 。 | Yang penting adalah tekun mengulang setiap hari.
+話[はなし]~を 聞[き]き流[なが]して は いけません 。 | Tidak boleh mendengarkan pembicaraan sambil lalu.
+? Isi yang kosong: "Baru dibereskan, adik sudah memberantakkannya lagi." | 片[かた]づける ＿ 、 弟[おとうと] が 散[ち]らかします 。 | そばから | にわたって | を 通[つう]じて
+@dialog Percakapan: Kamar yang tak pernah rapi | Akhir pekan
+Sensei: 掃除[そうじ] は 終[お]わりました か 。 | Bersih-bersihnya sudah selesai?
+Andi: 片[かた]づける そばから 、~また 汚[よご]れる ん です 。 | Baru dibereskan, sudah kotor lagi.
+Sensei: どうして です か 。 | Kenapa?
+Andi: 子猫[こねこ]~が 走[はし]り回[まわ]って いる から です 。 | Karena anak kucingnya berlari ke sana kemari.
+Sensei: それ は いたちごっこ です ね 。 | Itu kejar-kejaran tanpa ujung, ya.
+Andi: 先[さき]に 猫[ねこ]~と 遊[あそ]んだ ほう が いい かも しれません 。 | Mungkin lebih baik saya ajak kucingnya bermain dulu.
