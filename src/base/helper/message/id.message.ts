@@ -515,6 +515,21 @@ export const PESAN = {
   'kelas.kser': 'kata seru',
   'kelas.pelengkap': 'pelengkap',
   'kelas.awalan': 'awalan',
+  // ---- video call: mesin percakapan ----
+  'panggilan.bebas.judul': 'Obrolan bebas',
+  'panggilan.bebas.keterangan': 'Kenalan & ngobrol santai',
+  'panggilan.bercerita.keterangan': 'Bercerita · {kemampuan}',
+  'panggilan.tugas': 'Katakan: {arti}',
+  'panggilan.koreksi.lewati': 'Tidak apa-apa! Jawaban yang diharapkan: {jawaban}.',
+  'panggilan.koreksi.hampir': 'Hampir! Coba ucapkan: {jawaban}',
+  'panggilan.koreksi.bukanHanzi': 'Coba jawab dalam bahasa Mandarin. Ketuk Bantuan untuk contoh jawaban.',
+  'cerita.sambung': 'Bagus, kamu memakai {kata}!',
+  'cerita.tipsKata': 'Tips: ini cerita masa lalu, jadi **{kini}** → **{lampau}**.',
+  'cerita.tipsLampau': 'Tips: ceritakan dengan bentuk lampau, mis. go → **went**, play → **played**.',
+  'cerita.panjang': 'Keren, ceritamu panjang dan detail!',
+  'cerita.jelas': 'Bagus! Ceritamu jelas.',
+  'cerita.kurang': 'Coba jawab dengan kalimat yang lebih lengkap (minimal {n} kata). Contoh: *{contoh}*',
+  'cerita.lewati': 'Tidak apa-apa! Contoh jawaban: *{contoh}*',
 } as const;
 
 /** Kunci teks yang tersedia (salah ketik ditolak saat typecheck). */

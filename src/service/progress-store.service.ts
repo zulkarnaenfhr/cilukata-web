@@ -1,11 +1,12 @@
 // Kemajuan belajar: pelajaran selesai, XP, hari beruntun, penguncian, lompat, dan buku kesalahan.
 // Padanan `ProgressStore` di iOS (aturannya sama persis, termasuk perbaikan hari beruntun lintas zona waktu).
-// Perbedaan sengaja: hati tidak dipakai (tak terbatas), tanpa akun online, dan tanpa video call (fase 3).
+// Perbedaan sengaja: hati tidak dipakai (tak terbatas) dan tanpa akun online.
 // Kolom baru selalu opsional saat dibaca, supaya data lama tetap terbaca.
 import type { AppLanguage } from '@base/entity/app-language.model';
 import { isAppLanguage } from '@base/entity/app-language.model';
 import type { Course, CourseUnit, Lesson } from '@base/entity/course.model';
 import { allLessons } from '@base/entity/course.model';
+import { JUMLAH_BABAK } from '@base/entity/panggilan.model';
 import { idKata } from '@base/helper/util/kata.util';
 import { DEFAULT_NAME, makeLearnerName, type LearnerName, type PinyinOf } from '@base/entity/learner-name.model';
 import { defaultStorage, type KeyValueStore } from '@base/security/storage.service';
@@ -36,6 +37,14 @@ export interface JadwalKata {
   due: number;
   /** Hari pertama kali diulang ("yyyy-MM-dd"), untuk batas kata baru per hari. */
   first: string;
+}
+
+/** Kemajuan satu cerita panjang Video Call. */
+export interface KemajuanCerita {
+  /** Babak berikutnya (2-5), atau null bila mulai dari babak 1. */
+  next: number | null;
+  /** Pernah tamat. */
+  done: boolean;
 }
 
 /** Paling banyak kata baru yang dikenalkan ulangan kosakata per hari. */
@@ -74,6 +83,10 @@ export interface ProgressData {
   reminderOn: boolean;
   /** Jam pengingat, menit sejak tengah malam. */
   reminderMinutes: number;
+  /** Id topik Video Call yang pernah diselesaikan (T29). */
+  callsDone: string[];
+  /** Kemajuan cerita panjang per id topik (T29). */
+  stories: Record<string, KemajuanCerita>;
 }
 
 /** Nilai awal untuk pelajar baru. */
@@ -83,6 +96,7 @@ export function defaultProgress(): ProgressData {
     freeMode: false, userName: DEFAULT_NAME, chineseName: '', language: 'mandarin', mistakes: {},
     soundEffects: true, showPinyin: true, examBest: {}, warmupDay: null,
     placementDismissed: false, vocab: {}, reminderOn: false, reminderMinutes: 19 * 60,
+    callsDone: [], stories: {},
   };
 }
 
@@ -114,6 +128,19 @@ function jadwalMap(v: unknown): Record<string, JadwalKata> | null {
   for (const [k, j] of Object.entries(v)) {
     if (!isRecord(j) || !isCount(j.box) || !isCount(j.due) || typeof j.first !== 'string') return null;
     out[k] = { box: j.box, due: j.due, first: j.first };
+  }
+  return out;
+}
+
+/** Kemajuan cerita yang masuk akal. Entri rusak atau kosong dibuang, tidak menolak data lain (sama dengan iOS). */
+function ceritaMap(v: unknown): Record<string, KemajuanCerita> {
+  const out: Record<string, KemajuanCerita> = {};
+  if (!isRecord(v)) return out;
+  for (const [k, c] of Object.entries(v)) {
+    if (!isRecord(c)) continue;
+    const next = isCount(c.next) && c.next >= 2 && c.next <= JUMLAH_BABAK ? c.next : null;
+    const done = c.done === true;
+    if (next !== null || done) out[k] = { next, done };
   }
   return out;
 }
@@ -157,6 +184,8 @@ export function validateProgress(raw: unknown): ProgressData | null {
     vocab,
     reminderOn: raw.reminderOn === true,
     reminderMinutes: isCount(raw.reminderMinutes) && raw.reminderMinutes < 24 * 60 ? Math.floor(raw.reminderMinutes) : d.reminderMinutes,
+    callsDone: Array.isArray(raw.callsDone) ? [...new Set(raw.callsDone.filter((x): x is string => typeof x === 'string'))] : [],
+    stories: ceritaMap(raw.stories),
   };
 }
 
@@ -463,6 +492,45 @@ export class ProgressStore {
     const lama = Object.hasOwn(this.data.vocab, id) ? this.data.vocab[id]! : { box: 0, due: sekarang, first: this.todayKey };
     this.data.vocab[id] = { ...jadwalBerikut(lama.box, nilai, sekarang), first: lama.first };
     this.recordStudy();
+  }
+
+  // MARK: Video Call
+
+  /** Topik panggilan ini pernah diselesaikan. */
+  callDone(topicId: string): boolean { return this.data.callsDone.includes(topicId); }
+
+  /** Mencatat panggilan pertama yang selesai untuk satu topik. */
+  finishCall(topicId: string): void {
+    if (this.callDone(topicId)) return;
+    this.data.callsDone.push(topicId);
+    this.save();
+  }
+
+  /** Babak untuk dilanjutkan (2-5), atau null bila mulai dari babak 1. */
+  storyChapter(topicId: string): number | null { return this.data.stories[topicId]?.next ?? null; }
+
+  /** Cerita topik ini pernah tamat. */
+  storyFinished(topicId: string): boolean { return this.data.stories[topicId]?.done ?? false; }
+
+  /** Dipanggil begitu satu babak (1-5) selesai. Babak 5 berarti tamat. */
+  finishStoryChapter(topicId: string, chapter: number): void {
+    if (!Number.isInteger(chapter) || chapter < 1 || chapter > JUMLAH_BABAK) return;
+    const done = this.storyFinished(topicId) || chapter === JUMLAH_BABAK;
+    this.data.stories[topicId] = { next: chapter < JUMLAH_BABAK ? chapter + 1 : null, done };
+    this.save();
+  }
+
+  /** Terbuka bila topik ini atau sebelumnya sudah selesai, atau ada pelajaran di unitnya yang lulus. Yang pertama selalu terbuka. */
+  isCallUnlocked(topics: readonly { id: string; unitId: string | null }[], index: number, course: Course): boolean {
+    const t = topics[index]!;
+    if (this.data.freeMode || index === 0 || this.callDone(t.id) || this.callDone(topics[index - 1]!.id)) return true;
+    const unit = course.sections.flatMap((s) => s.units).find((u) => u.id === t.unitId);
+    return unit ? unit.lessons.some((l) => this.isPassed(l.id)) : true;
+  }
+
+  /** Latihan bercerita terbuka berurutan: yang pertama selalu terbuka, berikutnya setelah yang sebelumnya selesai. */
+  isStoryUnlocked(ids: readonly string[], index: number): boolean {
+    return this.data.freeMode || index === 0 || this.callDone(ids[index]!) || this.callDone(ids[index - 1]!);
   }
 
   // MARK: Hari beruntun

@@ -106,6 +106,24 @@ export class SpeechGrader {
     return keluar;
   }
 
+  /** Pinyin ber-nada sebuah teks; aksara di luar tabel (termasuk huruf Latin) dipakai apa adanya. */
+  pinyin(teks: string): string {
+    return this.tabel.teks(teks);
+  }
+
+  /**
+   * Kalimat untuk obrolan bebas: transkripsi utuh; alternatif dipakai hanya bila panjangnya hampir sama dan
+   * jauh lebih cocok dengan salah satu target (sama dengan `SpeechGrader.pick` di iOS).
+   */
+  pick(transkrip: string, alternatif: readonly string[], targets: readonly string[]): string {
+    const panjang = this.syllables(transkrip).length;
+    const dekat = (t: string): boolean => Math.abs(this.syllables(t).length - panjang) <= 1;
+    const b = this.best(alternatif.filter(dekat), targets);
+    if (b === undefined) return transkrip;
+    const kena = targets.find((t) => this.score(b, t) >= 0.85 && dekat(t));
+    return kena !== undefined && this.score(b, kena) > this.score(transkrip, kena) ? b : transkrip;
+  }
+
   /** 0 sampai 1: bagian suku kata target yang muncul di ucapan (urutan tidak wajib). */
   score(said: string, expected: string): number {
     const e = this.syllables(expected);

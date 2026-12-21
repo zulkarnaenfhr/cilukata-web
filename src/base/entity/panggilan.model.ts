@@ -162,6 +162,10 @@ export interface DataPanggilan {
   ceritaInggris: CeritaInggris[];
   pelatih: DataPelatih;
   mintaUlang: { zh: string[]; en: string[] };
+  /** Nama yang salah didengar tokoh di cerita panjang: utama, lalu cadangan bila sama dengan nama pelajar. */
+  salahDengar: Kalimat[];
+  /** Kalimat tokoh latihan bercerita saat jawaban terlalu singkat atau minta diulang. */
+  bercerita: { mintaLagi: Kalimat; awalanUlang: Kalimat };
 }
 
 /** True bila objek biasa. */
@@ -174,10 +178,11 @@ export function periksaPanggilan(data: unknown): DataPanggilan {
   const rusak = (apa: string): never => { throw new Error(`Data panggilan tidak valid: ${apa}`); };
   if (!objek(data)) return rusak('bukan objek');
   if (data.versi !== 1) rusak('versi tidak dikenal');
-  for (const k of ['tokoh', 'nama', 'skenario', 'obrolan', 'pelatih', 'mintaUlang']) if (!objek(data[k])) rusak(`"${k}" hilang`);
+  for (const k of ['tokoh', 'nama', 'skenario', 'obrolan', 'pelatih', 'mintaUlang', 'bercerita']) if (!objek(data[k])) rusak(`"${k}" hilang`);
   const d = data as unknown as DataPanggilan;
   if (!Array.isArray(d.tokoh.mandarin) || d.tokoh.mandarin.length === 0 || !Array.isArray(d.tokoh.english) || d.tokoh.english.length === 0) rusak('tokoh kosong');
   if (!Array.isArray(d.ceritaInggris)) rusak('cerita Inggris hilang');
+  if (!Array.isArray(d.salahDengar) || d.salahDengar.length !== 2) rusak('nama salah dengar hilang');
   if (!Array.isArray(d.obrolan.pertanyaan) || d.obrolan.pertanyaan.length === 0) rusak('pertanyaan obrolan kosong');
   if (!Array.isArray(d.skenario.mandarin?.bebas) || !Array.isArray(d.skenario.english?.bebas)) rusak('naskah bebas hilang');
   return d;

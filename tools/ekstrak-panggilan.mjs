@@ -79,6 +79,10 @@ export function susunAturan(baca) {
     .replace(/Line\("([^"]*)", "([^"]*)"\)\),/g, '["kata": KATA, "baris": kalimat("$1", "$2")]),')
     .replace(/\((\[[^\]]*\]), \["kata": KATA, ([^\n]*)\]\),/g, '["kata": $1, $2],');
   const ulang = potong(percakapan, 'static func asksToRepeat', '\n    }');
+  // Dua nama cadangan untuk "salah dengar" di cerita panjang.
+  const nama = [...potong(baca('Services/CallStory.swift'), 'private static func misheard', '\n    }')
+    .matchAll(/LearnerName\(hz: "[^"]*", py: "[^"]*", id: "[^"]*"\)/g)].map((m) => m[0]);
+  if (nama.length !== 2) throw new Error('Nama salah dengar tidak ditemukan; kode iOS berubah, sesuaikan skrip ekstrak.');
   const zh = daftarTeks(ulang, 'if [');
   const en = daftarTeks(ulang, 'return [');
   return [
@@ -87,6 +91,7 @@ export function susunAturan(baca) {
     `func aturanReaksi() -> [([String], OfflineChatEngine.Line)] {\n        typealias Line = OfflineChatEngine.Line\n        ${reaksi.replace(', Line)] =', ', Line)] =')}\n        return rules\n}`,
     `func aturanJawaban() -> [[String: Any]] {\n        return ${isiJawaban}\n}`,
     `func mintaUlang() -> [String: [String]] { ["zh": [${zh.replace(/^\[?/, '').replace(/\]$/, '')}], "en": [${en.replace(/^\[?/, '').replace(/\]$/, '')}]] }`,
+    `@MainActor func namaSalahDengar() -> [LearnerName] { [${nama.join(', ')}] }`,
     `func lampauLain() -> [String] { [${daftarTeks(cerita, 'Set(irregular.values).union([').replace(/\]$/, '')}] }`,
     `func bukanLampau() -> [String] { [${daftarTeks(cerita, 'notPast: Set<String> = [').replace(/\]$/, '')}] }`,
     `func bolehDasar() -> [String] { [${daftarTeks(cerita, 'baseOK: Set<String> = [').replace(/\]$/, '')}] }`,

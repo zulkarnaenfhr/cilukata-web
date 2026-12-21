@@ -68,7 +68,7 @@ describe('ikon dan index.html', () => {
 
 describe('isi public/ dan penyimpanan offline', () => {
   /** Berkas di public/ yang SENGAJA tidak disimpan offline (dokumen, asal salinan, atau milik fase berikutnya). */
-  const SENGAJA_TIDAK = new Set(['_headers', 'data/ASAL.json', 'data/05-daftar-saring-anak.txt', 'data/06-daftar-saring-kamus.txt', 'data/cerita_vc.json', 'data/kamus_anak.json']);
+  const SENGAJA_TIDAK = new Set(['_headers', 'data/ASAL.json', 'data/05-daftar-saring-anak.txt', 'data/06-daftar-saring-kamus.txt', 'data/kamus_anak.json']);
 
   it('setiap berkas di public/ sudah diputuskan: disimpan offline atau ada di daftar "sengaja tidak"', () => {
     // Berkas tersembunyi (.gitkeep) hanya penanda folder.

@@ -142,6 +142,23 @@ func namaMilik(_ k: KeyPath<OfflineChatEngine.Facts, OfflineChatEngine.Line>) ->
     }
 }
 
+/// Dua kalimat tokoh di latihan bercerita yang berada di dalam mesinnya: diambil dengan menjalankan mesin asli.
+@MainActor func ucapanBercerita() async -> [String: Any] {
+    AppLanguage.current = .english
+    let story = StoryTopic.all[0]
+    let engine = StoryConversationEngine(story: story)
+    _ = try! await engine.start()
+    let kurang = try! await engine.reply(to: "ok")
+    let ulang = try! await engine.reply(to: "repeat")
+    AppLanguage.current = .mandarin
+    return [
+        "mintaLagi": ["hz": String(kurang.hanzi.dropLast(story.steps[0].ask.count + 1)), "py": "",
+                      "id": String(kurang.indonesia.dropLast(story.steps[0].askID.count + 1))],
+        "awalanUlang": ["hz": String(ulang.hanzi.dropLast(kurang.hanzi.count)).trimmingCharacters(in: .whitespaces), "py": "",
+                        "id": String(ulang.indonesia.dropLast(kurang.indonesia.count)).trimmingCharacters(in: .whitespaces)],
+    ]
+}
+
 /// Isi lengkap `panggilan.json`.
 @MainActor func data() async -> [String: Any] {
     var nama: [String: Any] = [:]
@@ -161,6 +178,8 @@ func namaMilik(_ k: KeyPath<OfflineChatEngine.Facts, OfflineChatEngine.Line>) ->
                     "minKata": StoryCoach.minWords, "minKataUlang": StoryCoach.minRetellWords,
                     "sudahLampau": lampauLain(), "bukanLampau": bukanLampau(), "bolehDasar": bolehDasar()],
         "mintaUlang": mintaUlang(),
+        "salahDengar": namaSalahDengar().map { ["hz": $0.hz, "py": $0.py, "id": $0.id] },
+        "bercerita": await ucapanBercerita(),
     ]
 }
 

@@ -27,7 +27,7 @@ describe('perluOffline', () => {
   });
 
   it('peta sumber, sw.js, berkas tersembunyi, dan data lain tidak disimpan', () => {
-    for (const j of ['assets/index-abc.js.map', 'sw.js', 'data/.gitkeep', 'data/ASAL.json', 'data/05-daftar-saring-anak.txt', 'data/cerita_vc.json', 'data/kamus_anak.json', 'lain.txt', 'assets/.DS_Store', '_headers']) {
+    for (const j of ['assets/index-abc.js.map', 'sw.js', 'data/.gitkeep', 'data/ASAL.json', 'data/05-daftar-saring-anak.txt', 'data/kamus_anak.json', 'lain.txt', 'assets/.DS_Store', '_headers']) {
       expect(perluOffline(j), j).toBe(false);
     }
   });
