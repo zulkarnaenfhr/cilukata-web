@@ -1,0 +1,163 @@
+# Bagian 25 · Pendapat dan penegasan (N2), unit 167-169: に違いない, に決まっている, にすぎない.
+
+@bagian ja-s25 | Bagian 25 · Pendapat dan penegasan | 主張 | Menyatakan keyakinan, penilaian, dan nasihat dengan tegas | N2
+
+@unit ja-b167 | に違いない | Pasti
+@panduan に違いない
+Bentuk biasa atau kata benda ditambah **に違いない** berarti **pasti**: **あの足跡は猫のものに違いありません** (jejak itu pasti jejak kucing).
+@panduan Kesimpulan dari bukti
+Dipakai saat pembicara sangat yakin karena melihat tanda-tandanya, walaupun belum dibuktikan.
+@kata Jejak penyelidikan
+目撃者[もくげきしゃ] | saksi mata
+名探偵[めいたんてい] | detektif ulung
+人影[ひとかげ] | bayangan sosok orang
+痕跡[こんせき] | bekas yang tertinggal
+合[あ]い鍵[かぎ] | kunci duplikat
+尾行[びこう] | membuntuti diam-diam
+真相[しんそう] | kejadian yang sebenarnya
+筋書[すじが]き | alur yang sudah disusun
+証言[しょうげん] | keterangan saksi
+身元[みもと] | jati diri seseorang
+@kata Memecahkan teka-teki
+見抜[みぬ]きます | mengetahui yang disembunyikan
+突[つ]き止[と]めます | menemukan asal dengan pasti
+探[さぐ]ります | menyelidiki diam-diam
+ひらめきます | mendadak dapat ide
+言[い]い当[あ]てます | menebak dengan tepat
+見落[みお]とします | luput memperhatikan
+忍[しの]び込[こ]みます | menyelinap masuk
+食[く]い違[ちが]います | tidak cocok satu sama lain
+つじつま | keruntutan cerita
+矛盾[むじゅん] | pertentangan
+@kata Keyakinan
+不審[ふしん] | mencurigakan
+不可解[ふかかい] | tidak bisa dimengerti
+不自然[ふしぜん] | tidak wajar
+明白[めいはく] | jelas sekali
+確実[かくじつ] | pasti dan dapat diandalkan
+確信[かくしん] | keyakinan penuh
+断定[だんてい] | memutuskan dengan tegas
+憶測[おくそく] | dugaan tanpa dasar
+直感[ちょっかん] | firasat langsung
+心理[しんり] | keadaan batin seseorang
+@kalimat Pasti
+あの~足跡[あしあと]~は 猫[ねこ]~の もの に 違[ちが]いありません 。 | Jejak itu pasti jejak kucing.
+部屋[へや]~の~電気[でんき]~が ついて いる から、~兄[あに]~は 帰[かえ]って いる に 違[ちが]いありません 。 | Lampu kamar menyala, jadi kakak pasti sudah pulang.
+これほど~上手[じょうず]~なのは、~毎日[まいにち] 練習[れんしゅう]した に 違[ちが]いありません 。 | Sebagus ini, pasti dia berlatih tiap hari.
+母[はは]~は~この~贈[おく]り物[もの]~を 喜[よろこ]ぶ に 違[ちが]いありません 。 | Ibu pasti senang dengan hadiah ini.
+その~説明[せつめい]~には 矛盾[むじゅん]~が あります 。 | Dalam penjelasan itu ada pertentangan.
+名探偵[めいたんてい]~は 小[ちい]さな~手[て]がかり~も 見落[みお]としません 。 | Detektif ulung tidak melewatkan petunjuk sekecil apa pun.
+? Isi yang kosong: "Jejak itu pasti jejak kucing." | あの 足跡[あしあと] は 猫[ねこ] の もの に ＿ 。 | 違[ちが]いありません | すぎません | ほか ありません
+@dialog Percakapan: Kue yang hilang | Teka-teki di dapur
+Yumi: 机[つくえ]~の 上[うえ] の クッキー~が なくなって います 。 | Kue kering di atas meja hilang.
+Andi: 弟[おとうと]~が 食[た]べた に 違[ちが]いありません 。 | Pasti dimakan adik.
+Yumi: どうして そう 思[おも]う んです か 。 | Kenapa kamu pikir begitu?
+Andi: 口[くち] の 周[まわ]り に クッキー が ついて います 。 | Ada remah kue di sekitar mulutnya.
+Yumi: 名探偵[めいたんてい] です ね 。 | Detektif ulung, ya.
+Andi: この くらい は 簡単[かんたん] です よ 。 | Kalau cuma segini gampang.
+
+@unit ja-b168 | に決まっている | Sudah jelas
+@panduan に決まっている
+Bentuk biasa atau kata benda ditambah **に決まっている** berarti **sudah jelas pasti**: **一年生が勝つのは無理に決まっています** (sudah jelas mustahil anak kelas satu menang).
+@panduan Lebih santai dan keras
+Lebih kuat dan lebih santai daripada **に違いない**. Banyak dipakai dalam obrolan akrab.
+@kata Hasil pertandingan
+勝敗[しょうはい] | menang atau kalah
+本命[ほんめい] | calon pemenang terkuat
+番狂[ばんくる]わせ | hasil di luar dugaan
+接戦[せっせん] | pertandingan yang ketat
+圧勝[あっしょう] | menang telak
+惨敗[ざんぱい] | kalah telak
+逆転勝[ぎゃくてんが]ち | menang setelah membalikkan keadaan
+前評判[まえひょうばん] | perkiraan orang sebelum lomba
+格上[かくうえ] | lawan yang tingkatnya lebih tinggi
+格下[かくした] | lawan yang tingkatnya lebih rendah
+@kata Permainan tradisional
+すごろく | permainan papan dengan dadu
+かるた | permainan kartu Jepang
+あやとり | permainan tali di jari
+お手玉[てだま] | lempar kantong biji
+こま回[まわ]し | bermain gasing
+凧揚[たこあ]げ | menerbangkan layang-layang
+羽根[はね]つき | bulu tangkis tradisional Jepang
+鬼[おに]ごっこ | kejar-kejaran
+かくれんぼ | petak umpet
+しりとり | permainan sambung kata
+@kata Sudah terduga
+案[あん]の定[じょう] | persis seperti yang dikhawatirkan
+図星[ずぼし] | tebakan yang kena tepat
+決[き]まり文句[もんく] | ungkapan yang itu-itu saja
+お決[き]まり | kebiasaan yang selalu berulang
+無論[むろん] | tentu saja
+どうせ | toh pada akhirnya
+てっきり | mengira dengan yakin, ternyata
+さぞ | pasti sangat
+予想通[よそうどお]り | sesuai perkiraan
+一目瞭然[いちもくりょうぜん] | jelas dalam sekali lihat
+@kalimat Sudah jelas
+そんな~こと~は 無理[むり] に 決[き]まって います 。 | Hal begitu sudah jelas mustahil.
+夜中[よなか]~に~食[た]べたら、~太[ふと]る に 決[き]まって います 。 | Kalau makan tengah malam, sudah pasti gemuk.
+練習[れんしゅう]~を 休[やす]んだら、~下手[へた]に なる に 決[き]まって います 。 | Kalau absen latihan, sudah pasti jadi kurang mahir.
+みんな~と~一緒[いっしょ]~の ほう が 楽[たの]しい に 決[き]まって います 。 | Sudah jelas lebih seru bersama semuanya.
+案[あん]の定[じょう]、~弟[おとうと]~は 宿題[しゅくだい]~を 忘[わす]れました 。 | Benar saja, adik lupa PR-nya.
+正月[しょうがつ]~には~家族[かぞく]~で かるた~を します 。 | Saat tahun baru, kami sekeluarga bermain karuta.
+? Isi yang kosong: "Hal begitu sudah jelas mustahil." | そんな こと は 無理[むり] に ＿ 。 | 決[き]まって います | 比[くら]べて います | 対[たい]して います
+@dialog Percakapan: Tebak pemenang | Sebelum lomba estafet
+Andi: 今年[ことし]も 三組[さんくみ]~が 勝[か]つ に 決[き]まって います 。 | Tahun ini juga sudah pasti kelas tiga yang menang.
+Yumi: それ は 分[わ]かりません よ 。 | Itu belum tentu, lho.
+Andi: 三組[さんくみ] に は 速[はや]い 人[ひと] が 多[おお]い です から 。 | Soalnya di kelas tiga banyak yang larinya cepat.
+Yumi: でも 、 うち の 組[くみ] は 毎朝[まいあさ] 練習[れんしゅう]して います 。 | Tetapi kelas kita berlatih tiap pagi.
+Andi: そう だ ね 。 番狂[ばんくる]わせ も ある かもしれない 。 | Benar juga. Mungkin ada kejutan.
+Yumi: 一緒[いっしょ] に 応援[おうえん]しましょう 。 | Ayo kita dukung bersama.
+
+@unit ja-b169 | にすぎない | Hanya sekadar
+@panduan にすぎない
+Bentuk biasa atau kata benda ditambah **にすぎない** berarti **hanya sekadar**: **これは一つの例にすぎません** (ini hanya satu contoh).
+@panduan Mengecilkan arti
+Dipakai untuk mengatakan sesuatu tidak sebanyak atau sepenting yang mungkin dikira.
+@kata Angka dan data
+比率[ひりつ] | perbandingan angka
+平均値[へいきんち] | nilai rata-rata
+総数[そうすう] | jumlah keseluruhan
+半数[はんすう] | setengah dari jumlah
+過半数[かはんすう] | lebih dari setengah
+大半[たいはん] | sebagian besar
+一部分[いちぶぶん] | satu bagian saja
+件数[けんすう] | banyaknya kejadian
+誤差[ごさ] | selisih perhitungan
+@kata Hal kecil
+ほんの | sekadar, cuma sedikit
+ささい | sepele
+取[と]るに~足[た]りない | tidak layak dipersoalkan
+氷山[ひょうざん]の~一角[いっかく] | puncak gunung es
+一握[ひとにぎ]り | segelintir
+序[じょ]の口[くち] | baru permulaan
+駆[か]け出[だ]し | pemula yang baru terjun
+新米[しんまい] | orang baru
+下積[したづ]み | masa merintis dari bawah
+一員[いちいん] | salah satu anggota
+@kata Uang saku
+利子[りし] | bunga tabungan
+浪費[ろうひ] | pemborosan
+支出[ししゅつ] | pengeluaran
+残高[ざんだか] | sisa saldo
+通帳[つうちょう] | buku tabungan
+紙幣[しへい] | uang kertas
+釣[つ]り銭[せん] | uang kembalian
+家計簿[かけいぼ] | buku catatan keuangan rumah
+蓄[たくわ]え | simpanan
+@kalimat Hanya segitu
+これ~は~一[ひと]つ~の~例[れい] に すぎません 。 | Ini hanya satu contoh.
+私[わたし]~は~チーム~の~一員[いちいん] に すぎません 。 | Saya hanya salah satu anggota tim.
+今[いま]~まで~の~問題[もんだい]~は 序[じょ]の口[くち] に すぎません 。 | Soal yang sampai sekarang itu baru permulaan.
+反対[はんたい]した~人[ひと]~は 全体[ぜんたい]~の~一割[いちわり] に すぎません 。 | Yang tidak setuju hanya sepuluh persen dari semuanya.
+それ~は~うわさ に すぎません 。 | Itu hanya kabar burung.
+小遣[こづか]い~の~半分[はんぶん]~を 貯金[ちょきん]して います 。 | Saya menabung setengah dari uang saku.
+? Isi yang kosong: "Ini hanya satu contoh." | これ は 一[ひと]つ の 例[れい] に ＿ 。 | すぎません | なります | 違[ちが]いありません
+@dialog Percakapan: Menabung untuk sepeda | Buku catatan uang
+Yumi: お小遣[こづか]い~を ためて、~自転車[じてんしゃ]~を 買[か]う そうです ね 。 | Katanya kamu menabung uang saku untuk beli sepeda.
+Andi: はい 。 でも 、~まだ~三千円[さんぜんえん] に すぎません 。 | Iya. Tetapi baru tiga ribu yen saja.
+Yumi: 始[はじ]めた ばかり です から ね 。 | Kan baru mulai.
+Andi: 使[つか]った お金[かね] も ノート に 書[か]いて います 。 | Uang yang dipakai juga saya catat di buku.
+Yumi: えらい です ね 。 | Hebat, ya.
+Andi: 来年[らいねん] の 春[はる] まで に 買[か]いたい です 。 | Saya ingin membelinya sebelum musim semi tahun depan.
