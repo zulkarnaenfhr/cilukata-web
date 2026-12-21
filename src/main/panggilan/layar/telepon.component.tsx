@@ -227,7 +227,7 @@ function Jawab({ telepon: t, bahasa, bahasaSuara, session, onAkhiri }: {
           </button>
         </form>
       ) : null}
-      {t.mikAda ? <p className="telepon__privasi">{pesan('bicara.privasi')}</p> : null}
+      {t.mikAda && !(bantuan && giliranmu) ? <p className="telepon__privasi">{pesan('bicara.privasi')}</p> : null}
     </>
   );
 }

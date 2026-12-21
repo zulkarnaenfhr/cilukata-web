@@ -34,7 +34,8 @@
 .telepon__galat { font-size: 15px; font-weight: 700; color: var(--salah-tua); }
 .telepon__sementara { font-size: 17px; text-align: center; }
 .telepon__kendali { display: flex; align-items: stretch; justify-content: center; gap: 8px; }
-.telepon__kendali > * { flex: 1; }
+.telepon__kendali > * { flex: 1 1 auto; white-space: nowrap; }
+.telepon__kendali > .telepon__tombol, .telepon__kendali > .btn { padding-left: 8px; padding-right: 8px; }
 .telepon__kendali .btn { width: auto; min-height: 48px; }
 .telepon__tombol { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 14px; border: 2px solid var(--garis); border-radius: 14px; background: var(--kartu); font-size: 15px; font-weight: 800; }
 .telepon__tombol:disabled { color: var(--teks-nonaktif); background: var(--nonaktif); }
