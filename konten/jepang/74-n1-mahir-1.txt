@@ -1,0 +1,110 @@
+# Bagian 34 · Menuju mahir (N1), unit 215-216: にたえない, に足る.
+
+@unit ja-b215 | にたえない | Tak tertahankan
+@panduan に堪えない
+Kata kerja kamus (**見る, 聞く, 読む**) ditambah **に堪えない** berarti **tidak tahan untuk ...**: **聞くに堪えない悪口** (ejekan yang tak tahan didengar). Dengan kata benda perasaan: **感謝に堪えません** (rasa terima kasih tak terkira).
+@panduan Dua arti
+Dengan **見る, 聞く, 読む** berarti terlalu buruk. Dengan **感謝, 遺憾, 感激** berarti perasaannya terlalu kuat. Ragam tulis.
+@kata Hal yang buruk
+惨状[さんじょう] | keadaan mengenaskan
+惨事[さんじ] | kejadian tragis
+惨[みじ]めさ | rasa pilu
+酷評[こくひょう] | kritik pedas
+罵声[ばせい] | suara memaki
+雑言[ぞうごん] | kata-kata kasar
+悪態[あくたい] | umpatan
+暴言[ぼうげん] | ucapan kasar
+誹謗[ひぼう] | fitnah mencela
+嫌味[いやみ] | sindiran tidak enak
+@kata Kata yang menyakitkan
+当[あ]てこすり | sindiran halus yang menusuk
+噂[うわさ] | desas-desus
+流言[りゅうげん] | kabar bohong yang tersebar
+デマ | kabar bohong
+嘘[うそ] | dusta
+偽[いつわ]り | kepalsuan
+虚偽[きょぎ] | pernyataan palsu
+詭弁[きべん] | dalih yang licik
+屁理屈[へりくつ] | dalih yang dicari-cari
+稚拙[ちせつ] | kekanak-kanakan dan kasar mutunya
+@kata Kurang baik
+拙[つたな]い | kurang terampil
+粗[あら]い | kasar tidak halus
+雑[ざつ] | sembarangan
+乱[みだ]れ | tidak teratur
+荒廃[こうはい] | rusak terlantar
+聞[き]き苦[ぐる]しい | tidak enak didengar
+読[よ]み苦[ぐる]しい | sulit dibaca
+目[め]も当[あ]てられない | terlalu menyedihkan untuk dilihat
+酷[ひど]い | parah
+憂[うれ]い | kecemasan
+無残[むざん] | memilukan
+@kalimat Tak tahan
+その 映像[えいぞう]~は~見[み]る に 堪[た]えない~もの~でした 。 | Rekaman itu tak tahan untuk dilihat.
+彼[かれ]~の~悪態[あくたい]~は~聞[き]く に 堪[た]えません でした 。 | Umpatannya tak tertahan untuk didengar.
+この 文章[ぶんしょう]~は~乱[みだ]れて いて、~読[よ]む に 堪[た]えません 。 | Tulisan ini berantakan sehingga tak tahan dibaca.
+皆様[みなさま]~の~ご親切[しんせつ]~に、~感謝[かんしゃ] に 堪[た]えません 。 | Atas kebaikan Anda semua, rasa terima kasih saya tak terkira.
+心[こころ]~ない~悪口[わるぐち]~は~聞[き]く に 堪[た]えません 。 | Kata-kata ejekan yang kejam tak tahan didengar.
+事故[じこ]~の~惨状[さんじょう]~は~目[め]も 当[あ]てられません 。 | Keadaan kecelakaan itu terlalu menyedihkan untuk dilihat.
+? Isi yang kosong: "Umpatannya tak tertahan untuk didengar." | 彼[かれ] の 悪態[あくたい] は 聞[き]く ＿ でした 。 | に 堪[た]えません | を もって | ともなく
+@dialog Percakapan: Berita yang menyedihkan | Di ruang guru
+Sensei: この ニュース を 見[み]ました か 。 | Apakah kamu sudah melihat berita ini?
+Andi: はい 。~惨状[さんじょう]~は~見[み]る に 堪[た]えません 。 | Sudah. Keadaannya tak tahan untuk dilihat.
+Sensei: 私[わたし] も 胸[むね] が 痛[いた]みます 。 | Saya juga merasa sedih.
+Andi: 何[なに] か 私[わたし]たち に できる こと は あります か 。 | Adakah yang bisa kami lakukan?
+Sensei: 学校[がっこう] で 募金[ぼきん] を 呼[よ]びかけましょう 。 | Mari kita ajak penggalangan dana di sekolah.
+Andi: 賛成[さんせい] です 。~みんな に 伝[つた]えます 。 | Setuju. Saya akan sampaikan ke semua.
+
+@unit ja-b216 | にたる | Layak
+@panduan に足る
+Kata kerja kamus atau kata benda ditambah **に足る** berarti **layak** atau **pantas**: **信頼するに足る人** (orang yang layak dipercaya). Bentuk negatif **に足りない**: **取るに足りない** (tidak berarti).
+@panduan Ragam tulis
+Dipakai untuk memuji atau menilai. Kata kerjanya hanya yang menunjukkan penilaian: **信頼する, 尊敬する, 読む, 見る**.
+@kata Layak dipuji
+賞賛[しょうさん] | pujian tinggi
+賛美[さんび] | memuji dengan hormat
+値[あたい]します | pantas mendapatkan
+一見[いっけん]の価値[かち] | layak dilihat sekali
+読[よ]み応[ごた]え | memuaskan untuk dibaca
+見応[みごた]え | memuaskan untuk ditonton
+聞[き]き応[ごた]え | memuaskan untuk didengar
+食[た]べ応[ごた]え | memuaskan untuk dimakan
+歯応[はごた]え | tekstur renyah di gigi
+反響[はんきょう] | gema tanggapan masyarakat
+@kata Karya pilihan
+反発[はんぱつ] | penolakan
+定番[ていばん] | pilihan tetap yang dikenal
+名作[めいさく] | karya yang agung
+力作[りきさく] | karya yang digarap sungguh-sungguh
+秀作[しゅうさく] | karya yang unggul
+名著[めいちょ] | buku yang termasyhur
+名演[めいえん] | penampilan memukau
+逸品[いっぴん] | barang yang istimewa
+絶品[ぜっぴん] | rasa tiada duanya
+極上[ごくじょう] | kualitas paling tinggi
+@kata Orang yang layak
+上質[じょうしつ] | bermutu tinggi
+高級[こうきゅう] | kelas atas
+最高峰[さいこうほう] | puncak tertinggi
+第一人者[だいいちにんしゃ] | tokoh nomor satu
+実力者[じつりょくしゃ] | orang berpengaruh dan cakap
+手腕[しゅわん] | kecakapan mengatur
+力量[りきりょう] | kemampuan yang dimiliki
+技量[ぎりょう] | keterampilan
+随一[ずいいち] | nomor satu
+屈指[くっし] | termasuk yang terbaik
+@kalimat Layak
+彼[かれ]~は~信頼[しんらい]する に 足[た]る~人[ひと]~です 。 | Dia adalah orang yang layak dipercaya.
+これ は 読[よ]む に 足[た]る~名著[めいちょ]~です 。 | Ini buku termasyhur yang layak dibaca.
+この 店[みせ]~は~行[い]く に 足[た]る~価値[かち]~が あります 。 | Toko ini layak untuk dikunjungi.
+尊敬[そんけい]~に 足[た]る~先生[せんせい]~に~出会[であ]いました 。 | Saya bertemu seorang guru yang pantas dihormati.
+取[と]る に 足[た]りない~ミス~です から、~気[き]に しない で ください 。 | Ini kesalahan kecil, tolong jangan dipikirkan.
+見応[みごた]え~の ある~映画[えいが]~でした 。 | Filmnya memuaskan untuk ditonton.
+? Isi yang kosong: "Dia adalah orang yang layak dipercaya." | 彼[かれ] は 信頼[しんらい]する ＿ 人[ひと] です 。 | に 足[た]る | まみれ | が 早[はや]いか
+@dialog Percakapan: Memilih buku | Di toko buku
+Yumi: どの 本[ほん] を 買[か]おう か 迷[まよ]って います 。 | Aku bingung memilih buku mana yang akan dibeli.
+Andi: これ は どう です か 。~読[よ]み応[ごた]え が あります よ 。 | Bagaimana yang ini? Isinya memuaskan.
+Yumi: 有名[ゆうめい] な 本[ほん] です か 。 | Apakah buku terkenal?
+Andi: はい 。~読[よ]む に 足[た]る 名著[めいちょ] だ と 言[い]われて います 。 | Ya. Katanya buku termasyhur yang layak dibaca.
+Yumi: じゃあ 、~それ に します 。 | Kalau begitu, aku ambil itu.
+Andi: 読[よ]んだ ら 感想[かんそう] を 教[おし]えて ください 。 | Kalau sudah dibaca, ceritakan kesannya.
