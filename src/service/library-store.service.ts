@@ -99,6 +99,14 @@ export class LibraryStore {
     this.data = this.store.load().data ?? { writing: {}, cards: {} };
   }
 
+  /** Mengambil isi terbaru bila tab lain sudah menulis; dipanggil di awal setiap perubahan. */
+  segarkan(): void {
+    const baru = this.store.loadBerubah();
+    if (!baru) return;
+    this.data = baru;
+    this.beritahu();
+  }
+
   // MARK: Kartu hafalan
 
   /** Satu kartu menurut kuncinya (`idKata`). */
@@ -110,6 +118,7 @@ export class LibraryStore {
 
   /** Menyimpan kata, atau membuangnya bila sudah tersimpan. */
   toggleSave(kata: KataBaru): void {
+    this.segarkan();
     const id = idKata(kata.word, kata.py);
     if (this.data.cards[id]) { this.remove(id); return; }
     const t = this.clock().getTime();
@@ -119,6 +128,7 @@ export class LibraryStore {
 
   /** Membuang satu kartu. */
   remove(id: string): void {
+    this.segarkan();
     const cards = { ...this.data.cards };
     delete cards[id];
     this.ganti({ ...this.data, cards });
@@ -126,6 +136,7 @@ export class LibraryStore {
 
   /** Menjadwalkan ulang kartu sesuai penilaian. */
   review(id: string, nilai: Penilaian): void {
+    this.segarkan();
     const lama = this.data.cards[id];
     if (!lama) return;
     const jadwal = jadwalBerikut(lama.box, nilai, this.clock().getTime());
@@ -144,6 +155,7 @@ export class LibraryStore {
 
   /** Mencatat satu latihan yang selesai. */
   recordWriting(ch: string, mode: ModeTulis, salah: number): void {
+    this.segarkan();
     const lama = this.data.writing[ch];
     const terbaik = mode === 'ingatan' ? Math.min(lama?.bestRecall ?? salah, salah) : lama?.bestRecall ?? null;
     this.ganti({ ...this.data, writing: { ...this.data.writing, [ch]: { practiced: (lama?.practiced ?? 0) + 1, bestRecall: terbaik, last: this.clock().toISOString() } } });
@@ -161,6 +173,7 @@ export class LibraryStore {
   snapshot(): LibraryData { return structuredClone(this.data); }
   /** Mengganti seluruh isi (memulihkan cadangan). */
   replaceAll(data: LibraryCadangan): void {
+    this.segarkan();
     // Cadangan lama tanpa kartu tidak menghapus kartu yang ada.
     this.ganti(structuredClone({ writing: data.writing, cards: data.cards ?? this.data.cards }));
   }
@@ -174,6 +187,10 @@ export class LibraryStore {
   private ganti(data: LibraryData): void {
     this.data = data;
     this.saveOk = this.store.save(data);
+    this.beritahu();
+  }
+
+  private beritahu(): void {
     for (const l of [...this.listeners]) l();
   }
 }

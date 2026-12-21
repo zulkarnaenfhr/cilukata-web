@@ -65,3 +65,18 @@ describe('buatSesiBrowser: PWA', () => {
     expect(buat({ win: {} as Window }).session.petunjukPasang.tampil).toBe(false);
   });
 });
+
+describe('buatSesiBrowser: tab lain', () => {
+  it('peristiwa storage (dan halaman dipulihkan) membuat sesi membaca ulang data', () => {
+    const storage = new MemoryStorage();
+    const win = Object.assign(new EventTarget(), {}) as unknown as Window;
+    const { session } = buat({ win, storage });
+    const lain = buat({ storage }).session;
+    lain.progress.addXP(4);
+    win.dispatchEvent(new Event('storage'));
+    expect(session.progress.xp).toBe(4);
+    lain.modes.chooseAdult();
+    win.dispatchEvent(new Event('pageshow'));
+    expect(session.modes.mode).toBe('dewasa');
+  });
+});

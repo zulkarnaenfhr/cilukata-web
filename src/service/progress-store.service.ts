@@ -290,30 +290,42 @@ export class ProgressStore {
     return () => this.listeners.delete(listener);
   }
 
+  /**
+   * Mengambil isi terbaru bila tab lain sudah menulis. Dipanggil di awal setiap perubahan, supaya yang disimpan
+   * selalu "isi terbaru + perubahan ini" dan kemajuan dari tab lain tidak tertimpa.
+   */
+  segarkan(): void {
+    const baru = this.store.loadBerubah();
+    if (!baru) return;
+    this.data = baru;
+    this.beritahu();
+  }
+
   // MARK: Pengaturan
 
   /** Mengganti nama pelajar (Latin). */
-  setUserName(name: string): void { this.data.userName = name; this.save(); }
+  setUserName(name: string): void { this.segarkan(); this.data.userName = name; this.save(); }
   /** Mengganti nama Mandarin (Hanzi, opsional). */
-  setChineseName(name: string): void { this.data.chineseName = name; this.save(); }
+  setChineseName(name: string): void { this.segarkan(); this.data.chineseName = name; this.save(); }
   /** Mengganti bahasa yang dipelajari. */
-  setLanguage(language: AppLanguage): void { this.data.language = language; this.save(); }
+  setLanguage(language: AppLanguage): void { this.segarkan(); this.data.language = language; this.save(); }
   /** Mode bebas: semua pelajaran terbuka tanpa harus berurutan. */
-  setFreeMode(on: boolean): void { this.data.freeMode = on; this.save(); }
+  setFreeMode(on: boolean): void { this.segarkan(); this.data.freeMode = on; this.save(); }
   /** Menyalakan atau mematikan efek suara. */
-  setSoundEffects(on: boolean): void { this.data.soundEffects = on; this.save(); }
+  setSoundEffects(on: boolean): void { this.segarkan(); this.data.soundEffects = on; this.save(); }
   /** Menampilkan atau menyembunyikan pinyin (cara baca) di bawah teks. */
-  setShowPinyin(on: boolean): void { this.data.showPinyin = on; this.save(); }
+  setShowPinyin(on: boolean): void { this.segarkan(); this.data.showPinyin = on; this.save(); }
 
   /** Pengingat harian menyala. */
   get reminderOn(): boolean { return this.data.reminderOn; }
   /** Jam pengingat, menit sejak tengah malam. */
   get reminderMinutes(): number { return this.data.reminderMinutes; }
   /** Menyalakan atau mematikan pengingat harian. */
-  setReminderOn(on: boolean): void { this.data.reminderOn = on; this.save(); }
+  setReminderOn(on: boolean): void { this.segarkan(); this.data.reminderOn = on; this.save(); }
   /** Mengganti jam pengingat (0..1439); nilai lain diabaikan. */
   setReminderMinutes(menit: number): void {
     if (!Number.isInteger(menit) || menit < 0 || menit >= 24 * 60) return;
+    this.segarkan();
     this.data.reminderMinutes = menit;
     this.save();
   }
@@ -354,6 +366,7 @@ export class ProgressStore {
 
   /** Lompat langsung ke `lesson`: semua pelajaran sebelumnya yang belum lulus ditandai "dilewati" (tanpa XP). */
   jump(lesson: LessonRef): void {
+    this.segarkan();
     for (const l of this.lessonsToSkip(lesson)) if (!this.data.skipped.includes(l.id)) this.data.skipped.push(l.id);
     this.save();
   }
@@ -387,6 +400,7 @@ export class ProgressStore {
 
   /** Menutup sesi pelajaran: tambah XP, hitungan selesai, dan hari beruntun. */
   finish(lesson: LessonRef, earnedXP: number): void {
+    this.segarkan();
     this.data.completed[lesson.id] = (this.data.completed[lesson.id] ?? 0) + 1;
     this.data.xp += earnedXP;
     this.data.dailyXP[this.todayKey] = (this.data.dailyXP[this.todayKey] ?? 0) + earnedXP;
@@ -396,6 +410,7 @@ export class ProgressStore {
 
   /** XP dari kegiatan selain pelajaran. */
   addXP(amount: number): void {
+    this.segarkan();
     this.data.xp += amount;
     this.data.dailyXP[this.todayKey] = (this.data.dailyXP[this.todayKey] ?? 0) + amount;
     this.updateStreak();
@@ -412,6 +427,7 @@ export class ProgressStore {
    * dua kali benar beruntun mengeluarkannya. Paling banyak 200 soal; yang paling lama tidak salah dibuang.
    */
   noteAnswer(key: string, correct: boolean): void {
+    this.segarkan();
     const book = this.data.mistakes;
     if (correct) {
       const m = book[key];
@@ -443,8 +459,10 @@ export class ProgressStore {
 
   /** Nilai yang lebih rendah tidak menimpa. Ujian selesai terhitung untuk hari beruntun. */
   finishExam(unitId: string, percent: number): void {
+    this.segarkan();
     this.data.examBest[unitId] = Math.max(this.data.examBest[unitId] ?? 0, percent);
-    this.recordStudy();
+    this.updateStreak();
+    this.save();
   }
 
   /** Pemanasan hanya sekali sehari (tanggal perangkat). */
@@ -452,6 +470,7 @@ export class ProgressStore {
 
   /** Pemanasan dianggap sudah muncul hari ini. */
   markWarmupShown(): void {
+    this.segarkan();
     this.data.warmupDay = this.todayKey;
     this.save();
   }
@@ -462,6 +481,7 @@ export class ProgressStore {
   get placementDismissed(): boolean { return this.data.placementDismissed; }
   /** Menutup ajakan tes penempatan (tidak muncul lagi sampai kemajuan diatur ulang). */
   dismissPlacement(): void {
+    this.segarkan();
     this.data.placementDismissed = true;
     this.save();
   }
@@ -488,10 +508,12 @@ export class ProgressStore {
 
   /** Menilai satu kartu: jadwal ulang dan hari beruntun, tanpa XP. */
   reviewVocab(id: string, nilai: Penilaian): void {
+    this.segarkan();
     const sekarang = this.clock().getTime();
     const lama = Object.hasOwn(this.data.vocab, id) ? this.data.vocab[id]! : { box: 0, due: sekarang, first: this.todayKey };
     this.data.vocab[id] = { ...jadwalBerikut(lama.box, nilai, sekarang), first: lama.first };
-    this.recordStudy();
+    this.updateStreak();
+    this.save();
   }
 
   // MARK: Video Call
@@ -501,6 +523,7 @@ export class ProgressStore {
 
   /** Mencatat panggilan pertama yang selesai untuk satu topik. */
   finishCall(topicId: string): void {
+    this.segarkan();
     if (this.callDone(topicId)) return;
     this.data.callsDone.push(topicId);
     this.save();
@@ -514,6 +537,7 @@ export class ProgressStore {
 
   /** Dipanggil begitu satu babak (1-5) selesai. Babak 5 berarti tamat. */
   finishStoryChapter(topicId: string, chapter: number): void {
+    this.segarkan();
     if (!Number.isInteger(chapter) || chapter < 1 || chapter > JUMLAH_BABAK) return;
     const done = this.storyFinished(topicId) || chapter === JUMLAH_BABAK;
     this.data.stories[topicId] = { next: chapter < JUMLAH_BABAK ? chapter + 1 : null, done };
@@ -537,6 +561,7 @@ export class ProgressStore {
 
   /** Dipanggil oleh kegiatan belajar yang tidak memberi XP (mis. latihan), atau sebelum XP-nya diterima. */
   recordStudy(): void {
+    this.segarkan();
     this.updateStreak();
     this.save();
   }
@@ -577,6 +602,7 @@ export class ProgressStore {
 
   /** Menghapus seluruh kemajuan. Nama, bahasa, mode bebas, dan pengaturan tampilan/suara dipertahankan (sama dengan iOS). */
   resetAll(): void {
+    this.segarkan();
     const { userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin, reminderOn, reminderMinutes } = this.data;
     this.data = { ...defaultProgress(), userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin, reminderOn, reminderMinutes };
     this.store.clearBackups();
@@ -590,6 +616,7 @@ export class ProgressStore {
 
   /** Mengganti seluruh kemajuan dengan `data` (hasil `validateProgress`, mis. dari berkas cadangan). */
   replaceAll(data: ProgressData): void {
+    this.segarkan();
     this.data = JSON.parse(JSON.stringify(data)) as ProgressData;
     this.save();
   }
@@ -597,6 +624,10 @@ export class ProgressStore {
   /** Menulis ke penyimpanan lalu memberi tahu pendengar. */
   private save(): void {
     this.saveOk = this.store.save(this.data);
+    this.beritahu();
+  }
+
+  private beritahu(): void {
     for (const l of [...this.listeners]) l();
   }
 }

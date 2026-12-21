@@ -49,6 +49,9 @@ function isRecord(v: unknown): v is Record<string, unknown> {
 
 /** Penyimpanan berversi untuk satu kunci. */
 export class VersionedStore<T> {
+  /** Isi mentah yang terakhir dibaca atau ditulis, untuk tahu apakah tab lain sudah menulis. */
+  private terakhir: string | null = null;
+
   constructor(private readonly options: VersionedStoreOptions<T>) {
     if (!Number.isInteger(options.version) || options.version < 1) throw new Error('version harus bilangan bulat >= 1');
     for (let v = 1; v < options.version; v++)
@@ -64,6 +67,7 @@ export class VersionedStore<T> {
     } catch {
       return { status: 'kosong', data: null };
     }
+    this.terakhir = raw;
     if (raw === null) return { status: 'kosong', data: null };
 
     let envelope: unknown;
@@ -90,6 +94,19 @@ export class VersionedStore<T> {
     }
   }
 
+  /**
+   * Data terbaru bila isinya berubah sejak terakhir dibaca atau ditulis di sini (artinya tab lain menulis).
+   * null bila tidak berubah, sudah dihapus, atau tidak terbaca: pemanggil tetap memakai data di memori.
+   */
+  loadBerubah(): T | null {
+    try {
+      if (this.options.storage.getItem(this.options.key) === this.terakhir) return null;
+    } catch {
+      return null;
+    }
+    return this.load().data;
+  }
+
   /** Mengamankan isi mentah lalu melapor bahwa data tidak terbaca. */
   private broken(fromVersion?: number): LoadResult<T> {
     keepRawBackup(this.options.key, this.options.storage);
@@ -102,7 +119,9 @@ export class VersionedStore<T> {
    */
   save(data: T): boolean {
     try {
-      this.options.storage.setItem(this.options.key, JSON.stringify({ v: this.options.version, data }));
+      const raw = JSON.stringify({ v: this.options.version, data });
+      this.options.storage.setItem(this.options.key, raw);
+      this.terakhir = raw;
       return true;
     } catch {
       return false;

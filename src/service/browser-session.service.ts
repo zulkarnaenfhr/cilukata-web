@@ -60,6 +60,8 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
   const storage = bahan.storage ?? defaultStorage();
   const notif = buatNotifBrowser(win);
   session = new Session({ storage, speech, sound, recognizer, pwa, notif, petunjukPasang: new PetunjukPasang(storage, () => lingkunganDariJendela(win)) });
+  // Tab lain menulis, atau halaman dipulihkan dari cache browser (saat itu peristiwa `storage` tidak sampai).
+  for (const jenis of ['storage', 'pageshow']) win.addEventListener?.(jenis, () => session.segarkan());
   return {
     session,
     pasangPembukaSuara() {

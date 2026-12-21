@@ -154,3 +154,94 @@ describe('Session: atur ulang data belajar', () => {
     for (const k of ['progress', 'library']) expect(storage.getItem(`cilukata.${k}.v1.rusak`)).toBeNull();
   });
 });
+
+describe('Session: dua tab memakai penyimpanan yang sama', () => {
+  /** Dua sesi di atas satu penyimpanan, seperti dua tab browser. */
+  const duaTab = () => {
+    const storage = new MemoryStorage();
+    return { a: sesiUji({ storage }), b: sesiUji({ storage }), storage };
+  };
+  const kata = (word: string) => ({ word, py: word, meaning: 'arti', asal: 'kamus' as const });
+
+  it('tab lama mengganti pengaturan tanpa peristiwa storage: pelajaran dan XP dari tab lain tetap ada', () => {
+    const { a, b, storage } = duaTab();
+    a.progress.finish({ id: 'b1-1' }, 15);
+    b.progress.setSoundEffects(false);
+    const baru = sesiUji({ storage });
+    expect([baru.progress.xp, baru.progress.timesCompleted({ id: 'b1-1' }), baru.progress.soundEffects]).toEqual([15, 1, false]);
+  });
+
+  it('dua tab sama-sama belajar: XP, hitungan selesai, buku kesalahan, dan ulangan dijumlahkan', () => {
+    const { a, b, storage } = duaTab();
+    a.progress.finish({ id: 'b1-1' }, 10);
+    b.progress.finish({ id: 'b1-1' }, 10);
+    a.progress.addXP(5);
+    b.progress.noteAnswer('zh:x', false);
+    a.progress.noteAnswer('zh:y', false);
+    b.progress.reviewVocab('人|rén', 'ingat');
+    a.progress.finishCall('b1');
+    const baru = sesiUji({ storage });
+    expect([baru.progress.xp, baru.progress.timesCompleted({ id: 'b1-1' })]).toEqual([25, 2]);
+    expect(Object.keys(baru.progress.mistakes).sort()).toEqual(['zh:x', 'zh:y']);
+    expect(Object.keys(baru.progress.vocab)).toEqual(['人|rén']);
+    expect(baru.progress.callDone('b1')).toBe(true);
+  });
+
+  it('kartu hafalan dan catatan menulis dari dua tab tidak saling menimpa', () => {
+    const { a, b, storage } = duaTab();
+    a.library.toggleSave(kata('人'));
+    b.library.toggleSave(kata('大'));
+    a.library.recordWriting('人', 'ingatan', 0);
+    b.library.recordWriting('大', 'jiplak', 1);
+    const baru = sesiUji({ storage });
+    expect(baru.library.semuaKartu().map((k) => k.word).sort()).toEqual(['大', '人'].sort());
+    expect(Object.keys(baru.library.snapshot().writing).sort()).toEqual(['大', '人'].sort());
+  });
+
+  it('"Atur ulang" di satu tab berlaku juga di tab lain, walau tab lain menyimpan sesudahnya', () => {
+    const { a, b, storage } = duaTab();
+    a.progress.finish({ id: 'b1-1' }, 10);
+    a.library.toggleSave(kata('人'));
+    b.segarkan();
+    a.resetBelajar();
+    b.progress.setSoundEffects(false);
+    b.library.toggleSave(kata('大'));
+    const baru = sesiUji({ storage });
+    expect(baru.progress.xp).toBe(0);
+    expect(baru.library.semuaKartu().map((k) => k.word)).toEqual(['大']);
+  });
+
+  it('impor cadangan di satu tab berlaku juga di tab lain', () => {
+    const { a, b, storage } = duaTab();
+    b.progress.addXP(5);
+    a.progress.replaceAll({ ...a.progress.snapshot(), xp: 900 });
+    b.progress.addXP(1);
+    expect(sesiUji({ storage }).progress.xp).toBe(901);
+  });
+
+  it('segarkan(): data dan mode dari tab lain dibaca, dan pendengar diberi tahu hanya bila berubah', () => {
+    const { a, b } = duaTab();
+    let kabar = 0;
+    b.progress.subscribe(() => kabar++);
+    b.library.subscribe(() => kabar++);
+    b.modes.subscribe(() => kabar++);
+    b.segarkan();
+    expect(kabar).toBe(0);
+    a.progress.addXP(7);
+    a.library.toggleSave(kata('人'));
+    a.modes.chooseAdult();
+    b.segarkan();
+    expect([b.progress.xp, b.library.semuaKartu().length, b.modes.mode, kabar]).toEqual([7, 1, 'dewasa', 3]);
+  });
+
+  it('gagal menulis (ruang penuh): isi di memori tidak dibuang oleh penyegaran', () => {
+    const storage = new MemoryStorage();
+    const sesi = sesiUji({ storage });
+    sesi.progress.addXP(5);
+    storage.setItem = () => { throw new Error('penuh'); };
+    sesi.progress.addXP(5);
+    sesi.progress.addXP(5);
+    expect(sesi.progress.xp).toBe(15);
+    expect(sesi.progress.saveOk).toBe(false);
+  });
+});

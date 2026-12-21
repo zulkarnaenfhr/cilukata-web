@@ -44,6 +44,14 @@ export class ModeStore {
   /** True bila pelajar sudah memilih Anak atau Dewasa. */
   get hasChosen(): boolean { return this.current !== 'belumDipilih'; }
 
+  /** Mengambil pilihan terbaru bila tab lain sudah menggantinya. */
+  segarkan(): void {
+    const baru = this.store.loadBerubah();
+    if (!baru) return;
+    this.current = baru.mode;
+    this.beritahu();
+  }
+
   /** Memilih Mode Anak. */
   chooseKids(): void { this.set('anak'); }
   /** Memilih Mode Dewasa. */
@@ -59,6 +67,10 @@ export class ModeStore {
   private set(mode: AppMode): void {
     this.current = mode;
     this.saveOk = this.store.save({ mode });
+    this.beritahu();
+  }
+
+  private beritahu(): void {
     for (const l of [...this.listeners]) l();
   }
 }

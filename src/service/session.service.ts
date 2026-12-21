@@ -202,6 +202,13 @@ export class Session {
     return loadCourse(bahasa, { learner, filter: filterForMode(this.modes.mode) }, this.fetcher);
   }
 
+  /** Tab lain menulis penyimpanan (peristiwa `storage`): baca ulang data yang berubah. */
+  segarkan(): void {
+    this.progress.segarkan();
+    this.library.segarkan();
+    this.modes.segarkan();
+  }
+
   /** "Atur ulang kemajuan": menghapus semua data belajar. Nama, bahasa, mode, dan pengaturan tetap. */
   resetBelajar(): void {
     this.userListeningOff = false;
