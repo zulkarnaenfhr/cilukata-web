@@ -2,7 +2,7 @@
 
 **Situs:** https://cilukata-web.vercel.app (Vercel). Terbit ulang: `npx vercel pull --yes --environment=production`, `npx vercel build --prod`, lalu `npx vercel deploy --prebuilt --prod --yes`.
 
-Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata, ditambah bahasa Jepang (hanya di web). Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
+Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata, ditambah bahasa Jepang Dasar sampai N4 (hanya di web). Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
 
 Status: fase 3 (T29-T31, Video Call) selesai dibangun dan belum diterbitkan: tab Video Call dengan cerita panjang, topik unit, ngobrol bebas berpola (lebih sederhana daripada di iPhone, tanpa AI), dan latihan bercerita bahasa Inggris. Fase 2 (T19-T28) selesai dibangun: kamus, latihan menulis Hanzi, kartu hafalan, buku kesalahan dan ujian, tes penempatan, ulangan kosakata, dan pengingat; T23-T28 belum diterbitkan. Fase 1 (belajar inti) selesai dibangun dan lulus semua tes otomatis; tinggal diuji di perangkat nyata (lihat panduan di docs/04-uji.md). Isinya: materi dua bahasa, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, soal bicara, Profil, cadangan, dan PWA offline; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
 
@@ -23,7 +23,7 @@ npm run bangun-video  # buat video promosi dan tutorial ke promosi/ (macOS, Chro
 npm run bangun-ikon   # buat ulang ikon PNG dari public/icons/ikon.svg (Chrome dan sips)
 npm run bangun-pinyin # buat ulang tabel pinyin dari repo iOS
 npm run bangun-kamus  # buat ulang potongan kamus di public/data/kamus dari repo iOS (Python 3)
-npm run bangun-jepang # bangun public/data/course_ja.json dari konten/jepang/*.txt
+npm run bangun-jepang # bangun public/data/course_ja*.json dari konten/jepang/*.txt
 npm run salin-materi  # salin ulang materi dari repo iOS (hanya bila materi di iOS berubah)
 npm run ekstrak-panggilan # buat ulang data Video Call dari kode Swift repo iOS (macOS, swiftc)
 SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih lama)

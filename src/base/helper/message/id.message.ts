@@ -271,7 +271,7 @@ export const PESAN = {
   'tentang.atribusi': 'Kamus memakai CC-CEDICT (MDBG, lisensi CC BY-SA 4.0). Urutan goresan dan asal-usul karakter dari Make Me a Hanzi (Arphic Public License).',
   'tentang.lisensi.arphic': 'Baca teks Arphic Public License (data goresan)',
   'tentang.lisensi.lgpl': 'Baca teks LGPL (data asal-usul karakter)',
-  'tentang.japanese': 'Materi bahasa Jepang (Dasar dan N5) disusun untuk Cilukata. Suara memakai pengucapan bawaan perangkat (bahasa Jepang, ja-JP).',
+  'tentang.japanese': 'Materi bahasa Jepang (Dasar, N5, dan N4) disusun untuk Cilukata. Suara memakai pengucapan bawaan perangkat (bahasa Jepang, ja-JP).',
   'tentang.english': 'Materi kursus bahasa Inggris diambil dari buku modul "Bahasa Inggris dari Nol" (setara CEFR A1 sampai B2). Suara memakai pengucapan bawaan perangkat (bahasa Inggris Amerika, en-US).',
 
   // ---- cadangan dan penyimpanan ----

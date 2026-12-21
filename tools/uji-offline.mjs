@@ -3,6 +3,7 @@
 // terbuka dan menampilkan peta, Profil, dan Video Call dari cache, (3) versi baru (sw.js berbeda) memunculkan kartu "Versi baru tersedia",
 // dan "Perbarui sekarang" mengganti versi serta membuang cache lama. Kamus: potongan tidak ikut pra-simpan,
 // yang pernah dibuka bisa dipakai lagi tanpa server, dan tetap tersimpan sesudah aplikasi berganti versi.
+// Materi Jepang tingkat lanjut (N4) diperiksa dengan cara yang sama.
 // Hanya memakai Chrome yang sudah terpasang dan Node; tidak ada unduhan. Chrome dijalankan dengan profil sementara,
 // jadi Chrome yang sedang dipakai tidak disentuh.
 //
@@ -113,6 +114,17 @@ async function utama() {
     periksa('kamus: detail aksara dan goresan tampil, potongannya tersimpan saat dipakai', await jalankan('caches.open("kamus-cilukata").then(c => c.keys()).then(k => k.some(r => r.url.includes("/huruf/")))'));
     await jalankan('location.hash = "#/peta"');
 
+    // Materi Jepang tingkat lanjut: tidak ikut pra-simpan; diambil dan disimpan saat bahasa Jepang dibuka.
+    periksa('materi Jepang N4 tidak ikut pra-simpan', !berkas.some((b) => b.startsWith('data/course_ja_')));
+    const pilihBahasa = (nama) => jalankan(`[...document.querySelectorAll(".bahasa button")].find(b => b.textContent === "${nama}").click()`);
+    const adaN4 = '!!document.querySelector("[data-pelajaran=ja-b39l1]")';
+    await tunggu('peta sebelum ganti bahasa', () => jalankan('!!document.querySelector(".bahasa button")'));
+    await pilihBahasa('Jepang');
+    await tunggu('peta jepang dengan N4', () => jalankan(adaN4));
+    periksa('materi Jepang N4 tersimpan saat dipakai', await tunggu('cache materi', () => jalankan('caches.open("materi-cilukata").then(c => c.keys()).then(k => k.some(r => r.url.includes("course_ja_n4.json?v=")))')));
+    await pilihBahasa('Mandarin');
+    await tunggu('peta mandarin', () => jalankan('!!document.querySelector("[data-pelajaran]:not([data-pelajaran^=ja-])")'));
+
     // 2. Server dimatikan: aplikasi tetap terbuka dari cache (peta dan Profil).
     await new Promise((ok) => server.close(ok));
     server.closeAllConnections?.();
@@ -159,6 +171,7 @@ async function utama() {
     // Bahasa Jepang: materinya ikut pra-simpan, jadi bisa dipilih dan dimainkan walau belum pernah dibuka saat online.
     await jalankan('[...document.querySelectorAll(".bahasa button")].find(b => b.textContent === "Jepang").click()');
     periksa('offline: peta bahasa Jepang tampil', await tunggu('peta jepang', () => jalankan('document.querySelector("[data-pelajaran]")?.dataset.pelajaran.startsWith("ja-")')));
+    periksa('offline: unit N4 yang pernah dimuat tetap ada di peta', await tunggu('N4 offline', () => jalankan(adaN4)));
     await jalankan('location.hash = "#/pelajaran/ja-b1l1"');
     periksa('offline: pelajaran hiragana pertama terbuka', await tunggu('pelajaran jepang', () => jalankan('document.body.textContent.includes("Huruf baru")')));
     await jalankan('history.back()');
@@ -187,6 +200,7 @@ async function utama() {
     periksa('sesudah Perbarui sekarang: hanya cache versi baru tersisa', sesudah === 'cilukata-versi-uji-baru', sesudah);
     await tunggu('halaman dimuat ulang dan peta tampil', () => jalankan('!!document.querySelector("[data-pelajaran]") && !document.body.textContent.includes("Versi baru tersedia")'));
     periksa('halaman dimuat ulang dan kartu pembaruan hilang', true);
+    periksa('materi N4 yang tersimpan tidak ikut terbuang saat versi aplikasi berganti', await jalankan('caches.keys().then(k => k.includes("materi-cilukata"))'));
     periksa('kamus yang tersimpan tidak ikut terbuang saat versi aplikasi berganti', await jalankan('caches.keys().then(k => k.includes("kamus-cilukata"))'));
   } finally {
     halaman?.tutup();
