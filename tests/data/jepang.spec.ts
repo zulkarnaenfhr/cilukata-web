@@ -151,7 +151,7 @@ describe('bangunKursus', () => {
     for (const [a, b] of rancu) {
       for (const [ada, lain] of [[a!, b!], [b!, a!]]) {
         const baca = (x: string) => x.replace('対', '対[たい]').replace('関', '関[かん]');
-        const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n@kalimat K\nねこ ${baca(ada)} いぬ です 。 | Satu.\nとり ${baca(lain)} うま です 。 | Dua.\n`;
+        const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n@kalimat K\nねこ ${baca(ada!)} いぬ です 。 | Satu.\nとり ${baca(lain!)} うま です 。 | Dua.\n`;
         const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
         expect(soal[0]!.answer).toContain(ada);
         expect(soal[0]!.distractors, `${ada}/${lain}`).not.toContain(lain);
@@ -231,7 +231,8 @@ describe('materi Jepang di proyek', () => {
     const hasil = periksaJepang(dibangun);
     expect(hasil.galat).toEqual([]);
     expect(hasil.hitung.unit).toBeGreaterThanOrEqual(3);
-  });
+    // Membangun ulang seluruh materi butuh lebih dari batas bawaan 5 detik saat semua tes berjalan bersamaan.
+  }, 30_000);
 
   it('salin-materi tidak menulis berkas Jepang', () => {
     expect(typeof salinMateri).toBe('function');

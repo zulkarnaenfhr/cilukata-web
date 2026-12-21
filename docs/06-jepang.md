@@ -1,6 +1,6 @@
 # Bahasa Jepang: Dasar, N5, N4, dan N3
 
-Status: Dasar dan N5 (ja-b1 sampai ja-b38, 802 kata) N4 (ja-b39 sampai ja-b66, 738 kata dan bentuk baru), serta paruh pertama N3 (ja-b67 sampai ja-b92) sudah ditulis. Belum diperiksa penutur asli.
+Status: Dasar dan N5 (ja-b1 sampai ja-b38, 802 kata) N4 (ja-b39 sampai ja-b66, 738 kata dan bentuk baru), serta N3 (ja-b67 sampai ja-b118, 1.517 kata) sudah ditulis. Belum diperiksa penutur asli.
 
 Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bangun-jepang` membuat `public/data/course_ja.json` (Dasar dan N5) serta satu berkas per tingkat di atasnya (`course_ja_n4.json`, `course_ja_n3.json`); jangan diedit tangan. `npm run check` memeriksanya. Tingkat berkas mengikuti kolom tingkat di `@bagian`. Target N5 sekitar 800 kata (`@kata`), N4 sekitar 700 kata baru, N3 sekitar 1.500 kata baru; 6 sampai 9 kata per pelajaran, 3 sampai 5 pelajaran per unit.
 
@@ -63,7 +63,7 @@ Urutannya dijaga: soal hanya memakai bentuk yang sudah diajarkan di unit itu ata
 Tidak diajarkan: bentuk perintah kasar (`命令形`, `な` larangan), karena kurang cocok untuk anak.
 
 ## N3 (ja-b67 sampai ja-b118)
-52 unit, sekitar 1.500 kata baru. Tiap unit: dua kartu panduan, tiga pelajaran kata (sekitar 29 kata), pola kalimat, dan satu dialog. Paruh pertama (ja-b67 sampai ja-b92, bagian 9 sampai 12) sudah ditulis; paruh kedua (ja-b93 sampai ja-b118) belum.
+52 unit, sekitar 1.500 kata baru. Tiap unit: dua kartu panduan, tiga pelajaran kata (sekitar 29 kata), pola kalimat, dan satu dialog. Semua unit (bagian 9 sampai 16) sudah ditulis.
 
 **Bagian 9 · Tujuan dan keputusan (ja-s9)**
 67. `ために` (tujuan) · 68. `ように` (agar) · 69. `ことになりました` `ことになっています` · 70. `ことがあります` (kadang-kadang) `ことはありません` · 71. `ようとします` · 72. `ところです` `たばかりです` · 73. `まま` `っぱなし`
@@ -77,16 +77,16 @@ Tidak diajarkan: bentuk perintah kasar (`命令形`, `な` larangan), karena kur
 **Bagian 12 · Sebab, ukuran, dan perbandingan (ja-s12)**
 87. `おかげで` `せいで` · 88. `ため` (sebab) · 89. `ほど` `くらい` (sampai-sampai) · 90. `ば〜ほど` · 91. `ほど〜ない` `くらい〜はない` · 92. `に比べて`
 
-**Bagian 13 · Gabungan partikel (ja-s13, belum ditulis)**
+**Bagian 13 · Gabungan partikel (ja-s13)**
 93. `について` `に関して` · 94. `によって` · 95. `によると` · 96. `に対して` · 97. `にとって` · 98. `として` · 99. `とともに` `につれて`
 
-**Bagian 14 · Menekankan dan membatasi (ja-s14, belum ditulis)**
+**Bagian 14 · Menekankan dan membatasi (ja-s14)**
 100. `だけでなく` · 101. `しか〜ありません` · 102. `こそ` · 103. `さえ` · 104. `など` `なんか` · 105. `てばかりいます`
 
-**Bagian 15 · Syarat, harapan, dan permintaan (ja-s15, belum ditulis)**
+**Bagian 15 · Syarat, harapan, dan permintaan (ja-s15)**
 106. `ても` `としても` · 107. `ば〜のに` · 108. `といいです` · 109. `てほしいです` · 110. `させてもらえませんか` · 111. `べきです` · 112. `ように言います` `ように頼みます`
 
-**Bagian 16 · Menuju mahir (ja-s16, belum ditulis)**
+**Bagian 16 · Menuju mahir (ja-s16)**
 113. `とおりに` · 114. `かわりに` · 115. `一方で` · 116. `向き` `向け` · 117. `ようがありません` · 118. Penutup N3: bahasa hormat lanjutan
 
 ## Format naskah
@@ -123,4 +123,4 @@ Aturan:
 - Soal bicara (Mode Dewasa, ja-JP): dibandingkan per bunyi kana dengan tulisan, bacaan, dan cara tulis lain. Keterbatasan: bila pengenal menulis kanji yang tidak ada di daftar itu, ucapan bisa dinilai belum cocok.
 
 ## Ditunda
-Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang, paruh kedua N3, N2 ke atas.
+Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang, N2 ke atas.
