@@ -1,0 +1,160 @@
+# Bagian 22 · Tidak bisa tidak (N2), unit 152-154: しかない/ほかない, ないことはない, ないことには.
+
+@unit ja-b152 | しかない・ほかない | Tidak ada jalan lain
+@panduan しかない
+Bentuk kamus ditambah **しかない** berarti **tinggal itu jalannya**: **バスがないので、歩くしかありません** (tidak ada bus, jadi hanya bisa berjalan kaki).
+@panduan ほかない
+**ほかない** dan **よりほかない** artinya sama, tetapi terdengar lebih resmi.
+@kata Mencari jalan
+方策[ほうさく] | langkah penyelesaian
+対処法[たいしょほう] | cara menangani
+抜[ぬ]け道[みち] | jalan pintas untuk menghindar
+一択[いったく] | hanya satu pilihan
+打[う]つ手[て] | langkah yang bisa diambil
+見込[みこ]み | perkiraan peluang
+望[のぞ]み | harapan yang tersisa
+突破口[とっぱこう] | celah untuk menembus masalah
+回[まわ]り道[みち] | jalan memutar
+代案[だいあん] | usul pengganti
+@kata Terjepit
+行[ゆ]き詰[づ]まり | jalan buntu
+窮地[きゅうち] | keadaan sangat terdesak
+難局[なんきょく] | masa yang sulit
+板挟[いたばさ]み | terjepit di antara dua pihak
+足止[あしど]め | tertahan tidak bisa pergi
+紛失[ふんしつ] | kehilangan barang
+置[お]き忘[わす]れ | tertinggal di suatu tempat
+寝過[ねす]ごし | tertidur sampai kebablasan
+乗[の]り遅[おく]れ | ketinggalan kendaraan
+電池切[でんちぎ]れ | baterai habis
+@kata Bertahan
+こらえます | menahan diri dengan kuat
+しのぎます | bertahan melewati kesulitan
+切[き]り抜[ぬ]けます | lolos dari kesulitan
+乗[の]り切[き]ります | berhasil melewati masa berat
+持[も]ちこたえます | tetap bertahan
+踏[ふ]ん張[ば]ります | berusaha sekuat tenaga
+出直[でなお]します | mulai lagi lain kali
+腹[はら]を~くくります | memantapkan hati
+辛抱[しんぼう] | kesabaran menahan susah
+開[ひら]き直[なお]ります | bersikap nekat karena sudah terdesak
+@kalimat Hanya itu
+バス~が~もう~ないので、~歩[ある]く しか ありません 。 | Bus sudah tidak ada, jadi hanya bisa jalan kaki.
+ここ まで 来[き]たら、~最後[さいご]~まで やる しか ありません 。 | Sudah sampai sini, tinggal diselesaikan sampai akhir.
+電池[でんち]~が 切[き]れたので、~紙[かみ]~の~地図[ちず]~を 使[つか]う しか ありません 。 | Baterai habis, jadi hanya bisa memakai peta kertas.
+鍵[かぎ]~を 忘[わす]れたので、~母[はは]~を 待[ま]つ ほか ありません 。 | Kunci tertinggal, jadi hanya bisa menunggu ibu.
+合格[ごうかく]する に は、~毎日[まいにち] 勉強[べんきょう]する しか ありません 。 | Supaya lulus, tidak ada jalan selain belajar tiap hari.
+壊[こわ]れて しまったので、~買[か]い替[か]える ほか ありません 。 | Sudah rusak, jadi hanya bisa diganti baru.
+? Isi yang kosong: "Bus sudah tidak ada, jadi hanya bisa jalan kaki." | バス が ない ので 、 歩[ある]く ＿ 。 | しか ありません | こと が ありません | わけ に は いきません
+@dialog Percakapan: Ketinggalan bus | Di halte
+Andi: 最後[さいご]~の~バス~は もう 出[で]ました よ 。 | Bus terakhir sudah berangkat, lho.
+Yumi: じゃあ 、~歩[ある]く しか ありません ね 。 | Kalau begitu, hanya bisa jalan kaki.
+Andi: 駅[えき] まで 三十分[さんじゅっぷん] くらい です 。 | Sampai stasiun kira-kira tiga puluh menit.
+Yumi: 母[はは] に 電話[でんわ]したい けれど 、 電池切[でんちぎ]れ です 。 | Saya ingin menelepon ibu, tetapi baterai habis.
+Andi: 僕[ぼく] の 携帯[けいたい] を 使[つか]って ください 。 | Pakai telepon saya saja.
+Yumi: 助[たす]かります 。 ありがとう 。 | Sangat membantu. Terima kasih.
+
+@unit ja-b153 | ないことはない | Bukan tidak bisa
+@panduan ないことはない
+Dua kali penyangkalan: **食べないことはない** berarti **bukan tidak makan**, artinya bisa, tetapi tidak sepenuhnya.
+@panduan Jawaban setengah ya
+Dipakai untuk menjawab hati-hati. Biasanya diikuti **が** atau **けれど**: **できないことはありませんが、時間がかかります**.
+@kata Kemampuan diri
+心当[こころあ]たり | dugaan yang terlintas di ingatan
+心得[こころえ] | bekal pengetahuan tentang suatu keterampilan
+苦手意識[にがていしき] | perasaan bahwa diri tidak pandai
+適性[てきせい] | kecocokan bakat
+得手不得手[えてふえて] | hal yang dikuasai dan tidak
+潜在力[せんざいりょく] | kemampuan terpendam
+こつ | kiat atau trik
+@kata Cara menjawab
+まんざら | tidak sepenuhnya begitu
+一概[いちがい]に | secara pukul rata
+あながち | belum tentu selalu
+打[う]ち消[け]し | penyangkalan
+微妙[びみょう] | tipis bedanya, serba tanggung
+控[ひか]えめ | tidak menonjolkan diri
+遠回[とおまわ]し | tidak terus terang
+謙遜[けんそん] | merendahkan diri
+社交辞令[しゃこうじれい] | basa-basi sopan
+含[ふく]み | maksud tersirat
+@kata Mencoba
+食[く]わず嫌[ぎら]い | tidak suka sebelum mencoba
+克服[こくふく] | mengatasi kelemahan
+試[ため]します | mencoba untuk menguji
+手[て]ほどき | bimbingan dasar
+見様見真似[みようみまね] | belajar dengan meniru
+腕試[うでだめ]し | menguji kemampuan sendiri
+逆立[さかだ]ち | berdiri dengan tangan
+竹馬[たけうま] | egrang bambu
+縄跳[なわと]び | lompat tali
+けん玉[だま] | mainan bola bertali Jepang
+@kalimat Bisa, tetapi
+食[た]べられない こと は ありません が、~あまり 好[す]き じゃ ありません 。 | Bukan tidak bisa makan, tetapi saya kurang suka.
+弾[ひ]けない こと は ありません が、~上手[じょうず] で は ありません 。 | Bukan tidak bisa memainkannya, tetapi saya tidak mahir.
+行[い]けない こと は ありません が、~少[すこ]し 遅[おく]れます 。 | Bisa saja datang, tetapi agak terlambat.
+分[わ]からない こと は ありません が、~説明[せつめい]~は 難[むずか]しい です 。 | Bukan tidak paham, tetapi sulit menjelaskannya.
+走[はし]れない こと は ありません が、~足[あし]~が まだ 痛[いた]い です 。 | Bisa saja berlari, tetapi kaki saya masih sakit.
+練習[れんしゅう]すれば、~一輪車[いちりんしゃ]~にも 乗[の]れる ように なります 。 | Kalau berlatih, naik sepeda roda satu pun jadi bisa.
+? Isi yang kosong: "Bukan tidak bisa datang, tetapi agak terlambat." | 行[い]けない ＿ が 、 少[すこ]し 遅[おく]れます 。 | こと は ありません | わけ に は いきません | ず に は いられません
+@dialog Percakapan: Bisa masak sayur ini? | Soal natto
+Yumi: 納豆[なっとう]~は 食[た]べられます か 。 | Bisa makan natto?
+Andi: 食[た]べられない こと は ない んです が… 。 | Bukan tidak bisa, sih, tetapi begitulah.
+Yumi: においが 苦手[にがて] なん です ね 。 | Tidak tahan baunya, ya.
+Andi: はい 。 ねぎ を 入[い]れる と 食[た]べやすい です 。 | Iya. Kalau diberi daun bawang jadi mudah dimakan.
+Yumi: じゃあ 、 今度[こんど] 卵[たまご] も 混[ま]ぜて みましょう 。 | Lain kali coba dicampur telur juga.
+Andi: それ なら 大丈夫[だいじょうぶ] かもしれません 。 | Kalau begitu mungkin bisa.
+
+@unit ja-b154 | ないことには | Kalau tidak dulu
+@panduan ないことには
+Bentuk ない ditambah **ことには** berarti **kalau tidak ... dulu, tidak bisa**: **実物を見ないことには、決められません**.
+@panduan Syarat utama
+Bagian kedua selalu berisi penyangkalan atau kesulitan. Artinya, syarat di bagian pertama harus dipenuhi dulu.
+@kata Persiapan
+下調[したしら]べ | mencari tahu lebih dulu
+下準備[したじゅんび] | persiapan awal
+根回[ねまわ]し | melobi sebelum rapat
+前提[ぜんてい] | syarat yang dianggap ada
+土台[どだい] | landasan
+基礎[きそ] | dasar pengetahuan
+承諾[しょうだく] | kesediaan memberi izin
+裏付[うらづ]け | bukti pendukung
+現物[げんぶつ] | barang aslinya
+実物[じつぶつ] | wujud nyata
+@kata Hal yang perlu diketahui
+内訳[うちわけ] | rincian isi
+寸法[すんぽう] | ukuran panjang lebar
+日取[ひど]り | penetapan tanggal
+空[あ]き状況[じょうきょう] | ketersediaan tempat kosong
+人数[にんずう] | jumlah orang
+顔触[かおぶ]れ | susunan orang yang ikut
+経路[けいろ] | rute yang dilalui
+所要時間[しょようじかん] | lama waktu yang dibutuhkan
+進[すす]み具合[ぐあい] | sejauh mana kemajuannya
+手応[てごた]え | rasa bahwa usaha membuahkan hasil
+@kata Memastikan
+問[と]い合[あ]わせます | menanyakan ke pihak terkait
+打[う]ち合[あ]わせます | berunding sebelum pelaksanaan
+すり合[あ]わせます | menyamakan pendapat
+見極[みきわ]めます | menilai sampai pasti
+照[て]らし合[あ]わせます | mencocokkan dua hal
+取[と]り寄[よ]せます | memesan dari tempat lain
+目[め]を~通[とお]します | membaca sekilas seluruhnya
+予行演習[よこうえんしゅう] | gladi bersih
+検品[けんぴん] | pemeriksaan barang
+把握[はあく] | memahami keadaan secara utuh
+@kalimat Harus dulu
+実物[じつぶつ]~を 見[み]ない こと に は、~決[き]められません 。 | Kalau belum melihat barang aslinya, saya tidak bisa memutuskan.
+食[た]べて みない こと に は、~味[あじ]~は 分[わ]かりません 。 | Kalau belum dicicipi, rasanya tidak bisa diketahui.
+先生[せんせい]~の~許可[きょか]~が ない こと に は、~この~部屋[へや]~は 使[つか]えません 。 | Tanpa izin guru, ruangan ini tidak bisa dipakai.
+人数[にんずう]~が 分[わ]からない こと に は、~弁当[べんとう]~を 注文[ちゅうもん]できません 。 | Kalau jumlah orangnya belum diketahui, bekal tidak bisa dipesan.
+基礎[きそ]~を 覚[おぼ]えない こと に は、~上達[じょうたつ]できません 。 | Tanpa menguasai dasarnya, kita tidak bisa maju.
+出[で]かける 前[まえ]に、~経路[けいろ]~を 調[しら]べて おきます 。 | Sebelum berangkat, saya cari tahu dulu rutenya.
+? Isi yang kosong: "Kalau belum dicicipi, rasanya tidak bisa diketahui." | 食[た]べて みない ＿ 、 味[あじ] は 分[わ]かりません 。 | こと に は | に もかかわらず | と いっても
+@dialog Percakapan: Memilih meja belajar | Di toko perabot
+Tenin: こちら の 机[つくえ] は いかが です か 。 | Bagaimana dengan meja ini?
+Andi: 部屋[へや]~の~寸法[すんぽう]~を 測[はか]らない こと に は 、~決[き]められません 。 | Kalau belum mengukur kamar, saya tidak bisa memutuskan.
+Tenin: では 、 こちら の 紙[かみ] に 大[おお]きさ を 書[か]きます ね 。 | Kalau begitu, saya tuliskan ukurannya di kertas ini.
+Andi: ありがとう ございます 。 色[いろ] は ほか に も あります か 。 | Terima kasih. Ada warna lain?
+Tenin: 白[しろ] と 茶色[ちゃいろ] が ございます 。 | Ada putih dan cokelat.
+Andi: 家[いえ] で 母[はは] と 相談[そうだん]して みます 。 | Saya akan berunding dulu dengan ibu di rumah.
