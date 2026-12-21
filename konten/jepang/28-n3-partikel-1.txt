@@ -1,0 +1,215 @@
+# Bagian 13 · Gabungan partikel (N3), unit 93-96: について, によって, によると, に対して.
+
+@bagian ja-s13 | Bagian 13 · Gabungan partikel | たすける ことば | Menyebut pokok bahasan, sumber kabar, pelaku, sudut pandang, dan perubahan yang seiring. | N3
+
+@unit ja-b93 | について | Tentang
+@panduan について
+Kata benda ditambah **について** berarti **tentang**: **恐竜について調べます** (mencari tahu tentang dinosaurus).
+@panduan に関して
+**に関して** artinya sama dengan について, tetapi lebih resmi. Sebelum kata benda menjadi **に関する**.
+@kata Langkah meneliti
+研究[けんきゅう] | penelitian
+調査[ちょうさ] | penyelidikan
+資料[しりょう] | bahan bacaan
+内容[ないよう] | isi
+題名[だいめい] | judul
+目的[もくてき] | maksud yang dituju
+結果[けっか] | hasil akhir
+結論[けつろん] | kesimpulan
+予想[よそう] | dugaan sebelumnya
+実験[じっけん] | percobaan
+@kata Bahan yang diteliti
+恐竜[きょうりゅう] | dinosaurus
+昆虫[こんちゅう] | serangga
+化石[かせき] | fosil
+星座[せいざ] | rasi bintang
+銀河[ぎんが] | galaksi
+太陽系[たいようけい] | tata surya
+植物[しょくぶつ] | tumbuhan
+遺跡[いせき] | situs peninggalan kuno
+氷河[ひょうが] | sungai es
+生[い]き物[もの] | makhluk hidup
+@kata Alat dan catatan
+図鑑[ずかん] | ensiklopedia bergambar
+表[ひょう] | tabel
+グラフ | grafik
+一覧[いちらん] | daftar ringkas
+望遠鏡[ぼうえんきょう] | teleskop
+顕微鏡[けんびきょう] | mikroskop
+博士[はかせ] | doktor ahli
+下書[したが]き | naskah coretan awal
+まとめます | merangkum
+@kalimat Tentang
+恐竜[きょうりゅう] について 調[しら]べます 。 | Saya mencari tahu tentang dinosaurus.
+星座[せいざ]~に~ついて~の~本[ほん] を 読[よ]みました 。 | Saya membaca buku tentang rasi bintang.
+この~研究[けんきゅう]~の~目的[もくてき]~に~ついて 説明[せつめい]します 。 | Saya akan menjelaskan tentang maksud penelitian ini.
+昆虫[こんちゅう] に関[かん]して 質問[しつもん] が あります 。 | Saya punya pertanyaan mengenai serangga.
+実験[じっけん]~の~結果[けっか] を 表[ひょう]に まとめます 。 | Saya merangkum hasil percobaan ke dalam tabel.
+化石[かせき]~に~ついて 図鑑[ずかん]で 調[しら]べて ください 。 | Silakan cari tentang fosil di ensiklopedia bergambar.
+? Isi yang kosong: "Saya mencari tahu tentang dinosaurus." | 恐竜[きょうりゅう] ＿ 調[しら]べます 。 | について | にとって | によると
+@dialog Percakapan: Tugas penelitian | Mau meneliti apa?
+Yumi: 夏休[なつやす]み~の~研究[けんきゅう]~は 何[なに] に します か 。 | Penelitian liburan musim panas mau tentang apa?
+Andi: 昆虫[こんちゅう] について 調[しら]べる つもり です 。 | Saya berniat meneliti tentang serangga.
+Yumi: おもしろそう です ね 。 資料[しりょう] は あります か 。 | Kelihatannya seru. Sudah ada bahannya?
+Andi: 図書館[としょかん] で 大[おお]きい 図鑑[ずかん] を 借[か]りました 。 | Saya sudah meminjam ensiklopedia besar di perpustakaan.
+Yumi: 私[わたし] は 星座[せいざ] に~ついて 発表[はっぴょう]します 。 | Saya akan presentasi tentang rasi bintang.
+Andi: ぜひ 聞[き]きたい です 。 | Saya ingin sekali mendengarnya.
+
+@unit ja-b94 | によって | Berbeda menurut
+@panduan 〜によって違います
+Kata benda ditambah **によって** berarti **tergantung pada** atau **menurut**: **国によって習慣が違います** (kebiasaan berbeda menurut negara).
+@panduan Pelaku dalam kalimat pasif
+Untuk karya, pelakunya memakai **によって**: **この寺は有名な人によって建てられました**.
+@kata Adat dan perayaan
+方言[ほうげん] | logat daerah
+地域[ちいき] | kawasan
+年齢[ねんれい] | umur
+風習[ふうしゅう] | adat turun-temurun
+作法[さほう] | tata krama
+祭[まつ]り | perayaan rakyat
+正月[しょうがつ] | tahun baru Jepang
+節分[せつぶん] | hari mengusir setan
+七夕[たなばた] | festival bintang Juli
+盆踊[ぼんおど]り | tarian musim panas
+@kata Suasana perayaan
+太鼓[たいこ] | genderang
+神輿[みこし] | tandu dewa yang diarak
+屋台[やたい] | gerobak jajanan
+浴衣[ゆかた] | kimono tipis musim panas
+衣装[いしょう] | kostum
+座布団[ざぶとん] | bantal duduk
+畳[たたみ] | tikar anyaman lantai Jepang
+郷土料理[きょうどりょうり] | masakan khas daerah
+特産品[とくさんひん] | hasil khas daerah
+握手[あくしゅ] | jabat tangan
+@kata Ragam dan perbedaan
+様々[さまざま] | beraneka ragam
+異[こと]なります | berlainan
+建[た]てられます | didirikan
+祝[いわ]います | merayakan
+受[う]け継[つ]ぎます | mewarisi
+広[ひろ]まります | tersebar luas
+民族[みんぞく] | suku bangsa
+宗教[しゅうきょう] | agama
+各地[かくち] | berbagai daerah
+@kalimat Menurut
+国[くに]~に~よって~習慣[しゅうかん] が 違[ちが]います 。 | Kebiasaan berbeda menurut negara.
+地域[ちいき]~に~よって~言葉[ことば]~も 異[こと]なります 。 | Bahasa pun berlainan menurut kawasan.
+季節[きせつ]~に~よって~料理[りょうり] が 変[か]わります 。 | Masakan berganti menurut musim.
+年齢[ねんれい]~に~よって~考[かんが]え方[かた] は 様々[さまざま] です 。 | Cara berpikir beraneka ragam menurut umur.
+この~寺[てら]~は~有名[ゆうめい]な 人[ひと]~に~よって 建[た]てられました 。 | Kuil ini didirikan oleh orang terkenal.
+正月[しょうがつ]~の~祝[いわ]い方[かた]~は~家[いえ]~に~よって 違[ちが]います 。 | Cara merayakan tahun baru berbeda menurut keluarga.
+? Isi yang kosong: "Kebiasaan berbeda menurut negara." | 国[くに] ＿ 習慣[しゅうかん] が 違[ちが]います 。 | によって | について | にとって
+@dialog Percakapan: Perayaan | Di tempatmu bagaimana?
+Yumi: インドネシア の 正月[しょうがつ] は どんな 感[かん]じ です か 。 | Tahun baru di Indonesia seperti apa suasananya?
+Andi: 地域[ちいき] に~よって 違[ちが]います 。 | Berbeda menurut kawasan.
+Yumi: 日本[にほん] でも 地域[ちいき] に~よって 料理[りょうり] が 違[ちが]います よ 。 | Di Jepang pun masakannya berbeda menurut kawasan, lho.
+Andi: 郷土料理[きょうどりょうり] を 食[た]べて みたい です 。 | Saya ingin mencoba masakan khas daerah.
+Yumi: 夏[なつ] の 祭[まつ]り にも 来[き]て ください 。 | Datanglah juga ke perayaan musim panas.
+Andi: はい 。 浴衣[ゆかた] を 着[き]て 行[い]きたい です 。 | Ya. Saya ingin pergi memakai yukata.
+
+@unit ja-b95 | によると | Menurut kabar
+@panduan によると
+Sumber kabar ditambah **によると**, lalu kalimatnya ditutup **そうです** atau **らしいです**: **ニュースによると、雨が降るそうです**.
+@panduan によれば
+**によれば** artinya sama dengan によると.
+@kata Media kabar
+朝刊[ちょうかん] | koran pagi
+夕刊[ゆうかん] | koran sore
+号外[ごうがい] | koran edisi khusus
+社説[しゃせつ] | tajuk rencana
+特集[とくしゅう] | liputan khusus
+連載[れんさい] | cerita bersambung
+見出[みだ]し | judul berita
+速報[そくほう] | berita kilat
+生放送[なまほうそう] | siaran langsung
+報道[ほうどう] | pemberitaan
+@kata Orang dan sumber
+記者[きしゃ] | wartawan
+司会者[しかいしゃ] | pembawa acara
+視聴者[しちょうしゃ] | pemirsa
+取材[しゅざい] | peliputan
+情報源[じょうほうげん] | sumber keterangan
+統計[とうけい] | angka statistik
+予測[よそく] | perkiraan
+観測[かんそく] | pengamatan alam
+震度[しんど] | tingkat guncangan
+注意報[ちゅういほう] | peringatan waspada
+@kata Kejadian
+接近[せっきん] | pendekatan badai
+上陸[じょうりく] | mencapai daratan
+解除[かいじょ] | pencabutan peringatan
+休校[きゅうこう] | sekolah diliburkan
+開通[かいつう] | jalur mulai dibuka
+公開[こうかい] | dibuka untuk umum
+閉館[へいかん] | gedung tutup
+開催[かいさい]されます | diselenggarakan
+発生[はっせい]します | terjadi
+@kalimat Menurut kabar
+天気予報[てんきよほう]~に~よると 、 明日[あした]~は 雨[あめ] だ そうです 。 | Menurut ramalan cuaca, besok katanya hujan.
+朝刊[ちょうかん]~に~よると 、 大会[たいかい]~は 来月[らいげつ] 開催[かいさい]される そうです 。 | Menurut koran pagi, turnamennya katanya diselenggarakan bulan depan.
+ニュース~に~よると 、 台風[たいふう]~が 接近[せっきん]して いる らしいです 。 | Menurut berita, kabarnya badai topan sedang mendekat.
+先生[せんせい]~の~話[はなし]~に~よると 、 明日[あした]~は 休校[きゅうこう] だ そうです 。 | Menurut cerita guru, besok sekolah katanya diliburkan.
+速報[そくほう]~に~よると 、 注意報[ちゅういほう]~が 解除[かいじょ]された そうです 。 | Menurut berita kilat, peringatan waspadanya katanya sudah dicabut.
+記者[きしゃ]~の~予測[よそく]~に~よれば 、 来年[らいねん]~、~駅[えき]~が 開通[かいつう]する そうです 。 | Menurut perkiraan wartawan, tahun depan stasiunnya katanya mulai dibuka.
+? Isi yang kosong: "Menurut ramalan cuaca, besok katanya hujan." | 天気予報[てんきよほう] ＿ 、 明日[あした] は 雨[あめ] だ そうです 。 | によると | について | にとって
+@dialog Percakapan: Kabar badai | Besok libur?
+Andi: ニュース を 見[み]ました か 。 | Sudah lihat berita?
+Yumi: いいえ 、 まだ です 。 何[なに] か ありました か 。 | Belum. Ada apa?
+Andi: ニュース に~よると 、 台風[たいふう] が 来[く]る そうです 。 | Menurut berita, katanya badai topan akan datang.
+Yumi: 学校[がっこう] は 休[やす]み に なる でしょう か 。 | Apakah sekolah akan libur, ya?
+Andi: まだ 分[わ]かりません 。 速報[そくほう] を 待[ま]ちましょう 。 | Belum tahu. Mari tunggu berita kilatnya.
+Yumi: 今日[きょう] は 早[はや]く 帰[かえ]った ほうが いい です ね 。 | Hari ini sebaiknya pulang cepat, ya.
+
+@unit ja-b96 | にたいして | Sikap terhadap
+@panduan に対して
+**に対して** berarti **kepada** atau **terhadap**, untuk sikap dan perbuatan: **目上の人に対して丁寧な言葉を使います**.
+@panduan に対する
+Sebelum kata benda menjadi **に対する**: **音楽に対する関心** (minat terhadap musik).
+@kata Sikap
+態度[たいど] | sikap
+関心[かんしん] | minat
+興味[きょうみ] | rasa ingin tahu
+敬意[けいい] | rasa hormat
+同情[どうじょう] | rasa iba
+不満[ふまん] | rasa tidak puas
+文句[もんく] | omelan
+苦情[くじょう] | pengaduan
+同意[どうい] | persetujuan
+遠慮[えんりょ] | sikap sungkan
+@kata Sifat saat bergaul
+公平[こうへい] | adil
+冷静[れいせい] | kepala dingin
+乱暴[らんぼう] | kasar
+穏[おだ]やか | lembut dan tenang
+真剣[しんけん] | sungguh-sungguh
+親身[しんみ] | penuh perhatian tulus
+生意気[なまいき] | sok dan kurang sopan
+無口[むくち] | pendiam
+無関心[むかんしん] | masa bodoh
+気配[きくば]り | kepekaan pada sekitar
+@kata Orang dan hubungan
+目上[めうえ] | orang yang dituakan
+年下[としした] | yang lebih muda
+相手[あいて] | lawan bicara
+初対面[しょたいめん] | baru pertama bertemu
+言葉遣[ことばづか]い | cara bertutur
+敬[うやま]います | memuliakan
+接[せっ]します | memperlakukan
+からかいます | mengejek main-main
+励[はげ]まし | dukungan penyemangat
+@kalimat Terhadap
+目上[めうえ]の 人[ひと]~に~対[たい]して 丁寧[ていねい]な 言葉[ことば] を 使[つか]います 。 | Saya memakai bahasa sopan kepada orang yang dituakan.
+先生[せんせい]~は~誰[だれ]~に~対[たい]して~も 公平[こうへい] です 。 | Guru bersikap adil kepada siapa pun.
+弟[おとうと]~に~対[たい]して 乱暴[らんぼう]な 態度[たいど] は よくない です 。 | Sikap kasar kepada adik itu tidak baik.
+彼女[かのじょ]~は~音楽[おんがく]~に~対[たい]して 真剣[しんけん] です 。 | Dia sungguh-sungguh terhadap musik.
+日本[にほん]~の~文化[ぶんか]~に~対[たい]する 関心[かんしん] が 高[たか]まります 。 | Minat terhadap budaya Jepang meningkat.
+初対面[しょたいめん]~の~人[ひと]~に~対[たい]して~は 少[すこ]し 遠慮[えんりょ]します 。 | Terhadap orang yang baru pertama bertemu, saya agak sungkan.
+? Isi yang kosong: "Guru bersikap adil kepada siapa pun." | 先生[せんせい] は 誰[だれ] ＿ も 公平[こうへい] です 。 | に対[たい]して | によると | として
+@dialog Percakapan: Cara berbicara | Kepada kakak kelas
+Yumi: 先輩[せんぱい] に対[たい]して どんな 言葉[ことば] を 使[つか]いますか 。 | Kepada kakak kelas, kamu memakai bahasa seperti apa?
+Andi: です と ます を 使[つか]う ようにして います 。 | Saya membiasakan memakai "desu" dan "masu".
+Yumi: 友[とも]だち に対[たい]して は ？ | Kalau kepada teman?
+Andi: 普通[ふつう] の 言葉[ことば] で 話[はな]します 。 | Saya berbicara dengan bahasa biasa.
+Yumi: 言葉遣[ことばづか]い は 大切[たいせつ] です ね 。 | Cara bertutur itu penting, ya.
+Andi: はい 。 相手[あいて] に~よって 変[か]えます 。 | Ya. Saya mengubahnya tergantung lawan bicara.

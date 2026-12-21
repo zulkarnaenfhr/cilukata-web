@@ -144,6 +144,21 @@ describe('bangunKursus', () => {
     }
   });
 
+  it('pengecoh ubin tidak menawarkan padanan gabungan partikel (について/に関して, さえ/も, など/なんか, によって/で)', () => {
+    // Tiap pasangan dalam satu pelajaran sendiri supaya kolam pengecohnya pasti memuat padanannya.
+    const rancu = [['について', 'に関して'], ['によると', 'によれば'], ['とともに', 'につれて'], ['など', 'なんか'], ['さえ', 'も'], ['さえ', 'でも'],
+      ['こそ', 'は'], ['によって', 'で'], ['に対して', 'に'], ['にとって', 'には'], ['だけでなく', 'ばかりでなく'], ['とおりに', 'ように']];
+    for (const [a, b] of rancu) {
+      for (const [ada, lain] of [[a!, b!], [b!, a!]]) {
+        const baca = (x: string) => x.replace('対', '対[たい]').replace('関', '関[かん]');
+        const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n@kalimat K\nねこ ${baca(ada)} いぬ です 。 | Satu.\nとり ${baca(lain)} うま です 。 | Dua.\n`;
+        const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
+        expect(soal[0]!.answer).toContain(ada);
+        expect(soal[0]!.distractors, `${ada}/${lain}`).not.toContain(lain);
+      }
+    }
+  });
+
   it.each([
     ['kanji tanpa bacaan', '@kata K\n学生 | pelajar', /kanji tanpa bacaan/],
     ['baris kata tanpa arti', '@kata K\nいえ', /arti/],
