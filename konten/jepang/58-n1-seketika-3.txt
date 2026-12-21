@@ -1,0 +1,111 @@
+# Bagian 27 (penutup) dan Bagian 28 (awal), N1 unit 183-184: てからというもの, を皮切りに.
+
+@unit ja-b183 | てからというもの | Sejak saat itu
+@panduan てからというもの
+Bentuk て ditambah **からというもの** berarti **sejak ... terus-menerus**: **犬を飼ってからというもの、早起きになりました** (sejak memelihara anjing, jadi rajin bangun pagi).
+@panduan Perubahan besar
+Dipakai saat suatu kejadian membuat perubahan yang bertahan lama. Lebih berperasaan daripada **てから**.
+@kata Babak baru
+独[ひと]り立[だ]ち | mulai mandiri
+一人暮[ひとりぐ]らし | tinggal sendirian
+親離[おやばな]れ | mulai tidak bergantung pada orang tua
+巣立[すだ]ち | meninggalkan sarang atau rumah
+入門[にゅうもん] | mulai berguru atau belajar dasar
+弟子入[でしい]り | menjadi murid seorang ahli
+引退[いんたい] | berhenti dari karier atau kegiatan
+心境[しんきょう] | keadaan hati dan pikiran
+一変[いっぺん] | berubah total seketika
+様変[さまが]わり | berganti wajah dibanding dulu
+@kata Jadi lebih baik
+見違[みちが]えます | sampai dikira orang lain karena berubah
+逞[たくま]しい | tegap dan tahan banting
+大人[おとな]びます | tampak lebih dewasa
+精[せい]を出[だ]します | mencurahkan tenaga dengan giat
+のめり込[こ]みます | terhanyut sampai lupa yang lain
+欠[か]かさず | tanpa pernah terlewat
+習慣[しゅうかん]づけます | membiasakan
+快活[かいかつ] | ceria dan lincah
+働[はたら]き者[もの] | orang yang rajin bekerja
+ずぼら | serampangan dan malas mengurus hal kecil
+@kata Hewan peliharaan
+飼[か]い主[ぬし] | pemilik hewan
+首輪[くびわ] | kalung leher hewan
+甘[あま]えん坊[ぼう] | anak atau hewan yang manja
+毛並[けな]み | keadaan bulu hewan
+肉球[にくきゅう] | bantalan telapak kaki kucing atau anjing
+遠吠[とおぼ]え | lolongan panjang
+じゃれつきます | menggoda sambil bermain-main
+すり寄[よ]ります | mendekat sambil menggesekkan badan
+しつけ | pendidikan sopan santun sejak kecil
+世話焼[せわや]き | orang yang senang mengurusi
+@kalimat Sejak itu
+犬[いぬ]~を~飼[か]って から と いう もの、~早起[はやお]きに なりました 。 | Sejak memelihara anjing, saya jadi bangun pagi.
+一人暮[ひとりぐ]らし~を~始[はじ]めて から と いう もの、~料理[りょうり]~が~上手[じょうず]に なりました 。 | Sejak tinggal sendiri, dia jadi pandai memasak.
+入部[にゅうぶ]して から と いう もの、~兄[あに]~は~毎日[まいにち]~走[はし]って います 。 | Sejak masuk klub, kakak saya berlari setiap hari.
+あの 本[ほん]~を~読[よ]んで から と いう もの、~星[ほし]~に 夢中[むちゅう] です 。 | Sejak membaca buku itu, saya tergila-gila pada bintang.
+しばらく 見[み]ない うち に、~彼[かれ]~は~見違[みちが]える ほど 逞[たくま]しく なりました 。 | Lama tidak bertemu, dia jadi tegap sampai pangling.
+子猫[こねこ]~は~すぐに 私[わたし]~に すり寄[よ]って きました 。 | Anak kucing itu segera menggesekkan badan ke saya.
+? Isi yang kosong: "Sejak memelihara anjing, saya jadi bangun pagi." | 犬[いぬ] を 飼[か]って ＿ 、 早起[はやお]きに なりました 。 | から と いう もの | まで と いう もの | ばかり と いう もの
+@dialog Percakapan: Kakak yang berubah | Bertemu tetangga
+Yumi: お兄[にい]さん、~最近[さいきん] 変[か]わりました ね 。 | Kakakmu belakangan ini berubah, ya.
+Andi: ええ 。~柔道[じゅうどう]~を~始[はじ]めて から と いう もの 、~別人[べつじん] みたい です 。 | Iya. Sejak mulai judo, dia seperti orang lain.
+Yumi: どんな ふうに 変[か]わった の です か 。 | Berubah bagaimana?
+Andi: 毎朝[まいあさ] 欠[か]かさず 掃除[そうじ]して います 。 | Setiap pagi dia bersih-bersih tanpa pernah absen.
+Yumi: あの ずぼら な お兄[にい]さん が です か 。 | Kakakmu yang serampangan itu?
+Andi: はい 。 家族[かぞく] みんな 驚[おどろ]いて います 。 | Iya. Sekeluarga terheran-heran.
+
+@bagian ja-s28 | Bagian 28 · Mulai, batas, dan rentang | 起点と範囲 | Dari mana dimulai, sampai mana batasnya | N1
+
+@unit ja-b184 | をかわきりに | Berawal dari
+@panduan を皮切りに
+Kata benda ditambah **を皮切りに** berarti **berawal dari**, lalu disusul yang lain: **東京公演を皮切りに、全国を回ります** (berawal dari pentas di Tokyo, lalu keliling negeri).
+@panduan Deretan yang berkembang
+Kalimat sesudahnya menunjukkan hal yang terus bertambah. Tidak dipakai untuk hasil yang buruk.
+@kata Keliling kota
+全国[ぜんこく]ツアー | tur keliling seluruh negeri
+興行[こうぎょう] | pertunjukan yang memungut bayaran
+巡業[じゅんぎょう] | rombongan berkeliling pentas
+巡回[じゅんかい] | berkeliling bergiliran
+開催地[かいさいち] | tempat acara diselenggarakan
+一座[いちざ] | satu rombongan pemain
+凱旋[がいせん] | pulang membawa kemenangan
+千秋楽[せんしゅうらく] | hari pertunjukan terakhir
+楽団[がくだん] | kelompok pemain musik
+曲目[きょくもく] | daftar lagu yang dimainkan
+@kata Makin meluas
+出店[しゅってん] | membuka toko cabang
+販路[はんろ] | jalur penjualan
+進出[しんしゅつ] | merambah wilayah baru
+波及[はきゅう] | pengaruh yang merembet
+浸透[しんとう] | meresap ke masyarakat
+先駆[さきが]け | yang pertama mendahului
+草分[くさわ]け | perintis suatu bidang
+火付[ひつ]け役[やく] | pemicu suatu tren
+第一弾[だいいちだん] | seri pertama dari rangkaian
+続々[ぞくぞく] | susul-menyusul
+@kata Sukses besar
+快進撃[かいしんげき] | maju terus dengan gemilang
+連勝[れんしょう] | menang berturut-turut
+連覇[れんぱ] | juara berturut-turut
+破竹[はちく]の勢[いきお]い | laju yang tak terbendung
+相次[あいつ]ぎます | terjadi beruntun
+盛況[せいきょう] | ramai dan sukses
+満員御礼[まんいんおんれい] | ucapan terima kasih karena penuh
+喝采[かっさい] | sorak pujian
+稽古[けいこ] | latihan seni atau bela diri
+音響[おんきょう] | tata suara
+@kalimat Berawal dari
+大阪[おおさか]~公演[こうえん]~を 皮切[かわき]り に、~全国[ぜんこく]~を~回[まわ]ります 。 | Berawal dari pentas di Osaka, rombongan akan keliling negeri.
+この 店[みせ]~を 皮切[かわき]り に、~各地[かくち]~に~出店[しゅってん]する 予定[よてい] です 。 | Berawal dari toko ini, direncanakan buka cabang di berbagai daerah.
+初戦[しょせん]~の~勝利[しょうり]~を 皮切[かわき]り に、~快進撃[かいしんげき]~が~続[つづ]きました 。 | Berawal dari kemenangan di laga pertama, laju gemilang berlanjut.
+楽団[がくだん]~は~地方[ちほう]~の~町[まち]~を~巡回[じゅんかい]して います 。 | Kelompok musik itu sedang berkeliling ke kota-kota daerah.
+応援[おうえん]~の~手紙[てがみ]~が 続々[ぞくぞく]と 届[とど]きました 。 | Surat dukungan berdatangan susul-menyusul.
+千秋楽[せんしゅうらく]~は~大変[たいへん]な 盛況[せいきょう] でした 。 | Pertunjukan hari terakhir sangat ramai.
+? Isi yang kosong: "Berawal dari pentas di Osaka, rombongan akan keliling negeri." | 大阪[おおさか] 公演[こうえん] ＿ 、 全国[ぜんこく] を 回[まわ]ります 。 | を 皮切[かわき]り に | に もかかわらず | に つれて
+@dialog Percakapan: Tur band sekolah | Di ruang musik
+Andi: 先生[せんせい] 、~今年[ことし]~の~演奏会[えんそうかい] は どこ で します か 。 | Pak, konser tahun ini diadakan di mana?
+Sensei: 市民[しみん]ホール を 皮切[かわき]り に 、~三[みっ]つ の 町[まち]~を~回[まわ]ります 。 | Mulai dari balai kota, lalu keliling tiga kota.
+Andi: 三[みっ]つ も です か 。 すごい です ね 。 | Sampai tiga? Hebat, ya.
+Sensei: 去年[きょねん]~の~演奏[えんそう]~が~好評[こうひょう] だった から です 。 | Karena penampilan tahun lalu disambut baik.
+Andi: 曲目[きょくもく] は もう 決[き]まりました か 。 | Daftar lagunya sudah ditentukan?
+Sensei: 来週[らいしゅう]~の~稽古[けいこ]~の 時[とき] に 発表[はっぴょう]します 。 | Akan diumumkan saat latihan minggu depan.
