@@ -297,3 +297,12 @@ Latihan bicara satu lawan satu dengan tokoh, tanpa kamera, tanpa server, dan tan
 - Bunyi saat menilai ucapan memakai tabel pinyin per aksara (`pinyin.json`), bukan pinyin sistem.
 - Tambahan web: tombol "Pakai" untuk menjawab dengan contoh.
 
+## Bahasa Jepang (Tahap 1)
+Bahasa ketiga, hanya di web. Silabus dan format naskah di `06-jepang.md`.
+
+- **Materi**: `konten/jepang/*.txt` dibangun `tools/bangun-jepang.mjs` (`npm run bangun-jepang`) menjadi `public/data/course_ja.json` dengan skema kursus yang sama; soal dibuat otomatis. `npm run check` menolak berkas yang belum dibangun ulang, soal dengan dua jawaban benar, dan romaji yang tidak cocok dengan tabel `base/helper/util/kana.util.mjs` (dipakai bersama aplikasi dan alat). `salin-materi` tidak menyentuh berkas ini.
+- **Bahasa**: `AppLanguage` punya `japanese` (id pelajaran `ja-`). Video Call memakai `BahasaIos` (tanpa Jepang). `LanguageInfo.tanpaTab` menyembunyikan tab Menulis dan Video Call; Kamus hanya berisi keterangan dan tautan kartu hafalan.
+- **Jenis soal** `write` (ketik bacaan, hanya materi Jepang): `KetikSoal`, dinilai `cocokKetikan`.
+- **Suara**: kana selalu `ja-JP`; kanji saja mengikuti bahasa belajar. Soal bicara dinilai `service/japanese-grader.service.ts` (per bunyi kana). Kanji di luar tulisan sasaran dan kolom `accept` tidak bisa dibaca.
+- **Huruf**: `<html data-bahasa>` (dipasang `app.component.tsx`) membuat `.hanzi` memakai huruf Jepang.
+

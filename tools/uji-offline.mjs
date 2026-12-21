@@ -156,6 +156,16 @@ async function utama() {
     await jalankan('[...document.querySelectorAll("[role=alertdialog] button")].find(b => b.textContent === "Keluar").click()');
     periksa('sesudah "Keluar" kembali ke peta', await tunggu('peta sesudah keluar', () => jalankan('location.hash === "#/peta" && !!document.querySelector("[data-pelajaran]")')));
 
+    // Bahasa Jepang: materinya ikut pra-simpan, jadi bisa dipilih dan dimainkan walau belum pernah dibuka saat online.
+    await jalankan('[...document.querySelectorAll(".bahasa button")].find(b => b.textContent === "Jepang").click()');
+    periksa('offline: peta bahasa Jepang tampil', await tunggu('peta jepang', () => jalankan('document.querySelector("[data-pelajaran]")?.dataset.pelajaran.startsWith("ja-")')));
+    await jalankan('location.hash = "#/pelajaran/ja-b1l1"');
+    periksa('offline: pelajaran hiragana pertama terbuka', await tunggu('pelajaran jepang', () => jalankan('document.body.textContent.includes("Huruf baru")')));
+    await jalankan('history.back()');
+    await tunggu('tanya keluar', () => jalankan('!!document.querySelector("[role=alertdialog]")'));
+    await jalankan('[...document.querySelectorAll("[role=alertdialog] button")].find(b => b.textContent === "Keluar").click()');
+    await tunggu('peta jepang lagi', () => jalankan('location.hash === "#/peta" && !!document.querySelector("[data-pelajaran]")'));
+
     await jalankan('location.hash = "#/kamus/huruf/%E5%A5%BD"');
     periksa('offline: aksara yang pernah dibuka tetap tampil (dimuat ulang dari cache)', await tunggu('detail offline', async () => {
       await kirim('Page.reload');

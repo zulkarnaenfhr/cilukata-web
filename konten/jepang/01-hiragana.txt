@@ -3,7 +3,7 @@
 
 @bagian ja-s1 | Bagian 1 · Kana | かな | Hiragana, huruf dasar bahasa Jepang, dengan kata-kata pertamamu. | Dasar
 
-@unit ja-b1 | ひらがな 一 | Hiragana: あ sampai そ
+@unit ja-b1 | ひらがな 1 | Hiragana: あ sampai そ
 @panduan Tiga jenis tulisan Jepang
 Bahasa Jepang memakai **hiragana** (kata asli dan tata bahasa), **katakana** (kata serapan), dan **kanji** (huruf makna dari Tiongkok).
 Mulailah dari hiragana: satu huruf mewakili satu bunyi.
@@ -36,7 +36,7 @@ Huruf lain dibentuk dari konsonan ditambah vokal ini: か ka, き ki, く ku, �
 しお | garam
 せかい | dunia
 
-@unit ja-b2 | ひらがな 二 | Hiragana: た sampai ほ
+@unit ja-b2 | ひらがな 2 | Hiragana: た sampai ほ
 @panduan Bunyi yang perlu diingat
 ち dibaca **chi**, つ dibaca **tsu**, ふ dibaca **fu** (ditiup lembut di antara kedua bibir).
 @huruf Baris T
@@ -75,7 +75,7 @@ Huruf lain dibentuk dari konsonan ditambah vokal ini: か ka, き ki, く ku, �
 ほね | tulang
 はし | sumpit
 
-@unit ja-b3 | ひらがな 三 | Hiragana: ま sampai ん
+@unit ja-b3 | ひらがな 3 | Hiragana: ま sampai ん
 @panduan Huruf terakhir
 や, ゆ, よ hanya punya tiga bunyi. **を** dibaca **o** dan hanya dipakai sebagai partikel. **ん** adalah satu-satunya huruf tanpa vokal.
 @huruf Baris M
