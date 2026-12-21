@@ -289,8 +289,8 @@ export function bangunKursus(naskah) {
   return kursus;
 }
 
-/** Romaji disamakan untuk perbandingan: spasi dan beda baca partikel diabaikan. */
-const samakan = (r) => r.toLowerCase().replace(/[ .,?!]/g, '').replace(/wa/g, 'ha').replace(/wo/g, 'o').replace(/he/g, 'e');
+/** Romaji disamakan untuk perbandingan: spasi, apostrof sesudah ん, dan beda baca partikel diabaikan. */
+const samakan = (r) => r.toLowerCase().replace(/[ .,?!']/g, '').replace(/wa/g, 'ha').replace(/wo/g, 'o').replace(/he/g, 'e');
 
 /** True bila `py` cocok dengan tulisannya menurut tabel konversi. */
 function romajiCocok(hz, py) {

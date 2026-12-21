@@ -79,6 +79,11 @@ describe('bangunKursus', () => {
     expect(periksaJepang(kursus()).hitung).toMatchObject({ bagian: 1, unit: 1, pelajaran: 4, kata: 4 });
   });
 
+  it('ん sebelum kata berawal vokal atau y tidak dianggap salah romaji', () => {
+    const teks = `${CONTOH}@kalimat Sapaan\nおかあさん 、 おはよう 。 | Bu, selamat pagi.\nほん や ペン 。 | Buku atau pena.\n`;
+    expect(periksaJepang(bangunKursus([{ nama: '01.txt', teks }]) as Course).galat).toEqual([]);
+  });
+
   it.each([
     ['kanji tanpa bacaan', '@kata K\n学生 | pelajar', /kanji tanpa bacaan/],
     ['baris kata tanpa arti', '@kata K\nいえ', /arti/],

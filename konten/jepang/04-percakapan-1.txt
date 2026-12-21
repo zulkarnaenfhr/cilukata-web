@@ -1,0 +1,190 @@
+# Bagian 2 · Percakapan pertama, unit 10-13.
+
+@bagian ja-s2 | Bagian 2 · Percakapan pertama | はじめての会話 | Salam, perkenalan, angka, harga, jam, hari, keluarga, dan benda di sekitarmu. | N5
+
+@unit ja-b10 | あいさつ | Salam
+@panduan Sopan dan santai
+**おはようございます** dipakai kepada guru atau orang yang lebih tua. Kepada teman dan keluarga cukup **おはよう**. Begitu juga **ありがとうございます** dan **ありがとう**.
+@panduan Bunyi yang khusus
+Pada **こんにちは** dan **こんばんは**, huruf は di akhir dibaca **wa**.
+@kata Salam sehari-hari
+おはようございます | selamat pagi
+こんにちは | selamat siang | 今日は
+こんばんは | selamat malam (saat bertemu) | 今晩は
+おやすみなさい | selamat tidur
+さようなら | selamat tinggal
+また明日[あした] | sampai besok
+はい | ya
+いいえ | tidak
+@kata Terima kasih dan maaf
+ありがとうございます | terima kasih
+どういたしまして | sama-sama
+すみません | permisi
+ごめんなさい | maaf (mengaku salah)
+お願[ねが]いします | tolong, mohon
+どうぞ | silakan
+@kata Salam di rumah
+いただきます | selamat makan (sebelum makan)
+ごちそうさまでした | terima kasih atas hidangannya (sesudah makan)
+いってきます | aku berangkat dulu | 行ってきます
+いってらっしゃい | hati-hati di jalan | 行ってらっしゃい
+ただいま | aku sudah pulang
+おかえりなさい | selamat datang kembali di rumah | お帰りなさい
+> いってきます diucapkan oleh yang pergi, いってらっしゃい oleh yang di rumah.
+@kalimat Ungkapan yang lebih lengkap
+おはよう ございます 。 | Selamat pagi.
+どうも ありがとう ございます 。 | Terima kasih banyak.
+ほんとう に ごめんなさい 。 | Saya benar-benar minta maaf.
+いいえ 、 どういたしまして 。 | Tidak, sama-sama.
+> **どうも** membuat terima kasih terdengar lebih hangat. **ほんとうに** artinya "benar-benar".
+? Sebelum makan kita mengucapkan... | | いただきます | ごちそうさまでした | いってきます
+? Saat pulang ke rumah kita mengucapkan... | | ただいま | いってきます | さようなら
+@dialog Percakapan: Pagi di rumah | Berangkat sekolah
+Andi: おかあさん 、 おはよう 。 | Bu, selamat pagi.
+Ibu: おはよう 。 パン 、 どうぞ 。 | Selamat pagi. Ini rotinya, silakan.
+Andi: ありがとう 。 いただきます 。 | Terima kasih. Selamat makan.
+Andi: ごちそうさまでした 。 いってきます 。 | Terima kasih, enak. Aku berangkat.
+Ibu: いってらっしゃい 。 | Hati-hati di jalan.
+
+@unit ja-b11 | じこしょうかい | Perkenalan
+@panduan Pola AはBです
+**A は B です** artinya "A adalah B". **は** dibaca **wa** dan menandai topik. **です** membuat kalimat sopan.
+Bentuk menyangkal: **A は B じゃありません** (A bukan B).
+@panduan Bertanya dan milik
+Tambahkan **か** di akhir untuk bertanya. **の** menghubungkan pemilik dengan miliknya: **私の名前** (nama saya).
+**さん** dipasang setelah nama orang lain, tidak untuk diri sendiri.
+@kata Diri dan pekerjaan
+私[わたし] | saya
+あなた | kamu, Anda
+名前[なまえ] | nama
+学生[がくせい] | pelajar
+中学生[ちゅうがくせい] | siswa SMP
+先生[せんせい] | guru
+会社員[かいしゃいん] | karyawan kantor
+医者[いしゃ] | dokter
+@kata Negara dan orang
+日本[にほん] | Jepang
+インドネシア | Indonesia
+国[くに] | negara
+人[ひと] | orang
+日本人[にほんじん] | orang Jepang
+インドネシア人[じん] | orang Indonesia
+@kata Berkenalan
+はじめまして | salam kenal
+よろしくお願[ねが]いします | senang berkenalan, mohon bantuannya
+何[なん] | apa
+誰[だれ] | siapa
+友[とも]だち | teman
+そうです | betul
+@kalimat Memperkenalkan diri
+私[わたし] は 学生[がくせい] です 。 | Saya pelajar.
+私[わたし] の 名前[なまえ] は アンディ です 。 | Nama saya Andi.
+ゆみ さん は 日本人[にほんじん] です 。 | Yumi orang Jepang.
+お 名前[なまえ] は 何[なん] です か 。 | Siapa nama Anda?
+私[わたし] は 会社員[かいしゃいん] じゃ ありません 。 | Saya bukan karyawan kantor.
+> **お名前** adalah bentuk sopan untuk nama orang lain. Secara harfiah Jepang bertanya "nama Anda apa".
+? Isi yang kosong: "Saya pelajar." | 私[わたし] ＿ 学生[がくせい] です 。 | は | を | か
+? Isi yang kosong: "Nama saya Andi." | 私[わたし] ＿ 名前[なまえ] は アンディ です 。 | の | か | を
+? Isi yang kosong: "Apakah Yumi orang Jepang?" | ゆみ さん は 日本人[にほんじん] です ＿ 。 | か | の | を
+@dialog Percakapan: Kenalan | Teman baru
+Yumi: はじめまして 。 | Salam kenal.
+Yumi: 私[わたし] は ゆみ です 。 | Saya Yumi.
+Andi: 私[わたし] は アンディ です 。 | Saya Andi.
+Yumi: アンディ さん は 学生[がくせい] です か 。 | Apakah Andi pelajar?
+Andi: はい 、 学生[がくせい] です 。 | Ya, saya pelajar.
+Andi: よろしく お願[ねが]いします 。 | Senang berkenalan.
+
+@unit ja-b12 | すうじ | Angka 0 sampai 100
+@panduan Menyusun angka
+Sebelas adalah sepuluh satu: **十一**. Dua puluh adalah dua sepuluh: **二十**. Maka 35 = **三十五**.
+@panduan Angka dengan dua bacaan
+4 dibaca **よん** (kadang し), 7 dibaca **なな** (kadang しち), 9 dibaca **きゅう** (kadang く). Di sini kita pakai よん, なな, きゅう.
+@kata Angka 0 sampai 5
+ゼロ | nol (0) | 0,零
+一[いち] | satu (1) | 1
+二[に] | dua (2) | 2
+三[さん] | tiga (3) | 3
+四[よん] | empat (4) | 4
+五[ご] | lima (5) | 5
+@kata Angka 6 sampai 10
+六[ろく] | enam (6) | 6
+七[なな] | tujuh (7) | 7
+八[はち] | delapan (8) | 8
+九[きゅう] | sembilan (9) | 9
+十[じゅう] | sepuluh (10) | 10
+@kata Belasan dan puluhan
+十一[じゅういち] | sebelas (11) | 11
+十五[じゅうご] | lima belas (15) | 15
+二十[にじゅう] | dua puluh (20) | 20
+三十[さんじゅう] | tiga puluh (30) | 30
+五十[ごじゅう] | lima puluh (50) | 50
+百[ひゃく] | seratus (100) | 100
+@kata Umur dan nomor
+十二歳[じゅうにさい] | berumur 12 tahun | 12歳,12才
+何歳[なんさい] | umur berapa | 何才
+番号[ばんごう] | nomor
+電話番号[でんわばんごう] | nomor telepon
+何番[なんばん] | nomor berapa
+> 歳[さい] dipakai untuk umur. Umur 20 tahun punya bacaan khusus: はたち.
+@kalimat Bertanya umur dan nomor
+私[わたし] は 十二歳[じゅうにさい] です 。 | Saya berumur 12 tahun.
+何歳[なんさい] です か 。 | Umur kamu berapa?
+電話番号[でんわばんごう] は 何番[なんばん] です か 。 | Nomor teleponnya berapa?
+番号[ばんごう] は 五[ご] です 。 | Nomornya lima.
+? Berapa hasil 三 + 四? | | 七[なな] | 六[ろく] | 八[はち]
+? Berapa hasil 二十 + 五? | | 二十五[にじゅうご] | 五十二[ごじゅうに] | 十五[じゅうご]
+? Mana yang berarti 48? | | 四十八[よんじゅうはち] | 八十四[はちじゅうよん] | 十八[じゅうはち]
+@dialog Percakapan: Berapa umurmu? | Di kelas
+Yumi: アンディ さん は 何歳[なんさい] です か 。 | Andi umurnya berapa?
+Andi: 私[わたし] は 十二歳[じゅうにさい] です 。 | Saya 12 tahun.
+Andi: ゆみ さん は 何歳[なんさい] です か 。 | Kalau Yumi umur berapa?
+Yumi: 私[わたし] も 十二歳[じゅうにさい] です 。 | Saya juga 12 tahun.
+Andi: そうです か 。 | Oh, begitu.
+> **も** artinya "juga" dan menggantikan は.
+
+@unit ja-b13 | かいもの | Harga dan belanja
+@panduan これ, それ, あれ
+**これ** (ini, dekat pembicara), **それ** (itu, dekat lawan bicara), **あれ** (itu, jauh dari keduanya), **どれ** (yang mana).
+@panduan Harga dan permintaan
+Mata uang Jepang adalah **円** (en). Tanyakan harga dengan **いくらですか**. Untuk membeli, katakan **これをください**.
+@kata Uang dan angka besar
+円[えん] | yen
+千[せん] | seribu (1.000) | 1000
+一万[いちまん] | sepuluh ribu (10.000) | 10000
+三百[さんびゃく] | tiga ratus (300) | 300
+六百[ろっぴゃく] | enam ratus (600) | 600
+八百[はっぴゃく] | delapan ratus (800) | 800
+三千[さんぜん] | tiga ribu (3.000) | 3000
+お金[かね] | uang
+@kata Menunjuk dan bertanya
+これ | ini
+それ | itu (dekat lawan bicara)
+あれ | itu (jauh dari kita berdua)
+どれ | yang mana
+いくら | berapa harganya
+じゃあ | kalau begitu
+ください | minta, beri saya | 下さい
+@kata Di toko
+店[みせ] | toko
+買[か]う | membeli
+高[たか]い | mahal
+安[やす]い | murah
+財布[さいふ] | dompet
+買[か]い物[もの] | belanja
+いらっしゃいませ | selamat datang (di toko)
+@kalimat Bertanya harga
+これ は いくら です か 。 | Ini berapa harganya?
+これ を ください 。 | Minta yang ini.
+それ は 三百円[さんびゃくえん] です 。 | Itu 300 yen.
+あれ は 高[たか]い です 。 | Yang di sana itu mahal.
+この 店[みせ] は 安[やす]い です 。 | Toko ini murah.
+> **この** artinya "... ini" dan selalu diikuti kata benda.
+? Bagaimana membaca 三百? | | さんびゃく | さんひゃく | さんぴゃく
+? Bagaimana membaca 六百? | | ろっぴゃく | ろくひゃく | ろくびゃく
+? Isi yang kosong: "Minta yang ini." | これ ＿ ください 。 | を | の | へ
+@dialog Percakapan: Di toko | Membeli
+Penjaga: いらっしゃいませ 。 | Selamat datang.
+Andi: すみません 、 これ は いくら です か 。 | Permisi, ini berapa harganya?
+Penjaga: それ は 五百円[ごひゃくえん] です 。 | Itu 500 yen.
+Andi: じゃあ 、 これ を ください 。 | Kalau begitu, minta yang ini.
+Penjaga: ありがとう ございます 。 | Terima kasih.
