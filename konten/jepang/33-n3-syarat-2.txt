@@ -41,10 +41,10 @@ Bentuk kausatif て ditambah **もらえませんか** dipakai untuk minta izin 
 この~本[ほん] を 使[つか]わせて もらえません か 。 | Bolehkah saya memakai buku ini?
 写真[しゃしん] を 撮[と]らせて もらえません か 。 | Bolehkah saya memotret?
 今日[きょう]~は 早[はや]く 帰[かえ]らせて ください 。 | Izinkan saya pulang cepat hari ini.
-その~仕事[しごと] を 私[わたし]~に やらせて ください 。 | Izinkan saya mengerjakan tugas itu.
+その~仕事[しごと]~を~私[わたし]~に やらせて ください 。 | Izinkan saya mengerjakan tugas itu.
 電話[でんわ] を 貸[か]して もらえません か 。 | Bolehkah saya dipinjami telepon?
 部活[ぶかつ] を 見学[けんがく]させて もらえません か 。 | Bolehkah saya melihat-lihat kegiatan klub?
-? Isi yang kosong: "Bolehkah saya memotret?" | 写真[しゃしん] を 撮[と]らせて ＿ か 。 | もらえません | ください | ほしい
+? Isi yang kosong: "Bolehkah saya memotret?" | 写真[しゃしん] を 撮[と]らせて ＿ か 。 | もらえません | ください | です
 @dialog Percakapan: Minta izin | Di ruang guru
 Andi: 先生[せんせい] 、 お願[ねが]い が あります 。 | Pak Guru, saya punya permintaan.
 Sensei: 何[なん] です か 。 | Apa itu?
@@ -92,12 +92,12 @@ Larangan halusnya **べきではありません**: tidak sepantasnya. **する**
 絶滅[ぜつめつ] | kepunahan
 @kalimat Seharusnya
 約束[やくそく]~は 守[まも]る べき です 。 | Janji seharusnya ditepati.
-お年寄[としよ]り~に~は 席[せき] を 譲[ゆず]る べき です 。 | Kita seharusnya memberikan kursi kepada orang lanjut usia.
+お年寄[としよ]り~に~は~席[せき] を 譲[ゆず]る べき です 。 | Kita seharusnya memberikan kursi kepada orang lanjut usia.
 自分[じぶん]~の~ごみ~は 持[も]ち帰[かえ]る べき です 。 | Sampah sendiri seharusnya dibawa pulang.
 人[ひと]~の~悪口[わるぐち] を 言[い]う べき では ありません 。 | Tidak sepantasnya menjelek-jelekkan orang.
-自然[しぜん] を もっと 大切[たいせつ]~に す べき です 。 | Alam seharusnya lebih dijaga.
-学生[がくせい]~は もっと 本[ほん] を 読[よ]む べき だ と 思[おも]います 。 | Menurut saya pelajar seharusnya lebih banyak membaca buku.
-? Isi yang kosong: "Janji seharusnya ditepati." | 約束[やくそく] は 守[まも]る ＿ です 。 | べき | ばかり | ほしい
+自然[しぜん]~を~もっと 大切[たいせつ]~に す べき です 。 | Alam seharusnya lebih dijaga.
+学生[がくせい]~は もっと~本[ほん] を 読[よ]む べき だ と 思[おも]います 。 | Menurut saya pelajar seharusnya lebih banyak membaca buku.
+? Isi yang kosong: "Janji seharusnya ditepati." | 約束[やくそく] は 守[まも]る ＿ です 。 | べき | ほしい | ながら
 @dialog Percakapan: Di dalam kereta | Kursi prioritas
 Yumi: あそこ に おばあさん が 立[た]って います ね 。 | Di sana ada nenek yang berdiri, ya.
 Andi: 席[せき] を 譲[ゆず]る べき です ね 。 | Seharusnya kita memberikan kursi.
@@ -145,15 +145,15 @@ Bentuk kamus atau ない ditambah **ように言います** berarti **menyuruh a
 繰[く]り返[かえ]し言[い]います | berulang-ulang mengatakan
 @kalimat Berpesan agar
 先生[せんせい]~は~生徒[せいと]~に 静[しず]か~に する ように 言[い]いました 。 | Guru menyuruh para siswa agar tenang.
-母[はは]~に 早[はや]く 帰[かえ]る ように 言[い]われました 。 | Saya dipesani ibu agar cepat pulang.
+母[はは]~に~早[はや]く 帰[かえ]る ように 言[い]われました 。 | Saya dipesani ibu agar cepat pulang.
 遅[おく]れない ように 言[い]って ください 。 | Tolong katakan agar jangan terlambat.
-友[とも]だち~に 本[ほん] を 返[かえ]す ように 頼[たの]みました 。 | Saya meminta teman agar mengembalikan buku.
-医者[いしゃ]~に 甘[あま]い もの を 食[た]べない ように 言[い]われました 。 | Saya dinasihati dokter agar tidak makan yang manis.
-アンディ さん~に 電話[でんわ]する ように 伝[つた]えて ください 。 | Tolong sampaikan kepada Andi agar menelepon.
+友[とも]だち~に~本[ほん]~を 返[かえ]す ように 頼[たの]みました 。 | Saya meminta teman agar mengembalikan buku.
+医者[いしゃ]~に~甘[あま]い もの を 食[た]べない ように 言[い]われました 。 | Saya dinasihati dokter agar tidak makan yang manis.
+アンディ~さん~に~電話[でんわ]する ように 伝[つた]えて ください 。 | Tolong sampaikan kepada Andi agar menelepon.
 ? Isi yang kosong: "Saya dipesani ibu agar cepat pulang." | 母[はは] に 早[はや]く 帰[かえ]る ＿ 言[い]われました 。 | ように | ために | ほど
 @dialog Percakapan: Titip pesan | Lewat teman
 Yumi: 先生[せんせい] は 何[なん] と 言[い]いましたか 。 | Guru bilang apa?
-Andi: 明日[あした] 体育館[たいいくかん] に 集[あつ]まる ように 言[い]いました 。 | Beliau berpesan agar besok berkumpul di gedung olahraga.
+Andi: 明日[あした]~体育館[たいいくかん] に 集[あつ]まる ように 言[い]いました 。 | Beliau berpesan agar besok berkumpul di gedung olahraga.
 Yumi: 何時[なんじ] です か 。 | Jam berapa?
 Andi: 八時[はちじ] まで に 来[く]る ように って 。 | Katanya datang paling lambat jam delapan.
 Yumi: ケン さん に も 知[し]らせましょう 。 | Ayo kita kabari Ken juga.

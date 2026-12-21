@@ -46,7 +46,7 @@ Sesudah kata benda memakai **のとおりに** atau **どおりに**: **説明�
 予定[よてい] どおりに 始[はじ]まりました 。 | Sudah dimulai sesuai jadwal.
 母[はは]~に~教[おそ]わった とおりに 料理[りょうり]しました 。 | Saya memasak persis seperti yang diajarkan ibu.
 思[おも]った とおりに~は なりません でした 。 | Hasilnya tidak seperti yang saya bayangkan.
-? Isi yang kosong: "Tulislah persis seperti yang dikatakan guru." | 先生[せんせい] が 言[い]った ＿ 書[か]いて ください 。 | とおりに | ために | ばかり
+? Isi yang kosong: "Tulislah persis seperti yang dikatakan guru." | 先生[せんせい] が 言[い]った ＿ 書[か]いて ください 。 | とおりに | ながら | まえに
 @dialog Percakapan: Membuat kue | Ikuti resepnya
 Yumi: ケーキ の 作[つく]り方[かた] を 教[おし]えて ください 。 | Tolong ajari cara membuat kue.
 Andi: この 説明[せつめい] の とおりに 作[つく]れば 大丈夫[だいじょうぶ] です 。 | Kalau dibuat persis seperti penjelasan ini, pasti bisa.
@@ -93,15 +93,15 @@ Kata kerja bentuk kamus ditambah **かわりに** berarti **alih-alih**, atau **
 補[おぎな]います | menutupi kekurangan
 おごります | mentraktir
 @kalimat Sebagai ganti
-牛乳[ぎゅうにゅう]~の~かわりに 豆乳[とうにゅう] を 使[つか]います 。 | Saya memakai susu kedelai sebagai ganti susu sapi.
-母[はは]~の~かわりに 私[わたし]~が 買[か]い物[もの] に 行[い]きました 。 | Saya pergi berbelanja menggantikan ibu.
-手紙[てがみ]~の~かわりに メール を 送[おく]りました 。 | Saya mengirim surel sebagai ganti surat.
+牛乳[ぎゅうにゅう]~の~かわりに~豆乳[とうにゅう] を 使[つか]います 。 | Saya memakai susu kedelai sebagai ganti susu sapi.
+母[はは]~の~かわりに~私[わたし]~が 買[か]い物[もの] に 行[い]きました 。 | Saya pergi berbelanja menggantikan ibu.
+手紙[てがみ]~の~かわりに~メール を 送[おく]りました 。 | Saya mengirim surel sebagai ganti surat.
 掃除[そうじ]を 手伝[てつだ]う かわりに、~宿題[しゅくだい] を 教[おし]えて ください 。 | Saya bantu bersih-bersih, tetapi sebagai balasannya ajari saya PR.
 映画[えいが]に 行[い]く かわりに、~家[いえ]で 本[ほん] を 読[よ]みました 。 | Alih-alih pergi menonton film, saya membaca buku di rumah.
-砂糖[さとう]~の~かわりに 蜂蜜[はちみつ] を 入[い]れます 。 | Saya memasukkan madu sebagai ganti gula.
+砂糖[さとう]~の~かわりに~蜂蜜[はちみつ] を 入[い]れます 。 | Saya memasukkan madu sebagai ganti gula.
 ? Isi yang kosong: "Saya memakai susu kedelai sebagai ganti susu sapi." | 牛乳[ぎゅうにゅう] の ＿ 豆乳[とうにゅう] を 使[つか]います 。 | かわりに | とおりに | ために
 @dialog Percakapan: Menggantikan teman | Giliran piket
-Yumi: 明日[あした] 、 病院[びょういん] に 行[い]かなければ なりません 。 | Besok saya harus ke rumah sakit.
+Yumi: 明日[あした]~、~病院[びょういん] に 行[い]かなければ なりません 。 | Besok saya harus ke rumah sakit.
 Andi: じゃ 、 掃除[そうじ] の 当番[とうばん] は どう します か 。 | Lalu bagaimana giliran piket bersih-bersihmu?
 Yumi: 私[わたし] の かわりに お願[ねが]いできます か 。 | Bisakah saya minta kamu menggantikan saya?
 Andi: いい です よ 。 | Boleh.
@@ -153,9 +153,9 @@ Bentuk kamus ditambah **一方だ** berarti **terus saja**: **物価は上がる
 物価[ぶっか]~は 上[あ]がる 一方[いっぽう] です 。 | Harga-harga barang terus saja naik.
 郊外[こうがい]~の~人口[じんこう]~は 増[ふ]える 一方[いっぽう] です 。 | Penduduk pinggiran kota terus saja bertambah.
 インターネット~は 便利[べんり]な 反面[はんめん] 、 危[あぶ]ない こと も あります 。 | Internet itu praktis, tetapi sisi sebaliknya ada juga bahayanya.
-? Isi yang kosong: "Harga-harga barang terus saja naik." | 物価[ぶっか] は 上[あ]がる ＿ です 。 | 一方[いっぽう] | ばかりに | とおり
+? Isi yang kosong: "Harga-harga barang terus saja naik." | 物価[ぶっか] は 上[あ]がる ＿ です 。 | 一方[いっぽう] | ばかりに | ながら
 @dialog Percakapan: Kota atau desa | Mau tinggal di mana?
-Yumi: 将来[しょうらい] 、 どこ に 住[す]みたい です か 。 | Nanti ingin tinggal di mana?
+Yumi: 将来[しょうらい]~、~どこ に 住[す]みたい です か 。 | Nanti ingin tinggal di mana?
 Andi: 都会[とかい] は 便利[べんり] な 一方[いっぽう]で 、 家賃[やちん] が 高[たか]い です ね 。 | Kota besar praktis, tetapi di sisi lain sewa rumahnya mahal.
 Yumi: 田舎[いなか] は どう です か 。 | Bagaimana kalau desa?
 Andi: 自然[しぜん] が 多[おお]くて いい です 。 | Bagus karena alamnya banyak.

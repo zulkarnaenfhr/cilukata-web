@@ -43,9 +43,9 @@ Kata benda ditambah **について** berarti **tentang**: **恐竜について�
 恐竜[きょうりゅう] について 調[しら]べます 。 | Saya mencari tahu tentang dinosaurus.
 星座[せいざ]~に~ついて~の~本[ほん] を 読[よ]みました 。 | Saya membaca buku tentang rasi bintang.
 この~研究[けんきゅう]~の~目的[もくてき]~に~ついて 説明[せつめい]します 。 | Saya akan menjelaskan tentang maksud penelitian ini.
-昆虫[こんちゅう] に関[かん]して 質問[しつもん] が あります 。 | Saya punya pertanyaan mengenai serangga.
-実験[じっけん]~の~結果[けっか] を 表[ひょう]に まとめます 。 | Saya merangkum hasil percobaan ke dalam tabel.
-化石[かせき]~に~ついて 図鑑[ずかん]で 調[しら]べて ください 。 | Silakan cari tentang fosil di ensiklopedia bergambar.
+昆虫[こんちゅう]~に関[かん]して~質問[しつもん] が あります 。 | Saya punya pertanyaan mengenai serangga.
+実験[じっけん]~の~結果[けっか]~を~表[ひょう]に まとめます 。 | Saya merangkum hasil percobaan ke dalam tabel.
+化石[かせき]~に~ついて~図鑑[ずかん]で 調[しら]べて ください 。 | Silakan cari tentang fosil di ensiklopedia bergambar.
 ? Isi yang kosong: "Saya mencari tahu tentang dinosaurus." | 恐竜[きょうりゅう] ＿ 調[しら]べます 。 | について | にとって | によると
 @dialog Percakapan: Tugas penelitian | Mau meneliti apa?
 Yumi: 夏休[なつやす]み~の~研究[けんきゅう]~は 何[なに] に します か 。 | Penelitian liburan musim panas mau tentang apa?
@@ -146,17 +146,17 @@ Sumber kabar ditambah **によると**, lalu kalimatnya ditutup **そうです**
 開催[かいさい]されます | diselenggarakan
 発生[はっせい]します | terjadi
 @kalimat Menurut kabar
-天気予報[てんきよほう]~に~よると 、 明日[あした]~は 雨[あめ] だ そうです 。 | Menurut ramalan cuaca, besok katanya hujan.
-朝刊[ちょうかん]~に~よると 、 大会[たいかい]~は 来月[らいげつ] 開催[かいさい]される そうです 。 | Menurut koran pagi, turnamennya katanya diselenggarakan bulan depan.
-ニュース~に~よると 、 台風[たいふう]~が 接近[せっきん]して いる らしいです 。 | Menurut berita, kabarnya badai topan sedang mendekat.
-先生[せんせい]~の~話[はなし]~に~よると 、 明日[あした]~は 休校[きゅうこう] だ そうです 。 | Menurut cerita guru, besok sekolah katanya diliburkan.
-速報[そくほう]~に~よると 、 注意報[ちゅういほう]~が 解除[かいじょ]された そうです 。 | Menurut berita kilat, peringatan waspadanya katanya sudah dicabut.
-記者[きしゃ]~の~予測[よそく]~に~よれば 、 来年[らいねん]~、~駅[えき]~が 開通[かいつう]する そうです 。 | Menurut perkiraan wartawan, tahun depan stasiunnya katanya mulai dibuka.
+天気予報[てんきよほう]~に~よると~、~明日[あした]~は 雨[あめ] だ そうです 。 | Menurut ramalan cuaca, besok katanya hujan.
+朝刊[ちょうかん]~に~よると~、~大会[たいかい]~は~来月[らいげつ] 開催[かいさい]される そうです 。 | Menurut koran pagi, turnamennya katanya diselenggarakan bulan depan.
+ニュース~に~よると~、~台風[たいふう]~が 接近[せっきん]して いる らしいです 。 | Menurut berita, kabarnya badai topan sedang mendekat.
+先生[せんせい]~の~話[はなし]~に~よると~、~明日[あした]~は 休校[きゅうこう] だ そうです 。 | Menurut cerita guru, besok sekolah katanya diliburkan.
+速報[そくほう]~に~よると~、~注意報[ちゅういほう]~が 解除[かいじょ]された そうです 。 | Menurut berita kilat, peringatan waspadanya katanya sudah dicabut.
+記者[きしゃ]~の~予測[よそく]~に~よれば~、~来年[らいねん]~、~駅[えき]~が 開通[かいつう]する そうです 。 | Menurut perkiraan wartawan, tahun depan stasiunnya katanya mulai dibuka.
 ? Isi yang kosong: "Menurut ramalan cuaca, besok katanya hujan." | 天気予報[てんきよほう] ＿ 、 明日[あした] は 雨[あめ] だ そうです 。 | によると | について | にとって
 @dialog Percakapan: Kabar badai | Besok libur?
 Andi: ニュース を 見[み]ました か 。 | Sudah lihat berita?
 Yumi: いいえ 、 まだ です 。 何[なに] か ありました か 。 | Belum. Ada apa?
-Andi: ニュース に~よると 、 台風[たいふう] が 来[く]る そうです 。 | Menurut berita, katanya badai topan akan datang.
+Andi: ニュース~に~よると~、~台風[たいふう]~が 来[く]る そうです 。 | Menurut berita, katanya badai topan akan datang.
 Yumi: 学校[がっこう] は 休[やす]み に なる でしょう か 。 | Apakah sekolah akan libur, ya?
 Andi: まだ 分[わ]かりません 。 速報[そくほう] を 待[ま]ちましょう 。 | Belum tahu. Mari tunggu berita kilatnya.
 Yumi: 今日[きょう] は 早[はや]く 帰[かえ]った ほうが いい です ね 。 | Hari ini sebaiknya pulang cepat, ya.
@@ -199,7 +199,7 @@ Sebelum kata benda menjadi **に対する**: **音楽に対する関心** (minat
 からかいます | mengejek main-main
 励[はげ]まし | dukungan penyemangat
 @kalimat Terhadap
-目上[めうえ]の 人[ひと]~に~対[たい]して 丁寧[ていねい]な 言葉[ことば] を 使[つか]います 。 | Saya memakai bahasa sopan kepada orang yang dituakan.
+目上[めうえ]の~人[ひと]~に~対[たい]して~丁寧[ていねい]な 言葉[ことば] を 使[つか]います 。 | Saya memakai bahasa sopan kepada orang yang dituakan.
 先生[せんせい]~は~誰[だれ]~に~対[たい]して~も 公平[こうへい] です 。 | Guru bersikap adil kepada siapa pun.
 弟[おとうと]~に~対[たい]して 乱暴[らんぼう]な 態度[たいど] は よくない です 。 | Sikap kasar kepada adik itu tidak baik.
 彼女[かのじょ]~は~音楽[おんがく]~に~対[たい]して 真剣[しんけん] です 。 | Dia sungguh-sungguh terhadap musik.
@@ -207,7 +207,7 @@ Sebelum kata benda menjadi **に対する**: **音楽に対する関心** (minat
 初対面[しょたいめん]~の~人[ひと]~に~対[たい]して~は 少[すこ]し 遠慮[えんりょ]します 。 | Terhadap orang yang baru pertama bertemu, saya agak sungkan.
 ? Isi yang kosong: "Guru bersikap adil kepada siapa pun." | 先生[せんせい] は 誰[だれ] ＿ も 公平[こうへい] です 。 | に対[たい]して | によると | として
 @dialog Percakapan: Cara berbicara | Kepada kakak kelas
-Yumi: 先輩[せんぱい] に対[たい]して どんな 言葉[ことば] を 使[つか]いますか 。 | Kepada kakak kelas, kamu memakai bahasa seperti apa?
+Yumi: 先輩[せんぱい]~に対[たい]して~どんな 言葉[ことば] を 使[つか]いますか 。 | Kepada kakak kelas, kamu memakai bahasa seperti apa?
 Andi: です と ます を 使[つか]う ようにして います 。 | Saya membiasakan memakai "desu" dan "masu".
 Yumi: 友[とも]だち に対[たい]して は ？ | Kalau kepada teman?
 Andi: 普通[ふつう] の 言葉[ことば] で 話[はな]します 。 | Saya berbicara dengan bahasa biasa.

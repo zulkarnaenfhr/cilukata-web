@@ -100,7 +100,7 @@ Andi: 今日[きょう] 家族[かぞく] と 一緒[いっしょ]に 作[つく
 ? Isi yang kosong: "Di atas meja ada gunting, lem, dan semacamnya." | はさみ や のり ＿ が あります 。 | など | しか | へ
 @dialog Percakapan: Bersih-bersih | Bagi tugas
 Yumi: 掃除[そうじ] を 手伝[てつだ]いましょうか 。 | Mau saya bantu bersih-bersih?
-Andi: ありがとう 。 雑巾[ぞうきん] で 床[ゆか] を 拭[ふ]いて ください 。 | Terima kasih. Tolong lap lantai dengan kain pel.
+Andi: ありがとう 。 雑巾[ぞうきん]~で~床[ゆか] を 拭[ふ]いて ください 。 | Terima kasih. Tolong lap lantai dengan kain pel.
 Yumi: 窓[まど] なんか も 拭[ふ]きます か 。 | Jendela dan semacamnya juga dilap?
 Andi: はい 、 お願[ねが]いします 。 | Ya, tolong.
 Yumi: 洗剤[せんざい] は どこ に あります か 。 | Sabun cucinya di mana?

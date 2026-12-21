@@ -1,0 +1,163 @@
+# Bagian 16 · Menuju mahir (N3), unit 116-118: 向き / 向け, ようがありません, penutup N3 (bahasa hormat lanjutan).
+
+@unit ja-b116 | むき・むけ | Cocok untuk
+@panduan 向け
+**向け** berarti **dibuat untuk**: **子供向けの本** (buku yang dibuat untuk anak).
+@panduan 向き
+**向き** berarti **cocok untuk** atau **menghadap ke**: **初心者向きです**, **南向きの部屋**.
+@kata Untuk siapa
+初心者[しょしんしゃ] | pemula
+上級者[じょうきゅうしゃ] | tingkat mahir
+子供向[こどもむ]け | dibuat untuk anak
+大人向[おとなむ]け | dibuat untuk orang dewasa
+家族連[かぞくづ]れ | rombongan keluarga
+幼児[ようじ] | balita
+児童[じどう] | murid SD
+観光客[かんこうきゃく] | wisatawan
+利用者[りようしゃ] | pengguna layanan
+対象[たいしょう] | sasaran
+@kata Bacaan
+童話[どうわ] | dongeng anak
+詩[し] | puisi
+伝記[でんき] | riwayat hidup tokoh
+辞典[じてん] | kamus istilah
+参考書[さんこうしょ] | buku pendamping belajar
+問題集[もんだいしゅう] | kumpulan soal
+専用[せんよう] | khusus untuk satu pihak
+共用[きょうよう] | dipakai bersama
+選[えら]び方[かた] | cara memilih
+向[む]いています | berbakat atau cocok
+@kata Tempat dan barang
+南向[みなみむ]き | menghadap selatan
+北向[きたむ]き | menghadap utara
+屋内[おくない] | di dalam gedung
+屋外[おくがい] | di udara terbuka
+軽量[けいりょう] | berbobot ringan
+長持[ながも]ち | tahan lama
+防水[ぼうすい] | kedap air
+丈夫[じょうぶ]さ | kekokohan
+適[てき]しています | sesuai untuk kebutuhan
+似合[にあ]います | serasi dipakai
+@kalimat Cocok untuk
+これ~は 子供向[こどもむ]け~の 本[ほん] です 。 | Ini buku yang dibuat untuk anak-anak.
+この~辞典[じてん]~は~初心者向[しょしんしゃむ]き です 。 | Kamus ini cocok untuk pemula.
+南向[みなみむ]き~の 部屋[へや]~は 明[あか]るい です 。 | Kamar yang menghadap selatan itu terang.
+この~番組[ばんぐみ]~は~留学生向[りゅうがくせいむ]け に 作[つく]られて います 。 | Acara ini dibuat untuk pelajar asing.
+外国人向[がいこくじんむ]け~の 案内[あんない]~が あります 。 | Ada petunjuk yang dibuat untuk orang asing.
+この~靴[くつ]~は~雨[あめ]の~日[ひ] に 向[む]いて います 。 | Sepatu ini cocok untuk hari hujan.
+? Isi yang kosong: "Ini buku yang dibuat untuk anak-anak." | これ は 子供[こども] ＿ の 本[ほん] です 。 | 向[む]け | しか | を
+@dialog Percakapan: Di toko buku | Mencari buku
+Andi: すみません 、 日本語[にほんご] の 本[ほん] を 探[さが]して います 。 | Permisi, saya sedang mencari buku bahasa Jepang.
+Tenin: 初心者向[しょしんしゃむ]け です か 。 | Yang untuk pemula?
+Andi: いいえ 、 中学生向[ちゅうがくせいむ]け が いい です 。 | Tidak, lebih baik yang untuk anak SMP.
+Tenin: この 童話[どうわ] は どう です か 。 ふりがな が あります 。 | Bagaimana dengan dongeng ini? Ada furigananya.
+Andi: いい です ね 。 私[わたし] に 向[む]いて いる と 思[おも]います 。 | Bagus. Saya rasa cocok untuk saya.
+Tenin: では 、 こちら へ どうぞ 。 | Kalau begitu, silakan ke sini.
+
+@unit ja-b117 | ようがない | Tidak ada caranya
+@panduan ようがありません
+Batang bentuk ます ditambah **ようがありません** berarti **tidak ada cara untuk**: **住所が分からないので、手紙の送りようがありません**.
+@panduan よう = cara
+**よう** di sini berarti **cara**, sama seperti **方** pada **読み方**.
+@kata Perkakas tukang
+工具[こうぐ] | perkakas bengkel
+釘[くぎ] | paku
+ねじ | sekrup
+金[かな]づち | palu
+のこぎり | gergaji
+ドライバー | obeng
+ペンチ | tang
+接着剤[せっちゃくざい] | lem perekat kuat
+針金[はりがね] | kawat
+部品[ぶひん] | suku cadang
+@kata Bahan
+紐[ひも] | tali
+糸[いと] | benang
+針[はり] | jarum
+板[いた] | papan
+鉄[てつ] | besi
+銅[どう] | tembaga
+木材[もくざい] | kayu bahan bangunan
+金属[きんぞく] | logam
+プラスチック | plastik
+穴[あな] | lubang
+@kata Kerusakan
+切[き]れます | putus
+破[やぶ]れます | sobek
+折[お]れます | patah
+外[はず]れます | terlepas dari pasangannya
+詰[つ]まります | tersumbat
+漏[も]れます | bocor
+錆[さ]びます | berkarat
+ひび | retakan
+原因不明[げんいんふめい] | penyebabnya tidak diketahui
+仕方[しかた]ありません | apa boleh buat
+@kalimat Tidak ada caranya
+部品[ぶひん]~が ない~の~で、~直[なお]しよう が ありません 。 | Karena suku cadangnya tidak ada, tidak ada cara memperbaikinya.
+住所[じゅうしょ]~が 分[わ]からない~の~で、~手紙[てがみ]~の~送[おく]りよう が ありません 。 | Karena alamatnya tidak diketahui, tidak ada cara mengirim suratnya.
+こんなに 汚[よご]れて いては、~読[よ]みよう が ありません 。 | Kalau sekotor ini, tidak ada cara membacanya.
+何[なに]も 聞[き]いて いない~の~で、~答[こた]えよう が ありません 。 | Karena tidak mendengar apa-apa, saya tidak bisa menjawab.
+あの~時[とき]~の~うれしさ~は~説明[せつめい]しよう が ありません 。 | Rasa gembira waktu itu tidak bisa dijelaskan.
+道具[どうぐ]~が なければ、~作[つく]りよう が ありません 。 | Kalau tidak ada peralatan, tidak ada cara membuatnya.
+? Isi yang kosong: "Tidak ada cara memperbaikinya." | 直[なお]し ＿ が ありません 。 | よう | ほど | そう
+@dialog Percakapan: Sepeda rusak | Rantainya lepas
+Andi: 自転車[じてんしゃ] の チェーン が 外[はず]れました 。 | Rantai sepeda saya lepas.
+Yumi: 直[なお]せますか 。 | Bisa diperbaiki?
+Andi: 道具[どうぐ] が ない ので 、 直[なお]しよう が ありません 。 | Karena tidak ada peralatan, tidak ada caranya.
+Yumi: 父[ちち] の 工具[こうぐ] を 借[か]りて きましょうか 。 | Mau saya pinjamkan perkakas ayah saya?
+Andi: 本当[ほんとう]に ？ 助[たす]かります 。 | Sungguh? Itu sangat membantu.
+Yumi: ちょっと 待[ま]って いて ね 。 | Tunggu sebentar, ya.
+
+@unit ja-b118 | けいごの まとめ | Penutup N3: bahasa hormat
+@panduan お〜になります
+**お** ditambah batang ます lalu **になります** dipakai untuk menghormati perbuatan orang lain: **先生がお帰りになります**.
+@panduan お〜します
+**お** ditambah batang ます lalu **します** dipakai untuk perbuatan sendiri dengan rendah hati: **お持ちします**.
+@kata Tamu dan acara
+名刺[めいし] | kartu nama
+訪問[ほうもん] | kunjungan resmi
+見送[みおく]り | mengantar orang pergi
+出迎[でむか]え | menjemput kedatangan
+招待状[しょうたいじょう] | surat undangan
+案内状[あんないじょう] | surat pemberitahuan acara
+修了[しゅうりょう] | menamatkan program
+卒業[そつぎょう] | kelulusan sekolah
+敬称[けいしょう] | sebutan kehormatan
+式典[しきてん] | upacara resmi
+@kata Kata resmi
+本日[ほんじつ] | hari ini (resmi)
+昨年[さくねん] | tahun lalu (resmi)
+先[さき]ほど | tadi (sopan)
+後[のち]ほど | nanti (sopan)
+まもなく | sebentar lagi
+どちら様[さま] | dengan siapa (sangat sopan)
+こちら様[さま] | beliau yang ini
+弊社[へいしゃ] | perusahaan kami (merendah)
+御社[おんしゃ] | perusahaan Anda (hormat)
+先方[せんぽう] | pihak sana
+@kata Ungkapan hormat
+恐[おそ]れ入[い]ります | mohon maaf merepotkan
+くださいます | berkenan memberi
+お目[め]にかかります | bertemu (merendah)
+差[さ]し上[あ]げます | memberikan (merendah)
+お越[こ]しになります | berkenan datang
+お待[ま]たせしました | maaf membuat menunggu
+承知[しょうち]しました | baik, saya pahami
+でございます | adalah (sangat sopan)
+させていただきます | izinkan saya melakukan
+失礼[しつれい]いたします | mohon diri
+@kalimat Hormat dan rendah hati
+先生[せんせい]~は~もう お帰[かえ]り に なりました 。 | Guru sudah pulang (hormat).
+お荷物[にもつ] を お持[も]ちします 。 | Barang bawaan Anda saya bawakan.
+受付[うけつけ]~は~こちら でございます 。 | Bagian penerima tamu ada di sini.
+本日[ほんじつ]~の~司会[しかい] を させて いただきます 。 | Izinkan saya menjadi pembawa acara hari ini.
+こちら~で~少々[しょうしょう] お待[ま]ち ください 。 | Mohon tunggu sebentar di sini.
+また お目[め]に かかれる の を 楽[たの]しみ に して います 。 | Saya menantikan bisa bertemu lagi.
+? Isi yang kosong: "Barang bawaan Anda saya bawakan." | お荷物[にもつ] を お持[も]ち ＿ 。 | します | ほど | こそ
+@dialog Percakapan: Menerima tamu | Di hari pentas sekolah
+Andi: いらっしゃいませ 。 本日[ほんじつ] は ありがとう ございます 。 | Selamat datang. Terima kasih untuk hari ini.
+Okyakusama: すみません 、 会場[かいじょう] は どちら です か 。 | Permisi, tempat acaranya di mana?
+Andi: 体育館[たいいくかん] でございます 。 ご案内[あんない]します 。 | Di gedung olahraga. Saya antar.
+Okyakusama: ご親切[しんせつ]に どうも 。 | Terima kasih atas kebaikanmu.
+Andi: こちら に お座[すわ]り ください 。 まもなく 始[はじ]まります 。 | Silakan duduk di sini. Sebentar lagi dimulai.
+Okyakusama: 楽[たの]しみ に して います よ 。 | Kami menantikannya.

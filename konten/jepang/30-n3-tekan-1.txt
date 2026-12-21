@@ -147,11 +147,11 @@ Saat orang berterima kasih, jawab **こちらこそ**: justru saya yang harus be
 学芸会[がくげいかい] | pentas siswa
 @kalimat Justru
 今年[ことし] こそ 水泳[すいえい] を 習[なら]いたい です 。 | Tahun inilah saya ingin belajar berenang.
-今度[こんど] こそ 絶対[ぜったい]に 勝[か]ちます 。 | Kali ini saya pasti menang.
+今度[こんど]~こそ~絶対[ぜったい]に 勝[か]ちます 。 | Kali ini saya pasti menang.
 健康[けんこう] こそ 一番[いちばん] 大切[たいせつ] です 。 | Kesehatanlah yang paling penting.
 こちら こそ 、 よろしく お願[ねが]いします 。 | Justru saya yang mohon bantuannya.
 失敗[しっぱい]した~とき こそ~、~落[お]ち着[つ]いて ください 。 | Justru saat gagal, tetaplah tenang.
-明日[あした] こそ 早[はや]く 起[お]きよう と 思[おも]います 。 | Besok saya benar-benar berniat bangun pagi.
+明日[あした] こそ~早[はや]く 起[お]きよう と 思[おも]います 。 | Besok saya benar-benar berniat bangun pagi.
 ? Isi yang kosong: "Kesehatanlah yang paling penting." | 健康[けんこう] ＿ 一番[いちばん] 大切[たいせつ] です 。 | こそ | しか | を
 @dialog Percakapan: Babak final | Kali ini pasti
 Yumi: 明日[あした] は 決勝[けっしょう] です ね 。 | Besok babak final, ya.

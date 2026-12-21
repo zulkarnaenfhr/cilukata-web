@@ -40,10 +40,10 @@ Bentuk て ditambah **も** berarti **walaupun** atau **sekalipun**: **雨が降
 真冬[まふゆ] | puncak musim dingin
 耐[た]えます | tahan menderita
 @kalimat Walaupun
-雨[あめ]~が 降[ふ]って~も 、 試合[しあい]~は あります 。 | Walaupun hujan, pertandingan tetap ada.
-いくら 練習[れんしゅう]して~も 、 なかなか 上手[じょうず]~に なりません 。 | Sebanyak apa pun berlatih, saya tak kunjung pandai.
-寒[さむ]くて も 、 毎朝[まいあさ] 走[はし]ります 。 | Walaupun dingin, saya lari tiap pagi.
-高[たか]くて も 、 この~靴[くつ] を 買[か]いたい です 。 | Walaupun mahal, saya ingin membeli sepatu ini.
+雨[あめ]~が~降[ふ]って~も~、~試合[しあい]~は あります 。 | Walaupun hujan, pertandingan tetap ada.
+いくら~練習[れんしゅう]して~も~、~なかなか 上手[じょうず]~に なりません 。 | Sebanyak apa pun berlatih, saya tak kunjung pandai.
+寒[さむ]くて も~、~毎朝[まいあさ] 走[はし]ります 。 | Walaupun dingin, saya lari tiap pagi.
+高[たか]くて~も~、~この~靴[くつ] を 買[か]いたい です 。 | Walaupun mahal, saya ingin membeli sepatu ini.
 下手[へた] で も 、 大丈夫[だいじょうぶ] です 。 | Walaupun belum pandai, tidak apa-apa.
 今[いま]~から 走[はし]った~と しても 、 間[ま]に~合[あ]いません 。 | Kalaupun lari sekarang, tidak akan keburu.
 ? Isi yang kosong: "Walaupun hujan, pertandingan tetap ada." | 雨[あめ] が 降[ふ]って ＿ 、 試合[しあい] は あります 。 | も | を | へ
@@ -99,7 +99,7 @@ Bentuk **ば** lalu **のに** di akhir menyatakan penyesalan: **もっと早く
 あと少[すこ]し 背[せ]~が 高[たか]ければ、~届[とど]く のに 。 | Seandainya saya sedikit lebih tinggi, pasti sampai.
 前[まえ]もって 予約[よやく]すれば よかった です 。 | Seharusnya saya memesan dari jauh hari.
 一緒[いっしょ]に 来[く]れば よかった のに 。 | Sayang, seandainya kamu ikut.
-? Isi yang kosong: "Seharusnya saya membawa payung." | 傘[かさ] を 持[も]って ＿ よかった です 。 | くれば | きて | くる
+? Isi yang kosong: "Seharusnya saya membawa payung." | 傘[かさ] を 持[も]って ＿ よかった です 。 | くれば | くる | きた
 @dialog Percakapan: Tiket habis | Sayang sekali
 Andi: 映画[えいが] の 切符[きっぷ] は もう ありません 。 | Tiket filmnya sudah habis.
 Yumi: えっ 、 満員[まんいん] です か 。 | Eh, penuh?
@@ -154,7 +154,7 @@ Bentuk biasa ditambah **といいです** berarti **semoga**: **明日晴れる�
 冬休[ふゆやす]み~に 雪[ゆき]~が 降[ふ]る と いい な 。 | Semoga turun salju saat liburan musim dingin.
 ? Isi yang kosong: "Semoga besok cerah, ya." | 明日[あした] 、 晴[は]れる ＿ いい です ね 。 | と | を | へ
 @dialog Percakapan: Di kuil | Apa harapanmu?
-Yumi: 絵馬[えま] に 何[なに] を 書[か]きましたか 。 | Apa yang kamu tulis di papan permohonan?
+Yumi: 絵馬[えま]~に~何[なに] を 書[か]きましたか 。 | Apa yang kamu tulis di papan permohonan?
 Andi: 日本語[にほんご] が 上手[じょうず] に なる と いい な と 書[か]きました 。 | Saya menulis semoga bahasa Jepang saya menjadi pandai.
 Yumi: すてき な 願[ねが]い です ね 。 | Harapan yang bagus, ya.
 Andi: ゆみ さん の 願[ねが]い は 何[なん] です か 。 | Apa harapanmu, Yumi?
@@ -198,11 +198,11 @@ Bentuk て ditambah **ほしいです** berarti **saya ingin (orang lain) melaku
 言[い]いつけます | menyuruh atau mengadukan
 忘[わす]れずに | jangan sampai lupa
 @kalimat Ingin kamu
-母[はは]~は~私[わたし]~に 皿洗[さらあら]い を して ほしい そうです 。 | Katanya ibu ingin saya mencuci piring.
+母[はは]~は~私[わたし]~に~皿洗[さらあら]い~を して ほしい そうです 。 | Katanya ibu ingin saya mencuci piring.
 ちょっと 手伝[てつだ]って ほしい です 。 | Saya ingin kamu membantu sebentar.
-部屋[へや] を きれい~に して ほしい です 。 | Saya ingin kamar itu dibuat bersih.
+部屋[へや]~を~きれい~に して ほしい です 。 | Saya ingin kamar itu dibuat bersih.
 授業中[じゅぎょうちゅう]~は 静[しず]か~に して ほしい です 。 | Saya ingin kalian tenang saat pelajaran.
-ここ~に ごみ を 捨[す]てないで ほしい です 。 | Saya harap jangan membuang sampah di sini.
+ここ~に~ごみ を 捨[す]てないで ほしい です 。 | Saya harap jangan membuang sampah di sini.
 もっと ゆっくり 話[はな]して ほしい です 。 | Saya ingin kamu berbicara lebih pelan.
 ? Isi yang kosong: "Saya ingin kamu membantu sebentar." | ちょっと 手伝[てつだ]って ＿ です 。 | ほしい | ほしくて | ほしく
 @dialog Percakapan: Bagi tugas rumah | Minta tolong
