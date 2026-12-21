@@ -1,0 +1,166 @@
+# Bagian 18 · Alasan dan akibat (N2), unit 125-127: 以上は, からには, あまり.
+
+@bagian ja-s18 | Bagian 18 · Alasan dan akibat | 理由と結果 | Tekad karena sudah terlanjur, dan akibat dari perasaan atau kejadian | N2
+
+@unit ja-b125 | いじょうは | Karena sudah, maka
+@panduan 以上は
+**以上は** berarti **karena sudah ... , maka**: **約束した以上は** (karena sudah berjanji).
+@panduan Diikuti kewajiban
+Sesudahnya biasanya kewajiban atau tekad: **守らなければなりません**, **やるべきです**.
+@kata Organisasi
+組織[そしき] | organisasi
+団体[だんたい] | perkumpulan
+会員[かいいん] | anggota perkumpulan
+役員[やくいん] | pengurus
+副会長[ふくかいちょう] | wakil ketua
+書記[しょき] | sekretaris pengurus
+部員[ぶいん] | anggota klub sekolah
+新入生[しんにゅうせい] | murid baru
+卒業生[そつぎょうせい] | alumni
+生徒[せいと] | siswa
+@kata Menjalankan janji
+誓[ちか]います | bersumpah
+引[ひ]き継[つ]ぎます | meneruskan tugas pendahulu
+果[は]たします | menunaikan
+背[そむ]きます | melawan perintah
+怠[おこた]ります | melalaikan
+取[と]り組[く]みます | menekuni
+心[こころ]がけます | membiasakan diri dengan sadar
+徹底[てってい]します | melakukan sampai menyeluruh
+率[ひき]います | memimpin rombongan
+役目[やくめ] | tugas yang diemban
+@kata Sikap anggota
+責任感[せきにんかん] | rasa tanggung jawab
+任務[にんむ] | penugasan
+自覚[じかく] | kesadaran diri
+熱意[ねつい] | antusiasme
+誠実[せいじつ] | tulus dan jujur
+忠実[ちゅうじつ] | setia dan patuh
+連帯[れんたい] | rasa senasib
+団結[だんけつ] | persatuan
+原則[げんそく] | prinsip dasar
+約束事[やくそくごと] | hal yang sudah disepakati
+@kalimat Karena sudah
+引[ひ]き受[う]けた 以上[いじょう]は、~最後[さいご]~まで やります 。 | Karena sudah menyanggupi, saya kerjakan sampai selesai.
+約束[やくそく]した 以上[いじょう]は、~守[まも]らなければ なりません 。 | Karena sudah berjanji, harus ditepati.
+役員[やくいん]~に なった 以上[いじょう]は、~責任[せきにん]~が あります 。 | Karena sudah jadi pengurus, ada tanggung jawabnya.
+この~学校[がっこう]~に 入[はい]った 以上[いじょう]は、~校則[こうそく]~を 守[まも]る べきです 。 | Karena sudah masuk sekolah ini, sepatutnya menaati aturannya.
+この~仕事[しごと]~に~責任感[せきにんかん]~を 持[も]って 取[と]り組[く]みます 。 | Saya menekuni pekerjaan ini dengan rasa tanggung jawab.
+全員[ぜんいん]~が~団結[だんけつ]して、~目標[もくひょう]~を 目指[めざ]します 。 | Semua bersatu mengejar target.
+? Isi yang kosong: "Karena sudah berjanji, harus ditepati." | 約束[やくそく]した ＿ 、 守[まも]らなければ なりません 。 | 以上[いじょう]は | とたん | 最中[さいちゅう]に
+@dialog Percakapan: Sekretaris baru | Tugas pengurus
+Yumi: 生徒会[せいとかい]~の~書記[しょき]~に なった そう です ね 。 | Katanya kamu jadi sekretaris OSIS, ya.
+Andi: はい 。 引[ひ]き受[う]けた 以上[いじょう]は 、 頑張[がんば]ります 。 | Iya. Karena sudah menyanggupi, saya akan berusaha.
+Yumi: どんな 仕事[しごと] を します か 。 | Apa saja pekerjaannya?
+Andi: 会議[かいぎ] の 記録[きろく] を 書[か]きます 。 | Mencatat jalannya rapat.
+Yumi: 大変[たいへん] な 役目[やくめ] です ね 。 | Tugas yang berat, ya.
+Andi: でも 、 先輩[せんぱい] が 手伝[てつだ]って くれます 。 | Tapi kakak kelas membantu saya.
+
+@unit ja-b126 | からには | Kalau sudah, harus
+@panduan からには
+**からには** berarti **kalau memang sudah ... , maka harus sungguh-sungguh**: **出場するからには** (kalau sudah ikut lomba).
+@panduan Mirip 以上は
+Artinya dekat dengan **以上は**, tetapi **からには** lebih terasa sebagai tekad si pembicara atau dorongan kepada lawan bicara.
+@kata Perlombaan
+弁論[べんろん] | pidato adu gagasan
+出場[しゅつじょう] | keikutsertaan dalam lomba
+予選[よせん] | babak penyisihan
+準決勝[じゅんけっしょう] | semifinal
+入賞[にゅうしょう] | masuk daftar juara
+金賞[きんしょう] | penghargaan emas
+参加者[さんかしゃ] | peserta lomba
+審査[しんさ] | penjurian
+審査員[しんさいん] | anggota juri
+採点[さいてん] | pemberian nilai
+@kata Semangat
+意欲[いよく] | kemauan kuat
+根性[こんじょう] | kegigihan
+闘志[とうし] | semangat juang
+向上心[こうじょうしん] | keinginan untuk terus maju
+奮闘[ふんとう] | berjuang mati-matian
+挑[いど]みます | menantang diri
+競[きそ]います | bersaing
+乗[の]り越[こ]えます | mengatasi rintangan
+打[う]ち込[こ]みます | mencurahkan tenaga
+張[は]り切[き]ります | bersemangat sekali
+@kata Hasil lomba
+成果[せいか] | buah hasil usaha
+快挙[かいきょ] | prestasi gemilang
+名誉[めいよ] | kehormatan
+栄光[えいこう] | kejayaan
+敗因[はいいん] | penyebab kekalahan
+勝因[しょういん] | penyebab kemenangan
+健闘[けんとう] | perlawanan yang gigih
+雪辱[せつじょく] | membalas kekalahan
+悔[くや]し涙[なみだ] | air mata kecewa
+好成績[こうせいせき] | nilai yang memuaskan
+@kalimat Tekad
+出場[しゅつじょう]する から~に~は、~優勝[ゆうしょう]したい です 。 | Kalau sudah ikut lomba, saya ingin juara.
+挑戦[ちょうせん]する から~に~は、~本気[ほんき]~で 取[と]り組[く]みます 。 | Kalau sudah mencoba, saya akan menekuninya sungguh-sungguh.
+約束[やくそく]した から~に~は、~絶対[ぜったい]に~来[き]て ください 。 | Karena sudah berjanji, kamu harus benar-benar datang.
+代表[だいひょう]に 選[えら]ばれた から~に~は、~全力[ぜんりょく]~で 頑張[がんば]ります 。 | Karena sudah terpilih jadi wakil, saya akan berusaha sekuat tenaga.
+審査員[しんさいん]~が~作品[さくひん]~を 採点[さいてん]します 。 | Juri memberi nilai pada karya.
+予選[よせん]~を 乗[の]り越[こ]えて、~準決勝[じゅんけっしょう]~に 進[すす]みました 。 | Kami melewati penyisihan dan maju ke semifinal.
+? Isi yang kosong: "Kalau sudah ikut lomba, saya ingin juara." | 出場[しゅつじょう]する ＿ 、 優勝[ゆうしょう]したい です 。 | から に は | とたん | ながら
+@dialog Percakapan: Lomba pidato | Persiapan diri
+Sensei: 弁論大会[べんろんたいかい]~に~出場[しゅつじょう]します か 。 | Kamu ikut lomba pidato?
+Andi: はい 。 出[で]る から~に~は 、 入賞[にゅうしょう]したい です 。 | Iya. Kalau sudah ikut, saya ingin masuk juara.
+Sensei: いい 意欲[いよく] です ね 。 | Semangat yang bagus.
+Andi: でも 、 みんな の 前[まえ] で 話[はな]す こと が 苦手[にがて] です 。 | Tapi saya kurang pandai bicara di depan orang banyak.
+Sensei: 練習[れんしゅう]すれば 、 大丈夫[だいじょうぶ] です よ 。 | Kalau berlatih, pasti bisa.
+Andi: 毎日[まいにち] 家[いえ] で 練習[れんしゅう]します 。 | Saya akan berlatih di rumah tiap hari.
+
+@unit ja-b127 | あまり | Saking
+@panduan のあまり
+**のあまり** berarti **saking ... -nya**: **緊張のあまり** (saking tegangnya). Kata kerja memakai bentuk biasa: **驚いたあまり**.
+@panduan Jangan tertukar
+**あまり〜ません** berarti **tidak begitu**. Di unit ini **あまり** berada sesudah perasaan dan diikuti akibatnya.
+@kata Perasaan mendalam
+感激[かんげき] | rasa haru
+恐怖[きょうふ] | rasa takut yang hebat
+怒[いか]り | kemarahan
+嬉[うれ]し涙[なみだ] | air mata bahagia
+苦[くる]しみ | penderitaan
+孤独[こどく] | kesepian
+絶望[ぜつぼう] | putus asa
+感情[かんじょう] | emosi
+愛情[あいじょう] | kasih sayang
+本心[ほんしん] | isi hati yang sebenarnya
+@kata Gerak hati
+うんざりします | merasa muak
+ぞっとします | merinding ngeri
+ほっとします | merasa lega
+むっとします | merasa tersinggung
+はっとします | tersentak sadar
+そわそわします | gelisah tidak tenang
+くよくよします | terus memikirkan hal kecil
+照[て]れます | tersipu malu
+呆[あき]れます | heran bercampur kesal
+感心[かんしん]します | merasa kagum
+@kata Saat terguncang
+胸[むね] | dada
+腰[こし] | pinggang
+我[われ]を忘[わす]れます | lupa diri
+取[と]り乱[みだ]します | menjadi kalut
+立[た]ちすくみます | terpaku berdiri
+泣[な]き崩[くず]れます | menangis tersedu-sedu
+胸[むね]がいっぱいになります | hati terasa penuh
+頭[あたま]が真[ま]っ白[しろ]になります | pikiran mendadak kosong
+腰[こし]が抜[ぬ]けます | lemas tak sanggup berdiri
+動揺[どうよう] | guncangan hati
+@kalimat Saking
+緊張[きんちょう]~の あまり、~言葉[ことば]~を 忘[わす]れて しまいました 。 | Saking tegangnya, saya sampai lupa kata-katanya.
+嬉[うれ]しさ~の あまり、~涙[なみだ]~が 出[で]ました 。 | Saking senangnya, air mata saya keluar.
+心配[しんぱい]~の あまり、~夜[よる]~も 眠[ねむ]れません でした 。 | Saking khawatirnya, malam pun saya tidak bisa tidur.
+感激[かんげき]~の あまり、~泣[な]き出[だ]しました 。 | Saking terharunya, dia mulai menangis.
+結果[けっか]~を 聞[き]いて、~ほっとしました 。 | Saya lega setelah mendengar hasilnya.
+恐怖[きょうふ]~の あまり、~声[こえ]~が 出[で]ません でした 。 | Saking takutnya, suara saya tidak keluar.
+? Isi yang kosong: "Saking tegangnya, saya lupa kata-katanya." | 緊張[きんちょう] の ＿ 、 言葉[ことば] を 忘[わす]れました 。 | あまり | とおりに | ついでに
+@dialog Percakapan: Setelah presentasi | Pikiran kosong
+Yumi: 発表[はっぴょう]~は どう でした か 。 | Bagaimana presentasinya?
+Andi: 緊張[きんちょう] の あまり~、~頭[あたま]~が 真[ま]っ白[しろ] に なりました 。 | Saking tegangnya, pikiran saya mendadak kosong.
+Yumi: 最後[さいご] まで 話[はな]せました か 。 | Bisa bicara sampai selesai?
+Andi: はい 、 ゆっくり 話[はな]せました 。 | Bisa, pelan-pelan.
+Yumi: それ を 聞[き]いて ほっとしました 。 | Saya lega mendengarnya.
+Andi: 次[つぎ] は もっと 落[お]ち着[つ]いて 話[はな]したい です 。 | Lain kali saya ingin bicara lebih tenang.
+
