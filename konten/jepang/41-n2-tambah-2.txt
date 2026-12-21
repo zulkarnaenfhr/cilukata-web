@@ -1,0 +1,164 @@
+# Bagian 19 · Menambah dan meluaskan (N2), unit 134-136: をはじめ, にわたって, を通じて.
+
+@unit ja-b134 | をはじめ | Dimulai dari
+@panduan をはじめ
+**をはじめ** berarti **dimulai dari**: menyebut satu contoh utama, lalu yang lain: **象をはじめ、たくさんの生き物がいます**.
+@panduan Contoh utama
+Yang disebut sebelum **をはじめ** adalah wakil yang paling mudah diingat dari kelompoknya.
+@kata Hewan di darat dan udara
+猿[さる] | monyet
+猪[いのしし] | babi hutan
+狼[おおかみ] | serigala
+鼠[ねずみ] | tikus
+鷲[わし] | elang besar
+鶴[つる] | burung bangau
+白鳥[はくちょう] | angsa putih
+鳩[はと] | burung merpati
+烏[からす] | burung gagak
+雀[すずめ] | burung pipit
+@kata Hewan air dan serangga
+海老[えび] | udang
+蟹[かに] | kepiting
+貝[かい] | kerang
+鮪[まぐろ] | ikan tuna
+あざらし | anjing laut
+くらげ | ubur-ubur
+蟻[あり] | semut
+とんぼ | capung
+ばった | belalang
+毛虫[けむし] | ulat bulu
+@kata Tubuh dan hidup hewan
+翼[つばさ] | sayap burung yang terbentang
+羽[はね] | bulu atau sayap kecil
+くちばし | paruh
+牙[きば] | taring
+ひげ | kumis atau janggut
+うろこ | sisik
+巣[す] | sarang
+群[む]れ | kawanan
+野生[やせい] | hidup liar di alam
+哺乳類[ほにゅうるい] | hewan menyusui
+@kalimat Salah satunya
+この~動物園[どうぶつえん]~には、~象[ぞう]~を はじめ、~たくさん~の~生[い]き物[もの]~が います 。 | Di kebun binatang ini ada banyak hewan, dimulai dari gajah.
+海[うみ]~には、~鮪[まぐろ]~を はじめ、~様々[さまざま]な~魚[さかな]~が います 。 | Di laut ada berbagai ikan, di antaranya tuna.
+鶴[つる]~の~翼[つばさ]~は 白[しろ]くて、~大[おお]きい です 。 | Sayap bangau itu putih dan lebar.
+蟻[あり]~は~群[む]れ~で 暮[く]らして います 。 | Semut hidup berkelompok.
+野生[やせい]~の~猿[さる]~に~えさ~を やらないで ください 。 | Jangan memberi makan monyet liar.
+雀[すずめ]~が~庭[にわ]~の~木[き]~に~巣[す]~を 作[つく]りました 。 | Burung pipit membuat sarang di pohon halaman.
+? Isi yang kosong: "Ada banyak hewan, dimulai dari gajah." | 象[ぞう] を ＿ 、 たくさん の 生[い]き物[もの] が います 。 | はじめ | おわり | かわり
+@dialog Percakapan: Cerita dari kebun binatang | Hewan paling lucu
+Yumi: 動物園[どうぶつえん]~は どう でした か 。 | Bagaimana kebun binatangnya?
+Andi: 楽[たの]しかった です 。 海[うみ] の 生[い]き物[もの] も いました 。 | Menyenangkan. Ada hewan laut juga.
+Yumi: 何[なに] が 一番[いちばん] かわいかった です か 。 | Apa yang paling lucu?
+Andi: 白鳥[はくちょう] の 赤[あか]ちゃん です 。 | Anak angsa.
+Yumi: 狼[おおかみ] も 見[み]ました か 。 | Serigalanya juga lihat?
+Andi: はい 。 牙[きば] が 鋭[するど]くて 、 少[すこ]し 怖[こわ]かった です 。 | Lihat. Taringnya tajam, agak menakutkan.
+
+@unit ja-b135 | にわたって | Sepanjang dan meliputi
+@panduan にわたって
+**にわたって** berarti **sepanjang** (waktu) atau **meliputi** (tempat): **三日間にわたって**, **広範囲にわたって**.
+@panduan にわたる
+Di depan kata benda dipakai **にわたる**: **長年にわたる研究** (penelitian bertahun-tahun).
+@kata Jangka waktu
+期間[きかん] | jangka waktu
+長期[ちょうき] | jangka panjang
+短期[たんき] | jangka pendek
+数日間[すうじつかん] | beberapa hari lamanya
+数[すう]か月[げつ] | beberapa bulan
+長年[ながねん] | bertahun-tahun
+一晩中[ひとばんじゅう] | sepanjang malam
+終日[しゅうじつ] | sepanjang hari
+年間[ねんかん] | dalam setahun
+半年[はんとし] | setengah tahun
+@kata Keadaan cuaca
+長雨[ながあめ] | hujan berkepanjangan
+干[かん]ばつ | kekeringan panjang
+寒波[かんぱ] | gelombang dingin
+熱波[ねっぱ] | gelombang panas
+気象[きしょう] | gejala cuaca
+前線[ぜんせん] | garis pertemuan udara
+高気圧[こうきあつ] | tekanan udara tinggi
+低気圧[ていきあつ] | tekanan udara rendah
+晴天[せいてん] | langit cerah
+降雪[こうせつ] | turunnya salju
+@kata Wilayah dan dampak
+全域[ぜんいき] | seluruh wilayah
+沿岸[えんがん] | daerah pesisir
+内陸[ないりく] | daerah pedalaman
+山間部[さんかんぶ] | daerah pegunungan
+広範囲[こうはんい] | cakupan yang luas
+範囲[はんい] | cakupan
+影響[えいきょう] | pengaruh
+農作物[のうさくぶつ] | hasil tani
+水不足[みずぶそく] | kekurangan air
+通行[つうこう] | lalu lalang di jalan
+@kalimat Sepanjang itu
+三日間[みっかかん]~に わたって、~雨[あめ]~が 降[ふ]り続[つづ]きました 。 | Hujan turun terus selama tiga hari.
+寒波[かんぱ]~の~影響[えいきょう]~で、~電車[でんしゃ]~が 止[と]まりました 。 | Kereta berhenti karena pengaruh gelombang dingin.
+雪[ゆき]~は~広範囲[こうはんい]~に わたって 降[ふ]りました 。 | Salju turun meliputi wilayah yang luas.
+長年[ながねん]~に わたる 研究[けんきゅう]~の~結果[けっか] です 。 | Ini hasil penelitian bertahun-tahun.
+半年[はんとし]~に わたって、~工事[こうじ]~が 行[おこな]われます 。 | Pekerjaan bangunan dilakukan selama setengah tahun.
+明日[あした]~は~全域[ぜんいき]~で 晴天[せいてん] でしょう 。 | Besok seluruh wilayah diperkirakan cerah.
+? Isi yang kosong: "Hujan turun terus selama tiga hari." | 三日間[みっかかん] ＿ 、 雨[あめ] が 降[ふ]り続[つづ]きました 。 | に わたって | に ついて | に とって
+@dialog Percakapan: Hujan deras minggu lalu | Jalan ditutup
+Yumi: 先週[せんしゅう]~の~大雨[おおあめ]~は すごかった です ね 。 | Hujan deras minggu lalu hebat, ya.
+Andi: はい 。 四日間[よっかかん] に わたって 降[ふ]りました 。 | Iya. Turun selama empat hari.
+Yumi: 影響[えいきょう] は ありました か 。 | Ada dampaknya?
+Andi: 川[かわ] の 近[ちか]く の 道[みち] が 通行止[つうこうど]め に なりました 。 | Jalan dekat sungai ditutup.
+Yumi: 学校[がっこう] は 休[やす]み でした か 。 | Sekolahmu libur?
+Andi: 一日[いちにち] だけ 休校[きゅうこう] に なりました 。 | Diliburkan sehari saja.
+
+@unit ja-b136 | をつうじて | Melalui
+@panduan を通じて
+**を通じて** berarti **melalui** suatu sarana atau kegiatan: **音楽を通じて、友だちができました**.
+@panduan Sepanjang waktu
+Sesudah kata waktu, artinya **sepanjang**: **一年を通じて** (sepanjang tahun).
+@kata Karya seni
+芸術[げいじゅつ] | kesenian
+彫刻[ちょうこく] | patung dan ukiran
+陶芸[とうげい] | seni keramik
+絵画[かいが] | lukisan
+合奏[がっそう] | bermain musik bersama
+独唱[どくしょう] | nyanyi tunggal
+楽譜[がくふ] | partitur musik
+作詞[さくし] | penulisan lirik
+歌詞[かし] | lirik lagu
+旋律[せんりつ] | melodi
+@kata Di gedung pertunjukan
+公演[こうえん] | pementasan
+歌舞伎[かぶき] | teater kabuki
+能[のう] | teater noh
+人形[にんぎょう] | boneka
+人形劇[にんぎょうげき] | teater boneka
+映像[えいぞう] | rekaman gambar bergerak
+上映[じょうえい] | pemutaran film
+脚本[きゃくほん] | naskah drama
+主役[しゅやく] | pemeran utama
+脇役[わきやく] | pemeran pembantu
+@kata Saling mengenal budaya
+交流[こうりゅう] | pergaulan timbal balik
+国際[こくさい] | antarnegara
+異文化[いぶんか] | budaya yang berbeda
+体験[たいけん] | pengalaman langsung
+普及[ふきゅう] | penyebaran ke masyarakat luas
+鑑賞[かんしょう] | menikmati karya seni
+創作[そうさく] | penciptaan karya
+表現[ひょうげん] | ungkapan
+親[した]しみます | mengakrabi
+触[ふ]れます | bersentuhan dan mengenal
+@kalimat Lewat itu
+音楽[おんがく]~を 通[つう]じて、~友[とも]だち~が できました 。 | Lewat musik, saya mendapat teman.
+交流[こうりゅう]~を 通[つう]じて、~異文化[いぶんか]~を 理解[りかい]します 。 | Lewat pergaulan, kita memahami budaya lain.
+歌舞伎[かぶき]~は~日本[にほん]~の~古[ふる]い~芸術[げいじゅつ] です 。 | Kabuki adalah kesenian lama Jepang.
+体験[たいけん]~を 通[つう]じて、~陶芸[とうげい]~の~楽[たの]しさ~を 知[し]りました 。 | Lewat praktik langsung, saya tahu serunya membuat keramik.
+この~人形劇[にんぎょうげき]~の~脚本[きゃくほん]~は~先生[せんせい]~が 書[か]きました 。 | Naskah teater boneka ini ditulis oleh guru.
+一年[いちねん]~を 通[つう]じて、~公演[こうえん]~が 行[おこな]われます 。 | Pementasan diadakan sepanjang tahun.
+? Isi yang kosong: "Lewat musik, saya mendapat teman." | 音楽[おんがく] ＿ 、 友[とも]だち が できました 。 | を 通[つう]じて | に わたって | に とって
+@dialog Percakapan: Acara antarbudaya | Lagu dan tarian
+Yumi: 週末[しゅうまつ]~は 何[なに] を しました か 。 | Akhir pekan kemarin kamu ngapain?
+Andi: 国際[こくさい]交流[こうりゅう] の 行事[ぎょうじ] に 参加[さんか]しました 。 | Saya ikut acara pergaulan antarnegara.
+Yumi: どんな こと を しました か 。 | Ada kegiatan apa?
+Andi: 外国[がいこく] の 歌[うた] や ダンス を 鑑賞[かんしょう]しました 。 | Saya menikmati lagu dan tarian luar negeri.
+Yumi: 言葉[ことば] は 分[わ]かりました か 。 | Bahasanya kamu mengerti?
+Andi: いいえ 。 でも 、 歌[うた] を 通[つう]じて 気持[きも]ち が 伝[つた]わりました 。 | Tidak. Tapi lewat lagunya, perasaannya sampai.
+
