@@ -46,7 +46,7 @@ export interface SessionDeps {
 export class Session {
   readonly progress: ProgressStore;
   readonly modes: ModeStore;
-  /** Catatan latihan menulis. */
+  /** Kartu hafalan dan catatan latihan menulis. */
   readonly library: LibraryStore;
   readonly speech: SpeechPort;
   readonly sound: SoundPort;
@@ -76,7 +76,8 @@ export class Session {
     const storage = deps.storage ?? new MemoryStorage();
     this.progress = new ProgressStore({ storage });
     this.modes = new ModeStore(storage);
-    this.library = new LibraryStore(storage);
+    // Jamnya mengikuti jam kemajuan, supaya tes cukup mengganti satu jam.
+    this.library = new LibraryStore(storage, () => this.progress.clock());
     this.speech = deps.speech ?? SUARA_KOSONG;
     this.sound = deps.sound ?? EFEK_KOSONG;
     this.random = deps.random ?? Math.random;
@@ -164,11 +165,29 @@ export class Session {
     const learner = this.progress.learnerName(this.pinyin ? (hz) => this.pinyin!.teks(hz) : undefined);
     const key = [this.language, this.modes.restricted ? 'anak' : 'dewasa', learner.hz, learner.py, learner.id].join('|');
     if (this.prepared?.key !== key) {
-      const course = await loadCourse(this.language, { learner, filter: filterForMode(this.modes.mode) }, this.fetcher);
+      const course = await this.materi(this.language);
       this.prepared = { key, course };
     }
     this.progress.configure(this.prepared.course);
     return this.prepared.course;
+  }
+
+  /**
+   * Materi satu bahasa (boleh bukan bahasa yang sedang dipelajari), disaring menurut mode dan memakai nama pelajar.
+   * Tidak mengubah urutan pelajaran di `ProgressStore`.
+   */
+  async materi(bahasa: AppLanguage): Promise<Course> {
+    if (this.progress.chineseName !== '') await this.loadPinyin();
+    const learner = this.progress.learnerName(this.pinyin ? (hz) => this.pinyin!.teks(hz) : undefined);
+    return loadCourse(bahasa, { learner, filter: filterForMode(this.modes.mode) }, this.fetcher);
+  }
+
+  /** "Atur ulang kemajuan": menghapus semua data belajar. Nama, bahasa, mode, dan pengaturan tetap. */
+  resetBelajar(): void {
+    this.userListeningOff = false;
+    this.userSpeakingOff = false;
+    this.library.reset();
+    this.progress.resetAll();
   }
 
   /** Meminta browser menjaga data situs (`navigator.storage.persist()`). true bila diberikan; tidak pernah melempar galat. */

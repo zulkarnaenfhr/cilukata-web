@@ -61,7 +61,7 @@ function ProfilIsi({ course }: { course: Course }) {
   const aturUlang = async (): Promise<void> => {
     const setuju = await tanya({ judul: pesan('profil.reset.judul'), pesan: pesan('profil.reset.isi'), ya: pesan('profil.reset.ya'), batal: pesan('umum.batal'), berbahaya: true });
     if (!setuju) return;
-    progress.resetAll();
+    session.resetBelajar();
     setKabarReset(pesan('profil.reset.selesai'));
   };
 

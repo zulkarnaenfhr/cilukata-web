@@ -132,3 +132,25 @@ describe('Session: penyimpanan dijaga browser', () => {
     expect(await sesi.isPersisted()).toBe(false);
   });
 });
+
+describe('Session: atur ulang data belajar', () => {
+  it('menghapus kemajuan, buku kesalahan, kartu, catatan menulis, dan salinan data rusak; pengaturan tetap', () => {
+    const storage = new MemoryStorage();
+    storage.setItem('cilukata.progress.v1', 'rusak');
+    storage.setItem('cilukata.library.v1', 'rusak');
+    const sesi = new Session({ storage });
+    sesi.progress.setUserName('Sari');
+    sesi.progress.finish({ id: 'b1-1' }, 10);
+    sesi.progress.noteAnswer('zh:x', false);
+    sesi.library.toggleSave({ word: '人', py: 'rén', meaning: 'orang', asal: 'kamus' });
+    sesi.library.recordWriting('人', 'ingatan', 0);
+    sesi.userListeningOff = true;
+    sesi.resetBelajar();
+    expect(sesi.progress.xp).toBe(0);
+    expect(sesi.progress.mistakes).toEqual({});
+    expect(sesi.progress.userName).toBe('Sari');
+    expect(sesi.library.snapshot()).toEqual({ writing: {}, cards: {} });
+    expect(sesi.userListeningOff).toBe(false);
+    for (const k of ['progress', 'library']) expect(storage.getItem(`cilukata.${k}.v1.rusak`)).toBeNull();
+  });
+});

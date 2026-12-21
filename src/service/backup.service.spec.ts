@@ -2,9 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { MemoryStorage } from '@base/security/storage.service';
 import {
-  BATAS_BYTE_CADANGAN, buatCadangan, FORMAT_CADANGAN, namaBerkasCadangan, periksaCadangan, teksCadangan,
+  BATAS_BYTE_CADANGAN, buatCadangan, FORMAT_CADANGAN, namaBerkasCadangan, PENANDA_CADANGAN, periksaCadangan, teksCadangan,
 } from './backup.service';
-import { ProgressStore } from './progress-store.service';
+import { defaultProgress, ProgressStore } from './progress-store.service';
 
 /** Kemajuan contoh: dua pelajaran selesai, XP, nama, dan satu pengaturan diubah. */
 function kemajuanContoh(): ProgressStore {
@@ -131,5 +131,21 @@ describe('cadangan: catatan latihan menulis', () => {
   it('catatan berbentuk salah ditolak sebagai rusak', () => {
     const teks = JSON.stringify({ ...buatCadangan(kemajuan), pustaka: 'x' });
     expect(periksaCadangan(teks)).toEqual({ ok: false, alasan: 'rusak' });
+  });
+});
+
+describe('cadangan: kartu hafalan', () => {
+  const kartu = { word: '人', py: 'rén', meaning: 'orang', box: 2, due: 5, added: 1, reviews: 3, lapses: 1, asal: 'materi' as const };
+
+  it('kartu ikut diekspor dan dibaca lagi utuh', () => {
+    const teks = teksCadangan(buatCadangan(defaultProgress(), new Date(), { writing: {}, cards: { '人|rén': kartu } }));
+    const hasil = periksaCadangan(teks);
+    expect(hasil.ok && hasil.cadangan.pustaka?.cards).toEqual({ '人|rén': kartu });
+  });
+
+  it('cadangan lama tanpa kartu tetap tanpa kolom cards, jadi kartu yang ada tidak terhapus', () => {
+    const teks = JSON.stringify({ aplikasi: PENANDA_CADANGAN, format: 1, dibuat: '', kemajuan: defaultProgress(), pustaka: { writing: {} } });
+    const hasil = periksaCadangan(teks);
+    expect(hasil.ok && hasil.cadangan.pustaka).toEqual({ writing: {} });
   });
 });

@@ -7,3 +7,4 @@ export * from './use-router.hook';
 export * from './use-session.hook';
 export * from './use-tanya.hook';
 export * from './use-tunda.hook';
+export * from './use-simpan-kata.hook';

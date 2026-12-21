@@ -1,0 +1,9 @@
+/* Gaya halaman Kartu hafalan. Warna hanya lewat variabel tema. */
+.hafalan { display: flex; flex-direction: column; gap: 14px; padding: 16px 16px 24px; }
+.hafalan__ringkas { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+.hafalan__daftar { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.hafalan__baris { display: flex; align-items: center; gap: 10px; min-height: 56px; border-bottom: 2px solid var(--garis); }
+.hafalan__kata { font-size: 22px; }
+.hafalan__teks { display: flex; flex: 1; flex-direction: column; min-width: 0; font-size: 14px; }
+.hafalan__py { font-weight: 600; color: var(--pilihan); }
+.hafalan__hapus { display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--teks-kedua); }

@@ -6,3 +6,4 @@
 .contoh--kartu .contoh__hz { font-size: 26px; }
 .contoh__py { color: var(--pilihan); font-weight: 600; font-size: 15px; }
 .contoh__id { color: var(--teks-kedua); }
+.contoh__simpan { display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--pilihan); }

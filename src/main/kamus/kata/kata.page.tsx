@@ -3,10 +3,11 @@
 import { Ikon, Kartu, Lencana, PenandaMemuat, Tombol } from '@base/components/atoms';
 import { BarisHuruf, BarisKalimat, BarisKata, TombolKembali, TombolSuara } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
-import { artiInggris } from '@base/entity/kamus.model';
+import { artiInggris, artiSingkat } from '@base/entity/kamus.model';
 import { PESAN, pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { alamatLatihan } from '@base/helper/util/alamat-kamus.util';
-import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
+import { idKata } from '@base/helper/util/kata.util';
+import { useHalaman, useLangganan, usePemuat, useRouter, useSession } from '@base/hooks';
 import { resolveKata, type DataKata } from '@resolver/kata.resolver';
 import type { ReactNode } from 'react';
 import { KamusTidakAda } from '../tidak-ada.component';
@@ -37,6 +38,8 @@ function KataIsi({ data }: { data: DataKata }) {
   const router = useRouter();
   const akar = useHalaman<HTMLElement>(entri.simp);
   const inggris = artiInggris(entri);
+  useLangganan(session.library);
+  const tersimpan = session.library.tersimpan(idKata(entri.simp, entri.py));
 
   return (
     <TataLetakBertab aktif="kamus">
@@ -59,6 +62,10 @@ function KataIsi({ data }: { data: DataKata }) {
             {entri.book ? <Lencana gaya="benar">{pesan('kamus.kosakataBuku')}</Lencana> : null}
           </div>
         ) : null}
+
+        <Tombol gaya="kedua" onKlik={() => session.library.toggleSave({ word: entri.simp, py: entri.py, meaning: artiSingkat(entri), asal: 'kamus' })}>
+          <Ikon nama={tersimpan ? 'tersimpan' : 'simpan'} />{pesan(tersimpan ? 'kartu.tersimpan' : 'kartu.simpan')}
+        </Tombol>
 
         {huruf.length > 0 ? (
           <Tombol onKlik={() => router.go(alamatLatihan(huruf.map((h) => h.ch).join('')))}><Ikon nama="pensil" />{pesan('kamus.latihMenulis')}</Tombol>

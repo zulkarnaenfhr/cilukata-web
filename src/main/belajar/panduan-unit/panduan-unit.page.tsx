@@ -8,7 +8,7 @@ import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
 import { gayaVar } from '@base/helper/util/css.util';
 import { adaHanzi } from '@base/helper/util/teks.util';
-import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
+import { useHalaman, usePemuat, useRouter, useSession, useSimpanKata } from '@base/hooks';
 import { resolvePanduanUnit } from '@resolver/panduan-unit.resolver';
 import { useEffect } from 'react';
 import './panduan-unit.page.css';
@@ -42,12 +42,13 @@ function PanduanTidakAda() {
 /** Satu kartu panduan (judul, isi, contoh). */
 function KartuPanduan({ g }: { g: GuideEntry }) {
   const session = useSession();
+  const simpan = useSimpanKata(session);
   return (
     <Kartu tag="article" kelas="kartu-panduan">
       <h2>{g.title}</h2>
       {g.body ? <p className="teks-isi"><TeksMarkdown teks={g.body} /></p> : null}
       {(g.examples ?? []).map((c, i) => (
-        <BarisContoh key={i} contoh={c} speech={session.speech} showPinyin={session.showPinyin} kursusInggris={session.language === 'english'} />
+        <BarisContoh key={i} contoh={c} speech={session.speech} showPinyin={session.showPinyin} kursusInggris={session.language === 'english'} simpan={simpan(c)} />
       ))}
     </Kartu>
   );

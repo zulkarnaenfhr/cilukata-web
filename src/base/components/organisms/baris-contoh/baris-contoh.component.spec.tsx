@@ -1,6 +1,6 @@
 // Tes molekul BarisContoh: tombol suara hanya untuk teks yang layak, pinyin mengikuti pengaturan.
-import { render } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { SuaraPalsu } from '@base/helper/testing/sesi.testing';
 import { BarisContoh } from './baris-contoh.component';
 
@@ -21,5 +21,17 @@ describe('BarisContoh', () => {
     expect(container.querySelector('.contoh__py')).toBeNull();
     expect(container.firstElementChild?.className).toBe('contoh contoh--kartu');
     expect(container.firstElementChild?.getAttribute('role')).toBe('listitem');
+  });
+
+  it('tombol simpan hanya ada bila diberi, dan menunjukkan keadaan tersimpan', () => {
+    const ubah = vi.fn();
+    const contoh = { hz: '人', py: 'rén', id: 'orang' };
+    const { rerender } = render(<BarisContoh contoh={contoh} speech={suara} showPinyin kursusInggris={false} simpan={{ tersimpan: false, onUbah: ubah }} />);
+    const tombol = screen.getByRole('button', { name: 'Simpan 人 ke kartu hafalan' });
+    expect(tombol.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(tombol);
+    expect(ubah).toHaveBeenCalledTimes(1);
+    rerender(<BarisContoh contoh={contoh} speech={suara} showPinyin kursusInggris={false} simpan={{ tersimpan: true, onUbah: ubah }} />);
+    expect(screen.getByRole('button', { name: 'Hapus 人 dari kartu hafalan' }).getAttribute('aria-pressed')).toBe('true');
   });
 });

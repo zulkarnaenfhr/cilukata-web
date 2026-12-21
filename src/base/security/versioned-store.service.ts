@@ -3,7 +3,7 @@
 // (lihat raw-backup.ts) sebelum aplikasi memakai nilai bawaan. Kolom baru sebaiknya selalu opsional
 // supaya data lama tetap terbaca tanpa migrasi.
 import type { KeyValueStore } from './storage.service';
-import { keepRawBackup } from './raw-backup.service';
+import { keepRawBackup, removeRawBackups } from './raw-backup.service';
 
 /** Fungsi yang mengubah isi versi N menjadi isi versi N+1. */
 export type Migration = (data: unknown) => unknown;
@@ -107,6 +107,11 @@ export class VersionedStore<T> {
     } catch {
       return false;
     }
+  }
+
+  /** Menghapus salinan data rusak milik kunci ini. */
+  clearBackups(): void {
+    removeRawBackups(this.options.key, this.options.storage);
   }
 
   /** Menghapus data tersimpan (salinan `.rusak` dibiarkan). */

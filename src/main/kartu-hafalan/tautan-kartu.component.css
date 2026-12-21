@@ -1,0 +1,4 @@
+/* Gaya tautan ke Kartu hafalan. Warna hanya lewat variabel tema. */
+.tautan-kartu { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px; border: 2px solid var(--garis); border-radius: 16px; background: var(--kartu); color: var(--pilihan); text-decoration: none; }
+.tautan-kartu__judul { flex: 1; font-weight: 800; color: var(--teks); }
+.tautan-kartu__ket { font-size: 14px; color: var(--teks-kedua); }

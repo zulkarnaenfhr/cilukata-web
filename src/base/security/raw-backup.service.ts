@@ -32,3 +32,13 @@ export function keepRawBackup(key: string, store: KeyValueStore): boolean {
   }
   return false;
 }
+
+/** Menghapus kedua salinan mentah `key` (dipakai "Atur ulang kemajuan", yang menghapus semua data belajar). */
+export function removeRawBackups(key: string, store: KeyValueStore): void {
+  try {
+    store.removeItem(key + SUFFIX_RUSAK);
+    store.removeItem(key + SUFFIX_RUSAK + SUFFIX_TERBARU);
+  } catch {
+    // Penyimpanan dilarang: tidak ada yang bisa dihapus.
+  }
+}

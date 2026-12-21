@@ -9,6 +9,7 @@ export const PESAN = {
   'umum.kePeta': 'Ke peta belajar',
   'umum.tutup': 'Tutup',
   'umum.batal': 'Batal',
+  'umum.kembali': 'Kembali',
   'umum.kemajuan': 'Kemajuan',
 
   // ---- kerangka: alamat tidak dikenal dan galat ----
@@ -245,7 +246,7 @@ export const PESAN = {
 
   'profil.reset': 'Atur ulang kemajuan',
   'profil.reset.judul': 'Atur ulang kemajuan?',
-  'profil.reset.isi': 'Semua pelajaran selesai, XP, dan hari beruntun dihapus. Nama, bahasa, dan pengaturan tetap. Ini tidak bisa dibatalkan, jadi simpan berkas cadangan dulu bila perlu.',
+  'profil.reset.isi': 'Semua data belajar dihapus: pelajaran selesai, XP, hari beruntun, buku kesalahan, nilai ujian, ulangan kosakata, kartu hafalan, dan catatan latihan menulis. Nama, bahasa, dan pengaturan tetap. Ini tidak bisa dibatalkan, jadi simpan berkas cadangan dulu bila perlu.',
   'profil.reset.ya': 'Ya, atur ulang',
   'profil.reset.selesai': 'Kemajuan sudah diatur ulang.',
 
@@ -292,6 +293,33 @@ export const PESAN = {
   'pwa.offline.mendaftar': 'Sedang menyimpan aplikasi supaya bisa dipakai tanpa internet. Biarkan tetap terbuka sebentar.',
   'pwa.offline.pembaruan': 'Sudah bisa dipakai tanpa internet. Versi baru menunggu diperbarui.',
   'pwa.offline.tidakAktif': 'Belum bisa dipakai tanpa internet di sini: browser ini tidak mendukungnya, atau halaman ini belum dibuka lewat alamat aman (https).',
+
+  // ---- kartu hafalan ----
+  'kartu.judul': 'Kartu hafalan',
+  'kartu.simpan': 'Simpan ke kartu hafalan',
+  'kartu.tersimpan': 'Tersimpan (ketuk untuk menghapus)',
+  'kartu.simpanKata': 'Simpan {kata} ke kartu hafalan',
+  'kartu.hapusKata': 'Hapus {kata} dari kartu hafalan',
+  'kartu.kosong': 'Simpan kata dari kamus atau materi pelajaran, nanti muncul di sini.',
+  'kartu.cari': 'Cari kata',
+  'kartu.perlu': '{n} kartu perlu diulas',
+  'kartu.jumlah': '{n} kata tersimpan',
+  'kartu.mulai': 'Mulai ulasan',
+  'kartu.semua': 'Ulas semua kartu',
+  'kartu.daftar': 'Kata tersimpan',
+  'kartu.baru': 'Baru',
+  'kartu.level': 'Level {n}',
+  'kartu.tautan.kosong': 'Simpan kata dulu',
+  'kartu.tautan.perlu': '{n} perlu diulas',
+
+  // ---- mengulang kartu (kartu hafalan dan ulangan kosakata) ----
+  'ulang.sisa': '{n} tersisa',
+  'ulang.tampilkan': 'Tampilkan jawaban',
+  'ulang.lupa': 'Lupa',
+  'ulang.sulit': 'Sulit',
+  'ulang.ingat': 'Ingat',
+  'ulang.selesai': 'Selesai.',
+  'ulang.hasil': '{n} kartu diulas. Kartu akan muncul lagi sesuai jadwal.',
 
   // ---- kamus ----
   'kamus.judul': 'Kamus',

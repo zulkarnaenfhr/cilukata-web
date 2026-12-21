@@ -1,6 +1,6 @@
 // Halaman Kamus (tab Kamus). Kursus Mandarin: cari dengan Hanzi, pinyin, bahasa Indonesia, atau bahasa Inggris
 // (padanan `DictionaryView` di iOS). Kursus Inggris: kosakata dari materi (`kamus-inggris.component.tsx`).
-// Riwayat, kartu hafalan, tulisan tangan, dan pembaca teks belum ada di web.
+// Riwayat, tulisan tangan, dan pembaca teks belum ada di web; kartu hafalan punya halaman sendiri (`/kartu`).
 import { PenandaMemuat, Tombol } from '@base/components/atoms';
 import { BarisKata, KolomCari } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
@@ -8,6 +8,7 @@ import type { EntriKamus } from '@base/entity/kamus.model';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { useHalaman, useLangganan, useSession } from '@base/hooks';
 import { useEffect, useState } from 'react';
+import { TautanKartu } from '../../kartu-hafalan/tautan-kartu.component';
 import { KamusInggris } from './kamus-inggris.component';
 import './cari.page.css';
 
@@ -61,6 +62,7 @@ function CariMandarin() {
         <KolomCari nilai={q} contoh={pesan('kamus.cari.contoh')} onUbah={setQ} />
         <div role="status">{mencari ? <p className="teks-kedua">{pesan('kamus.mencari')}</p> : null}</div>
 
+        {kosong ? <TautanKartu /> : null}
         {kosong ? (
           <section className="kamus__tips" aria-labelledby="kamus-tips">
             <h2 id="kamus-tips" className="judul">{pesan('kamus.tips')}</h2>

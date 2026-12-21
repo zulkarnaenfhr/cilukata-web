@@ -7,6 +7,7 @@ import { pesan } from '@base/helper/message/id.message';
 import { cariKataInggris, daftarKataInggris } from '@base/helper/util/kamus-inggris.util';
 import { useHalaman, usePemuat, useSession } from '@base/hooks';
 import { useMemo, useState } from 'react';
+import { TautanKartu } from '../../kartu-hafalan/tautan-kartu.component';
 
 /** Halaman kamus Inggris: menunggu materi, lalu menampilkan daftarnya. */
 export function KamusInggris() {
@@ -30,6 +31,7 @@ function KamusInggrisIsi({ course }: { course: Course }) {
       <TataLetakSatuKolom akarRef={akar} kelas="kamus">
         <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kamus.inggris.judul')}</h1>
         <KolomCari nilai={q} contoh={pesan('kamus.cari.contohInggris')} onUbah={ubah} />
+        {q === '' ? <TautanKartu /> : null}
         {q === '' ? <p className="teks-kedua">{pesan('kamus.inggris.jumlah', { n: daftar.length })}</p> : null}
         {daftar.length === 0 ? (
           <div className="kamus__pesan">

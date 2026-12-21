@@ -1,0 +1,10 @@
+/* Gaya komponen kartu-ulang. Warna hanya lewat variabel tema. */
+.ulang { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 8px 0; text-align: center; }
+.ulang__sisa { font-size: 15px; font-weight: 800; color: var(--teks-kedua); }
+.ulang__kata { margin: 32px 0 8px; font-size: 72px; line-height: 1.15; }
+.ulang__kata--panjang { font-size: 46px; }
+.ulang__kata:focus, .ulang__jawaban:focus { outline: none; }
+.ulang__jawaban { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.ulang__py { font-size: 24px; font-weight: 600; color: var(--pilihan); }
+.ulang__arti { font-size: 18px; }
+.ulang__tombol { display: flex; gap: 10px; align-self: stretch; margin-top: 24px; }

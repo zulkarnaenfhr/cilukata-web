@@ -1,0 +1,4 @@
+/* Gaya komponen layar-pesan. Warna hanya lewat variabel tema. */
+.layar-pesan { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 8px; text-align: center; }
+.layar-pesan > .btn, .layar-pesan > .kartu { align-self: stretch; }
+.layar-pesan__isi { line-height: 1.55; }

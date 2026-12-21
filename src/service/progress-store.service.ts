@@ -394,6 +394,7 @@ export class ProgressStore {
   resetAll(): void {
     const { userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin } = this.data;
     this.data = { ...defaultProgress(), userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin };
+    this.store.clearBackups();
     this.save();
   }
 
