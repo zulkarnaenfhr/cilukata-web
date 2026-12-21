@@ -1,0 +1,163 @@
+# Bagian 10 · Waktu dan proses (N3), unit 74-76: あいだ, うちに, kata kerja gabung.
+
+@bagian ja-s10 | Bagian 10 · Waktu dan proses | じかん と すすみかた | Selama, selagi, mulai, terus, selesai, setiap kali, dan sekalian. | N3
+
+@unit ja-b74 | あいだ あいだに | Selama dan di sela waktu
+@panduan あいだ
+**ているあいだ** atau **のあいだ** berarti **selama**, sesuatu berlangsung sepanjang waktu itu: **旅行のあいだ、日記を書きました**.
+@panduan あいだに
+**あいだに** berarti **di sela waktu itu**, satu kejadian terjadi di tengahnya: **弟が寝ているあいだに本を読みました**.
+@kata Libur panjang
+冬休[ふゆやす]み | libur musim dingin
+連休[れんきゅう] | libur beberapa hari berturut-turut
+祝日[しゅくじつ] | hari libur nasional
+帰省[きせい] | mudik
+親戚[しんせき] | kerabat
+いとこ | sepupu
+おじさん | paman
+おばさん | bibi
+故郷[ふるさと] | kampung halaman
+田舎[いなか] | daerah pedesaan
+@kata Di desa
+畑[はたけ] | ladang
+田[た]んぼ | sawah
+虫取[むしと]り | menangkap serangga
+蛍[ほたる] | kunang-kunang
+蝉[せみ] | tonggeret
+かぶと虫[むし] | kumbang tanduk
+蚊[か] | nyamuk
+縁側[えんがわ] | teras rumah Jepang
+井戸[いど] | sumur
+牧場[ぼくじょう] | peternakan
+@kata Mengisi liburan
+昼寝[ひるね] | tidur siang
+自由研究[じゆうけんきゅう] | penelitian tugas liburan
+観察[かんさつ] | pengamatan
+記録[きろく] | catatan hasil
+手作[てづく]り | buatan tangan
+収穫[しゅうかく] | panen
+過[す]ごします | melewatkan waktu
+出会[であ]います | berjumpa pertama kali
+滞在[たいざい]します | menginap sementara
+ずっと | terus-menerus
+@kalimat Selama itu
+弟[おとうと]~が~寝[ね]ている あいだに 本[ほん]~を~読[よ]みました 。 | Selagi adik laki-laki saya tidur, saya membaca buku.
+母[はは]~が~買[か]い物[もの]している あいだ 、 ずっと~車[くるま]~で~待[ま]っていました 。 | Selama ibu berbelanja, saya terus menunggu di mobil.
+旅行[りょこう]~の あいだ 、 毎日[まいにち]~日記[にっき] を 書[か]きました 。 | Selama bepergian, saya menulis buku harian setiap hari.
+日本[にほん]~に~いる あいだに 富士山[ふじさん]~に~登[のぼ]りたい です 。 | Selagi berada di Jepang, saya ingin mendaki Gunung Fuji.
+夏休[なつやす]み~の あいだに 自由研究[じゆうけんきゅう]~を~しました 。 | Di sela libur musim panas, saya mengerjakan penelitian tugas liburan.
+先生[せんせい]~が~話[はな]している あいだ 、 静[しず]かに して ください 。 | Selama guru berbicara, harap tenang.
+? Isi yang kosong: "Saya mengerjakan PR selagi ibu memasak." | 母[はは] が 料理[りょうり]している ＿ 、 宿題[しゅくだい] を しました 。 | あいだに | まえに | ために
+@dialog Percakapan: Cerita liburan | Di desa
+Yumi: 夏休[なつやす]み は どこ~へ 行[い]きました か 。 | Libur musim panas kamu pergi ke mana?
+Andi: 田舎[いなか]~の~親戚[しんせき]~の~家[いえ]~に 行[い]きました 。 | Saya ke rumah kerabat di desa.
+Yumi: 田舎[いなか] に いる あいだ 、 何[なに] を しました か 。 | Selama di desa, apa yang kamu lakukan?
+Andi: いとこ と 虫取[むしと]り を しました 。 | Saya menangkap serangga bersama sepupu.
+Yumi: かぶと虫[むし] は いました か 。 | Ada kumbang tanduk?
+Andi: はい 。 でも 、 昼寝[ひるね]している あいだに 逃[に]げて しまいました 。 | Ada. Tetapi ia kabur waktu saya tidur siang.
+
+@unit ja-b75 | うちに | Selagi masih
+@panduan うちに
+**うちに** berarti **selagi masih**, sebelum keadaannya berubah: **熱いうちに食べてください** (makanlah selagi panas).
+@panduan ないうちに
+Bentuk ない ditambah **うちに** berarti **sebelum** sesuatu terjadi: **忘れないうちに** (sebelum lupa).
+@kata Keburu berubah
+新鮮[しんせん] | segar
+ぬるい | suam-suam kuku
+冷[さ]めます | menjadi dingin (masakan)
+溶[と]けます | meleleh
+腐[くさ]ります | membusuk
+熟[じゅく]します | menjadi ranum (buah)
+しおれます | menjadi layu
+若[わか]い | berusia muda
+日[ひ]が暮[く]れます | hari menjadi gelap
+夜明[よあ]け | fajar
+@kata Penanda waktu
+早朝[そうちょう] | pagi-pagi sekali
+日中[にっちゅう] | siang hari
+深夜[しんや] | larut malam
+当日[とうじつ] | hari pelaksanaan
+前日[ぜんじつ] | sehari sebelumnya
+翌日[よくじつ] | keesokan harinya
+期限[きげん] | batas waktu
+ぎりぎり | mepet sekali
+余裕[よゆう] | waktu yang longgar
+早[はや]め | lebih awal dari biasanya
+@kata Jangan ditunda
+後回[あとまわ]し | ditunda ke belakangan
+済[す]ませます | menuntaskan
+間[ま]に合[あ]わせます | mengusahakan tepat waktu
+すぐ | segera
+今[いま]のうち | mumpung sekarang
+いつの間[ま]にか | tanpa terasa
+だんだん | lama-kelamaan
+どんどん | makin lama makin cepat
+しばらく | untuk beberapa lama
+@kalimat Selagi bisa
+熱[あつ]い うちに 食[た]べて ください 。 | Makanlah selagi panas.
+忘[わす]れない うちに 電話番号[でんわばんごう]~を~書[か]いて おきます 。 | Sebelum lupa, saya catat dulu nomor teleponnya.
+明[あか]るい うちに 帰[かえ]りましょう 。 | Ayo pulang selagi masih terang.
+アイス が 溶[と]けない うちに 食[た]べて しまいました 。 | Saya habiskan es krimnya sebelum meleleh.
+雨[あめ]~が~降[ふ]らない うちに 洗濯物[せんたくもの]~を~入[い]れます 。 | Sebelum hujan turun, saya memasukkan jemuran.
+若[わか]い うちに たくさん~本[ほん] を 読[よ]みたい です 。 | Selagi muda, saya ingin membaca banyak buku.
+? Isi yang kosong: "Ayo pulang sebelum hujan turun." | 雨[あめ] が 降[ふ]らない ＿ 帰[かえ]りましょう 。 | うちに | ことに | ばかり
+@dialog Percakapan: Makan malam | Selagi hangat
+Okasan: ご飯[はん] が できました 。 冷[さ]めない うちに 食[た]べて ください 。 | Makanan sudah siap. Makanlah sebelum dingin.
+Andi: でも 、 宿題[しゅくだい]~が~まだ 終[お]わって いません 。 | Tetapi PR saya belum selesai.
+Okasan: あとで して も いい です よ 。 | Boleh dikerjakan nanti.
+Andi: いいえ 、 忘[わす]れない うちに 済[す]ませたい です 。 | Tidak, saya ingin menuntaskannya sebelum lupa.
+Okasan: じゃあ 、 味噌汁[みそしる] は あとで 温[あたた]めます ね 。 | Kalau begitu, sup misonya nanti Ibu hangatkan.
+Andi: ありがとう 。 すぐ 終[お]わります 。 | Terima kasih. Sebentar lagi selesai.
+
+@unit ja-b76 | はじめる つづける おわる | Mulai, terus, selesai
+@panduan はじめます dan だします
+Kata kerja tanpa ます ditambah **始めます** berarti mulai melakukan. Ditambah **出します** berarti mulai dengan tiba-tiba: **泣き出します**.
+@panduan つづけます dan おわります
+Ditambah **続けます** berarti terus melakukan. Ditambah **終わります** berarti selesai melakukan: **読み終わります**.
+@kata Mulai
+降[ふ]り始[はじ]めます | mulai turun (hujan)
+読[よ]み始[はじ]めます | mulai membaca
+習[なら]い始[はじ]めます | mulai belajar pada guru
+歩[ある]き始[はじ]めます | mulai berjalan
+作[つく]り始[はじ]めます | mulai membuat
+泣[な]き出[だ]します | mendadak menangis
+笑[わら]い出[だ]します | mendadak tertawa
+走[はし]り出[だ]します | melesat berlari
+動[うご]き出[だ]します | mulai bergerak
+鳴[な]き始[はじ]めます | mulai berbunyi (hewan)
+@kata Terus dan selesai
+話[はな]し続[つづ]けます | terus berbicara
+歩[ある]き続[つづ]けます | terus berjalan
+待[ま]ち続[つづ]けます | terus menunggu
+降[ふ]り続[つづ]きます | turun tanpa henti
+読[よ]み終[お]わります | selesai membaca
+書[か]き終[お]わります | selesai menulis
+食[た]べ終[お]わります | selesai makan
+使[つか]い終[お]わります | selesai memakai
+歌[うた]い終[お]わります | selesai menyanyi
+@kata Hari perlombaan
+ベル | bel
+拍手[はくしゅ] | tepuk tangan
+歓声[かんせい] | sorak-sorai
+合図[あいず] | aba-aba
+開会式[かいかいしき] | upacara pembukaan
+閉会式[へいかいしき] | upacara penutupan
+行進[こうしん] | pawai berbaris
+リレー | lari estafet
+観客[かんきゃく] | penonton
+鳴[な]ります | berdering, berbunyi (benda)
+@kalimat Proses
+突然[とつぜん]~雨[あめ] が 降[ふ]り始[はじ]めました 。 | Tiba-tiba hujan mulai turun.
+赤[あか]ちゃん~が 泣[な]き出[だ]しました 。 | Bayi itu mendadak menangis.
+一時間[いちじかん] 歩[ある]き続[つづ]けました 。 | Saya terus berjalan selama satu jam.
+この 本[ほん]~を~読[よ]み終[お]わったら 、 貸[か]して ください 。 | Kalau sudah selesai membaca buku ini, tolong pinjami saya.
+合図[あいず]~を~聞[き]いて 走[はし]り出[だ]しました 。 | Mendengar aba-aba, saya melesat berlari.
+ご飯[はん]~を~食[た]べ終[お]わってから 出[で]かけます 。 | Saya berangkat setelah selesai makan.
+? Isi yang kosong: "Hujan turun terus sejak kemarin." | 昨日[きのう] から 雨[あめ] が 降[ふ]り ＿ います 。 | 続[つづ]いて | 出[だ]して | 終[お]わって
+@dialog Percakapan: Lari estafet | Sesudah lomba
+Yumi: リレー~は どう でした か 。 | Bagaimana lari estafetnya?
+Andi: 合図[あいず]~と~一緒[いっしょ]~に 走[はし]り出[だ]しました 。 | Saya melesat bersamaan dengan aba-aba.
+Yumi: 歓声[かんせい] が 聞[き]こえました か 。 | Terdengar sorak-sorai?
+Andi: はい 。 でも 、 途中[とちゅう] で 雨[あめ] が 降[ふ]り始[はじ]めました 。 | Ya. Tetapi di tengah jalan hujan mulai turun.
+Yumi: 転[ころ]びません~でした か 。 | Tidak jatuh?
+Andi: 大丈夫[だいじょうぶ] でした 。 最後[さいご]~まで 走[はし]り続[つづ]けました 。 | Aman. Saya terus berlari sampai akhir.
