@@ -1,0 +1,164 @@
+# Bagian 17 · Waktu dan kesempatan (N2), unit 122-124: たとたん, 最中に, 上で.
+
+@unit ja-b122 | たとたん | Begitu, tiba-tiba
+@panduan たとたん
+Bentuk た ditambah **とたん** berarti **begitu ... , tiba-tiba**: **立ったとたん** (begitu berdiri).
+@panduan Tidak disengaja
+Kejadian sesudah **とたん** datang tanpa direncanakan. Untuk rencana dan permintaan, pakai **次第**.
+@kata Gerak mendadak
+飛[と]びつきます | melompat menerkam
+駆[か]け寄[よ]ります | berlari menghampiri
+駆[か]け出[だ]します | mulai berlari kencang
+飛[と]び込[こ]みます | menerobos masuk
+抱[だ]きつきます | memeluk erat tiba-tiba
+ひっくり返[かえ]ります | terbalik
+ぶつかります | menabrak
+こぼれます | tumpah
+跳[は]ねます | melompat memantul
+逃[に]げ出[だ]します | kabur
+@kata Reaksi
+驚[おどろ]きます | terkejut heran
+叫[さけ]び声[ごえ] | suara teriakan
+悲鳴[ひめい] | jeritan
+黙[だま]り込[こ]みます | mendadak terdiam
+青[あお]ざめます | menjadi pucat
+赤面[せきめん] | wajah memerah karena malu
+ほほえみます | tersenyum kecil
+ささやきます | berbisik
+つぶやきます | bergumam
+ため息[いき] | desah napas panjang
+@kata Asap dan pecahan
+破片[はへん] | pecahan benda
+しずく | tetesan air
+煙[けむり] | asap
+炎[ほのお] | nyala api
+灰[はい] | abu
+湯気[ゆげ] | uap panas
+泡[あわ] | busa
+火花[ひばな] | percikan api
+爆発[ばくはつ] | ledakan
+衝突[しょうとつ] | tabrakan
+@kalimat Begitu terjadi
+窓[まど]~を 開[あ]けた とたん、~鳥[とり]~が 飛[と]び込[こ]みました 。 | Begitu jendela dibuka, seekor burung menerobos masuk.
+立[た]ち上[あ]がった とたん、~めまい~が しました 。 | Begitu berdiri, saya pusing.
+ドア~を 開[あ]けた とたん、~子犬[こいぬ]~が 飛[と]びつきました 。 | Begitu pintu dibuka, anak anjing melompat menerkam.
+名前[なまえ]~を 呼[よ]ばれた とたん、~緊張[きんちょう]しました 。 | Begitu nama saya dipanggil, saya jadi tegang.
+外[そと]~に 出[で]た とたん、~雨[あめ]~が 降[ふ]り始[はじ]めました 。 | Begitu keluar, hujan mulai turun.
+その~話[はなし]~を 聞[き]いた とたん、~黙[だま]り込[こ]みました 。 | Begitu mendengar cerita itu, dia terdiam.
+? Isi yang kosong: "Begitu berdiri, saya pusing." | 立[た]ち上[あ]がった ＿ 、 めまい が しました 。 | とたん | まえに | ながら
+@dialog Percakapan: Suara apa itu | Vas yang pecah
+Yumi: さっき~の~大[おお]きい~音[おと]~は 何[なん] です か 。 | Suara keras tadi itu apa?
+Andi: 窓[まど]~を 開[あ]けた とたん 、~花瓶[かびん]~が 落[お]ちました 。 | Begitu jendela saya buka, vas bunga jatuh.
+Yumi: けが は ありません か 。 | Tidak ada yang luka?
+Andi: 大丈夫[だいじょうぶ] です 。 でも 、 破片[はへん] が たくさん あります 。 | Tidak apa-apa. Tapi pecahannya banyak.
+Yumi: 触[さわ]らないで ください 。 ほうき を 持[も]って きます 。 | Jangan disentuh. Saya ambilkan sapu.
+Andi: すみません 、 助[たす]かります 。 | Maaf merepotkan, terima kasih.
+
+@unit ja-b123 | さいちゅう | Sedang di tengah
+@panduan 最中に
+**の最中に** atau **ている最中に** berarti **tepat ketika sedang**: **試合の最中に** (di tengah pertandingan).
+@panduan Sering berupa gangguan
+Biasanya diikuti kejadian yang mengganggu: **走っている最中に、紐が切れました**.
+@kata Di lapangan
+競技[きょうぎ] | cabang lomba
+選抜[せんばつ] | seleksi pemain terpilih
+対戦[たいせん] | pertandingan melawan
+得点[とくてん] | perolehan angka
+反則[はんそく] | pelanggaran aturan main
+延長戦[えんちょうせん] | babak tambahan
+前半[ぜんはん] | paruh pertama
+後半[こうはん] | paruh kedua
+控[ひか]え室[しつ] | ruang tunggu pemain
+更衣室[こういしつ] | ruang ganti baju
+@kata Para pemain
+球技[きゅうぎ] | olahraga yang memakai bola
+投手[とうしゅ] | pelempar bola bisbol
+打者[だしゃ] | pemukul bola bisbol
+守備[しゅび] | pertahanan
+攻撃[こうげき] | serangan
+補欠[ほけつ] | pemain cadangan
+新人[しんじん] | pendatang baru
+強敵[きょうてき] | lawan berat
+新記録[しんきろく] | rekor baru
+順位[じゅんい] | peringkat
+@kata Melatih badan
+準備運動[じゅんびうんどう] | pemanasan
+柔軟性[じゅうなんせい] | kelenturan tubuh
+腕立[うでた]て伏[ふ]せ | push-up
+腹筋[ふっきん] | latihan otot perut
+筋肉[きんにく] | otot
+持久力[じきゅうりょく] | daya tahan
+瞬発力[しゅんぱつりょく] | daya ledak
+呼吸[こきゅう] | pernapasan
+合宿[がっしゅく] | pemusatan latihan menginap
+休息[きゅうそく] | istirahat pemulihan
+@kalimat Di tengah kegiatan
+試合[しあい]~の 最中[さいちゅう]~に、~雨[あめ]~が 降[ふ]り始[はじ]めました 。 | Di tengah pertandingan, hujan mulai turun.
+走[はし]って いる 最中[さいちゅう]~に、~靴[くつ]~の~紐[ひも]~が 切[き]れました 。 | Saat sedang berlari, tali sepatu saya putus.
+練習[れんしゅう]~の 最中[さいちゅう]~に、~けが~を しました 。 | Di tengah latihan, saya cedera.
+準備運動[じゅんびうんどう]~を して いる 最中[さいちゅう]~に、~名前[なまえ]~を 呼[よ]ばれました 。 | Saat sedang pemanasan, nama saya dipanggil.
+後半[こうはん]~の 最中[さいちゅう]~に、~強敵[きょうてき]~が 得点[とくてん]しました 。 | Di tengah paruh kedua, lawan berat mencetak angka.
+新人[しんじん]~が~新記録[しんきろく]~を 出[だ]して 、~みんな~が 驚[おどろ]きました 。 | Pendatang baru membuat rekor baru dan semua terkejut.
+? Isi yang kosong: "Di tengah pertandingan, hujan mulai turun." | 試合[しあい] の ＿ に 、 雨[あめ] が 降[ふ]り始[はじ]めました 。 | 最中[さいちゅう] | 以上[いじょう] | ほど
+@dialog Percakapan: Pertandingan kemarin | Lampu padam
+Andi: 昨日[きのう]~の~試合[しあい]~は どう でした か 。 | Bagaimana pertandingan kemarin?
+Yumi: 前半[ぜんはん]~は 勝[か]って いました 。 | Paruh pertama kami unggul.
+Andi: 後半[こうはん] は どう でした か 。 | Paruh keduanya bagaimana?
+Yumi: 攻撃[こうげき] の 最中[さいちゅう] に 停電[ていでん]しました 。 | Listrik padam saat kami sedang menyerang.
+Andi: それ は 大変[たいへん] でした ね 。 | Wah, repot sekali.
+Yumi: でも 、 延長戦[えんちょうせん] で 勝[か]ちました 。 | Tapi kami menang di babak tambahan.
+
+@unit ja-b124 | うえで | Sesudah itu baru
+@panduan た上で
+Bentuk た ditambah **上で** berarti **sesudah ... , baru**: **相談した上で** (setelah berunding). Kata benda memakai **の上で**.
+@panduan Dasar keputusan
+Tindakan pertama menjadi bekal untuk tindakan berikutnya. Sering dipakai saat memutuskan sesuatu dengan hati-hati.
+@kata Mengisi formulir
+記入[きにゅう] | pengisian formulir
+氏名[しめい] | nama lengkap
+住所[じゅうしょ] | alamat rumah
+性別[せいべつ] | jenis kelamin
+生年月日[せいねんがっぴ] | tanggal lahir
+郵便番号[ゆうびんばんごう] | kode pos
+連絡先[れんらくさき] | kontak yang bisa dihubungi
+欄[らん] | kolom isian
+項目[こうもく] | butir isian
+選択肢[せんたくし] | pilihan jawaban
+@kata Memutuskan
+検討[けんとう]します | menimbang-nimbang
+判断[はんだん]します | menilai lalu memutuskan
+決断[けつだん] | keputusan tegas
+条件[じょうけん] | syarat
+優先[ゆうせん] | prioritas
+合意[ごうい] | kesepakatan bersama
+契約[けいやく] | kontrak
+手段[しゅだん] | cara atau sarana
+方針[ほうしん] | arah kebijakan
+見通[みとお]し | gambaran ke depan
+@kata Mengurus surat
+申請[しんせい] | permohonan resmi
+発行[はっこう] | penerbitan surat
+有効期限[ゆうこうきげん] | masa berlaku
+本人[ほんにん] | orang yang bersangkutan
+証明書[しょうめいしょ] | surat keterangan
+身分証[みぶんしょう] | kartu identitas
+会員証[かいいんしょう] | kartu anggota
+手数料[てすうりょう] | biaya administrasi
+登録[とうろく] | pendaftaran data
+更新[こうしん] | perpanjangan masa berlaku
+@kalimat Setelah itu baru
+家族[かぞく]~と 相談[そうだん]した 上[うえ]~で、~返事[へんじ]します 。 | Setelah berunding dengan keluarga, saya akan menjawab.
+説明書[せつめいしょ]~を 読[よ]んだ 上[うえ]~で、~使[つか]って ください 。 | Baca dulu buku petunjuknya, baru pakai.
+条件[じょうけん]~を 確[たし]かめた 上[うえ]~で、~契約[けいやく]します 。 | Setelah mengecek syaratnya, saya akan membuat kontrak.
+よく 考[かんが]えた 上[うえ]~で、~決[き]めました 。 | Saya memutuskan setelah berpikir matang.
+氏名[しめい]~と~住所[じゅうしょ]~を 記入[きにゅう]して ください 。 | Silakan isi nama lengkap dan alamat.
+本人[ほんにん]~を 確認[かくにん]した 上[うえ]~で、~証明書[しょうめいしょ]~を 発行[はっこう]します 。 | Setelah memastikan orangnya, surat keterangan diterbitkan.
+? Isi yang kosong: "Setelah berunding dengan keluarga, saya akan menjawab." | 家族[かぞく] と 相談[そうだん]した ＿ 、 返事[へんじ]します 。 | 上[うえ]で | とたん | 最中[さいちゅう]に
+@dialog Percakapan: Kartu perpustakaan | Mendaftar anggota
+Andi: 図書館[としょかん] の 会員証[かいいんしょう] を 作[つく]りたい です 。 | Saya ingin membuat kartu anggota perpustakaan.
+Petugas: この 用紙[ようし] に 記入[きにゅう]して ください 。 | Silakan isi lembar ini.
+Andi: 生年月日[せいねんがっぴ] も 必要[ひつよう] です か 。 | Tanggal lahir juga perlu?
+Petugas: はい 。 身分証[みぶんしょう] を 確認[かくにん]した 上[うえ]で 発行[はっこう]します 。 | Perlu. Kartunya diterbitkan setelah identitas dicek.
+Andi: 手数料[てすうりょう] は かかります か 。 | Apakah ada biaya administrasinya?
+Petugas: いいえ 、 無料[むりょう] です 。 毎年[まいとし] 更新[こうしん]して ください 。 | Tidak, gratis. Tolong diperpanjang tiap tahun.
+
