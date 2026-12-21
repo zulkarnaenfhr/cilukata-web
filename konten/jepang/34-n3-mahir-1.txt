@@ -1,0 +1,163 @@
+# Bagian 16 · Menuju mahir (N3), unit 113-115: とおりに, かわりに, 一方で.
+
+@bagian ja-s16 | Bagian 16 · Menuju mahir | じょうず への みち | Persis seperti, sebagai ganti, di sisi lain, cocok untuk, tidak ada cara, dan bahasa hormat lanjutan. | N3
+
+@unit ja-b113 | とおりに | Persis seperti
+@panduan とおりに
+**とおりに** berarti **persis seperti**: **先生が言ったとおりに書いてください** (tulislah persis seperti kata guru).
+@panduan Sesudah kata benda
+Sesudah kata benda memakai **のとおりに** atau **どおりに**: **説明のとおりに**, **予定どおりに**.
+@kata Petunjuk
+手順[てじゅん] | urutan langkah
+説明書[せつめいしょ] | buku petunjuk
+設計図[せっけいず] | gambar rancangan
+型紙[かたがみ] | pola jiplakan
+順序[じゅんじょ] | tata urutan
+分量[ぶんりょう] | takaran
+大[おお]さじ | sendok makan takar
+小[こ]さじ | sendok teh takar
+仕上[しあ]げ | sentuhan akhir
+教[おそ]わります | diajari
+@kata Memasak
+調味料[ちょうみりょう] | bumbu penyedap
+生地[きじ] | adonan
+みじん切[ぎ]り | cincangan halus
+泡立[あわだ]てます | mengocok sampai berbusa
+煮込[にこ]みます | memasak lama berkuah
+炒[いた]め物[もの] | masakan tumis
+蒸[む]し器[き] | dandang pengukus
+ゆで卵[たまご] | telur rebus
+水加減[みずかげん] | takaran air
+下味[したあじ] | bumbu awal
+@kata Kerajinan tangan
+道具[どうぐ] | peralatan
+削[けず]ります | meraut
+貼[は]ります | menempelkan
+縫[ぬ]います | menjahit
+組[く]み立[た]てます | merakit
+結[むす]びます | mengikat simpul
+塗[ぬ]ります | mengecat
+測[はか]ります | mengukur
+折[お]り曲[ま]げます | melipat tekuk
+@kalimat Persis seperti
+先生[せんせい]~が 言[い]った とおりに 書[か]いて ください 。 | Tulislah persis seperti yang dikatakan guru.
+説明書[せつめいしょ]~の~とおりに 組[く]み立[た]てます 。 | Saya merakit persis seperti buku petunjuk.
+私[わたし]~が する とおりに やって みて ください 。 | Coba lakukan persis seperti yang saya lakukan.
+予定[よてい] どおりに 始[はじ]まりました 。 | Sudah dimulai sesuai jadwal.
+母[はは]~に~教[おそ]わった とおりに 料理[りょうり]しました 。 | Saya memasak persis seperti yang diajarkan ibu.
+思[おも]った とおりに~は なりません でした 。 | Hasilnya tidak seperti yang saya bayangkan.
+? Isi yang kosong: "Tulislah persis seperti yang dikatakan guru." | 先生[せんせい] が 言[い]った ＿ 書[か]いて ください 。 | とおりに | ために | ばかり
+@dialog Percakapan: Membuat kue | Ikuti resepnya
+Yumi: ケーキ の 作[つく]り方[かた] を 教[おし]えて ください 。 | Tolong ajari cara membuat kue.
+Andi: この 説明[せつめい] の とおりに 作[つく]れば 大丈夫[だいじょうぶ] です 。 | Kalau dibuat persis seperti penjelasan ini, pasti bisa.
+Yumi: 砂糖[さとう] は どのくらい です か 。 | Gulanya seberapa banyak?
+Andi: 大[おお]さじ 三[さん] です 。 | Tiga sendok makan.
+Yumi: よく 混[ま]ぜて から 焼[や]きます か 。 | Diaduk rata dulu baru dipanggang?
+Andi: はい 。 順序[じゅんじょ] が 大切[たいせつ] です よ 。 | Ya. Urutannya penting, lho.
+
+@unit ja-b114 | かわりに | Sebagai ganti
+@panduan かわりに
+**かわりに** berarti **sebagai ganti**: **バターのかわりに油を使います** (memakai minyak sebagai ganti mentega).
+@panduan Sesudah kata kerja
+Kata kerja bentuk kamus ditambah **かわりに** berarti **alih-alih**, atau **sebagai balasannya**.
+@kata Pengganti
+代理[だいり] | wakil sementara
+代用品[だいようひん] | barang pengganti
+予備[よび] | cadangan
+取[と]り替[か]えます | menukar dengan yang lain
+借[か]り物[もの] | barang pinjaman
+お下[さ]がり | barang warisan dari kakak
+中古[ちゅうこ] | barang bekas pakai
+新品[しんぴん] | barang baru
+既製品[きせいひん] | barang buatan pabrik
+埋[う]め合[あ]わせ | penebus kesalahan
+@kata Bahan pengganti
+豆乳[とうにゅう] | susu kedelai
+蜂蜜[はちみつ] | madu
+麦茶[むぎちゃ] | teh gandum
+米粉[こめこ] | tepung beras
+豆腐[とうふ] | tahu
+海苔[のり] | rumput laut lembaran
+こんにゃく | konnyaku
+片栗粉[かたくりこ] | tepung kanji
+寒天[かんてん] | agar-agar
+@kata Beli dan kirim
+通信販売[つうしんはんばい] | jual beli jarak jauh
+宅配[たくはい] | antar ke rumah
+袋[ふくろ] | kantong
+瓶[びん] | botol kaca
+返品[へんぴん] | pengembalian barang belian
+修理代[しゅうりだい] | ongkos perbaikan
+交通費[こうつうひ] | ongkos perjalanan
+引[ひ]き換[か]え | penukaran dengan bayaran
+補[おぎな]います | menutupi kekurangan
+おごります | mentraktir
+@kalimat Sebagai ganti
+牛乳[ぎゅうにゅう]~の~かわりに 豆乳[とうにゅう] を 使[つか]います 。 | Saya memakai susu kedelai sebagai ganti susu sapi.
+母[はは]~の~かわりに 私[わたし]~が 買[か]い物[もの] に 行[い]きました 。 | Saya pergi berbelanja menggantikan ibu.
+手紙[てがみ]~の~かわりに メール を 送[おく]りました 。 | Saya mengirim surel sebagai ganti surat.
+掃除[そうじ]を 手伝[てつだ]う かわりに、~宿題[しゅくだい] を 教[おし]えて ください 。 | Saya bantu bersih-bersih, tetapi sebagai balasannya ajari saya PR.
+映画[えいが]に 行[い]く かわりに、~家[いえ]で 本[ほん] を 読[よ]みました 。 | Alih-alih pergi menonton film, saya membaca buku di rumah.
+砂糖[さとう]~の~かわりに 蜂蜜[はちみつ] を 入[い]れます 。 | Saya memasukkan madu sebagai ganti gula.
+? Isi yang kosong: "Saya memakai susu kedelai sebagai ganti susu sapi." | 牛乳[ぎゅうにゅう] の ＿ 豆乳[とうにゅう] を 使[つか]います 。 | かわりに | とおりに | ために
+@dialog Percakapan: Menggantikan teman | Giliran piket
+Yumi: 明日[あした] 、 病院[びょういん] に 行[い]かなければ なりません 。 | Besok saya harus ke rumah sakit.
+Andi: じゃ 、 掃除[そうじ] の 当番[とうばん] は どう します か 。 | Lalu bagaimana giliran piket bersih-bersihmu?
+Yumi: 私[わたし] の かわりに お願[ねが]いできます か 。 | Bisakah saya minta kamu menggantikan saya?
+Andi: いい です よ 。 | Boleh.
+Yumi: ありがとう 。 来週[らいしゅう] は 私[わたし] が かわりに します 。 | Terima kasih. Minggu depan saya yang menggantikanmu.
+Andi: お大事[だいじ]に 。 | Semoga lekas sehat.
+
+@unit ja-b115 | いっぽうで | Di sisi lain
+@panduan 一方で
+**一方で** berarti **di sisi lain**, untuk membandingkan dua hal: **都会は便利な一方で、うるさいです**.
+@panduan 一方だ
+Bentuk kamus ditambah **一方だ** berarti **terus saja**: **物価は上がる一方です**.
+@kata Untung dan rugi
+長所[ちょうしょ] | kelebihan
+短所[たんしょ] | kekurangan sifat
+利点[りてん] | segi menguntungkan
+欠点[けってん] | cacat
+問題点[もんだいてん] | titik masalah
+課題[かだい] | pekerjaan yang harus dipecahkan
+対照的[たいしょうてき] | bertolak belakang
+反面[はんめん] | sisi sebaliknya
+便[べん] | kemudahan angkutan
+賑[にぎ]わい | keramaian yang hidup
+@kata Ekonomi
+経済[けいざい]力[りょく] | kekuatan ekonomi
+景気[けいき] | keadaan pasar
+輸入[ゆにゅう] | impor
+貿易[ぼうえき] | perdagangan antarnegara
+工業[こうぎょう] | perindustrian
+商業[しょうぎょう] | perniagaan
+漁業[ぎょぎょう] | perikanan
+林業[りんぎょう] | kehutanan
+物価[ぶっか] | harga-harga barang
+家賃[やちん] | uang sewa rumah
+@kata Kota dan desa
+都市[とし] | perkotaan
+郊外[こうがい] | pinggiran kota
+農村[のうそん] | desa pertanian
+漁村[ぎょそん] | desa nelayan
+過疎[かそ] | penduduk makin sedikit
+過密[かみつ] | terlalu padat
+少子化[しょうしか] | anak yang lahir makin sedikit
+高齢化[こうれいか] | warga lansia makin banyak
+衰[おとろ]えます | merosot
+栄[さか]えます | makmur
+@kalimat Di sisi lain
+都会[とかい]~は 便利[べんり]な 一方[いっぽう]で 、 うるさい です 。 | Kota besar itu praktis, di sisi lain berisik.
+田舎[いなか]~は 静[しず]かな 一方[いっぽう]で 、 店[みせ] が 少[すく]ない です 。 | Desa itu tenang, di sisi lain tokonya sedikit.
+兄[あに]~は~外[そと]で 遊[あそ]ぶ の が 好[す]き な 一方[いっぽう]で 、 弟[おとうと]~は 本[ほん] が 好[す]き です 。 | Kakak laki-laki saya suka bermain di luar, sementara adik suka buku.
+物価[ぶっか]~は 上[あ]がる 一方[いっぽう] です 。 | Harga-harga barang terus saja naik.
+郊外[こうがい]~の~人口[じんこう]~は 増[ふ]える 一方[いっぽう] です 。 | Penduduk pinggiran kota terus saja bertambah.
+インターネット~は 便利[べんり]な 反面[はんめん] 、 危[あぶ]ない こと も あります 。 | Internet itu praktis, tetapi sisi sebaliknya ada juga bahayanya.
+? Isi yang kosong: "Harga-harga barang terus saja naik." | 物価[ぶっか] は 上[あ]がる ＿ です 。 | 一方[いっぽう] | ばかりに | とおり
+@dialog Percakapan: Kota atau desa | Mau tinggal di mana?
+Yumi: 将来[しょうらい] 、 どこ に 住[す]みたい です か 。 | Nanti ingin tinggal di mana?
+Andi: 都会[とかい] は 便利[べんり] な 一方[いっぽう]で 、 家賃[やちん] が 高[たか]い です ね 。 | Kota besar praktis, tetapi di sisi lain sewa rumahnya mahal.
+Yumi: 田舎[いなか] は どう です か 。 | Bagaimana kalau desa?
+Andi: 自然[しぜん] が 多[おお]くて いい です 。 | Bagus karena alamnya banyak.
+Yumi: じゃ 、 郊外[こうがい] が ちょうど いい かもしれません ね 。 | Kalau begitu, pinggiran kota mungkin pas.
+Andi: 私[わたし] も そう 思[おも]います 。 | Saya juga berpikir begitu.
