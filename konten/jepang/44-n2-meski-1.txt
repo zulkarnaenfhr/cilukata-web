@@ -1,0 +1,166 @@
+# Bagian 21 · Meski dan berlawanan (N2), unit 143-145: ものの, にもかかわらず, つつも.
+
+@bagian ja-s21 | Bagian 21 · Meski dan berlawanan | 逆接 | Mengatakan "walaupun" dengan beberapa rasa yang berbeda | N2
+
+@unit ja-b143 | ものの | Memang, tetapi
+@panduan ものの
+**ものの** berarti **memang ... , tetapi**: **買ったものの、使い方が分かりません** (sudah dibeli, tetapi tidak tahu cara pakainya).
+@panduan Harapan tidak tercapai
+Bagian pertama sudah terjadi atau benar. Bagian kedua tidak sesuai dengan yang diharapkan dari bagian pertama.
+@kata Perangkat
+家電[かでん] | alat listrik rumah tangga
+端末[たんまつ] | perangkat genggam
+画像[がぞう] | gambar digital
+音量[おんりょう] | keras pelannya suara
+電源[でんげん] | tombol atau sumber daya
+コンセント | stopkontak
+コード | kabel listrik
+イヤホン | earphone
+スイッチ | sakelar
+リモコン | remote pengendali
+@kata Fitur
+最新[さいしん] | paling baru
+旧式[きゅうしき] | model lama
+高性能[こうせいのう] | berkinerja tinggi
+多機能[たきのう] | banyak fungsinya
+操作[そうさ] | pengoperasian
+設定[せってい] | pengaturan
+起動[きどう] | menyalakan sistem
+入力[にゅうりょく] | memasukkan data
+印刷[いんさつ] | pencetakan
+液晶[えきしょう] | layar kristal cair
+@kata Gangguan
+不具合[ふぐあい] | gangguan fungsi
+不良品[ふりょうひん] | barang cacat
+破損[はそん] | kerusakan pada bodi
+接続[せつぞく] | sambungan
+電波[でんぱ] | sinyal
+圏外[けんがい] | di luar jangkauan sinyal
+文字化[もじば]け | huruf jadi kacau
+固[かた]まります | macet tidak merespons
+途切[とぎ]れます | terputus-putus
+取扱説明書[とりあつかいせつめいしょ] | buku petunjuk pemakaian
+@kalimat Tapi ternyata
+新[あたら]しい~端末[たんまつ]~を 買[か]った ものの、~使[つか]い方[かた]~が 分[わ]かりません 。 | Sudah beli perangkat baru, tetapi tidak tahu cara pakainya.
+説明書[せつめいしょ]~を 読[よ]んだ ものの、~設定[せってい]~は 難[むずか]しかった です 。 | Sudah baca petunjuknya, tetapi pengaturannya tetap sulit.
+この~リモコン~は 古[ふる]い ものの、~まだ 使[つか]えます 。 | Remote ini memang tua, tetapi masih bisa dipakai.
+電源[でんげん]~を 入[い]れた ものの、~画面[がめん]~が 固[かた]まって しまいました 。 | Sudah dinyalakan, tetapi layarnya malah macet.
+山[やま]~の~中[なか]~では、~電話[でんわ]~が 圏外[けんがい]~に なります 。 | Di pegunungan, telepon berada di luar jangkauan sinyal.
+その~写真[しゃしん]~を 印刷[いんさつ]して ください 。 | Tolong cetak foto itu.
+? Isi yang kosong: "Sudah beli perangkat baru, tetapi tidak tahu cara pakainya." | 端末[たんまつ] を 買[か]った ＿ 、 使[つか]い方[かた] が 分[わ]かりません 。 | ものの | おかげで | ために
+@dialog Percakapan: Perangkat bermasalah | Di toko elektronik
+Andi: この~端末[たんまつ]~に~不具合[ふぐあい]~が あります 。 | Perangkat ini ada gangguannya.
+Tenin: どんな 不具合[ふぐあい] です か 。 | Gangguan seperti apa?
+Andi: 充電[じゅうでん]した ものの 、~すぐ~電池[でんち]~が 減[へ]ります 。 | Sudah diisi, tetapi baterainya cepat habis.
+Tenin: いつ 買[か]いました か 。 | Kapan membelinya?
+Andi: 去年[きょねん] です 。 保証書[ほしょうしょ] も あります 。 | Tahun lalu. Kartu garansinya juga ada.
+Tenin: では 、 無料[むりょう] で 修理[しゅうり]します 。 | Kalau begitu, kami perbaiki gratis.
+
+@unit ja-b144 | にもかかわらず | Meskipun begitu
+@panduan にもかかわらず
+**にもかかわらず** berarti **meskipun**: **大雨にもかかわらず、たくさんの人が集まりました**.
+@panduan Lebih resmi dari のに
+Artinya dekat dengan **のに**, tetapi lebih resmi. Banyak dipakai dalam berita dan sambutan.
+@kata Kerja sukarela
+奉仕[ほうし] | kerja bakti
+善意[ぜんい] | niat baik
+有志[ゆうし] | orang yang mau ikut secara sukarela
+炊[た]き出[だ]し | dapur umum
+物資[ぶっし] | barang bantuan
+義援金[ぎえんきん] | dana bantuan bencana
+呼[よ]びかけ | ajakan kepada orang banyak
+福祉[ふくし] | kesejahteraan sosial
+老人[ろうじん]ホーム | panti jompo
+募[つの]ります | menggalang
+@kata Rintangan
+悪条件[あくじょうけん] | kondisi yang tidak mendukung
+困難[こんなん] | kesulitan
+苦境[くきょう] | keadaan terjepit
+障害物[しょうがいぶつ] | benda penghalang
+妨[さまた]げます | menghambat
+迫[せま]ります | semakin mendekat
+中断[ちゅうだん] | terhenti di tengah jalan
+決行[けっこう] | tetap dilaksanakan
+順延[じゅんえん] | diundur ke hari berikutnya
+断念[だんねん] | mengurungkan niat
+@kata Ikut membantu
+駆[か]けつけます | bergegas datang menolong
+手[て]を貸[か]します | mengulurkan bantuan
+寄[よ]せます | mengirimkan sumbangan atau pendapat
+引[ひ]っ張[ぱ]ります | menarik
+担[かつ]ぎます | memikul
+抱[かか]えます | membopong
+掘[ほ]ります | menggali
+埋[う]めます | mengubur
+積[つ]みます | menumpuk muatan
+担[にな]います | memikul tanggung jawab
+@kalimat Tetap dilakukan
+大雨[おおあめ] にも~かかわらず、~たくさん~の~人[ひと]~が 集[あつ]まりました 。 | Meskipun hujan deras, banyak orang berkumpul.
+忙[いそが]しい にも~かかわらず、~手[て]~を 貸[か]して くれました 。 | Meskipun sibuk, dia mau membantu saya.
+寒[さむ]さ にも~かかわらず、~有志[ゆうし]~が 炊[た]き出[だ]し~を しました 。 | Meskipun dingin, para sukarelawan membuka dapur umum.
+悪条件[あくじょうけん] にも~かかわらず、~大会[たいかい]~は 決行[けっこう]されました 。 | Meskipun kondisinya buruk, lomba tetap dilaksanakan.
+被災地[ひさいち]~に~物資[ぶっし]~を 送[おく]りました 。 | Kami mengirim barang bantuan ke daerah bencana.
+大[おお]きい~石[いし]~が~通行[つうこう]~を 妨[さまた]げて います 。 | Batu besar menghambat orang lewat.
+? Isi yang kosong: "Meskipun hujan deras, banyak orang berkumpul." | 大雨[おおあめ] ＿ 、 たくさん の 人[ひと] が 集[あつ]まりました 。 | にも かかわらず | に 応[おう]じて | を 中心[ちゅうしん]に
+@dialog Percakapan: Penggalangan dana | Sehabis kegiatan
+Yumi: 昨日[きのう]~の~募金[ぼきん]~は どう でした か 。 | Bagaimana penggalangan dana kemarin?
+Andi: 雨[あめ] にも~かかわらず 、~みんな~が 協力[きょうりょく]して くれました 。 | Meskipun hujan, semua orang mau membantu.
+Yumi: それ は よかった です ね 。 | Syukurlah.
+Andi: 集[あつ]まった お金[かね] は 被災地[ひさいち] に 送[おく]ります 。 | Uang yang terkumpul kami kirim ke daerah bencana.
+Yumi: 次[つぎ] は 私[わたし] も 手[て] を 貸[か]します 。 | Lain kali saya juga ikut membantu.
+Andi: ありがとう ございます 。 来週[らいしゅう] も あります 。 | Terima kasih. Minggu depan juga ada.
+
+@unit ja-b145 | つつも | Sambil tahu, tetapi
+@panduan つつも
+Batang bentuk ます ditambah **つつも** berarti **walaupun ... , tetap**: **悪いと思いつつも** (walaupun merasa itu tidak baik).
+@panduan Bertentangan dengan hati
+Dipakai saat perbuatan bertentangan dengan yang dipikirkan sendiri. **つつ** tanpa **も** juga bisa berarti **sambil** dalam tulisan resmi.
+@kata Kebiasaan yang sulit hilang
+夜型[よるがた] | lebih segar di malam hari
+朝型[あさがた] | lebih segar di pagi hari
+偏食[へんしょく] | pilih-pilih makanan
+食[た]べ歩[ある]き | makan sambil berjalan-jalan
+衝動買[しょうどうが]い | belanja tanpa pikir panjang
+先延[さきの]ばし | menunda-nunda
+一夜漬[いちやづ]け | belajar kebut semalam
+運動不足[うんどうぶそく] | kurang gerak
+気晴[きば]らし | pelepas penat
+長風呂[ながぶろ] | berendam berlama-lama
+@kata Pergulatan batin
+罪悪感[ざいあくかん] | rasa bersalah
+未練[みれん] | berat melepaskan
+葛藤[かっとう] | pertentangan dalam hati
+誘惑[ゆうわく] | godaan
+意志[いし] | kemauan hati
+自制心[じせいしん] | kemampuan menahan diri
+本能[ほんのう] | naluri
+理性[りせい] | akal sehat
+良心[りょうしん] | hati nurani
+内心[ないしん] | dalam hati
+@kata Kata keterangan
+一応[いちおう] | sekadar untuk jaga-jaga
+多少[たしょう] | sedikit banyak
+どうしても | bagaimanapun juga
+いまだに | sampai sekarang pun masih
+とうとう | pada akhirnya
+なんだか | entah mengapa
+改[あらた]めます | memperbaiki sikap
+断[た]ち切[き]ります | memutus sama sekali
+打[う]ち勝[か]ちます | berhasil mengalahkan
+ずるずる | berlarut-larut
+@kalimat Tetap saja
+悪[わる]い と 思[おも]い つつも、~夜更[よふ]かし~を して しまいます 。 | Walaupun tahu tidak baik, saya tetap saja begadang.
+早[はや]く 寝[ね]よう と 思[おも]い つつも、~動画[どうが]~を 見[み]て しまいます 。 | Niatnya mau cepat tidur, tetapi malah menonton video.
+宿題[しゅくだい]~を 気[き]にし つつも、~遊[あそ]んで しまいました 。 | Walaupun kepikiran PR, saya malah bermain.
+誘惑[ゆうわく]~に 負[ま]けて、~お菓子[かし]~を 食[た]べました 。 | Saya kalah oleh godaan dan makan camilan.
+運動不足[うんどうぶそく]~を 心配[しんぱい]し つつも、~何[なに]~も して いません 。 | Walaupun cemas kurang gerak, saya belum berbuat apa-apa.
+明日[あした]~から~生活[せいかつ]~を 改[あらた]めます 。 | Mulai besok saya memperbaiki cara hidup.
+? Isi yang kosong: "Walaupun tahu tidak baik, saya tetap begadang." | 悪[わる]い と 思[おも]い ＿ 、 夜更[よふ]かし を して しまいます 。 | つつも | おきに | っぱなし
+@dialog Percakapan: Mengantuk di pagi hari | Kurang tidur
+Yumi: 眠[ねむ]そう です ね 。 | Kamu kelihatan mengantuk.
+Andi: 寝[ね]よう と 思[おも]い つつも 、~本[ほん]~を 読[よ]んで しまいました 。 | Niatnya mau tidur, tetapi malah membaca buku.
+Yumi: 何時[なんじ] まで 起[お]きて いました か 。 | Bangun sampai jam berapa?
+Andi: 一時[いちじ] まで です 。 | Sampai jam satu.
+Yumi: 夜更[よふ]かし は 体[からだ] に よくない です よ 。 | Begadang tidak baik untuk badan, lho.
+Andi: はい 。 今日[きょう] は 早[はや]く 寝[ね]ます 。 | Iya. Hari ini saya tidur cepat.
+
