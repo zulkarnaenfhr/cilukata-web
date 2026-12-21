@@ -230,3 +230,17 @@ Belum diuji (butuh perangkat nyata): Safari iPhone, VoiceOver, mikrofon dan suar
 - Dilihat di Chrome headless 360 px: cari "xuesheng", detail kata, animasi goresan, tab Menulis, dan menjiplak 人 dengan sentuhan tiruan sampai "Tepat semua."; tanpa galat konsol dan tanpa gulir samping.
 Belum diuji di perangkat nyata: menggores dengan jari di iPhone/Android (periksa halaman tidak ikut bergulir), suara aksara, dan pemakaian kuota saat mencari.
 
+
+## T23-T28 Kelompok F: fase 2 selesai (K10, 21 Des 2026)
+Aturan jadwal kartu, buku kesalahan, pemanasan, ujian, tes penempatan, dan ulangan kosakata dicocokkan dengan keluaran program Swift yang memakai berkas iOS asli (`tests/data/acuan-fase2.json`). Cara kerja ada di `techdoc.md` bagian Fase 2.
+- T23 kartu hafalan, T24 buku kesalahan, pemanasan, ujian, T25 tes penempatan, T26 ulangan kosakata, T27 pengingat, T28 tes menyeluruh (cadangan bolak-balik, "Atur ulang", data fase 1 tetap terbaca, aksesibilitas halaman baru).
+- `SEMUA_PELAJARAN=1 npx vitest run` dan `npm run check` pada salinan bersih kode yang di-commit: 128 berkas, 754 tes lulus, 0 gagal; `periksa-materi: semua baik`.
+- Di folder kerja: 753 lulus, 1 gagal (`pwa-berkas.spec.ts`) karena `public/licenses/` yang belum di-commit dan bukan bagian kelompok ini belum diputuskan disimpan offline atau tidak.
+- `npm run build` sukses (js 405 kB, css 40 kB, 16 berkas pra-simpan). `npm run uji:offline`: 14 dari 14 lulus.
+- Chrome headless 360 x 740 pada hasil bangun: peta, buku kesalahan, ujian, tes penempatan, ulangan, kartu, pengingat, dan pemanasan tampil; tanpa gulir samping dan tanpa galat konsol.
+- Temuan yang diperbaiki: pesan singkat "tidak bisa dengar/bicara" menyebut "sampai halaman ini ditutup", padahal berlaku 1 jam.
+
+### Daftar periksa browser nyata (fase 2)
+1. Pengingat: di Profil nyalakan, izinkan notifikasi, pilih jam 2 menit lagi, biarkan tab terbuka di belakang; notifikasi harus muncul (Chrome desktop dan Android; di iPhone hanya bila dipasang di layar utama).
+2. Kartu hafalan dan ulangan kosakata: tombol suara berbunyi.
+3. Ekspor cadangan, "Atur ulang kemajuan", lalu pulihkan: buku kesalahan, nilai ujian, dan kartu kembali.

@@ -3,7 +3,7 @@
 Dokumen teknis untuk developer baru. Rancangan dan alasan ada di `03-rancangan.md`; di sini hanya apa yang sudah ada dan cara memakainya.
 
 ## Teknologi
-React 19 + TypeScript + Vite. Tes dengan vitest, jsdom, dan Testing Library (jalan di Node, tanpa browser). Tanpa pustaka UI dan tanpa pengelola state besar: state aturan ada di kelas `ProgressStore`/`ModeStore`/`LessonRun` dan dibaca komponen lewat hook kecil (`useSyncExternalStore`). Router `#/rute` kecil buatan sendiri. PWA memakai service worker buatan sendiri (tanpa pustaka tambahan), lihat bagian PWA.
+React 19 + TypeScript + Vite. Tes dengan vitest, jsdom, dan Testing Library (jalan di Node, tanpa browser). Tanpa pustaka UI dan tanpa pengelola state besar: state aturan ada di kelas `ProgressStore`/`ModeStore`/`LibraryStore`/`LessonRun` dan dibaca komponen lewat hook kecil (`useSyncExternalStore`). Router `#/rute` kecil buatan sendiri. PWA memakai service worker buatan sendiri (tanpa pustaka tambahan), lihat bagian PWA.
 Catatan versi: Node di mesin ini 20.20, jadi dipakai vite 8, vitest 4, jsdom 27, TypeScript 5.9, `@vitejs/plugin-react` 6 (butuh Node 20.19 atau lebih baru).
 
 ## Struktur folder
@@ -22,8 +22,8 @@ src/
     hooks/          use-*.hook.ts: use-session, use-router, use-langganan, use-pemuat, use-halaman, use-tunda, use-tanya, use-pwa
     components/     atomic design: atoms/ molecules/ organisms/ templates/ (+ arsitektur.spec.ts)
   service/        aturan tanpa tampilan: *.service.ts (progress-store, lesson-run, content-filter, grading, speech, recognition, speech-grader, sound-fx, backup, pwa, petunjuk-pasang, session, ...)
-  resolver/       *.resolver.ts: pemuat data sebelum halaman tampil (course, peta, panduan-unit, pelajaran, pinyin, profil, kamus, kata, huruf, menulis)
-  main/           halaman, per alur: belajar/{peta, panduan-unit, pelajaran (+ soal/), hasil}, kamus/{cari, kata, huruf}, menulis/{daftar, huruf, latihan}, profil/profil, error/{tidak-ada, galat}
+  resolver/       *.resolver.ts: pemuat data sebelum halaman tampil (course, peta, panduan-unit, pelajaran, pinyin, profil, kamus, kata, huruf, menulis, kartu)
+  main/           halaman, per alur: belajar/{peta, panduan-unit, pelajaran (+ sesi-soal, soal/), hasil}, kamus/{cari, kata, huruf}, menulis/{daftar, huruf, latihan}, kartu-hafalan/kartu, buku-kesalahan/buku, ujian/ujian, tes-penempatan/tes, ulangan-kosakata/ulangan, profil/profil, error/{tidak-ada, galat}
   environments/   environment.ts (bawaan) dan environment.{local,dev,prod}.ts
   assets/         styles/app.css (hanya aturan global); tempat fonts/ icons/ image/ dibuat bila dipakai
 public/           data/ (materi hasil salinan + ASAL.json + pinyin.json + kamus/ potongan kamus), sounds/ (4 efek wav), icons/ (ikon.svg + PNG), manifest.webmanifest, _headers
@@ -116,11 +116,11 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 
 ## ProgressStore (T6)
 - `src/service/progress-store.service.ts`: `ProgressStore`, `dayKey`, `dayNumber`, `validateProgress`. Disimpan di `cilukata.progress.v1` lewat `VersionedStore` (isi versi 1; kolom baru nanti harus opsional). Setiap perubahan langsung ditulis; bila penulisan gagal `saveOk` menjadi false dan aplikasi tetap jalan.
-- Isi: pelajaran selesai (id -> kali), dilompati, XP, XP harian, hari beruntun, buku kesalahan (maks 200), nama (Latin dan Hanzi), bahasa, mode bebas, target harian. Ujian, ulangan kosakata, dan video call (fase 2/3) belum ada; hati tak terbatas (`hearts` selalu penuh).
+- Isi: pelajaran selesai (id -> kali), dilompati, XP, XP harian, hari beruntun, buku kesalahan (maks 200), nama (Latin dan Hanzi), bahasa, mode bebas, target harian. Kolom fase 2 (nilai ujian, pemanasan, tes penempatan, ulangan kosakata, pengingat) ada di bagian Fase 2; video call (fase 3) belum ada; hati tak terbatas (`hearts` selalu penuh).
 - Penguncian: `configure(course)` memberi urutan pelajaran yang tampil (sesudah saringan mode). `isUnlocked`, `currentLesson`, `status` ('selesai', 'sekarang', 'terbuka', 'dilewati', 'terkunci'), `lessonsToSkip`, `jump` (hanya pelajaran yang tampil ditandai dilewati, tanpa XP). Pelajaran dikenali lewat `id`, jadi objek pelajaran boleh dibuat ulang.
 - Hari beruntun: memakai tanggal "yyyy-MM-dd" menurut zona waktu perangkat (bukan jam), jadi pindah zona tidak memutus; terbang ke zona yang masih "kemarin" tidak menghitung hari dua kali. `recordStudy()` untuk kegiatan tanpa XP; `displayStreak` bernilai 0 bila kemarin tidak belajar.
 - `clock` dan `timeZone` bisa diganti untuk tes. `subscribe(fn)` memberi tahu layar tiap ada perubahan.
-- `resetAll()` menghapus kemajuan; nama, bahasa, mode bebas, dan target harian tetap (sama dengan iOS).
+- `resetAll()` menghapus semua data belajar di kemajuan beserta salinan data rusaknya; nama, bahasa, mode bebas, target harian, dan pengaturan (efek suara, pinyin, pengingat) tetap. Layar memanggilnya lewat `Session.resetBelajar()`, yang juga mengosongkan `LibraryStore`.
 - Tes: `progress-store.service.spec.ts`.
 
 ## LessonRun (T7)
@@ -149,7 +149,7 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 ## Kerangka layar (T10, React sejak T14b)
 - **React tanpa pustaka tambahan**: halaman dan komponen adalah fungsi React. Teks selalu masuk sebagai teks (React tidak menafsirkannya sebagai HTML); satu-satunya `dangerouslySetInnerHTML` ada di `Ikon` dan `Panda` untuk SVG tetap buatan sendiri (data tetap, bukan masukan pengguna).
 - **Router** (`src/app/router.tsx`): alamat `#/rute`. `<Router rute bawaan win>` membaca hash lewat `useSyncExternalStore`; `go()` menulis hash lalu memberi tahu pendengar, jadi pindah halaman langsung tanpa menunggu `hashchange`. Sebuah rute `{pola, tampil(param)}` menggambar halaman; halaman lama dilepas (efeknya dibersihkan React) sebelum yang baru dipasang, dan hasil pemuatan yang terlambat dibuang (`usePemuat` membatalkan). Alamat tak dikenal punya `TidakAdaPage`; galat saat memuat atau menggambar ditangkap `PembatasGalat` dan ditampilkan `GalatPage` dengan tombol "Coba lagi" (`muatUlang()` membuat halaman dari awal). Fokus pindah ke `[data-fokus]` atau `h1` tiap halaman baru, judul tab ikut berganti (`useHalaman`).
-- **Rute**: `/peta`, `/profil`, `/panduan/:unit`, `/pelajaran/:id` (didaftar di `src/app/app.routes.tsx`).
+- **Rute**: semua didaftar di `src/app/app.routes.tsx` (daftar lengkap di README).
 - **Session** (`src/service/session.service.ts`, dibagikan lewat `SessionProvider` dan `useSession()`): pemilik `ProgressStore`, `ModeStore`, suara (`SpeechPort`), efek (`SoundPort`), pengacak, dan materi siap tampil (`course()`: saring menurut mode, ganti nama, `progress.configure`). `listeningOff` = pelajar menekan "tidak bisa dengar" ATAU perangkat tak punya suara bahasa itu; `speakingOff` mengikuti `speech-policy`. Tes memberi penyimpanan memori, pengambil data dari `public/data`, suara dan efek palsu (`sesi.testing.ts`). `src/service/browser-session.service.ts` menyusun sesi untuk browser.
 - **Hook** (`src/base/hooks`): `useLangganan(store)` membuat komponen digambar ulang bila `ProgressStore`/`ModeStore` berubah; `usePemuat(muat, deps)` mengembalikan data atau `null` selama memuat dan melempar galatnya ke pembatas galat; `useHalaman(judul)`; `useTunda()` (pewaktu yang dibatalkan saat komponen dilepas); `useTanya()` (kotak tanya berbasis janji: hook mengembalikan `{tanya, dialog}` dan halaman menggambar `<KotakTanya {...dialog}/>`, karena hook tidak boleh mengimpor komponen).
 - **Resolver** (`src/resolver`): `resolvePeta`, `resolvePanduanUnit`, `resolvePelajaran` memuat materi (dan menunggu suara siap bila perlu) sebelum halaman menggambar isinya; `course.resolver.ts` memuat berkas materi dan memakai `environment.folderData`.
@@ -162,12 +162,12 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `PetaPage` (`src/main/belajar/peta/peta.page.tsx`): bilah statistik (`BilahStatistik`: cincin target harian, hari beruntun, XP), pilihan bahasa (`pilih-bahasa.component.tsx`), sapaan panda untuk pelajar baru, `KartuBagian` tiap Bagian (kemajuan, tingkat CEFR, "Mulai dari bagian ini" untuk bagian bertingkat yang masih terkunci), `DaftarUnit` (spanduk unit yang menempel dengan `position: sticky`, `KartuPelajaran` berstatus Selesai/Sekarang/Terbuka/Dilewati/Terkunci, kata yang diintip), dan `BilahMain` di bawah. Peringatan bila perangkat tak punya suara bahasa belajar.
 - Panel mulai (`PanelMulai`, organisme, bukan halaman sendiri): satu elemen `<aside>`; CSS menjadikannya lembar bawah di layar sempit (`role="dialog"`, Esc menutup, fokus kembali ke kartu) dan kolom kanan di layar >= 900 px. Pelajaran terkunci menawarkan "Lompat ke sini" dengan konfirmasi (`useTanya` + `KotakTanya`); lompat memakai `ProgressStore.jump` (pelajaran yang dilewati tanpa XP).
 - Peta digambar ulang bila kemajuan berubah (`useLangganan`); daftar bagian di-`useMemo` supaya membuka panel tidak menggambar ulang ratusan kartu. Peta membuka di pelajaran "Sekarang" (kecuali pelajar baru). Mengganti bahasa memanggil `session.setLanguage` lalu `router.go('/peta')`.
-- Yang belum ada di peta karena fase 2: kartu tes penempatan, ujian akhir unit, tombol buku kesalahan, ulangan kosakata.
+- Tambahan fase 2 di peta: ajakan tes penempatan, kartu ujian akhir unit, tombol Buku kesalahan, dan tombol Ulangan kosakata (lihat bagian Fase 2).
 - `PanduanUnitPage` (rute `/panduan/:unit`): spanduk berwarna unit, kartu panduan (markdown ringan) dan contoh dengan tombol suara. Unit yang tidak ada (mis. unit tertutup di Mode Anak) menampilkan keterangan. Pencarian unit di `src/base/helper/util/unit.util.ts` (`cariUnit`, `cariPelajaran`, `kataIntip`).
 - Tes: `peta.page.spec.tsx`, `panduan-unit.page.spec.tsx`, `halaman.resolver.spec.ts`.
 
 ## Halaman pelajaran dan soal: kartu materi, pilihan, dengar (T12)
-- `PelajaranPage` (`src/main/belajar/pelajaran/pelajaran.page.tsx`, rute `/pelajaran/:id`): memegang satu `LessonRun` untuk satu pelajaran (dibuat sekali lewat `useState`). Alur: tampil soal -> (soal bernilai) Periksa -> `PanelUmpan` benar/salah -> Lanjut -> ... -> `HasilPage` (`src/main/belajar/hasil`). Pasangkan, kartu materi, dan percakapan memakai tombol "Lanjut" langsung (pasangkan dihitung benar, seperti iOS). Pelajaran tak ada atau masih terkunci memberi keterangan dengan tombol ke peta. Tombol x menanyakan "Keluar dulu?". Tombol "Lagi tidak bisa dengar/bicara" memanggil `LessonRun.skip` dan menyalakan `session.userListeningOff/userSpeakingOff` selama halaman terbuka (iOS: 1 jam; pengaturan tetap di Profil, T16).
+- `PelajaranPage` (`src/main/belajar/pelajaran/pelajaran.page.tsx`, rute `/pelajaran/:id`): memuat pelajaran, menjalankan pemanasan bila perlu, lalu `SesiSoal` (`sesi-soal.component.tsx`, dipakai juga latihan, ujian, dan tes penempatan) yang memegang satu `LessonRun` (dibuat sekali lewat `useState`). Alur: tampil soal -> (soal bernilai) Periksa -> `PanelUmpan` benar/salah -> Lanjut -> ... -> `HasilPage` (`src/main/belajar/hasil`). Pasangkan, kartu materi, dan percakapan memakai tombol "Lanjut" langsung (pasangkan dihitung benar, seperti iOS). Pelajaran tak ada atau masih terkunci memberi keterangan dengan tombol ke peta. Tombol x menanyakan "Keluar dulu?". Tombol "Lagi tidak bisa dengar/bicara" memanggil `LessonRun.skip` dan menyalakan `session.userListeningOff/userSpeakingOff` selama 1 jam (sama dengan iOS; bisa dinyalakan lagi di Profil).
 - Kemajuan (XP, selesai, hari beruntun) disimpan saat layar hasil muncul, bukan saat "Lanjut" ditekan (iOS menyimpan di "Lanjut"), supaya tidak hilang bila peramban ditutup di layar hasil. `LessonRun.save` tetap hanya sekali.
 - Komponen soal: satu berkas per jenis di `src/main/belajar/pelajaran/soal/` (`info-soal`, `pilihan-soal` untuk pilihan dan dengar, `susun-soal`, `pasangkan-soal`, `percakapan-soal`, `bicara-soal`), dipilih `SoalView` (`soal-view.component.tsx`). Semua menerima `PropsSoal {soal, session, ubahDraf, diperiksa}` (`soal.model.ts`) dan melapor jawabannya lewat `ubahDraf({siap, benar, jawabanBenar})` (`useLaporDraf`). Halaman memasang soal dengan `key={langkah}`, jadi tiap soal dibuat baru (acak dan keadaannya mulai dari awal). Jenis soal tanpa tampilan tidak lolos typecheck (`PEMBUAT` bertipe `Record<ExerciseType, ...>`); tes memeriksa semua jenis di materi.
 - Pilihan: opsi pertama di data benar, urutan diacak sekali; empat opsi pendek (<= 6 huruf) dua kolom. Sesudah Periksa: benar hijau bertanda centang, pilihan salah merah bertanda silang, sisanya nonaktif; teks "Benar"/"Salah" tersembunyi untuk pembaca layar. Fokus pindah ke judul panel umpan balik.
@@ -195,7 +195,7 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `src/service/recognition.service.ts` (`RecognitionService`, mengikuti `RecognitionPort` di `speech-port.model.ts`): memakai `SpeechRecognition` atau `webkitSpeechRecognition` bila ada. `listen(bahasa, onSementara)` mengembalikan `SesiDengar {stop, cancel, hasil}`; `hasil` tidak pernah gagal, tetapi berstatus `ok` (dengan daftar transkripsi, terbaik di depan), `tidakAda`, `ditolak`, `galat`, atau `batal`. Izin mikrofon ditolak (`not-allowed`, `service-not-allowed`, `audio-capture`) menandai `available` salah selama sesi. Di Chrome dan Safari suara dikirim ke server browser, jadi Mode Anak tidak pernah memakainya.
 - `src/service/speech-grader.service.ts` (`SpeechGrader`): port `SpeechGrader.swift`. Menilai kemiripan bunyi (pinyin tanpa nada; bunyi mirip zh/z, ch/c, sh/s, -ng/-n, ü/u bernilai 0,85; ambang 0,6 dan 0,5 untuk kalimat sampai 3 suku kata). Kursus Inggris dinilai per kata (singkatan diurai, angka dieja, akhiran -s/-es/-ed/-d longgar). `judge` cocok dengan `SpeechJudge` yang dipakai `isCorrectHeard`.
 - `src/base/entity/pinyin-table.model.ts` (`PinyinTable`) dan `src/resolver/pinyin.resolver.ts`: tabel aksara ke bacaan dari `public/data/pinyin.json` (41 KB, dibuat `npm run bangun-pinyin` dari `hanzi.sqlite` repo iOS, hanya dibaca). `Session.loadPinyin()` memuatnya sekali, hanya bila ada soal bicara atau nama Mandarin; gagal memuat tidak menghentikan apa pun (aksara dipakai apa adanya).
-- Layar: `BicaraSoal` memilih `BicaraDinilai` (tombol `TombolMik`, teks sementara, "Terdengar", privasi suara) atau `BicaraBacaan` (tanpa penilaian) sekali saat soal muncul menurut `session.speakingOff`. Izin ditolak memanggil `lewatiBicara` di `PelajaranPage`: toast, lalu `LessonRun.skip` melewati soal tanpa mengurangi nilai. Tidak ada tombol "Pakai ketik".
+- Layar: `BicaraSoal` memilih `BicaraDinilai` (tombol `TombolMik`, teks sementara, "Terdengar", privasi suara) atau `BicaraBacaan` (tanpa penilaian) sekali saat soal muncul menurut `session.speakingOff`. Izin ditolak memanggil `lewatiBicara` di `SesiSoal`: toast, lalu `LessonRun.skip` melewati soal tanpa mengurangi nilai. Tidak ada tombol "Pakai ketik".
 - Tes: `recognition.service.spec.ts`, `speech-grader.service.spec.ts` (termasuk 4.386 pasangan acuan Swift di `tests/data/acuan-ucapan.json`), `pinyin-table.model.spec.ts`, `pinyin.resolver.spec.ts`, `tests/data/pinyin.spec.ts`, `tombol-mik.component.spec.tsx`, `soal.spec.tsx`.
 
 ## Navigasi bawah, Profil, dan cadangan (T16)
@@ -229,6 +229,38 @@ Memilih service worker sendiri (bukan `vite-plugin-pwa`) karena kebutuhannya kec
 
 ## Latihan menulis (T22)
 - `service/stroke-matcher.service.ts` menilai satu goresan (port `StrokeMatcher`, angka sama). Koordinat kotak 1024 dengan y ke bawah; bentuk goresan data asli y ke atas dan dibalik dengan `TRANSFORM_GORESAN`.
-- `LibraryStore` (`session.library`, kunci `cilukata.library.v1`) mencatat latihan per aksara; "dikuasai" = pernah ditulis dari ingatan dengan paling banyak 1 kesalahan. Ikut berkas cadangan sebagai kolom opsional `pustaka`.
+- `LibraryStore` (`session.library`, kunci `cilukata.library.v1`, juga menyimpan kartu hafalan) mencatat latihan per aksara; "dikuasai" = pernah ditulis dari ingatan dengan paling banyak 1 kesalahan. Ikut berkas cadangan sebagai kolom opsional `pustaka`.
 - `writing-curriculum.service.ts` menyusun aksara tiap unit (urutan kemunculan, tanpa pengulangan antar unit).
 - Komponen: atom `KisiHanzi`, `GoresanJalan`; molekul `AnimasiGoresan`, `PapanTulis` (peristiwa penunjuk, `touch-action: none`), `HasilTulis`. Tes menggores memakai `helper/testing/gores.testing.ts`.
+
+## Fase 2 (T23-T28)
+Semua aturan di bawah mengikuti berkas Swift di repo iOS dan dicocokkan dengan keluaran program Swift yang memakai berkas iOS asli (`tests/data/acuan-fase2.json`). Program acuan itu dibuat di luar repo; bila aturan di iOS berubah, buat lagi keluarannya.
+
+### Sesi soal bersama
+`main/belajar/pelajaran/sesi-soal.component.tsx` menjalankan satu `LessonRun` untuk lima jenis sesi: `lesson`, `review` (latihan buku), `warmup`, `exam`, `placement`. Layar hasil hanya untuk `lesson` dan `review` (tanpa XP); jenis lain memanggil `onSelesai(run)` dan halaman pemiliknya yang menampilkan hasil. Pemanasan memakai judul kecil dan "Lewati" sebagai ganti tombol tutup. Halaman baru yang butuh soal cukup menyiapkan daftar soalnya lalu memasang `SesiSoal` dengan `key` baru tiap percobaan.
+
+### Kartu hafalan (T23)
+- `service/jadwal.service.ts`: `jadwalBerikut(kotak, 'lupa'|'sulit'|'ingat', sekarang)`; jeda kotak 0, 1, 3, 7, 16, 35, 90 hari. Dipakai kartu dan ulangan kosakata.
+- `LibraryStore`: `cards` per `"kata|cara baca"` (`toggleSave`, `remove`, `review`). Kata disimpan dari detail kata kamus (`asal: 'kamus'`) atau dari contoh berupa kata di kartu materi dan panduan (`asal: 'materi'`, hook `useSimpanKata`; `helper/util/kata.util.ts`). Simpan dari materi adalah tambahan web (iOS hanya dari kamus).
+- `resolver/kartu.resolver.ts` menyaring kartu menurut mode: di Mode Anak kartu kamus harus ada di daftar aman dan kartu materi harus ada di materi tersaring.
+- Halaman `/kartu`, tautannya di layar Kamus.
+
+### Buku kesalahan, pemanasan, ujian (T24)
+- `service/review.service.ts`: urutan buku (paling sering salah, lalu paling baru), latihan 10 soal, pemanasan 5 soal tanpa soal bicara, sekali sehari, hanya sebelum pelajaran yang belum selesai.
+- `service/exam.service.ts`: 10 soal dibagi rata antar pelajaran unit, tanpa soal bicara dan pasangkan, lulus 80%, nilai terbaik di `ProgressData.examBest`. Terbuka bila semua pelajaran unit benar-benar selesai.
+- Halaman `/buku` dan `/ujian/:unit`; molekul `KartuUjian` di `DaftarUnit`; tombol buku di `BilahMain`.
+
+### Tes penempatan (T25)
+`service/placement.service.ts`: 6 soal per bagian mulai Bagian 2, lanjut bila salah paling banyak 1; "Mulai di sini" memakai `ProgressStore.jump`. Ajakan di peta hilang setelah ditutup (`placementDismissed`) atau ada pelajaran selesai; tombol tetap ada di Profil. Halaman `/tes-penempatan`.
+
+### Ulangan kosakata (T26)
+`service/vocab-review.service.ts` mengambil kata dari contoh di pelajaran yang selesai; jadwal di `ProgressData.vocab` (`vocabWaiting`, `reviewVocab`): yang jatuh tempo dulu, lalu paling banyak 10 kata baru per hari; satu sesi 15 kartu; tanpa XP. Halaman `/ulangan`, tombolnya di `BilahMain`.
+
+### Pengingat harian (T27)
+- Web tidak bisa menjadwalkan notifikasi tanpa server (push butuh server). `service/reminder.service.ts` (`Pengingat`, dipasang `main.tsx` lewat `mulaiPengingat()`) memeriksa tiap 30 detik dan saat tab dilihat lagi; mengirim hanya bila jam yang dipilih terlewati selagi halaman terbuka, sekali sehari, dan bila target harian belum tercapai. Keterangan ini ditulis apa adanya di Profil.
+- Tidak menulis data kemajuan dari latar: hari terakhir terkirim disimpan di `cilukata.pengingat.v1`, supaya tab lama tidak menimpa hasil tab lain.
+- Antarmuka `NotifPort` (`base/entity/notif-port.model.ts`); tes memberi tiruan lewat `sesiUji({ notif })`.
+- Pengingat jam acak milik iOS tidak dibawa.
+
+### Data dan cadangan
+Kolom baru di `ProgressData` semuanya opsional saat dibaca: `examBest`, `warmupDay`, `placementDismissed`, `vocab`, `reminderOn`, `reminderMinutes`; di `LibraryData`: `cards`. Semuanya ikut berkas cadangan; cadangan lama tanpa `cards` tidak menghapus kartu yang ada. "Atur ulang kemajuan" menghapus semuanya termasuk catatan menulis dan kartu (beda dengan iOS, yang mempertahankan pustaka). Tes menyeluruh: `src/app/fase2.spec.tsx`.
