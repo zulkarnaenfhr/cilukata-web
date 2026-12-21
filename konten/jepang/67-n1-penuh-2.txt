@@ -1,0 +1,109 @@
+# Bagian 31 · Keadaan penuh (N1), unit 201-202: めく, きらいがある.
+
+@unit ja-b201 | めく | Terasa seperti
+@panduan めく
+Kata benda ditambah **めく** berarti **mulai terasa seperti**: **春めく** (mulai terasa musim semi), **謎めく** (tampak penuh teka-teki). Bentuknya berubah seperti kata kerja: **春めいてきました**.
+@panduan Hanya kata tertentu
+Tidak bisa dipakai bebas. Yang umum: **春めく, 秋めく, 冬めく, 謎めく, 皮肉めく, ざわめく**.
+@kata Tanda musim
+兆[きざ]し | pertanda awal
+陽気[ようき] | cuaca yang hangat
+風向[かざむ]き | arah angin
+日脚[ひあし] | panjang siang hari
+余寒[よかん] | sisa dingin sesudah musim semi tiba
+雪解[ゆきど]け | salju mencair
+芽吹[めぶ]き | tunas mulai tumbuh
+花冷[はなびえ] | dingin saat bunga sakura mekar
+小春日和[こはるびより] | hari hangat di awal musim dingin
+木枯[こが]らし | angin dingin akhir musim gugur
+@kata Kata yang berakhiran めく
+春[はる]めきます | mulai terasa seperti musim semi
+秋[あき]めきます | mulai terasa seperti musim gugur
+冬[ふゆ]めきます | mulai terasa seperti musim dingin
+謎[なぞ]めきます | tampak penuh teka-teki
+皮肉[ひにく]めきます | terdengar menyindir
+ざわめきます | gaduh gemuruh pelan
+うごめきます | bergerak-gerak pelan
+ときめきます | hati berdebar gembira
+古[ふる]めかしい | terasa kuno
+匂[にお]わせます | memberi isyarat samar
+@kata Kesan samar
+初雪[はつゆき] | salju pertama tahun itu
+秋晴[あきば]れ | langit cerah musim gugur
+思[おも]わせぶり | sikap penuh isyarat
+暗示[あんじ] | petunjuk tidak langsung
+ほのめかします | menyinggung secara samar
+仄[ほの]か | samar-samar
+神秘的[しんぴてき] | penuh keajaiban
+幻想的[げんそうてき] | seperti dalam mimpi
+不可思議[ふかしぎ] | tidak bisa dijelaskan akal
+奥[おく]ゆかしい | anggun dan tidak mencolok
+@kalimat Mulai terasa
+最近[さいきん]~は~だいぶ~春[はる]めいて きました 。 | Belakangan ini sudah terasa seperti musim semi.
+彼[かれ]~は~謎[なぞ]めいた~言葉[ことば]~を 残[のこ]しました 。 | Dia meninggalkan kata-kata yang penuh teka-teki.
+彼女[かのじょ]~は~皮肉[ひにく]めいた~言[い]い方[かた]~を しました 。 | Dia berbicara dengan nada menyindir.
+教室[きょうしつ]~が~急[きゅう]に~ざわめきました 。 | Kelas mendadak gaduh.
+その 町[まち]~は~古[ふる]めかしい~雰囲気[ふんいき]~が あります 。 | Kota itu punya suasana yang terasa kuno.
+朝[あさ]~は~まだ~余寒[よかん]~が 残[のこ]って います 。 | Pagi hari masih ada sisa dingin.
+? Isi yang kosong: "Belakangan ini sudah terasa seperti musim semi." | 最近[さいきん] は だいぶ 春[はる] ＿ きました 。 | めいて | まみれ に なって | ずくめ で
+@dialog Percakapan: Hari yang hangat | Di taman
+Yumi: 今日[きょう] は 暖[あたた]かい です ね 。 | Hari ini hangat, ya.
+Andi: ええ 、~だいぶ 春[はる]めいて きました 。 | Iya, sudah terasa seperti musim semi.
+Yumi: 芽吹[めぶ]き も 始[はじ]まって います よ 。 | Tunas-tunas juga mulai tumbuh.
+Andi: 桜[さくら]~は~もうすぐ 咲[さ]く でしょう か 。 | Sebentar lagi sakura mekar, ya?
+Yumi: 花冷[はなびえ]~が 終[お]われば 咲[さ]く と 思[おも]います 。 | Kalau dingin sakura lewat, kupikir akan mekar.
+Andi: 楽[たの]しみ です ね 。 | Tidak sabar, ya.
+
+@unit ja-b202 | きらいがある | Cenderung (kurang baik)
+@panduan きらいがある
+Bentuk kamus atau **Nの** ditambah **きらいがある** berarti **ada kecenderungan** yang kurang baik: **彼は物事を決めつけるきらいがある** (dia cenderung menyimpulkan seenaknya).
+@panduan Menilai orang lain
+Dipakai untuk menilai watak orang lain dengan cara halus. Tidak dipakai untuk hal baik.
+@kata Kebiasaan buruk
+悪[わる]い癖[くせ] | kebiasaan yang kurang baik
+口癖[くちぐせ] | kata yang sering diucapkan
+決[き]めつけ | menyimpulkan sepihak
+他人事[ひとごと] | urusan orang lain
+先走[さきばし]り | bertindak mendahului
+衝動的[しょうどうてき] | bertindak tanpa berpikir
+怠惰[たいだ] | malas bergerak
+無頓着[むとんちゃく] | tidak peduli pada hal kecil
+大雑把[おおざっぱ] | kasar tidak teliti
+難点[なんてん] | kekurangan yang mengganggu
+@kata Watak orang
+偏見[へんけん] | prasangka
+頑[かたく]な | keras kepala
+独[ひと]りよがり | merasa benar sendiri
+優柔不断[ゆうじゅうふだん] | tidak bisa memutuskan
+片寄[かたよ]り | berat sebelah
+自己中心[じこちゅうしん] | mementingkan diri sendiri
+気分屋[きぶんや] | orang yang suasana hatinya cepat berubah
+一本気[いっぽんぎ] | lurus dan tidak berbelok
+頑固者[がんこもの] | orang yang keras kepala
+八方美人[はっぽうびじん] | orang yang ingin disukai semua pihak
+@kata Sifat yang menonjol
+凝[こ]り性[しょう] | senang menekuni sampai tuntas
+照[て]れ屋[や] | orang yang pemalu
+見栄[みえ]っ張[ぱ]り | senang tampil gengsi
+自慢話[じまんばなし] | cerita membanggakan diri
+疑[うたが]り深[ぶか]い | mudah curiga
+お人好[ひとよ]し | orang yang terlalu baik hati
+饒舌[じょうぜつ] | banyak bicara
+話好[はなしず]き | senang mengobrol
+寂[さび]しがり屋[や] | orang yang mudah kesepian
+マイペース | bergerak menurut kecepatan sendiri
+@kalimat Cenderung
+彼[かれ]~は~物事[ものごと]~を~決[き]めつける きらい が あります 。 | Dia cenderung menyimpulkan sesuatu dengan seenaknya.
+私[わたし]~には~人[ひと]~に~頼[たよ]る きらい が あります 。 | Saya punya kecenderungan terlalu bergantung pada orang.
+この 子[こ]~は~何[なん]でも~人任[ひとまか]せ に する きらい が あります 。 | Anak ini cenderung menyerahkan semuanya kepada orang lain.
+日本人[にほんじん]~には~人[ひと]~の~目[め]~を~気[き]に する きらい が あると 言[い]われます 。 | Katanya orang Jepang cenderung memikirkan pandangan orang lain.
+兄[あに]~は~凝[こ]り性[しょう]~で、~始[はじ]める と やめません 。 | Kakak saya senang menekuni sesuatu, kalau mulai tidak mau berhenti.
+弟[おとうと]~は~少[すこ]し 見栄[みえ]っ張[ぱ]り です 。 | Adik saya agak senang bergaya.
+? Isi yang kosong: "Dia cenderung menyimpulkan sesuatu dengan seenaknya." | 彼[かれ] は 物事[ものごと] を 決[き]めつける ＿ が あります 。 | きらい | まみれ | ずくめ
+@dialog Percakapan: Nasihat dari kakak | Di meja belajar
+Yumi: 私[わたし] は 先[さき] に 結論[けつろん] を 出[だ]す きらい が ある と 言[い]われます 。 | Aku sering dibilang cenderung cepat menyimpulkan.
+Andi: たとえば どんな とき です か 。 | Misalnya dalam keadaan apa?
+Yumi: 友達[ともだち] の 話[はなし] を 最後[さいご] まで 聞[き]かない とき です 。 | Saat tidak mendengarkan cerita teman sampai habis.
+Andi: それ は 直[なお]した ほう が いい かも しれません ね 。 | Itu mungkin lebih baik diperbaiki, ya.
+Yumi: 次[つぎ] から 気[き]を つけます 。 | Lain kali aku akan berhati-hati.
+Andi: 私[わたし] も 一緒[いっしょ] に 気[き]を つけます 。 | Saya juga akan berhati-hati.
