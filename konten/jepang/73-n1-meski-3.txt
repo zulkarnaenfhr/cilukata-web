@@ -1,0 +1,112 @@
+# Bagian 33 (penutup) dan Bagian 34 (awal), N1 unit 213-214: ないまでも, なくして.
+
+@unit ja-b213 | ないまでも | Setidaknya
+@panduan ないまでも
+Bentuk ない ditambah **までも** berarti **kalaupun tidak sampai ... setidaknya**: **毎日はできないまでも、週に二回は走りたい** (kalaupun tidak setiap hari, setidaknya dua kali seminggu).
+@panduan Batas minimal
+Bagian pertama menyebut tingkat yang lebih tinggi dan tidak dicapai, bagian kedua menyebut tingkat yang masih pantas dicapai.
+@kata Tingkat pencapaian
+理想[りそう] | keadaan yang diidamkan
+完全[かんぜん] | tanpa kekurangan
+最低限[さいていげん] | batas paling sedikit
+最小限[さいしょうげん] | jumlah paling sedikit
+最大限[さいだいげん] | batas paling banyak
+せめて | setidaknya
+少[すく]なくとも | paling tidak
+及第点[きゅうだいてん] | nilai batas lulus
+合格点[ごうかくてん] | nilai yang cukup untuk lulus
+平均点[へいきんてん] | nilai rata-rata
+@kata Hampir berhasil
+水準[すいじゅん] | taraf mutu
+標準[ひょうじゅん] | standar umum
+レベル | tingkatan kemampuan
+基準値[きじゅんち] | angka patokan
+一歩手前[いっぽてまえ] | selangkah sebelumnya
+あと一歩[いっぽ] | tinggal selangkah lagi
+及[およ]びません | tidak mencapai
+届[とど]きません | tidak sampai
+見逃[みのが]します | melewatkan begitu saja
+惜敗[せきはい] | kalah tipis
+@kata Posisi di lomba
+次点[じてん] | peringkat berikutnya di bawah yang terpilih
+準優勝[じゅんゆうしょう] | juara kedua
+銀[ぎん]メダル | medali perak
+銅[どう]メダル | medali perunggu
+善戦[ぜんせん] | bertanding dengan gigih
+力不足[ちからぶそく] | kemampuan yang belum memadai
+実力不足[じつりょくぶそく] | kekurangan kemampuan
+次善[じぜん] | pilihan terbaik kedua
+折衷[せっちゅう] | jalan tengah
+落[お]としどころ | titik temu yang disepakati
+@kalimat Kalaupun tidak
+毎日[まいにち]~は~できない まで~も、~週[しゅう]~に~二回[にかい]~は~走[はし]りたい です 。 | Kalaupun tidak setiap hari, saya ingin lari dua kali seminggu.
+優勝[ゆうしょう]~は~できない まで~も、~入賞[にゅうしょう]~は~したい です 。 | Kalaupun tidak bisa juara, saya ingin masuk tiga besar.
+完璧[かんぺき]~と は 言[い]えない まで~も、~合格点[ごうかくてん]~は~取[と]れました 。 | Kalaupun tidak sempurna, nilai kelulusan sudah diraih.
+謝[あやま]らない まで~も、~せめて~挨拶[あいさつ]~くらい は したら どう です か 。 | Kalaupun tidak minta maaf, setidaknya sapalah.
+一位[いちい]~には~届[とど]かない まで~も、~準優勝[じゅんゆうしょう]~に~なれました 。 | Meski tidak sampai juara satu, kami menjadi juara kedua.
+大[おお]きな~成功[せいこう]~とは~いかない まで~も、~善戦[ぜんせん]~でした 。 | Kalaupun tidak sukses besar, kami bertanding dengan gigih.
+? Isi yang kosong: "Kalaupun tidak setiap hari, saya ingin lari dua kali seminggu." | 毎日[まいにち] は できない ＿ 、 週[しゅう] に 二回[にかい] は 走[はし]りたい です 。 | まで も | を もって | ともなく
+@dialog Percakapan: Target latihan | Di lapangan
+Sensei: 毎日[まいにち] 走[はし]る の は 大変[たいへん] でしょう か 。 | Berlari setiap hari pasti berat, ya.
+Andi: はい 。~毎日[まいにち]~は~できない まで も 、~週[しゅう]~に~三回[さんかい]~は~走[はし]ります 。 | Iya. Kalaupun tidak setiap hari, saya lari tiga kali seminggu.
+Sensei: それ で 十分[じゅうぶん] です よ 。 | Itu sudah cukup.
+Andi: 目標[もくひょう] は 大会[たいかい] で 入賞[にゅうしょう] する こと です 。 | Targetnya masuk tiga besar di lomba.
+Sensei: 優勝[ゆうしょう] は 難[むずか]しい まで も 、~入賞[にゅうしょう] は できます よ 。 | Juara memang sulit, tetapi masuk tiga besar bisa.
+Andi: ありがとう ございます 。~頑張[がんば]ります 。 | Terima kasih. Saya berusaha.
+
+@bagian ja-s34 | Bagian 34 · Menuju mahir | 総仕上げ | Pola terakhir sebelum menutup seluruh materi | N1
+
+@unit ja-b214 | なくして | Tanpa
+@panduan なくして
+Kata benda ditambah **なくして** berarti **tanpa ...**: **努力なくして成功はありません** (tanpa usaha, tidak ada sukses).
+@panduan Pasangan yang tetap
+Biasanya diikuti **は〜ない**, **は〜ありえない**, atau **〜できない**. Menegaskan bahwa hal itu syarat mutlak.
+@kata Tulang punggung
+基盤[きばん] | landasan
+根幹[こんかん] | pokok utama
+礎[いしずえ] | batu pondasi
+原動力[げんどうりょく] | tenaga penggerak
+推進力[すいしんりょく] | daya dorong
+後[うし]ろ盾[だて] | pendukung di belakang
+必須[ひっす] | harus ada
+不可欠[ふかけつ] | tak bisa ditiadakan
+必要条件[ひつようじょうけん] | syarat yang harus dipenuhi
+十分条件[じゅうぶんじょうけん] | syarat yang sudah cukup
+@kata Syarat berhasil
+絶対条件[ぜったいじょうけん] | syarat mutlak
+決[き]め手[て] | hal penentu
+忍耐[にんたい] | kesabaran menahan
+持続[じぞく] | berlangsung terus
+実践[じっせん] | menjalankan dalam praktik
+修練[しゅうれん] | latihan menempa diri
+研鑽[けんさん] | menekuni dan mendalami
+連携[れんけい] | kerja sama erat
+結束[けっそく] | persatuan
+一致団結[いっちだんけつ] | bersatu padu
+@kata Orang yang berjasa
+協力者[きょうりょくしゃ] | orang yang membantu
+功労者[こうろうしゃ] | orang yang berjasa
+立役者[たてやくしゃ] | tokoh kunci keberhasilan
+大黒柱[だいこくばしら] | tiang utama
+屋台骨[やたいぼね] | tulang punggung
+実績[じっせき] | hasil nyata yang diraih
+進展[しんてん] | kemajuan
+前進[ぜんしん] | maju ke depan
+躍進[やくしん] | melesat maju
+隆盛[りゅうせい] | kejayaan
+衰退[すいたい] | kemerosotan
+@kalimat Tanpa
+努力[どりょく] なくして、~成功[せいこう]~は~ありません 。 | Tanpa usaha, tidak ada kesuksesan.
+皆様[みなさま]~の~協力[きょうりょく] なくして、~この~大会[たいかい]~は~成功[せいこう]~しません 。 | Tanpa kerja sama Anda semua, lomba ini tidak akan berhasil.
+基盤[きばん] なくして、~発展[はってん]~は~ありえません 。 | Tanpa landasan, tidak mungkin ada perkembangan.
+信頼[しんらい] なくして、~友情[ゆうじょう]~は~育[そだ]ちません 。 | Tanpa rasa percaya, persahabatan tidak akan tumbuh.
+忍耐[にんたい] なくして、~上達[じょうたつ]~は~望[のぞ]めません 。 | Tanpa kesabaran, tak bisa berharap menjadi mahir.
+彼[かれ]~は~チーム~の~大黒柱[だいこくばしら] です 。 | Dia adalah tiang utama tim.
+? Isi yang kosong: "Tanpa usaha, tidak ada kesuksesan." | 努力[どりょく] ＿ 、 成功[せいこう] は ありません 。 | なくして | まみれ | ともなく
+@dialog Percakapan: Kerja sama tim | Sesudah pertandingan
+Sensei: 今日[きょう] の 勝利[しょうり] は 誰[だれ] の おかげ だ と 思[おも]います か 。 | Kemenangan hari ini berkat siapa menurutmu?
+Andi: みんな の 協力[きょうりょく] なくして 、~勝[か]てません でした 。 | Tanpa kerja sama semua orang, kami tidak akan menang.
+Sensei: その とおり です 。~チーム の 結束[けっそく] が 大切[たいせつ] です ね 。 | Betul. Persatuan tim itu penting.
+Andi: キャプテン は 本当[ほんとう] に 立役者[たてやくしゃ] でした 。 | Kapten benar-benar tokoh kuncinya.
+Sensei: 来週[らいしゅう] も 一致団結[いっちだんけつ] して 頑張[がんば]りましょう 。 | Minggu depan juga mari kita bersatu dan berusaha.
+Andi: はい 、~頑張[がんば]ります 。 | Baik, saya akan berusaha.
