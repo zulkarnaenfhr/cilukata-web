@@ -2,6 +2,7 @@
 import { KartuPage } from '@main/kartu-hafalan/kartu/kartu.page';
 import { BukuPage } from '@main/buku-kesalahan/buku/buku.page';
 import { UjianPage } from '@main/ujian/ujian/ujian.page';
+import { TesPenempatanPage } from '@main/tes-penempatan/tes/tes.page';
 import { CariPage } from '@main/kamus/cari/cari.page';
 import { HurufPage } from '@main/kamus/huruf/huruf.page';
 import { KataPage } from '@main/kamus/kata/kata.page';
@@ -25,6 +26,7 @@ export const RUTE_APLIKASI: readonly Rute[] = [
   { pola: '/kamus/huruf/:ch', tampil: (param) => <HurufPage ch={param.ch ?? ''} /> },
   { pola: '/buku', tampil: () => <BukuPage /> },
   { pola: '/ujian/:unit', tampil: (param) => <UjianPage unitId={param.unit ?? ''} /> },
+  { pola: '/tes-penempatan', tampil: () => <TesPenempatanPage /> },
   { pola: '/kartu', tampil: () => <KartuPage /> },
   { pola: '/menulis', tampil: () => <DaftarTulisPage /> },
   { pola: '/menulis/huruf/:ch', tampil: (param) => <TulisHurufPage ch={param.ch ?? ''} /> },

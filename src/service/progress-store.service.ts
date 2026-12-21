@@ -52,6 +52,8 @@ export interface ProgressData {
   examBest: Record<string, number>;
   /** Hari terakhir pemanasan tampil, "yyyy-MM-dd", untuk kedua bahasa bersama (T24). */
   warmupDay: string | null;
+  /** Ajakan tes penempatan di peta sudah ditutup atau tesnya sudah dijawab (T25). */
+  placementDismissed: boolean;
 }
 
 /** Nilai awal untuk pelajar baru. */
@@ -60,6 +62,7 @@ export function defaultProgress(): ProgressData {
     completed: {}, skipped: [], xp: 0, streak: 0, lastStudyKey: null, dailyXP: {}, dailyGoal: 30,
     freeMode: false, userName: DEFAULT_NAME, chineseName: '', language: 'mandarin', mistakes: {},
     soundEffects: true, showPinyin: true, examBest: {}, warmupDay: null,
+    placementDismissed: false,
   };
 }
 
@@ -118,6 +121,7 @@ export function validateProgress(raw: unknown): ProgressData | null {
     showPinyin: raw.showPinyin !== false,
     examBest,
     warmupDay: typeof raw.warmupDay === 'string' ? raw.warmupDay : null,
+    placementDismissed: raw.placementDismissed === true,
   };
 }
 
@@ -372,6 +376,16 @@ export class ProgressStore {
   /** Pemanasan dianggap sudah muncul hari ini. */
   markWarmupShown(): void {
     this.data.warmupDay = this.todayKey;
+    this.save();
+  }
+
+  // MARK: Tes penempatan
+
+  /** Ajakan tes penempatan sudah ditutup. */
+  get placementDismissed(): boolean { return this.data.placementDismissed; }
+  /** Menutup ajakan tes penempatan (tidak muncul lagi sampai kemajuan diatur ulang). */
+  dismissPlacement(): void {
+    this.data.placementDismissed = true;
     this.save();
   }
 

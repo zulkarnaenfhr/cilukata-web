@@ -334,6 +334,19 @@ export const PESAN = {
   'ujian.tidakAda.judul': 'Ujian belum terbuka',
   'ujian.tidakAda.isi': 'Selesaikan semua pelajaran di unit ini dulu.',
 
+  // ---- tes penempatan ----
+  'tes.judul': 'Tes penempatan',
+  'tes.ket': 'Jawab beberapa soal, nanti kamu dapat saran mulai dari mana. Tiap soal dijawab satu kali, tanpa XP.',
+  'tes.mulai': 'Mulai tes',
+  'tes.nanti': 'Nanti dulu',
+  'tes.saran': 'Saran: mulai di {bagian}',
+  'tes.mulaiDiSini': 'Mulai di sini',
+  'tes.tetap': 'Tetap seperti sekarang',
+  'tes.ajakan.judul': 'Sudah bisa sedikit?',
+  'tes.ajakan.isi': 'Ada tes singkat untuk mencari tempat mulai yang pas.',
+  'tes.ajakan.tombol': 'Coba tes penempatan',
+  'tes.ajakan.tutup': 'Tutup ajakan tes penempatan',
+
   // ---- kartu hafalan ----
   'kartu.judul': 'Kartu hafalan',
   'kartu.simpan': 'Simpan ke kartu hafalan',

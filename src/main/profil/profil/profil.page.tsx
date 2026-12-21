@@ -11,8 +11,9 @@ import { allLessons } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
 import { angka } from '@base/helper/util/teks.util';
 import { kunciTingkat } from '@base/helper/util/tingkat.util';
-import { useHalaman, useLangganan, usePemuat, usePwa, useSession, useTanya } from '@base/hooks';
+import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, useTanya } from '@base/hooks';
 import { resolveProfil } from '@resolver/profil.resolver';
+import { tesTersedia } from '@service/placement.service';
 import { useRef, useState } from 'react';
 import { BagianCadangan } from './bagian-cadangan.component';
 import { BagianSuara } from './bagian-suara.component';
@@ -41,6 +42,7 @@ function ProfilIsi({ course }: { course: Course }) {
   const akar = useHalaman<HTMLElement>(pesan('profil.judul'));
   const { tanya, dialog } = useTanya();
   const pwa = usePwa();
+  const router = useRouter();
   const [kabarReset, setKabarReset] = useState('');
   const semua = allLessons(course);
   const selesai = semua.filter((l) => progress.isCompleted(l)).length;
@@ -108,6 +110,8 @@ function ProfilIsi({ course }: { course: Course }) {
               <BatangKemajuan nilai={Math.min(1, progress.todayXP / Math.max(1, progress.dailyGoal))} label={pesan('profil.target.judul')} />
             </Kartu>
           </section>
+
+          {tesTersedia(course) ? <Tombol gaya="kedua" onKlik={() => router.go('/tes-penempatan')}>{pesan('tes.judul')}</Tombol> : null}
 
           <BagianCadangan session={session} tanya={tanya} onDipulihkan={() => setKabarReset('')} />
         </div>

@@ -1,12 +1,13 @@
 // Halaman Peta belajar: kartu tiap Bagian, spanduk unit yang menempel di atas saat digulir, kartu pelajaran,
 // dan satu tombol "Main" di bawah. Di layar lebar (>= 900 px) daftar di kiri dan panel mulai di kanan,
 // di layar sempit panel menjadi lembar bawah. Padanan `HomeView` di iOS, termasuk
-// kartu ujian akhir unit dan tombol Buku kesalahan. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
+// ajakan tes penempatan, kartu ujian akhir
+// unit, dan tombol Buku kesalahan. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
 import { Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
-import { KotakTanya } from '@base/components/molecules';
+import { KartuPemberitahuan, KotakTanya } from '@base/components/molecules';
 import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, PanelMulai, PemberitahuanAplikasi, type ButirPelajaran } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templates';
-import { isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
+import { allLessons, isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
@@ -14,6 +15,7 @@ import { kataIntip } from '@base/helper/util/unit.util';
 import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, useTanya } from '@base/hooks';
 import { resolvePeta } from '@resolver/peta.resolver';
 import { lulusUjian, ujianTersedia } from '@service/exam.service';
+import { tampilkanAjakan } from '@service/placement.service';
 import { entriBuku } from '@service/review.service';
 import { Fragment, useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
 import { PilihBahasa } from './pilih-bahasa.component';
@@ -67,10 +69,11 @@ function PetaIsi({ course }: { course: Course }) {
     if (kartu && typeof kartu.scrollIntoView === 'function') kartu.scrollIntoView({ block: 'center', behavior: halus ? 'smooth' : 'auto' });
   }, [cariKartu]);
 
-  // Peta dibuka di pelajaran sekarang; untuk pelajar baru tetap di atas supaya sapaan terlihat.
+  // Peta dibuka di pelajaran sekarang; untuk pelajar baru yang masih di pelajaran pertama tetap di atas supaya
+  // sapaan terlihat. Sesudah tes penempatan peta digulir ke tempat mulai yang baru.
   useEffect(() => {
     const sekarang = progress.currentLesson();
-    if (sekarang && !progress.isNewLearner) keKartu(sekarang, false);
+    if (sekarang && (!progress.isNewLearner || sekarang.id !== allLessons(course)[0]?.id)) keKartu(sekarang, false);
   }, []);
 
   // Panel yang baru dibuka menerima fokus pada judulnya.
@@ -115,6 +118,13 @@ function PetaIsi({ course }: { course: Course }) {
     return (
       <>
         <PilihBahasa bahasa={session.language} onPilih={(b) => { if (session.language !== b) { session.setLanguage(b); router.go('/peta'); } }} />
+        {tampilkanAjakan(course, progress) ? (
+          <KartuPemberitahuan
+            judul={pesan('tes.ajakan.judul')} isi={pesan('tes.ajakan.isi')}
+            aksi={{ teks: pesan('tes.ajakan.tombol'), onKlik: () => router.go('/tes-penempatan') }}
+            onTutup={() => progress.dismissPlacement()} labelTutup={pesan('tes.ajakan.tutup')}
+          />
+        ) : null}
         {pelajarBaru ? <div className="sapaan"><Panda ukuran={76} /><p className="judul">{pesan('peta.sapaan')}</p></div> : null}
         {course.sections.map((bagian) => {
           const semua = bagian.units.flatMap((u) => u.lessons);
