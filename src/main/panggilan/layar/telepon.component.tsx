@@ -132,7 +132,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
         <div className="telepon__isi">
           {t.cerita ? <p className="telepon__babak">{pesan('panggilan.babak', { n: t.cerita.babak, total: t.cerita.jumlah, judul: t.cerita.judul })}</p> : null}
           <div className="telepon__panggung" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
-            <span className="telepon__lingkar">{gambar(140)}</span>
+            <span className="telepon__lingkar">{gambar(92)}</span>
           </div>
           {t.giliran?.koreksi ? <p className="telepon__koreksi" role="status"><TeksMarkdown teks={t.giliran.koreksi} /></p> : null}
           {t.jawaban ? (
@@ -146,15 +146,19 @@ export function LayarTelepon(bahan: BahanTelepon) {
         </div>
       </IsiPelajaran>
       <BawahPelajaran>
-        <Jawab telepon={t} bahasa={pesan(`suara.bahasa.${muatan.bahasa}`)} bahasaSuara={bahasaSuara} session={session} />
-        <Tombol gaya="berbahaya" onKlik={() => { if (!t.akhiri()) keDaftar(); }}>{pesan('panggilan.akhiri')}</Tombol>
+        <Jawab
+          telepon={t} bahasa={pesan(`suara.bahasa.${muatan.bahasa}`)} bahasaSuara={bahasaSuara} session={session}
+          onAkhiri={() => { if (!t.akhiri()) keDaftar(); }}
+        />
       </BawahPelajaran>
     </TataLetakPelajaran>
   );
 }
 
 /** Bagian bawah: contoh jawaban, mikrofon, dan kolom ketik. */
-function Jawab({ telepon: t, bahasa, bahasaSuara, session }: { telepon: Telepon; bahasa: string; bahasaSuara: string; session: BahanTelepon['session'] }) {
+function Jawab({ telepon: t, bahasa, bahasaSuara, session, onAkhiri }: {
+  telepon: Telepon; bahasa: string; bahasaSuara: string; session: BahanTelepon['session']; onAkhiri: () => void;
+}) {
   const [bantuan, setBantuan] = useState(false);
   const [ketik, setKetik] = useState(false);
   const [isi, setIsi] = useState('');
@@ -165,11 +169,9 @@ function Jawab({ telepon: t, bahasa, bahasaSuara, session }: { telepon: Telepon;
 
   // Giliran berganti: contoh ditutup lagi dan kolom dikosongkan.
   useEffect(() => {
-    if (!giliranmu) {
-      setBantuan(false);
-      setIsi('');
-    }
-  }, [giliranmu]);
+    setBantuan(false);
+    setIsi('');
+  }, [t.giliran]);
 
   const kirim = (e: FormEvent): void => {
     e.preventDefault();
@@ -200,25 +202,24 @@ function Jawab({ telepon: t, bahasa, bahasaSuara, session }: { telepon: Telepon;
       ) : null}
       {t.galat ? <p className="telepon__galat" role="alert">{pesan(t.galat)}</p> : null}
       {t.merekam ? <p className="telepon__sementara hanzi" role="status">{t.sementara || pesan('bicara.mendengarkan')}</p> : null}
+      {t.mikAda ? <TombolMik merekam={t.merekam} sudahBicara={false} disabled={!giliranmu} onKlik={t.ketukMik} /> : null}
       <div className="telepon__kendali">
         <button type="button" className="telepon__tombol" aria-expanded={bantuan && giliranmu} disabled={!giliranmu || saran.length === 0} onClick={() => setBantuan(!bantuan)}>
           <Ikon nama="lampu" ukuran={20} />{pesan('panggilan.bantuan')}
         </button>
         {t.mikAda ? (
-          <>
-            <TombolMik merekam={t.merekam} sudahBicara={false} disabled={!giliranmu} onKlik={t.ketukMik} />
-            <button type="button" className="telepon__tombol" aria-expanded={ketik} onClick={() => setKetik(!ketik)}>
-              <Ikon nama="papanKetik" ukuran={20} />{pesan('panggilan.ketik')}
-            </button>
-          </>
+          <button type="button" className="telepon__tombol" aria-expanded={ketik} onClick={() => setKetik(!ketik)}>
+            <Ikon nama="papanKetik" ukuran={20} />{pesan('panggilan.ketik')}
+          </button>
         ) : null}
+        <Tombol kelas="btn--kecil" gaya="berbahaya" onKlik={onAkhiri}>{pesan('panggilan.akhiri')}</Tombol>
       </div>
       {kolom ? (
         <form className="telepon__form" onSubmit={kirim}>
           <input
             className="telepon__kolom" type="text" value={isi} autoComplete="off"
             maxLength={session.modes.restricted ? MAKS_JAWABAN : undefined}
-            aria-label={pesan('panggilan.kolom', { bahasa })} placeholder={pesan('panggilan.kolom', { bahasa })}
+            aria-label={pesan('panggilan.kolom', { bahasa })} placeholder={pesan('panggilan.kolomPendek')}
             onChange={(e) => setIsi(e.target.value)}
           />
           <button type="submit" className="telepon__tombol" disabled={!giliranmu}>

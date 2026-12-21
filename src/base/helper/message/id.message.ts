@@ -563,6 +563,7 @@ export const PESAN = {
   'panggilan.dengarContoh': 'Dengarkan: {teks}',
   'panggilan.ketik': 'Ketik',
   'panggilan.kolom': 'Ketik dalam bahasa {bahasa}…',
+  'panggilan.kolomPendek': 'Ketik jawabanmu…',
   'panggilan.kirim': 'Kirim',
   'panggilan.kosong': 'Jawabannya masih kosong. Tulis atau ucapkan kalimatnya.',
   'panggilan.tidakAda': 'Aku belum mendengar apa-apa. Tekan mikrofon dan coba lagi.',

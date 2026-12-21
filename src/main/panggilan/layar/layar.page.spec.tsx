@@ -122,6 +122,15 @@ describe('layar telepon: menjawab', () => {
     expect(akar.querySelector('.telepon__contoh')).toBeNull();
   });
 
+  it('suara yang selesai seketika tetap menutup contoh jawaban giliran sebelumnya', async () => {
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    sesi.suara.speak = (_teks, opsi) => { opsi?.selesai?.(); };
+    pakaiContoh(akar);
+    expect(akar.querySelector('.telepon__jawabanmu')).not.toBeNull();
+    expect(akar.querySelector('.telepon__contoh')).toBeNull();
+  });
+
   it('jawaban kosong diberi tahu dan tidak memajukan; yang meleset dikoreksi', async () => {
     const sesi = sesiUji();
     const akar = await telepon(sesi, '/panggilan/lina/b1');
