@@ -22,14 +22,14 @@ src/
     hooks/          use-*.hook.ts: use-session, use-router, use-langganan, use-pemuat, use-halaman, use-tunda, use-tanya, use-pwa
     components/     atomic design: atoms/ molecules/ organisms/ templates/ (+ arsitektur.spec.ts)
   service/        aturan tanpa tampilan: *.service.ts (progress-store, lesson-run, content-filter, grading, speech, recognition, speech-grader, sound-fx, backup, pwa, petunjuk-pasang, session, ...)
-  resolver/       *.resolver.ts: pemuat data sebelum halaman tampil (course, peta, panduan-unit, pelajaran, pinyin, profil)
-  main/           halaman, per alur: belajar/{peta, panduan-unit, pelajaran (+ soal/), hasil}, profil/profil, error/{tidak-ada, galat}
+  resolver/       *.resolver.ts: pemuat data sebelum halaman tampil (course, peta, panduan-unit, pelajaran, pinyin, profil, kamus, kata, huruf, menulis)
+  main/           halaman, per alur: belajar/{peta, panduan-unit, pelajaran (+ soal/), hasil}, kamus/{cari, kata, huruf}, menulis/{daftar, huruf, latihan}, profil/profil, error/{tidak-ada, galat}
   environments/   environment.ts (bawaan) dan environment.{local,dev,prod}.ts
   assets/         styles/app.css (hanya aturan global); tempat fonts/ icons/ image/ dibuat bila dipakai
-public/           data/ (materi hasil salinan + ASAL.json + pinyin.json), sounds/ (4 efek wav), icons/ (ikon.svg + PNG), manifest.webmanifest, _headers
+public/           data/ (materi hasil salinan + ASAL.json + pinyin.json + kamus/ potongan kamus), sounds/ (4 efek wav), icons/ (ikon.svg + PNG), manifest.webmanifest, _headers
 tests/data/       tes isi materi, tabel pinyin, dan acuan hasil Swift asli (*.json)
 tests/pwa/        tes service worker, plugin PWA, manifest dan ikon
-tools/            skrip Node: salin-materi, periksa-materi, kunci-soal, bangun-pinyin, bangun-ikon, pwa-plugin + sw.template.js, uji-offline
+tools/            skrip Node: salin-materi, periksa-materi, kunci-soal, bangun-pinyin, bangun-ikon, pwa-plugin + sw.template.js, uji-offline; bangun-kamus.py (Python)
 docs/             dokumen proyek
 ```
 Aturan nama: berkas `kebab-case` dengan akhiran jenis (`x.model.ts`, `x.service.ts`, `x.resolver.ts`, `x.util.ts`, `x.constants.ts`, `x.message.ts`, `use-x.hook.ts`, `x.component.tsx`, `x.page.tsx`). Tes ada di sebelah berkasnya (`x.service.spec.ts`, `x.page.spec.tsx`); hanya tes isi materi yang di `tests/data/`.
@@ -81,6 +81,7 @@ Catatan klasifikasi: `BarisContoh` dan `KartuSoal` organisme (bukan molekul) kar
 | `npm run uji:offline` | uji offline dan pembaruan di Chrome sungguhan (setelah `npm run build`) |
 | `npm run bangun-ikon` | membuat ulang ikon PNG dari `public/icons/ikon.svg` |
 | `npm run bangun-pinyin` | membuat ulang `public/data/pinyin.json` dari repo iOS |
+| `npm run bangun-kamus` | membuat ulang `public/data/kamus/` dari `hanzi.sqlite` repo iOS (Python 3 tanpa paket) |
 
 ## Aturan penulisan
 Berkas `kebab-case`, tipe dan komponen `PascalCase`, fungsi `camelCase`. Semua kode dan tes memakai komentar Indonesia per fungsi. Kunci simpan `cilukata.<nama>.v<N>`.
@@ -209,7 +210,7 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 ## PWA: offline, pembaruan, dan pemasangan (T17)
 Memilih service worker sendiri (bukan `vite-plugin-pwa`) karena kebutuhannya kecil, tanpa dependensi tambahan, dan seluruh aturannya bisa dites.
 - **Berkas**: `public/manifest.webmanifest` (nama, `display: standalone`, alamat relatif `./`, warna sama dengan tema), `public/icons/` (`ikon.svg` sumber; PNG 512/192/180/32 hasil `npm run bangun-ikon`), `index.html` (manifest, apple-touch-icon, meta iOS, theme-color), `public/_headers` (aturan `no-cache` untuk `sw.js` dan `index.html` di Cloudflare Pages).
-- **Service worker**: `tools/sw.template.js` (kerangka) diisi `tools/pwa-plugin.mjs` saat `vite build` (`closeBundle`), menghasilkan `dist/sw.js`. Plugin memilih berkas yang disimpan (`perluOffline`): `index.html`, manifest, `assets/`, `icons/`, `sounds/`, dan `DATA_OFFLINE` (`course.json`, `course_en.json`, `pinyin.json`). **Berkas materi baru di `public/data/` (fase 2: kamus, cerita) harus ditambahkan ke `DATA_OFFLINE`**; tes `pwa-berkas.spec.ts` gagal bila ada berkas di `public/` yang belum diputuskan. Versi = hash isi semua berkas itu, jadi `sw.js` berubah bila satu berkas saja berubah.
+- **Service worker**: `tools/sw.template.js` (kerangka) diisi `tools/pwa-plugin.mjs` saat `vite build` (`closeBundle`), menghasilkan `dist/sw.js`. Plugin memilih berkas yang disimpan (`perluOffline`): `index.html`, manifest, `assets/`, `icons/`, `sounds/`, dan `DATA_OFFLINE` (`course.json`, `course_en.json`, `pinyin.json`). **Berkas materi baru di `public/data/` (fase 3: cerita) harus ditambahkan ke `DATA_OFFLINE`**; potongan kamus sengaja tidak (lihat bagian Kamus); tes `pwa-berkas.spec.ts` gagal bila ada berkas di `public/` yang belum diputuskan. Versi = hash isi semua berkas itu, jadi `sw.js` berubah bila satu berkas saja berubah.
 - **Aturan service worker**: pasang = simpan semua berkas ke cache `cilukata-<versi>` (gagal satu = gagal semua, versi lama tetap); versi baru MENUNGGU sampai halaman mengirim `LEWATI_TUNGGU` (pelajaran yang sedang jalan tidak berubah di tengah jalan; pemasangan pertama langsung aktif); saat aktif cache lama dibuang dan halaman diambil alih; GET same-origin dijawab dari cache dulu, navigasi selalu `index.html`.
 - **Sisi halaman**: `PwaService` (`src/service/pwa.service.ts`, mengikuti `PwaPort` di `src/base/entity/pwa-port.model.ts`) mendaftarkan `./sw.js` hanya pada hasil bangun (`import.meta.env.PROD` di `main.tsx`; server pengembangan tidak), memantau status (`tidak-aktif`, `mendaftar`, `siap-offline`, `pembaruan`), memeriksa versi baru tiap halaman kembali terlihat, dan memuat ulang halaman hanya setelah pelajar menekan "Perbarui sekarang" dan versi baru benar-benar mengambil alih. Hook `usePwa()`; organisme `PemberitahuanAplikasi` (molekul `KartuPemberitahuan`) tampil di Peta dan Profil; Profil menyebut status offline.
 - **Petunjuk pasang iOS**: `PetunjukPasang` (`src/service/petunjuk-pasang.service.ts`) tampil di iPhone/iPad yang membuka lewat browser (bukan dari layar utama) sampai ditutup (tersimpan di `cilukata.petunjuk-pasang.v1`).
@@ -220,3 +221,14 @@ Memilih service worker sendiri (bukan `vite-plugin-pwa`) karena kebutuhannya kec
 - **Aksesibilitas yang dijaga tes**: `src/app/aksesibilitas.spec.tsx` memeriksa tiap halaman (Peta, Profil, Panduan, Pelajaran, tidak ketemu): satu `h1`, satu `main`, tanpa loncatan tingkat judul, semua tombol dan tautan dan saklar dan radio punya nama, semua isian berlabel, id unik, tanpa `tabindex` positif; `index.html` berbahasa `id` dan tidak mengunci zoom. Tes CSS memeriksa kontras warna (WCAG AA), sasaran ketuk 44 px, fokus terlihat, dan `prefers-reduced-motion`. Pembaca layar: judul halaman menerima fokus tiap pindah halaman, hasil jawaban dan pesan penting memakai `role="status"` atau `alert`, kartu pelajaran bernama lengkap dengan statusnya, ikon hanya hiasan (`aria-hidden`).
 - **Yang belum bisa diuji otomatis**: pengalaman dengan VoiceOver dan TalkBack, dan tampilan di Safari. Lihat panduan uji browser nyata di `docs/04-uji.md`.
 
+## Kamus (T19-T21)
+- **Data** (`public/data/kamus/`, sekitar 56 MB, dibuat `tools/bangun-kamus.py`, jangan diedit): `indeks.json` (versi dan batas tiap potongan), `py/` (kata terurut pinyin tanpa nada), `awal.json` (huruf pertama ke potongan `py`), `baris/` (500 kata per berkas menurut id; id = urutan peringkat), `id.json` (kata berarti Indonesia), `en/` (kata Inggris ke id), `isi/` (aksara ke semua kata yang memuatnya), `huruf/` (detail dan goresan per rentang kode), `daftar-huruf.json`, `kalimat.json`, `ASAL.json`. Bentuk baris ada di `entity/kamus.model.ts`; harus sama dengan skripnya (dijaga `tests/data/kamus.spec.ts`).
+- **Pemuat**: `PemuatKamus` (`resolver/kamus.resolver.ts`) mengambil potongan saat dipakai dengan `?v=<versi>` dan mengingatnya di memori; kegagalan tidak diingat. `HanziDB` (`service/hanzi-db.service.ts`, port `HanziDB.swift`) diperoleh lewat `session.kamus`, sudah mengikuti Mode Anak. Jalur pelajaran tidak memakainya.
+- **Cache**: service worker menyimpan potongan yang pernah diambil di `kamus-cilukata` (tidak ikut pra-simpan, tidak dibuang saat versi aplikasi berganti). `indeks.json` diambil dari jaringan dulu; bila versinya baru, potongan versi lama dibuang.
+- **Hemat unduhan**: satu daftar hasil membaca paling banyak 24 potongan `baris/` (`MAKS_POTONGAN`), hasil pencarian Inggris paling banyak 40.
+
+## Latihan menulis (T22)
+- `service/stroke-matcher.service.ts` menilai satu goresan (port `StrokeMatcher`, angka sama). Koordinat kotak 1024 dengan y ke bawah; bentuk goresan data asli y ke atas dan dibalik dengan `TRANSFORM_GORESAN`.
+- `LibraryStore` (`session.library`, kunci `cilukata.library.v1`) mencatat latihan per aksara; "dikuasai" = pernah ditulis dari ingatan dengan paling banyak 1 kesalahan. Ikut berkas cadangan sebagai kolom opsional `pustaka`.
+- `writing-curriculum.service.ts` menyusun aksara tiap unit (urutan kemunculan, tanpa pengulangan antar unit).
+- Komponen: atom `KisiHanzi`, `GoresanJalan`; molekul `AnimasiGoresan`, `PapanTulis` (peristiwa penunjuk, `touch-action: none`), `HasilTulis`. Tes menggores memakai `helper/testing/gores.testing.ts`.

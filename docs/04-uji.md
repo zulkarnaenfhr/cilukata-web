@@ -202,7 +202,7 @@ Butuh alamat https (atau `localhost`) dari hasil build: `npm run build` lalu `np
 Belum diuji (butuh perangkat nyata): Safari iPhone, VoiceOver, mikrofon dan suara Mandarin di perangkat pelajar, Firefox. Panduan ada di bagian "Panduan uji di perangkat nyata".
 
 ## T19 Potongan kamus (K10)
-- Perintah: `npm run bangun-kamus` (Python bawaan, membaca `hanzi.sqlite` dan `kamus_anak.json` repo iOS tanpa mengubahnya). Hasil: 319 berkas, 55,6 MB di `public/data/kamus/`, asal dicatat di `ASAL.json`.
+- Perintah: `npm run bangun-kamus` (Python bawaan, membaca `hanzi.sqlite` dan `kamus_anak.json` repo iOS tanpa mengubahnya). Hasil: 451 berkas, sekitar 56 MB di `public/data/kamus/`, asal dicatat di `ASAL.json`.
 - Tes: `tests/data/kamus.spec.ts` (jumlah 125.264 kata, 9.574 huruf, 2.165 kalimat; batas ukuran; indeks menunjuk kata yang benar; tanda Mode Anak sama dengan `kamus_anak.json`), `pinyin-cari.util.spec.ts`, `kamus.model.spec.ts`.
 - Ukuran `dist/` dengan kamus sekitar 62 MB. Batas unggah Vercel Hobby yang dipakai sebagai acuan: 100 MB (tidak diverifikasi ulang ke dokumentasi Vercel).
 
@@ -221,3 +221,12 @@ Belum diuji (butuh perangkat nyata): Safari iPhone, VoiceOver, mikrofon dan suar
 - `/menulis` (aksara per unit, lanjutkan, latih dari Hanzi ketikan), `/menulis/huruf/:ch` (Lihat, Jiplak, Dari ingatan), `/menulis/latihan/:huruf` (sesi terpandu). Tab Menulis hanya di kursus Mandarin.
 - Penilaian goresan adalah port `StrokeMatcher` iOS dengan angka yang sama (tidak disederhanakan). Catatan latihan di `cilukata.library.v1`, ikut berkas cadangan, tidak dihapus oleh "Atur ulang kemajuan" (sama dengan iOS).
 - Tes: `stroke-matcher`, `library-store`, `writing-curriculum`, `papan-tulis`, dan tiga halaman menulis. jsdom tidak menghitung ukuran, jadi goresan tes memakai kotak tiruan 1024 px; rasa menggores dengan jari perlu diuji di perangkat nyata.
+
+## Hasil setelah kelompok E (T19-T22, 21 Des 2026)
+- `npm run check`: typecheck bersih, 111 berkas, 681 tes lulus, 0 gagal; `periksa-materi: semua baik`.
+- `SEMUA_PELAJARAN=1 npx vitest run`: 111 berkas, 681 tes lulus, 0 gagal.
+- `npm run build`: sukses (js 374 kB, css 36 kB, 16 berkas pra-simpan). `dist/` 61 MB, 55 MB di antaranya kamus.
+- `npm run uji:offline` (Chrome sungguhan): 14 dari 14 lulus, termasuk kamus: potongan tidak ikut pra-simpan, yang pernah dibuka tetap tampil tanpa server, dan tidak terbuang saat versi berganti.
+- Dilihat di Chrome headless 360 px: cari "xuesheng", detail kata, animasi goresan, tab Menulis, dan menjiplak 人 dengan sentuhan tiruan sampai "Tepat semua."; tanpa galat konsol dan tanpa gulir samping.
+Belum diuji di perangkat nyata: menggores dengan jari di iPhone/Android (periksa halaman tidak ikut bergulir), suara aksara, dan pemakaian kuota saat mencari.
+

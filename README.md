@@ -4,7 +4,7 @@
 
 Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata. Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
 
-Status: fase 1 (belajar inti) selesai dibangun dan lulus semua tes otomatis; tinggal diuji di perangkat nyata (lihat panduan di docs/04-uji.md). Isinya: materi dua bahasa, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, soal bicara, Profil, cadangan, dan PWA offline; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
+Status: fase 2 berjalan; kamus dan latihan menulis Hanzi (T19-T22) sudah jadi. Fase 1 (belajar inti) selesai dibangun dan lulus semua tes otomatis; tinggal diuji di perangkat nyata (lihat panduan di docs/04-uji.md). Isinya: materi dua bahasa, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, soal bicara, Profil, cadangan, dan PWA offline; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
 
 ## Script
 Butuh Node 20.19 atau lebih baru.
@@ -21,6 +21,7 @@ npm run preview       # menjalankan hasil bangun
 npm run uji:offline   # uji offline dan pembaruan di Chrome sungguhan (setelah npm run build)
 npm run bangun-ikon   # buat ulang ikon PNG dari public/icons/ikon.svg (Chrome dan sips)
 npm run bangun-pinyin # buat ulang tabel pinyin dari repo iOS
+npm run bangun-kamus  # buat ulang potongan kamus di public/data/kamus dari repo iOS (Python 3)
 npm run salin-materi  # salin ulang materi dari repo iOS (hanya bila materi di iOS berubah)
 SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih lama)
 ```
@@ -31,7 +32,7 @@ src/app/          titik masuk, rute, router, sesi
 src/base/         entity, security, helper (constants, message, util), hooks, components (atomic design)
 src/service/      aturan tanpa tampilan (*.service.ts)
 src/resolver/     pemuat data sebelum halaman tampil (*.resolver.ts)
-src/main/         halaman per alur: belajar/{peta, panduan-unit, pelajaran, hasil}, profil/profil, error/
+src/main/         halaman per alur: belajar/{peta, panduan-unit, pelajaran, hasil}, kamus/{cari, kata, huruf}, menulis/{daftar, huruf, latihan}, profil/profil, error/
 src/environments/ pengaturan per lingkungan (local, dev, prod)
 src/assets/       gaya global (styles/)
 public/           materi (data/) dan efek suara (sounds/)
@@ -54,9 +55,15 @@ Penjelasan lengkap, arti tiap tingkat komponen, dan langkah membuat komponen ata
 | `/panduan/:unit` | Panduan unit | `src/main/belajar/panduan-unit/panduan-unit.page.tsx` |
 | `/profil` | Profil: bahasa, mode Anak/Dewasa, pengaturan, cadangan, tentang | `src/main/profil/profil/profil.page.tsx` |
 | `/pelajaran/:id` | Pelajaran (soal, umpan balik, lalu hasil) | `src/main/belajar/pelajaran/pelajaran.page.tsx`, hasil di `hasil/hasil.page.tsx` |
+| `/kamus` | Cari kata (Hanzi, pinyin, Indonesia, Inggris) | `src/main/kamus/cari/cari.page.tsx` |
+| `/kamus/kata/:kata/:id` | Detail kata | `src/main/kamus/kata/kata.page.tsx` |
+| `/kamus/huruf/:ch` | Detail aksara dan urutan goresan | `src/main/kamus/huruf/huruf.page.tsx` |
+| `/menulis` | Aksara per unit dan penguasaannya (kursus Mandarin) | `src/main/menulis/daftar/daftar.page.tsx` |
+| `/menulis/huruf/:ch` | Latihan satu aksara | `src/main/menulis/huruf/huruf.page.tsx` |
+| `/menulis/latihan/:huruf` | Sesi terpandu beberapa aksara | `src/main/menulis/latihan/latihan.page.tsx` |
 | alamat lain | Tidak ketemu / galat | `src/main/error/` |
 
-Yang menyusul: poles dan gerbang fase 1 (T18), lalu fase 2 (kamus, menulis, kartu hafalan, buku kesalahan, ujian, tes penempatan, ulangan kosakata).
+Yang menyusul (fase 2): kartu hafalan, buku kesalahan dan ujian, tes penempatan, ulangan kosakata, pengingat (T23-T28).
 
 ## Dokumen
 - [docs/00-ide.md](docs/00-ide.md) ide dan kesepakatan

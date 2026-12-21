@@ -1,7 +1,8 @@
 // Uji PWA di Chrome sungguhan (tanpa tampilan): memakai hasil `npm run build` di dist/, menjalankannya lewat server kecil,
 // lalu memeriksa: (1) service worker terpasang dan semua berkas tersimpan, (2) setelah server DIMATIKAN aplikasi tetap
 // terbuka dan menampilkan peta dan Profil dari cache, (3) versi baru (sw.js berbeda) memunculkan kartu "Versi baru tersedia",
-// dan "Perbarui sekarang" mengganti versi serta membuang cache lama.
+// dan "Perbarui sekarang" mengganti versi serta membuang cache lama. Kamus: potongan tidak ikut pra-simpan,
+// yang pernah dibuka bisa dipakai lagi tanpa server, dan tetap tersimpan sesudah aplikasi berganti versi.
 // Hanya memakai Chrome yang sudah terpasang dan Node; tidak ada unduhan. Chrome dijalankan dengan profil sementara,
 // jadi Chrome yang sedang dipakai tidak disentuh.
 //
@@ -102,6 +103,14 @@ async function utama() {
     periksa('service worker aktif dan semua berkas tersimpan di cache', tersimpan === berkas.length, `${tersimpan} berkas, versi ${versi}`);
     periksa('manifest terbaca browser', await jalankan('fetch(document.querySelector("link[rel=manifest]").href).then(r => r.json()).then(m => m.name === "Cilukata")'));
 
+    // Kamus: tidak ikut pra-simpan; dibuka sekali selagi online.
+    periksa('potongan kamus tidak ikut pra-simpan', !berkas.some((b) => b.startsWith('data/kamus/')));
+    const hurufTampil = 'document.querySelectorAll(".goresan").length >= 6 && !!document.querySelector(".baris-kata")';
+    await jalankan('location.hash = "#/kamus/huruf/%E5%A5%BD"');
+    await tunggu('detail aksara', () => jalankan(hurufTampil), 30000);
+    periksa('kamus: detail aksara dan goresan tampil, potongannya tersimpan saat dipakai', await jalankan('caches.open("kamus-cilukata").then(c => c.keys()).then(k => k.some(r => r.url.includes("/huruf/")))'));
+    await jalankan('location.hash = "#/peta"');
+
     // 2. Server dimatikan: aplikasi tetap terbuka dari cache (peta dan Profil).
     await new Promise((ok) => server.close(ok));
     server.closeAllConnections?.();
@@ -118,6 +127,13 @@ async function utama() {
     await jalankan(`location.hash = "#/pelajaran/${idPertama}"`);
     periksa('offline: halaman pelajaran terbuka', await tunggu('pelajaran', () => jalankan('!!document.querySelector(".soal, .pelajaran, [data-fokus]") || document.querySelector("main")?.className.includes("pelajaran")')));
 
+    await jalankan('location.hash = "#/kamus/huruf/%E5%A5%BD"');
+    periksa('offline: aksara yang pernah dibuka tetap tampil (dimuat ulang dari cache)', await tunggu('detail offline', async () => {
+      await kirim('Page.reload');
+      await tunggu('muat ulang', () => jalankan('document.readyState === "complete"'));
+      return tunggu('detail', () => jalankan(hurufTampil), 8000);
+    }, 20000));
+
     // 3. Versi baru: sw.js berbeda muncul di server, halaman memeriksa, kartu muncul, Perbarui sekarang menggantinya.
     timpa.set('/sw.js', daftarSw.replace(`const VERSI = '${versi}'`, "const VERSI = 'versi-uji-baru'"));
     server = await mulaiServer(portApp, timpa);
@@ -128,10 +144,11 @@ async function utama() {
     const masihLama = await jalankan('caches.keys().then(k => k.sort().join(","))');
     periksa('sebelum diperbarui versi lama masih dipakai (cache lama dan baru ada berdampingan)', masihLama.includes(`cilukata-${versi}`) && masihLama.includes('cilukata-versi-uji-baru'), masihLama);
     await jalankan('[...document.querySelectorAll("button")].find(b => b.textContent === "Perbarui sekarang").click()');
-    const sesudah = await tunggu('cache lama dibuang', () => jalankan('caches.keys().then(k => k.length === 1 ? k[0] : false)'));
+    const sesudah = await tunggu('cache lama dibuang', () => jalankan('caches.keys().then(k => k.filter(n => n.startsWith("cilukata-")).length === 1 ? k.find(n => n.startsWith("cilukata-")) : false)'));
     periksa('sesudah Perbarui sekarang: hanya cache versi baru tersisa', sesudah === 'cilukata-versi-uji-baru', sesudah);
     await tunggu('halaman dimuat ulang dan peta tampil', () => jalankan('!!document.querySelector("[data-pelajaran]") && !document.body.textContent.includes("Versi baru tersedia")'));
     periksa('halaman dimuat ulang dan kartu pembaruan hilang', true);
+    periksa('kamus yang tersimpan tidak ikut terbuang saat versi aplikasi berganti', await jalankan('caches.keys().then(k => k.includes("kamus-cilukata"))'));
   } finally {
     halaman?.tutup();
     proses.kill();
