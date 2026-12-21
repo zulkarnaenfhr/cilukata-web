@@ -1,0 +1,78 @@
+# Bahasa Jepang: Tahap 1 (Dasar + N5)
+
+Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bangun-jepang` membuat `public/data/course_ja.json` (jangan diedit tangan); `npm run check` memeriksanya. Target sekitar 800 kata (`@kata`), 6 sampai 8 kata per pelajaran, 3 sampai 5 pelajaran per unit.
+
+## Susunan (ja-b1 sampai ja-b38)
+**Bagian 1 · Kana (ja-s1)**: kata contoh hanya memakai huruf yang sudah diajarkan; sekitar 12 kata per unit.
+1. Hiragana あ-そ (sudah ada) · 2. Hiragana た-ほ (sudah ada) · 3. Hiragana ま-ん (sudah ada)
+4. Dakuten が ざ だ ば dan ぱ: かぎ ごご でんわ かぜ ぶた ぺん · 5. Bunyi gabung きゃ..りょ, っ kecil, bunyi panjang: きって がっこう おかあさん おばあさん きょう しゃしん
+6. Katakana ア-ソ: アイス ウイスキー サ行 · 7. Katakana タ-ホ: テスト ナイフ ホテル · 8. Katakana マ-ン: カメラ ラジオ ワイン メモ · 9. Katakana dakuten, gabungan, ー, ファ ティ: パン コーヒー テレビ パーティー ニュース
+
+**Bagian 2 · Percakapan pertama (ja-s2, N5)**: tiap unit 20 sampai 25 kata, pola, satu dialog.
+10. Salam: おはようございます こんにちは こんばんは さようなら おやすみ ありがとう すみません ごめんなさい いただきます ごちそうさま
+11. Perkenalan: 私 名前 学生 先生 会社員 日本 インドネシア 国 人 はじめまして よろしく; pola `AはBです`, `Aは何ですか`, `の`
+12. Angka 0-100: ゼロ 一 二 ... 十 二十 百; 歳, 番号, 電話
+13. Harga dan belanja: 百 千 万 円 いくら これ それ あれ どれ 店 買う 高い 安い; `これをください`
+14. Jam: 時 分 半 午前 午後 今 何時 朝 昼 夜; `から` `まで`
+15. Hari dan tanggal: 月曜日-日曜日, 今日 明日 昨日 一月-十二月 一日-十日 二十日 誕生日
+16. Keluarga: 父 母 兄 姉 弟 妹 お父さん お母さん 子ども 家族 一人 二人; `います`
+17. Benda dan milik: 本 ペン かばん 傘 時計 机 いす 鍵 携帯; `この その あの` `誰の`
+
+**Bagian 3 · Sehari-hari (ja-s3, N5)**
+18. Tempat: ここ そこ あそこ どこ 駅 銀行 病院 学校 トイレ 公園 郵便局
+19. Posisi: 上 下 中 外 前 後ろ 右 左 隣 近く; `AはBの上にあります`
+20. Makanan: ご飯 パン 肉 魚 野菜 卵 果物 朝ご飯 昼ご飯 晩ご飯 おいしい
+21. Minuman dan restoran: 水 お茶 コーヒー 牛乳 ジュース 注文 会計; `をください` `をお願いします`
+22. Kata kerja ます: 起きる 寝る 食べる 飲む 見る 聞く 読む 書く 話す 行く 来る 帰る; partikel `を`
+23. Rutinitas dan waktu: 毎日 毎朝 週末 勉強 仕事 掃除 洗濯 散歩; `に` `で` `へ`
+24. Bentuk lampau dan negatif: `ました ません ませんでした`, 先週 去年 もう まだ
+25. Transportasi: 電車 バス 車 自転車 飛行機 歩く 乗る 降りる 切符; `で` `から...まで`
+26. Kata sifat い: 大きい 小さい 新しい 古い 暑い 寒い いい 悪い 難しい 易しい 楽しい
+27. Kata sifat な: 静か にぎやか 便利 有名 元気 親切 きれい 暇 好き 嫌い 上手 下手
+28. Hobi dan suka: 音楽 映画 本 旅行 料理 写真 サッカー 歌 絵; `が好きです`
+29. Cuaca dan musim: 天気 雨 雪 晴れ くもり 風 春 夏 秋 冬 気温
+30. Rumah: 部屋 台所 風呂 窓 ドア ベッド 冷蔵庫 階 `あります/います`
+
+**Bagian 4 · Lanjutan N5 (ja-s4, N5)**
+31. Bentuk て dan `てください`: 待つ 開ける 閉める 座る 立つ 見せる 教える
+32. `ています` dan pakaian: 着る はく かぶる 服 靴 帽子 シャツ; 住む 働く
+33. Izin dan larangan: `てもいいです` `てはいけません`, 吸う 撮る 使う 入る 出る
+34. Keinginan: `たい` `ほしい`, 夢 休み 旅行 海 山 お土産
+35. Ajakan dan janji: `ませんか` `ましょう`, 約束 一緒に 都合 会う 遊ぶ
+36. Tubuh dan sakit: 頭 目 耳 口 歯 手 足 お腹 熱 風邪 痛い 薬 医者
+37. Jumlah: 枚 本 台 個 冊 匹 杯 回, いくつ 何人
+38. Perbandingan dan alasan: `より` `ほうが` `一番`, `から` `でも`, penutup N5
+
+## Format naskah
+```
+# komentar
+@bagian ja-s2 | Bagian 2 · Percakapan pertama | はじめての会話 | keterangan | N5
+@unit ja-b10 | あいさつ | Salam
+@panduan Judul kartu panduan
+teks bebas (boleh **tebal**) sampai baris @ berikutnya
+@huruf Judul pelajaran          -> kana dipisah spasi, sebaiknya 5 huruf
+あ い う え お
+@kata Judul pelajaran           -> tulisan | arti | cara tulis lain (opsional, untuk penilai ucapan)
+学生[がくせい] | pelajar
+こんにちは | selamat siang | 今日は
+@kalimat Judul pelajaran        -> kalimat | arti
+私[わたし] は 学生[がくせい] です 。 | Saya pelajar.
+@dialog Judul pelajaran | Judul percakapan
+Yumi: はじめまして 。 | Salam kenal.
+> catatan singkat (kartu materi di pelajaran mana pun)
+? pertanyaan | teks Jepang (boleh kosong) | jawaban benar | salah | salah
+```
+Aturan:
+- Setiap kanji diberi bacaan `漢字[かな]`. Kata dipisah spasi (menjadi ubin susun kalimat dan romaji); partikel `は へ を` ditulis terpisah supaya romajinya `wa e o`. Romaji dibuat otomatis, jangan diketik.
+- Kata berakhir tanpa tanda baca; kalimat diakhiri `。` atau `？`.
+- Nama tokoh utama ditulis `アンディ` (pembicara: `Andi`), otomatis diganti nama pelajar.
+- Arti harus berbeda antar kata dalam satu unit (kalau tidak, pilihan jawaban jadi membingungkan).
+- Soal dibuat otomatis: huruf = pilih, dengar, pasangkan, ketik romaji; kata = arti, dengar, pasangkan, ketik bacaan, ucapkan; kalimat = susun, arti, dengar, ucapkan; dialog = percakapan lalu soal.
+- Setelah menulis: `npm run bangun-jepang && npm run check`.
+
+## Penilaian
+- Soal ketik: menerima kana (hiragana/katakana) atau romaji (termasuk `si ti tu hu ou/ō`); bunyi panjang tetap dibedakan.
+- Soal bicara (Mode Dewasa, ja-JP): dibandingkan per bunyi kana dengan tulisan, bacaan, dan cara tulis lain. Keterbatasan: bila pengenal menulis kanji yang tidak ada di daftar itu, ucapan bisa dinilai belum cocok.
+
+## Ditunda
+Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang, N4 ke atas.
