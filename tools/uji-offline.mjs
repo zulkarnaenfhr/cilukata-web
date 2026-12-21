@@ -1,6 +1,6 @@
 // Uji PWA di Chrome sungguhan (tanpa tampilan): memakai hasil `npm run build` di dist/, menjalankannya lewat server kecil,
 // lalu memeriksa: (1) service worker terpasang dan semua berkas tersimpan, (2) setelah server DIMATIKAN aplikasi tetap
-// terbuka dan menampilkan peta dan Profil dari cache, (3) versi baru (sw.js berbeda) memunculkan kartu "Versi baru tersedia",
+// terbuka dan menampilkan peta, Profil, dan Video Call dari cache, (3) versi baru (sw.js berbeda) memunculkan kartu "Versi baru tersedia",
 // dan "Perbarui sekarang" mengganti versi serta membuang cache lama. Kamus: potongan tidak ikut pra-simpan,
 // yang pernah dibuka bisa dipakai lagi tanpa server, dan tetap tersimpan sesudah aplikasi berganti versi.
 // Hanya memakai Chrome yang sudah terpasang dan Node; tidak ada unduhan. Chrome dijalankan dengan profil sementara,
@@ -120,6 +120,11 @@ async function utama() {
     await jalankan('location.hash = "#/profil"');
     await tunggu('profil offline tampil', () => jalankan('document.title.startsWith("Profil")'));
     periksa('offline: Profil terbuka dan menyatakan siap dipakai tanpa internet', await tunggu('status offline', () => jalankan('document.body.textContent.includes("Sudah bisa dipakai tanpa internet: kerangka")')));
+    // Video Call: data tokoh dan cerita ikut pra-simpan, jadi panggilan bisa dimulai tanpa pernah dibuka saat online.
+    await jalankan('location.hash = "#/panggilan"');
+    periksa('offline: tab Video Call menampilkan teman bicara dan topik', await tunggu('hub', () => jalankan('document.querySelectorAll(".kartu-tokoh").length === 4 && document.querySelectorAll(".baris-topik").length > 5')));
+    await jalankan('location.hash = "#/panggilan/lina/b1"');
+    periksa('offline: panggilan tersambung dan kalimat tokoh tampil', await tunggu('telepon', () => jalankan('!!document.querySelector(".telepon__hz")?.textContent'), 30000));
     periksa('offline: efek suara tersedia', await jalankan('fetch("./sounds/correct.wav").then(r => r.ok)'));
     await jalankan('location.hash = "#/peta"');
     await tunggu('peta lagi', () => jalankan('!!document.querySelector("[data-pelajaran]")'));

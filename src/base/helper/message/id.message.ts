@@ -552,6 +552,7 @@ export const PESAN = {
   'panggilan.jenis.obrolan': 'Obrolan',
   'panggilan.jenis.bercerita': 'Bercerita',
   'panggilan.teks': 'Teks',
+  'panggilan.teksUcapan': 'Teks ucapan',
   'panggilan.arti': 'Arti',
   'panggilan.babak': 'Babak {n} dari {total} · {judul}',
   'panggilan.ucapan': 'Ucapan {nama}',

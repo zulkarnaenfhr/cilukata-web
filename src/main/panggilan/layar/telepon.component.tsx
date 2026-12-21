@@ -47,6 +47,12 @@ export function LayarTelepon(bahan: BahanTelepon) {
   // Saat suara tidak dipakai, teks dan arti selalu tampil.
   const tanpaSuara = session.listeningOff;
 
+  // Tombol yang baru diketuk bisa hilang (dering berakhir, contoh jawaban tertutup): fokus kembali ke judul.
+  useEffect(() => {
+    if ((t.fase !== 'bicara' && t.fase !== 'giliranmu') || akar.current?.contains(document.activeElement)) return;
+    akar.current?.querySelector('h1')?.focus({ preventScroll: true });
+  }, [t.fase]);
+
   const keDaftar = (): void => router.go('/panggilan');
 
   /** Menambahkan XP sekali, lalu kembali ke daftar. */
@@ -122,10 +128,10 @@ export function LayarTelepon(bahan: BahanTelepon) {
     <TataLetakPelajaran akarRef={akar}>
       <header className="telepon__kepala">
         <div className="telepon__siapa">
-          <h1 className="judul">{nama}</h1>
+          <h1 className="judul" tabIndex={-1}>{nama}</h1>
           <p className="teks-kedua"><span role="timer">{jamTelepon(lama)}</span> · {pesan(`panggilan.jenis.${t.jenis}`)}</p>
         </div>
-        <button type="button" className="telepon__alih" aria-pressed={teks} onClick={() => setTeks(!teks)}>{pesan('panggilan.teks')}</button>
+        <button type="button" className="telepon__alih" aria-pressed={teks} aria-label={pesan('panggilan.teksUcapan')} onClick={() => setTeks(!teks)}>{pesan('panggilan.teks')}</button>
         <button type="button" className="telepon__alih" aria-pressed={arti} onClick={() => setArti(!arti)}>{pesan('panggilan.arti')}</button>
       </header>
       <IsiPelajaran>

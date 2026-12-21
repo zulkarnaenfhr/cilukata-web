@@ -47,3 +47,5 @@
 .ringkasan__catatan { font-weight: 800; }
 .ringkasan__cerita { width: 100%; text-align: left; }
 .ringkasan__angka { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+/* Layar sangat pendek (ponsel dimiringkan): gambar tokoh disembunyikan supaya teks tetap terbaca. */
+@media (max-height: 500px) { .telepon__panggung { display: none; } }

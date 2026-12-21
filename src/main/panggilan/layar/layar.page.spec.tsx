@@ -67,6 +67,18 @@ describe('layar telepon: berdering dan giliran', () => {
     expect(akar.textContent).toContain('Skenario');
   });
 
+  it('fokus tidak hilang saat tersambung dan sesudah menjawab (pembaca layar dan keyboard)', async () => {
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    expect(document.activeElement).toBe(akar.querySelector('h1'));
+    klik(akar, 'Bantuan');
+    const pakai = tombolBerteks(akar, 'Pakai')!;
+    pakai.focus();
+    ketuk(pakai);
+    selesaiBicara(sesi);
+    expect(document.activeElement).toBe(akar.querySelector('h1'));
+  });
+
   it('akhiri saat berdering kembali ke daftar tanpa menambah apa pun', async () => {
     const sesi = sesiUji();
     const { akar } = await bukaAlamat(sesi, '/panggilan/lina/b1');
