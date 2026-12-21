@@ -6,9 +6,9 @@ import { createHash } from 'node:crypto';
  * Menghitung key satu soal.
  * Bagian yang digabung (kosong bila tidak ada): tipe, prompt, question, audio,
  * jawaban (digabung dengan U+001E), dan opsi pertama. Pemisah antarbagian adalah U+001F.
- * Hasil: awalan bahasa ("zh:" atau "en:") + 8 byte pertama SHA-256 dalam heksadesimal huruf kecil.
+ * Hasil: awalan bahasa ("zh:", "en:", atau "ja:") + 8 byte pertama SHA-256 dalam heksadesimal huruf kecil.
  * @param {object} soal satu soal dari course.json
- * @param {'zh'|'en'} bahasa awalan bahasa
+ * @param {'zh'|'en'|'ja'} bahasa awalan bahasa
  * @returns {string}
  */
 export function kunciSoal(soal, bahasa) {
@@ -29,7 +29,7 @@ export function kunciSoal(soal, bahasa) {
  * Mengisi kolom `key` pada semua soal di `course` (diubah di tempat).
  * Harus dipanggil pada materi asli, sebelum disaring atau diganti nama pelajar.
  * @param {{sections: any[]}} course
- * @param {'zh'|'en'} bahasa
+ * @param {'zh'|'en'|'ja'} bahasa
  * @returns {number} jumlah soal yang diberi key
  */
 export function tambahKunci(course, bahasa) {

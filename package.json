@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Cilukata versi web (PWA): belajar Mandarin dan Inggris",
+  "description": "Cilukata versi web (PWA): belajar Mandarin, Inggris, dan Jepang",
   "engines": {
     "node": ">=20.19"
   },
@@ -14,10 +14,11 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check:data": "node tools/periksa-materi.mjs",
+    "check:data": "node tools/periksa-materi.mjs && node tools/bangun-jepang.mjs --periksa",
     "check": "npm run typecheck && npm test && npm run check:data",
     "salin-materi": "node tools/salin-materi.mjs",
     "ekstrak-panggilan": "node tools/ekstrak-panggilan.mjs",
+    "bangun-jepang": "node tools/bangun-jepang.mjs",
     "bangun-pinyin": "node tools/bangun-pinyin.mjs",
     "bangun-kamus": "python3 tools/bangun-kamus.py",
     "bangun-ikon": "node tools/bangun-ikon.mjs",

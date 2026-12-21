@@ -1,0 +1,128 @@
+// Tes pembangun dan pemeriksa materi bahasa Jepang (naskah konten/jepang menjadi public/data/course_ja.json).
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { parseCourse } from '@resolver/course.resolver';
+import { bacaNaskah, bangunKursus, periksaJepang } from '../../tools/bangun-jepang.mjs';
+import { salinMateri, DAFTAR_BERKAS } from '../../tools/salin-materi.mjs';
+
+const CONTOH = `
+# komentar
+@bagian ja-s1 | Bagian 1 · Coba | かな | Untuk tes | N5
+@unit ja-b1 | ひらがな | Coba unit
+@panduan Cara baca
+Baris pertama.
+Baris kedua.
+@huruf Vokal
+あ い う え お
+@kata Kata pertama
+学生[がくせい] | pelajar
+いえ | rumah
+あお | biru | 青
+こんにちは | selamat siang
+@kalimat Kalimat
+私[わたし] は 学生[がくせい] です 。 | Saya pelajar.
+これ は いえ です 。 | Ini rumah.
+> Catatan partikel は.
+? これ ＿ いえ です 。 Isi titik-titik | これ ＿ いえ です 。 | は | を | へ
+@dialog Salam | Bertemu
+Yumi: こんにちは 。 アンディ さん 。 | Selamat siang, Andi.
+Andi: こんにちは 。 ゆみ さん 。 | Selamat siang, Yumi.
+`;
+
+const kursus = () => bangunKursus([{ nama: '01.txt', teks: CONTOH }]);
+const pelajaran = () => kursus().sections[0]!.units[0]!.lessons;
+
+describe('bangunKursus', () => {
+  it('menyusun bagian, unit, panduan, dan pelajaran berurutan dengan id tetap', () => {
+    const c = parseCourse(kursus());
+    const [bagian] = c.sections;
+    expect([bagian!.id, bagian!.level, bagian!.units[0]!.id, bagian!.units[0]!.title, bagian!.units[0]!.zh]).toEqual(['ja-s1', 'N5', 'ja-b1', 'Unit 1', 'ひらがな']);
+    expect(bagian!.units[0]!.guide).toEqual([{ title: 'Cara baca', body: 'Baris pertama.\nBaris kedua.', examples: [] }]);
+    expect(pelajaran().map((l) => l.id)).toEqual(['ja-b1l1', 'ja-b1l2', 'ja-b1l3', 'ja-b1l4']);
+  });
+
+  it('bacaan: kana dan romaji; kanji memakai "kana · romaji"', () => {
+    const contoh = pelajaran()[1]!.exercises[0]!;
+    expect(contoh.title).toBe('Kata baru');
+    expect(contoh.examples![0]).toEqual({ hz: '学生', py: 'がくせい · gakusei', id: 'pelajar' });
+    expect(contoh.examples![3]).toEqual({ hz: 'こんにちは', py: 'konnichiwa', id: 'selamat siang' });
+    const baris = pelajaran()[3]!.exercises[0]!;
+    expect(baris.type).toBe('dialog');
+    expect(baris.lines![0]).toMatchObject({ speaker: 'Yumi', hz: 'こんにちは。アンディさん。', py: 'konnichiwa Andi san' });
+  });
+
+  it('pelajaran huruf, kata, kalimat, dan dialog memuat jenis soalnya', () => {
+    const jenis = pelajaran().map((l) => new Set(l.exercises.map((e) => e.type)));
+    expect([...jenis[0]!].sort()).toEqual(['choice', 'info', 'listen', 'match', 'write']);
+    expect([...jenis[1]!].sort()).toEqual(['choice', 'info', 'listen', 'match', 'speak', 'write']);
+    expect([...jenis[2]!].sort()).toEqual(['build', 'choice', 'info', 'listen', 'speak']);
+    expect([...jenis[3]!].sort()).toEqual(['build', 'choice', 'dialog', 'listen', 'speak']);
+    const susun = pelajaran()[2]!.exercises.find((e) => e.type === 'build')!;
+    expect(susun.question).toBe('Saya pelajar.');
+    expect(susun.answer).toEqual(['私', 'は', '学生', 'です']);
+    const bicara = pelajaran()[1]!.exercises.find((e) => e.type === 'speak')!;
+    expect(bicara.accept!.length).toBeGreaterThan(0);
+  });
+
+  it('soal buatan sendiri (?) menjadi pilihan dengan jawaban pertama benar', () => {
+    const soal = pelajaran()[2]!.exercises.find((e) => e.type === 'choice' && e.options![0] === 'は')!;
+    expect(soal.options).toEqual(['は', 'を', 'へ']);
+    expect(soal.question).toBe('これ＿いえです。');
+    expect(soal.audio).toBeUndefined();
+  });
+
+  it('hasilnya sama setiap kali dibangun dan lolos pemeriksa', () => {
+    expect(JSON.stringify(kursus())).toBe(JSON.stringify(kursus()));
+    expect(periksaJepang(kursus()).galat).toEqual([]);
+    expect(periksaJepang(kursus()).hitung).toMatchObject({ bagian: 1, unit: 1, pelajaran: 4, kata: 4 });
+  });
+
+  it.each([
+    ['kanji tanpa bacaan', '@kata K\n学生 | pelajar', /kanji tanpa bacaan/],
+    ['baris kata tanpa arti', '@kata K\nいえ', /arti/],
+    ['huruf bukan kana', '@huruf H\nあ x', /kana/],
+    ['direktif tidak dikenal', '@apa x', /tidak dikenal/],
+    ['dialog tanpa pembicara', '@dialog D | J\nこんにちは | halo', /pembicara/],
+  ])('menolak %s dengan nama berkas dan baris', (_nama, isi, pola) => {
+    const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n${isi}\n`;
+    expect(() => bangunKursus([{ nama: 'x.txt', teks }])).toThrow(pola);
+    expect(() => bangunKursus([{ nama: 'x.txt', teks }])).toThrow(/x\.txt:\d+/);
+  });
+});
+
+describe('periksaJepang menangkap materi yang salah', () => {
+  /** Salinan kursus yang boleh dirusak. */
+  const rusak = (ubah: (l: ReturnType<typeof pelajaran>) => void): string[] => {
+    const c = kursus();
+    ubah(c.sections[0]!.units[0]!.lessons);
+    return periksaJepang(c).galat;
+  };
+
+  it('opsi ganda, dua jawaban benar, id ganda, dan romaji tidak cocok', () => {
+    expect(rusak((l) => { const e = l[0]!.exercises.find((x) => x.type === 'choice')!; e.options = [e.options![0]!, e.options![0]!]; })).not.toEqual([]);
+    expect(rusak((l) => { l[1]!.id = l[0]!.id; }).join()).toContain('id pelajaran ganda');
+    expect(rusak((l) => { l[1]!.exercises[0]!.examples![1]!.py = 'ia'; }).join()).toContain('romaji');
+    // Dua opsi yang sama-sama arti kata yang ditanyakan.
+    expect(rusak((l) => {
+      l[1]!.exercises[0]!.examples!.push({ hz: '学生', py: 'がくせい · gakusei', id: 'murid' });
+      l[1]!.exercises.find((x) => x.question === '学生' && x.options![0] === 'pelajar')!.options = ['pelajar', 'murid'];
+    }).join()).toContain('lebih dari satu jawaban benar');
+  });
+});
+
+describe('materi Jepang di proyek', () => {
+  it('course_ja.json sama dengan hasil bangun naskah dan lolos pemeriksa', () => {
+    const tersimpan = fs.readFileSync(path.join(process.cwd(), 'public/data/course_ja.json'), 'utf8');
+    const dibangun = bangunKursus(bacaNaskah(process.cwd()));
+    expect(tersimpan).toBe(JSON.stringify(dibangun));
+    const hasil = periksaJepang(dibangun);
+    expect(hasil.galat).toEqual([]);
+    expect(hasil.hitung.unit).toBeGreaterThanOrEqual(3);
+  });
+
+  it('salin-materi tidak menulis berkas Jepang', () => {
+    expect(typeof salinMateri).toBe('function');
+    expect(DAFTAR_BERKAS.filter((b) => /_ja|jepang/.test(b.ke))).toEqual([]);
+  });
+});

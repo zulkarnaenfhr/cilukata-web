@@ -28,6 +28,7 @@ const KOLOM_WAJIB = {
   match: ['prompt', 'pairs[]'],
   dialog: ['title', 'lines[]'],
   speak: ['prompt', 'question'],
+  write: ['prompt', 'question', 'answer[]'], // ketik bacaan (hanya materi Jepang)
 };
 
 /** True bila nilai berupa teks tidak kosong. */

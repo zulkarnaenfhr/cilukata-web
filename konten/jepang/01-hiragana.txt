@@ -1,0 +1,114 @@
+# Bagian 1 · Kana, unit 1-3 (hiragana dasar). Format: docs/06-jepang.md
+# Kata contoh hanya memakai huruf yang sudah diajarkan.
+
+@bagian ja-s1 | Bagian 1 · Kana | かな | Hiragana, huruf dasar bahasa Jepang, dengan kata-kata pertamamu. | Dasar
+
+@unit ja-b1 | ひらがな 一 | Hiragana: あ sampai そ
+@panduan Tiga jenis tulisan Jepang
+Bahasa Jepang memakai **hiragana** (kata asli dan tata bahasa), **katakana** (kata serapan), dan **kanji** (huruf makna dari Tiongkok).
+Mulailah dari hiragana: satu huruf mewakili satu bunyi.
+@panduan Lima vokal
+**あ a, い i, う u, え e, お o**. Bunyinya mirip vokal bahasa Indonesia; う diucapkan dengan bibir tidak terlalu maju.
+Huruf lain dibentuk dari konsonan ditambah vokal ini: か ka, き ki, く ku, け ke, こ ko.
+@huruf Vokal
+あ い う え お
+@huruf Baris K
+か き く け こ
+@kata Kata pertamamu
+あい | cinta
+いえ | rumah
+うえ | atas
+え | gambar
+あお | warna biru
+かお | wajah
+いけ | kolam
+えき | stasiun
+@huruf Baris S
+さ し す せ そ
+> し dibaca **shi**, bukan si.
+@kata Kata dengan baris S
+あさ | pagi
+すし | sushi
+いす | kursi
+かさ | payung
+あし | kaki
+うし | sapi
+しお | garam
+せかい | dunia
+
+@unit ja-b2 | ひらがな 二 | Hiragana: た sampai ほ
+@panduan Bunyi yang perlu diingat
+ち dibaca **chi**, つ dibaca **tsu**, ふ dibaca **fu** (ditiup lembut di antara kedua bibir).
+@huruf Baris T
+た ち つ て と
+> ち dibaca **chi** dan つ dibaca **tsu**.
+@kata Kata dengan baris T
+て | tangan
+くち | mulut
+した | bawah
+つき | bulan
+おと | bunyi
+たこ | gurita
+かた | bahu
+とけい | jam
+@huruf Baris N
+な に ぬ ね の
+@kata Kata dengan baris N
+ねこ | kucing
+いぬ | anjing
+にく | daging
+なつ | musim panas
+きのこ | jamur
+さかな | ikan
+おかね | uang
+ぬの | kain
+@huruf Baris H
+は ひ ふ へ ほ
+> は dibaca **ha**, tetapi sebagai partikel penanda topik dibaca **wa**.
+@kata Kata dengan baris H
+はな | bunga
+ひと | orang
+ふね | kapal
+ほし | bintang
+はこ | kotak
+ふく | pakaian
+ほね | tulang
+はし | sumpit
+
+@unit ja-b3 | ひらがな 三 | Hiragana: ま sampai ん
+@panduan Huruf terakhir
+や, ゆ, よ hanya punya tiga bunyi. **を** dibaca **o** dan hanya dipakai sebagai partikel. **ん** adalah satu-satunya huruf tanpa vokal.
+@huruf Baris M
+ま み む め も
+@huruf Baris Y
+や ゆ よ
+@kata Kata dengan baris M dan Y
+まち | kota
+みみ | telinga
+むし | serangga
+め | mata
+もも | buah persik
+やま | gunung
+ゆき | salju
+ゆめ | mimpi
+@huruf Baris R
+ら り る れ ろ
+> Bunyi **r** Jepang ringan: ujung lidah menyentuh langit-langit sekali.
+@kata Kata dengan baris R
+そら | langit
+とり | burung
+はる | musim semi
+くるま | mobil
+さくら | bunga sakura
+よる | malam
+てら | kuil
+れきし | sejarah
+@huruf わ, を, dan ん
+わ を ん
+@kata Kata dengan わ dan ん
+わたし | saya
+ほん | buku
+にほん | Jepang
+かわ | sungai
+みかん | jeruk
+てんき | cuaca

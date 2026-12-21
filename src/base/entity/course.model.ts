@@ -42,7 +42,7 @@ export interface Lesson {
 }
 
 /** Jenis soal. Menentukan tampilan dan cara menilai jawaban. */
-export type ExerciseType = 'info' | 'choice' | 'listen' | 'build' | 'match' | 'dialog' | 'speak';
+export type ExerciseType = 'info' | 'choice' | 'listen' | 'build' | 'match' | 'dialog' | 'speak' | 'write';
 
 /** Catatan panduan unit (tata bahasa dan budaya). */
 export interface GuideEntry {
@@ -85,9 +85,12 @@ export interface Exercise {
   optionsSub?: string[];
   optionsAudio?: string[];
 
-  // build
+  // build: ubin jawaban berurutan. write: jawaban ketik yang diterima (yang pertama ditampilkan).
   answer?: string[];
   distractors?: string[];
+
+  // speak (Jepang): cara tulis lain yang boleh dikembalikan pengenal suara (mis. bacaan kana, kanji)
+  accept?: string[];
 
   // match: [[kiri, kanan], ...]
   pairs?: string[][];
