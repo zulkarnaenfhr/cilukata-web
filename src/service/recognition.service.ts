@@ -105,8 +105,11 @@ export class RecognitionService implements RecognitionPort {
       // "batal" dari mesin sendiri (bukan dari `cancel`) tetap harus memberi pesan ke pelajar.
       else selesai(galat && galat.status !== 'batal' ? galat : { status: 'tidakAda' });
     };
+    /** Sudah diminta berhenti: hasil susulan tidak boleh menggeser jadwal penutupan. */
+    let berhenti = false;
     const hentikan = (): void => {
-      if (tamat) return;
+      if (tamat || berhenti) return;
+      berhenti = true;
       jadwalkan(TUNGGU_SELESAI, () => {
         tutup();
         try { mesin.abort(); } catch { /* sudah berhenti */ }
@@ -115,9 +118,11 @@ export class RecognitionService implements RecognitionPort {
     };
 
     mesin.onresult = (e) => {
+      const sebelum = didengar[0];
       didengar = kumpulkanUcapan(e.results);
       if (!didengar[0]) return;
-      jadwalkan(JEDA_DIAM, hentikan);
+      // Safari bisa mengirim teks yang sama berulang kali; hanya teks yang berubah yang berarti masih bicara.
+      if (!berhenti && didengar[0] !== sebelum) jadwalkan(JEDA_DIAM, hentikan);
       onSementara?.(didengar[0]);
     };
     mesin.onerror = (e) => {

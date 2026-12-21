@@ -199,4 +199,23 @@ describe('RecognitionService: mesin yang diam (Safari dan iPhone)', () => {
     mesin.onend?.();
     expect(await sesi.hasil).toEqual({ status: 'tidakAda' });
   });
+
+  it('mesin mengulang teks yang sama terus-menerus: tetap ditutup', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    for (let i = 0; i < 6; i++) { mesin.hasil(['你好']); vi.advanceTimersByTime(500); }
+    vi.advanceTimersByTime(TUNGGU_SELESAI);
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好'] });
+  });
+
+  it('hasil yang datang sesudah diminta berhenti tidak menunda penutupan', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    mesin.hasil(['你']);
+    sesi.stop();
+    vi.advanceTimersByTime(TUNGGU_SELESAI - 1);
+    mesin.hasil(['你好']);
+    vi.advanceTimersByTime(1);
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好'] });
+  });
 });

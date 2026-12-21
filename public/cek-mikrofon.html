@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Halaman bantu untuk mencari penyebab Video Call tidak merespons: mencatat semua kejadian pengenalan ucapan
+     browser apa adanya. Tidak mengirim atau menyimpan apa pun (pengenalan suaranya sendiri milik browser). -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cek mikrofon - Cilukata</title>
+<style>
+  body { font: 16px -apple-system, system-ui, sans-serif; margin: 0; padding: 16px; background: #fff; color: #1d1b2e; }
+  button { display: block; width: 100%; padding: 14px; margin: 8px 0; font-size: 17px; border: 0; border-radius: 12px; background: #5b3fd6; color: #fff; }
+  button.kedua { background: #eee9ff; color: #1d1b2e; }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; background: #f4f2fa; padding: 10px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Cek mikrofon</h1>
+<p>Ketuk salah satu tombol, ucapkan <b>你好 (ni hao)</b>, tunggu 15 detik, lalu screenshot catatan di bawah. Coba keduanya.</p>
+<button id="biasa">Tes 1: langsung bicara</button>
+<button id="suara">Tes 2: sesudah suara tokoh</button>
+<button id="stop" class="kedua">Selesai bicara</button>
+<pre id="catatan"></pre>
+<script>
+  var kotak = document.getElementById('catatan');
+  var mulai = Date.now();
+  var mesin = null;
+  function catat(t) { kotak.textContent += ((Date.now() - mulai) / 1000).toFixed(1) + 's  ' + t + '\n'; }
+  var Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
+  catat('pengenal ucapan: ' + (Ctor ? 'ada' : 'TIDAK ADA'));
+  catat('dibuka dari layar utama: ' + (navigator.standalone ? 'ya' : 'tidak'));
+  catat(navigator.userAgent);
+  function dengar() {
+    if (!Ctor) return;
+    if (mesin) { try { mesin.abort(); } catch (e) {} }
+    var m = new Ctor();
+    mesin = m;
+    m.lang = 'zh-CN';
+    m.continuous = false;
+    m.interimResults = true;
+    m.maxAlternatives = 5;
+    ['start', 'audiostart', 'soundstart', 'speechstart', 'speechend', 'soundend', 'audioend', 'nomatch', 'end'].forEach(function (n) {
+      m['on' + n] = function () { catat(n); };
+    });
+    m.onerror = function (e) { catat('ERROR ' + e.error + ' ' + (e.message || '')); };
+    m.onresult = function (e) {
+      var teks = [];
+      for (var i = 0; i < e.results.length; i++) teks.push(e.results[i][0].transcript + (e.results[i].isFinal ? ' (final)' : ''));
+      catat('result: ' + teks.join(' | '));
+    };
+    try { m.start(); catat('start() dipanggil'); } catch (e) { catat('start() gagal: ' + e.message); }
+  }
+  function awali(judul) { mulai = Date.now(); catat('--- ' + judul + ' ---'); }
+  document.getElementById('biasa').onclick = function () { awali('Tes 1'); dengar(); };
+  document.getElementById('suara').onclick = function () {
+    awali('Tes 2');
+    var u = new SpeechSynthesisUtterance('你好');
+    u.lang = 'zh-CN';
+    u.onend = function () { catat('suara selesai'); };
+    speechSynthesis.speak(u);
+    catat('suara diputar, tunggu 2 detik');
+    setTimeout(function () { speechSynthesis.cancel(); catat('sekarang bicara'); dengar(); }, 2000);
+  };
+  document.getElementById('stop').onclick = function () { if (mesin) { catat('stop() dipanggil'); mesin.stop(); } };
+</script>
+</body>
+</html>
