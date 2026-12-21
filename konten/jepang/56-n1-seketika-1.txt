@@ -1,0 +1,111 @@
+# Bagian 27 · Seketika dan berurutan (N1), unit 179-180: が早いか, や否や.
+
+@bagian ja-s27 | Bagian 27 · Seketika dan berurutan | 直後の表現 | Begitu satu hal terjadi, hal lain langsung menyusul | N1
+
+@unit ja-b179 | がはやいか | Secepat kilat
+@panduan が早いか
+Bentuk kamus ditambah **が早いか** berarti **baru saja ... sudah**: **ベルが鳴るが早いか、走り出しました** (begitu bel berbunyi, langsung berlari).
+@panduan Selamat datang di N1
+Dipakai untuk kejadian nyata yang menyusul sangat cepat, biasanya dalam tulisan. Tidak dipakai untuk perintah atau rencana.
+@kata Garis start
+号砲[ごうほう] | letusan tanda mulai
+一斉[いっせい]に | serentak
+出遅[でおく]れます | terlambat memulai
+躍[おど]り出[で]ます | melesat tampil ke depan
+突進[とっしん] | menerjang lurus ke depan
+出足[であし] | kecepatan di awal gerak
+滑[すべ]り出[だ]し | permulaan jalannya sesuatu
+反射的[はんしゃてき] | secara refleks
+とっさに | dalam sekejap tanpa sempat berpikir
+猛然[もうぜん]と | dengan garang sekuat tenaga
+@kata Cepat tanggap
+素早[すばや]い | gesit
+俊敏[しゅんびん] | tangkas dan cerdik bergerak
+機敏[きびん] | sigap membaca keadaan
+即座[そくざ]に | seketika itu juga
+たちまち | dalam waktu singkat langsung
+瞬[またた]く間[ま]に | dalam sekejap mata
+我先[われさき]に | berebut ingin duluan
+一目散[いちもくさん] | lari tanpa menoleh
+間髪[かんはつ] | jeda setipis rambut
+慌[あわ]ただしい | serba terburu-buru
+@kata Toko baru dibuka
+開場[かいじょう] | pintu acara dibuka untuk penonton
+長蛇[ちょうだ]の列[れつ] | antrean sangat panjang
+詰[つ]めかけます | datang berbondong-bondong
+群[むら]がります | berkerumun
+雪崩[なだ]れ込[こ]みます | menyerbu masuk seperti longsoran
+殺到[さっとう] | serbuan orang sekaligus
+早[はや]い者勝[ものが]ち | siapa cepat dia dapat
+完売[かんばい] | habis terjual
+目玉商品[めだましょうひん] | barang andalan promosi
+福引[ふくび]き | undian berhadiah
+@kalimat Baru saja
+ベル~が~鳴[な]る が 早[はや]いか、~生徒[せいと]~は~教室[きょうしつ]~を~飛[と]び出[だ]しました 。 | Begitu bel berbunyi, murid-murid langsung melesat keluar kelas.
+店[みせ]~が~開[ひら]く が 早[はや]いか、~客[きゃく]~が~雪崩[なだ]れ込[こ]みました 。 | Begitu toko dibuka, pembeli langsung menyerbu masuk.
+弟[おとうと]~は~おやつ~を~見[み]る が 早[はや]いか、~手[て]~を~伸[の]ばしました 。 | Begitu melihat camilan, adik saya langsung menjulurkan tangan.
+犬[いぬ]~は 私[わたし]~の~顔[かお]~を~見[み]る が 早[はや]いか、~駆[か]け寄[よ]って きました 。 | Begitu melihat wajah saya, anjing itu langsung berlari mendekat.
+限定[げんてい]~の~パン~は~すぐに 完売[かんばい]しました 。 | Roti edisi terbatas itu segera habis terjual.
+開場[かいじょう]前[まえ]~から 長蛇[ちょうだ]の列[れつ] が できて いました 。 | Antrean panjang sudah terbentuk sejak sebelum pintu dibuka.
+? Isi yang kosong: "Begitu bel berbunyi, murid-murid langsung keluar." | ベル が 鳴[な]る ＿ 、 生徒[せいと] は 飛[と]び出[だ]しました 。 | が 早[はや]いか | にわたって | をはじめ
+@dialog Percakapan: Berebut roti | Sesudah istirahat
+Yumi: さっき どうして 走[はし]って いた の です か 。 | Kenapa tadi kamu berlari?
+Andi: 食堂[しょくどう]~の~パン は 早[はや]い者勝[ものが]ち な ん です 。 | Roti di kantin itu siapa cepat dia dapat.
+Yumi: それで 、~買[か]えました か 。 | Lalu, dapat tidak?
+Andi: ドア~が~開[ひら]く が 早[はや]いか 、~みんな が 殺到[さっとう]しました 。 | Begitu pintu dibuka, semua langsung menyerbu.
+Yumi: 大変[たいへん]でした ね 。 | Repot sekali, ya.
+Andi: でも 、~最後[さいご]~の 一[ひと]つ を 手[て]に入[い]れました 。 | Tetapi saya dapat satu yang terakhir.
+
+@unit ja-b180 | やいなや | Begitu kabar tiba
+@panduan や否や
+Bentuk kamus ditambah **や否や** juga berarti **begitu ... langsung**: **結果を聞くや否や、泣き出しました** (begitu mendengar hasilnya, langsung menangis).
+@panduan Ragam tulis
+Lebih kaku daripada **とたん**, sering muncul di cerita dan berita. Kalimat sesudahnya menceritakan hal yang sudah terjadi.
+@kata Kabar datang
+一報[いっぽう] | kabar pertama yang masuk
+朗報[ろうほう] | berita menggembirakan
+吉報[きっぽう] | kabar baik yang dinanti
+当落[とうらく] | menang atau tidaknya pilihan
+受験番号[じゅけんばんごう] | nomor peserta ujian
+発表会場[はっぴょうかいじょう] | tempat pengumuman
+知[し]れ渡[わた]ります | tersebar sampai semua tahu
+舞[ま]い込[こ]みます | datang tak diduga
+読[よ]み上[あ]げます | membacakan dengan suara keras
+開封[かいふう] | membuka segel atau amplop
+@kata Luar biasa senang
+歓喜[かんき] | sukacita meluap
+喜[よろこ]び勇[いさ]みます | girang penuh semangat
+抱[だ]き合[あ]います | saling berpelukan
+目[め]を潤[うる]ませます | matanya berkaca-kaca
+沸[わ]き返[かえ]ります | riuh bergelora
+色[いろ]めき立[た]ちます | mendadak heboh bersemangat
+どよめき | gemuruh suara orang banyak
+拍手喝采[はくしゅかっさい] | tepuk tangan dan sorak meriah
+胸[むね]を撫[な]で下[お]ろします | merasa lega sekali
+帰宅[きたく] | pulang ke rumah
+@kata Sangat terkejut
+驚愕[きょうがく] | terperanjat hebat
+仰天[ぎょうてん] | kaget setengah mati
+呆然[ぼうぜん] | terpaku kosong
+唖然[あぜん] | melongo tidak percaya
+絶句[ぜっく] | kehilangan kata-kata
+耳[みみ]を疑[うたが]います | tidak percaya pada yang didengar
+目[め]を丸[まる]くします | membelalakkan mata
+息[いき]をのみます | menahan napas karena terkesima
+我[われ]に返[かえ]ります | tersadar kembali
+血相[けっそう] | air muka yang berubah tegang
+@kalimat Begitu
+結果[けっか]~を~聞[き]く や 否[いな]や、~彼[かれ]~は~飛[と]び上[あ]がりました 。 | Begitu mendengar hasilnya, dia langsung melonjak.
+ニュース~が~流[なが]れる や 否[いな]や、~町[まち]~中[じゅう]~が~沸[わ]き返[かえ]りました 。 | Begitu berita disiarkan, seluruh kota langsung riuh.
+帰宅[きたく]する や 否[いな]や、~妹[いもうと]~は~手紙[てがみ]~を~開封[かいふう]しました 。 | Begitu sampai di rumah, adik saya langsung membuka suratnya.
+幕[まく]~が~上[あ]がる や 否[いな]や、~会場[かいじょう]~は~静[しず]かに なりました 。 | Begitu tirai naik, aula langsung hening.
+みんな~は~朗報[ろうほう]~に 胸[むね]を撫[な]で下[お]ろしました 。 | Semua lega sekali mendengar kabar baik itu.
+母[はは]~は~驚[おどろ]いて~目[め]を丸[まる]く しました 。 | Ibu membelalakkan mata karena kaget.
+? Isi yang kosong: "Begitu mendengar hasilnya, dia langsung melonjak." | 結果[けっか] を 聞[き]く ＿ 、 飛[と]び上[あ]がりました 。 | や 否[いな]や | にかけて | をもとに
+@dialog Percakapan: Pengumuman lomba | Di rumah
+Andi: ただいま 。~コンクール~の~知[し]らせ~は 来[き]ました か 。 | Aku pulang. Kabar lombanya sudah datang?
+Sensei: ええ 、~さっき 届[とど]きました よ 。 | Sudah, baru saja tiba.
+Andi: 早[はや]く 開[あ]けて みます 。 | Saya buka sekarang juga.
+Sensei: どう でした か 。 | Bagaimana hasilnya?
+Andi: 入賞[にゅうしょう]です 。~耳[みみ]を疑[うたが]いました 。 | Saya menang. Sampai tidak percaya.
+Sensei: それ は 吉報[きっぽう] です ね 。~おめでとう 。 | Itu kabar gembira. Selamat.

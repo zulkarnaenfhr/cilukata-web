@@ -178,6 +178,19 @@ describe('bangunKursus', () => {
     }
   });
 
+  it('pengecoh ubin tidak menawarkan padanan N1 (否や/早いか, まみれ/だらけ, ゆえに/ために)', () => {
+    const rancu = [['否や', '早いか'], ['そばから', 'とたん'], ['皮切り', 'はじめ'], ['まみれ', 'だらけ'], ['ずくめ', 'だらけ'], ['べく', 'ために'], ['ゆえに', 'ために'], ['とあって', 'ので']];
+    const baca = (x: string) => x.replace(/否|早|皮切/g, (k) => `${k}[か]`);
+    for (const [a, b] of rancu) {
+      for (const [ada, lain] of [[a!, b!], [b!, a!]]) {
+        const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n@kalimat K\nねこ ${baca(ada!)} いぬ です 。 | Satu.\nとり ${baca(lain!)} うま です 。 | Dua.\n`;
+        const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
+        expect(soal[0]!.answer).toContain(ada);
+        expect(soal[0]!.distractors, `${ada}/${lain}`).not.toContain(lain);
+      }
+    }
+  });
+
   it.each([
     ['kanji tanpa bacaan', '@kata K\n学生 | pelajar', /kanji tanpa bacaan/],
     ['baris kata tanpa arti', '@kata K\nいえ', /arti/],
