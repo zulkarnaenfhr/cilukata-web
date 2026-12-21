@@ -1,0 +1,111 @@
+# Bagian 31 · Keadaan penuh (N1), unit 199-200: まみれ, ずくめ.
+
+@bagian ja-s31 | Bagian 31 · Keadaan penuh | 状態の表現 | Tubuh yang berlumur dan hari yang penuh hal yang sama | N1
+
+@unit ja-b199 | まみれ | Berlumuran
+@panduan まみれ
+Kata benda ditambah **まみれ** berarti **berlumuran** atau **tertutup penuh**: **泥まみれになりました** (menjadi berlumur lumpur).
+@panduan Beda dengan だらけ
+**まみれ** untuk benda cair atau serbuk yang menempel di permukaan: **泥, 汗, 油, 煤**. Dipakai juga untuk hal yang kurang enak: **借金まみれ**. Tidak dipakai untuk hal baik.
+@kata Kotoran dan lumpur
+煤[すす] | jelaga
+墨[すみ] | tinta batangan
+粉[こな] | serbuk halus
+泥[どろ]んこ | belepotan lumpur
+泥水[どろみず] | air bercampur lumpur
+土埃[つちぼこり] | debu tanah
+砂埃[すなぼこり] | debu pasir
+ぬかるみ | tanah becek
+泥遊[どろあそ]び | bermain lumpur
+水[みず]しぶき | percikan air
+@kata Menempel dan terpercik
+飛[と]び散[ち]ります | terpercik ke mana-mana
+跳[は]ね返[かえ]ります | memantul kembali
+塗[ぬ]りたくります | mengoleskan tebal-tebal
+染[し]み付[つ]きます | meresap dan melekat
+擦[す]りむきます | tergores kulitnya
+洗[あら]い流[なが]します | membilas sampai bersih
+拭[ふ]き取[と]ります | menyeka sampai habis
+払[はら]い落[お]とします | mengibaskan sampai jatuh
+手当[てあ]て | pertolongan pada luka
+絆創膏[ばんそうこう] | plester luka
+@kata Kerja kotor-kotoran
+田植[たう]え | menanam padi
+畑仕事[はたけしごと] | pekerjaan di ladang
+農作業[のうさぎょう] | pekerjaan bertani
+炭鉱[たんこう] | tambang batu bara
+鍛冶屋[かじや] | pandai besi
+作業着[さぎょうぎ] | pakaian kerja
+野良着[のらぎ] | pakaian kerja di sawah
+汗[あせ]だく | bercucuran keringat
+青[あお]あざ | memar biru
+打[う]ち身[み] | luka lebam akibat benturan
+@kalimat Berlumuran
+弟[おとうと]~は~泥[どろ]まみれ に なって 帰[かえ]って きました 。 | Adik pulang dengan badan berlumur lumpur.
+農作業[のうさぎょう]~の あと、~みんな~汗[あせ]まみれ でした 。 | Sehabis bertani, semua orang basah kuyup oleh keringat.
+ユニフォーム~は~泥[どろ]まみれ に なりました 。 | Seragam olahraga itu berlumur lumpur.
+作業着[さぎょうぎ]~は~土埃[つちぼこり]まみれ でした 。 | Pakaian kerja itu penuh debu tanah.
+転[ころ]んで~擦[す]りむいた~膝[ひざ]~の~手当[てあ]て~を しました 。 | Saya mengobati lutut yang lecet karena jatuh.
+泥[どろ]んこ に なる まで~遊[あそ]びました 。 | Kami bermain sampai belepotan lumpur.
+? Isi yang kosong: "Adik pulang dengan badan berlumur lumpur." | 弟[おとうと] は 泥[どろ] ＿ に なって 帰[かえ]って きました 。 | まみれ | べく | が 早[はや]いか
+@dialog Percakapan: Sehabis latihan | Di depan rumah
+Yumi: まあ 、~泥[どろ]まみれ じゃ ない です か 。 | Wah, kamu berlumuran lumpur.
+Andi: 雨[あめ]~の~中[なか]~で~サッカー を した ん です 。 | Tadi main sepak bola di tengah hujan.
+Yumi: 手[て]~も~擦[す]りむいて います よ 。 | Tanganmu juga lecet.
+Andi: 大丈夫[だいじょうぶ] です 。~絆創膏[ばんそうこう] を 貼[は]ります 。 | Tidak apa-apa. Nanti saya pasang plester.
+Yumi: 先[さき] に お風呂[ふろ] に 入[はい]って ください 。 | Mandi dulu, ya.
+Andi: はい 、~そう します 。 | Baik, saya mandi.
+
+@unit ja-b200 | ずくめ | Serba penuh satu hal
+@panduan ずくめ
+Kata benda ditambah **ずくめ** berarti **serba** atau **penuh dengan satu hal saja**: **黒ずくめの服** (pakaian serba hitam), **いいことずくめ** (serba hal baik).
+@panduan Sedikit pilihan
+Dipakai untuk warna, pakaian, makanan, atau kejadian. Bisa baik atau buruk, tetapi hanya untuk satu jenis hal.
+@kata Pakaian tradisional
+紋付[もんつ]き | pakaian resmi berlambang keluarga
+羽織[はおり] | jaket kimono
+袴[はかま] | rok lebar kimono pria
+振[ふ]り袖[そで] | kimono berlengan panjang
+草履[ぞうり] | sandal kimono
+足袋[たび] | kaus kaki berjari dua
+扇子[せんす] | kipas lipat
+風呂敷[ふろしき] | kain pembungkus
+手[て]ぬぐい | kain pengelap tradisional
+彩[いろど]り | warna-warni yang menghiasi
+@kata Jamuan istimewa
+華[はな]やか | gemerlap dan meriah
+色[いろ]とりどり | beraneka warna
+豪華[ごうか] | mewah
+豪勢[ごうせい] | megah dan melimpah
+奢[おご]り | traktiran
+御馳走[ごちそう] | hidangan istimewa
+会席[かいせき] | jamuan resmi dengan banyak hidangan
+おせち | hidangan Tahun Baru
+祝[いわ]い膳[ぜん] | hidangan perayaan
+山盛[やまも]り | menggunung
+@kata Berkumpul
+総出[そうで] | semuanya keluar bersama
+勢揃[せいぞろ]い | berkumpul lengkap semuanya
+顔[かお]ぶれ | para peserta yang hadir
+総勢[そうぜい] | jumlah keseluruhan orang
+揃[そろ]い | seragam sama semuanya
+ずらり | berderet panjang
+ぎっしり | penuh sesak berjejal
+目白押[めじろお]し | berjajar rapat
+コーディネート | memadu-padankan
+懐石[かいせき] | hidangan teh bertahap
+@kalimat Serba
+彼[かれ]~は~黒[くろ]ずくめ の 服[ふく]~を 着[き]て いました 。 | Dia memakai pakaian serba hitam.
+今日[きょう]~は~いい こと ずくめ の 一日[いちにち] でした 。 | Hari ini serba hal yang menyenangkan.
+夕食[ゆうしょく]~は~魚[さかな]~ずくめ でした 。 | Hidangan malamnya serba ikan.
+成人式[せいじんしき]~では~みんな 振[ふ]り袖[そで]~を 着[き]ます 。 | Pada upacara kedewasaan semua memakai kimono lengan panjang.
+お正月[しょうがつ]~に~おせち~を 食[た]べました 。 | Saat Tahun Baru kami makan hidangan khusus.
+食卓[しょくたく]~に~ごちそう~が~ずらり と 並[なら]びました 。 | Hidangan istimewa berderet di meja makan.
+? Isi yang kosong: "Dia memakai pakaian serba hitam." | 彼[かれ] は 黒[くろ] ＿ の 服[ふく] を 着[き]て いました 。 | ずくめ | べく | が 早[はや]いか
+@dialog Percakapan: Hari baik | Pulang sekolah
+Yumi: 今日[きょう] は 嬉[うれ]しそう です ね 。 | Hari ini kamu tampak senang.
+Andi: はい 。~テスト は 満点[まんてん] だし 、~給食[きゅうしょく] は 大好[だいす]き な カレー だし 。 | Iya. Ujiannya nilai penuh, makan siangnya kari kesukaan.
+Yumi: いい こと ずくめ です ね 。 | Serba hal baik, ya.
+Andi: その うえ 、~友達[ともだち] も 来[き]て くれました 。 | Lagi pula, teman-teman juga datang.
+Yumi: 今日[きょう] は 特別[とくべつ] な 日[ひ] に なりました ね 。 | Hari ini jadi hari yang istimewa.
+Andi: ええ 、~一生[いっしょう]~忘[わす]れません 。 | Iya, tidak akan terlupakan.
