@@ -8,8 +8,8 @@ import { DRAF_KOSONG, type Draf } from './soal.model';
 import { PUJIAN } from '@base/helper/message/id.message';
 import { materiNyata, semuaSoal } from '@base/helper/testing/materi.testing';
 import { adaHasil, bukaAlamat, jawab, ketuk, klik, majuWaktu, kotakPasang, petunjukSekarang, sesiKecil, tombolBerteks, tutupSemua, ubinBank } from '@base/helper/testing/main-soal.testing';
-import { sesiUji } from '@base/helper/testing/sesi.testing';
-import { render } from '@testing-library/react';
+import { PengenalPalsu, sesiUji } from '@base/helper/testing/sesi.testing';
+import { act, render } from '@testing-library/react';
 
 afterEach(tutupSemua);
 
@@ -297,7 +297,7 @@ describe('percakapan', () => {
   });
 });
 
-describe('soal bicara (sebelum T15)', () => {
+describe('soal bicara tanpa pengenalan ucapan', () => {
   it('tampil sebagai bacaan tanpa penilaian bila tetap muncul: Periksa langsung aktif dan dihitung benar', async () => {
     // Pelajaran yang seluruhnya soal bicara: LessonRun memakai soal asli agar tidak kosong.
     const bicara: Exercise = { type: 'speak', key: 'zh:s1', prompt: 'Ucapkan dengan nada 1', question: '妈', questionSub: 'mā', body: 'ibu', audio: '妈' };
@@ -306,6 +306,7 @@ describe('soal bicara (sebelum T15)', () => {
     expect(petunjukSekarang(akar)).toBe('Ucapkan dengan nada 1');
     expect(akar.querySelector('.bicara__catatan')?.textContent).toContain('belum bisa dinilai');
     expect(akar.querySelector('.kartu-soal__isi')?.textContent).toBe('妈');
+    expect(akar.querySelector('.tombol-mik')).toBeNull();
     expect(tombolBerteks(akar, 'Lagi tidak bisa bicara')).not.toBeNull();
     expect(tombolBerteks(akar, 'Periksa')?.disabled).toBe(false);
     klik(akar, 'Periksa');
@@ -313,18 +314,178 @@ describe('soal bicara (sebelum T15)', () => {
     klik(akar, 'Lanjut');
     expect(adaHasil(akar)).toBe(true);
   });
+});
+
+describe('soal bicara dengan pengenalan ucapan', () => {
+  const nihao: Exercise = { type: 'speak', key: 'zh:s2', prompt: 'Ucapkan', question: '你好吗', questionSub: 'nǐ hǎo ma', body: 'apa kabar', audio: '你好吗' };
+  const info: Exercise = { type: 'info', title: 'Info', body: 'b', key: 'zh:i' };
+  /** Sesi Dewasa dengan pengenal palsu; tanpa itu soal bicara tidak tampil. */
+  const sesiBicara = (soal: Exercise[]) => {
+    const pengenal = new PengenalPalsu();
+    return { pengenal, sesi: sesiKecil(soal, {}, { recognizer: pengenal }) };
+  };
+
+  it('menampilkan tombol mikrofon, keterangan privasi, dan Periksa mati sampai ada ucapan', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao, info]);
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    expect(akar.querySelector('.tombol-mik')?.textContent).toBe('Ketuk untuk bicara');
+    expect(akar.querySelector('.bicara__privasi')?.textContent).toContain('server browser');
+    expect(tombolBerteks(akar, 'Periksa')?.disabled).toBe(true);
+    expect(pengenal.mulai).toEqual([]);
+  });
+
+  it('ketuk mikrofon mulai mendengarkan dalam bahasa kursus, hentikan bacaan, dan tampilkan teks sementara', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao, info]);
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    klik(akar, 'Ketuk untuk bicara');
+    expect(pengenal.mulai).toEqual(['zh-CN']);
+    expect(sesi.suara.catatan).toContain('stop');
+    expect(akar.querySelector('.tombol-mik')?.textContent).toBe('Selesai bicara');
+    expect(akar.querySelector('.bicara__sementara')?.textContent).toBe('Mendengarkan...');
+    await act(async () => { pengenal.teksSementara('你好'); });
+    expect(akar.querySelector('.bicara__sementara')?.textContent).toBe('你好');
+    klik(akar, 'Selesai bicara');
+    expect(pengenal.berhenti).toBe(1);
+  });
+
+  it('ucapan yang bunyinya cocok (homofon) dinilai benar; transkripsi terbaik ditampilkan; Periksa lalu Lanjut sampai hasil', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao, info]);
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    klik(akar, 'Ketuk untuk bicara');
+    await act(async () => { pengenal.selesaikan({ status: 'ok', heard: ['苹果', '你号马'] }); });
+    // "你号马" bunyinya sama persis dengan target (ni hao ma), jadi inilah yang dipilih.
+    expect(akar.querySelector('.bicara__terdengar')?.textContent).toBe('Terdengar: 你号马');
+    expect(akar.querySelector('.bicara__terdengar--lulus')).not.toBeNull();
+    expect(akar.querySelector('.tombol-mik')?.textContent).toBe('Ulangi');
+    expect(tombolBerteks(akar, 'Periksa')?.disabled).toBe(false);
+    klik(akar, 'Periksa');
+    expect(akar.querySelector('.umpan--benar')).not.toBeNull();
+    expect(akar.querySelector('.tombol-mik')?.hasAttribute('disabled')).toBe(true);
+    klik(akar, 'Lanjut');
+    expect(petunjukSekarang(akar)).toBe('Info');
+  });
+
+  it('ucapan yang tidak mirip dinilai salah dan soal diulang di akhir; Ulangi memulai lagi', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao]);
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    klik(akar, 'Ketuk untuk bicara');
+    await act(async () => { pengenal.selesaikan({ status: 'ok', heard: ['苹果'] }); });
+    expect(akar.querySelector('.bicara__terdengar--lulus')).toBeNull();
+    expect(akar.querySelector('.bicara__terdengar')?.textContent).toBe('Terdengar: 苹果');
+    klik(akar, 'Periksa');
+    expect(akar.querySelector('.umpan--salah')).not.toBeNull();
+    expect(akar.querySelector('.umpan')?.textContent).toContain('你好吗');
+    klik(akar, 'Lanjut');
+    // Soal yang salah kembali sekali di akhir; sekarang tombol mikrofon bersih lagi.
+    expect(akar.querySelector('.tombol-mik')?.textContent).toBe('Ketuk untuk bicara');
+    expect(pengenal.mulai).toHaveLength(1);
+  });
+
+  it('tidak ada suara atau mesin gagal: pesan jelas, boleh coba lagi, Periksa tetap mati', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao]);
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    klik(akar, 'Ketuk untuk bicara');
+    await act(async () => { pengenal.selesaikan({ status: 'tidakAda' }); });
+    expect(akar.querySelector('.bicara__keterangan')?.textContent).toContain('Belum ada suara');
+    expect(tombolBerteks(akar, 'Periksa')?.disabled).toBe(true);
+    klik(akar, 'Ulangi');
+    await act(async () => { pengenal.selesaikan({ status: 'galat' }); });
+    expect(akar.querySelector('.bicara__keterangan')?.textContent).toContain('belum bisa dipakai');
+    expect(pengenal.mulai).toHaveLength(2);
+  });
+
+  it('izin mikrofon ditolak: soal bicara dan sisanya dilewati dengan toast, tanpa merugikan skor', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao, nihao, info]);
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    klik(akar, 'Ketuk untuk bicara');
+    await act(async () => { pengenal.selesaikan({ status: 'ditolak' }); });
+    expect(sesi.speakingOff).toBe(true);
+    expect(akar.querySelector('.toast')?.textContent).toContain('Mikrofon tidak bisa dipakai');
+    expect(petunjukSekarang(akar)).toBe('Info');
+    klik(akar, 'Lanjut');
+    expect(adaHasil(akar)).toBe(true);
+    expect(sesi.progress.xp).toBeGreaterThan(0);
+  });
+
+  it('meninggalkan soal saat mendengarkan membatalkan sesi dan membuang hasil yang terlambat', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao, info]);
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    klik(akar, 'Ketuk untuk bicara');
+    klik(akar, 'Lagi tidak bisa bicara');
+    expect(pengenal.dibatalkan).toBe(1);
+    await act(async () => { pengenal.selesaikan({ status: 'ok', heard: ['你好吗'] }); });
+    expect(petunjukSekarang(akar)).toBe('Info');
+  });
+
+  it('Mode Anak: soal bicara tetap mati walau browser punya pengenalan ucapan (pelajaran biasa melewatinya)', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao, { ...info, type: 'choice', prompt: 'Pilih', question: 'x', options: ['a', 'b'], key: 'zh:c' }]);
+    sesi.modes.chooseKids();
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    expect(sesi.speakingOff).toBe(true);
+    expect(akar.querySelector('.tombol-mik')).toBeNull();
+    expect(tombolBerteks(akar, 'Lagi tidak bisa bicara')).toBeNull();
+    expect(petunjukSekarang(akar)).toBe('Pilih');
+    expect(pengenal.mulai).toEqual([]);
+  });
+
+  it('Mode Anak: pelajaran yang seluruhnya soal bicara memakai soal asli, tetapi hanya sebagai bacaan tanpa mikrofon', async () => {
+    const { pengenal, sesi } = sesiBicara([nihao]);
+    sesi.modes.chooseKids();
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    expect(akar.querySelector('.tombol-mik')).toBeNull();
+    expect(akar.querySelector('.bicara__catatan')).not.toBeNull();
+    expect(pengenal.mulai).toEqual([]);
+  });
 
   it('"Lagi tidak bisa bicara" melewati soal bicara dan menyalakan penanda untuk sisa pelajaran', async () => {
-    const bicara: Exercise = { type: 'speak', key: 'zh:s1', prompt: 'Ucapkan', question: '妈', audio: '妈' };
-    const sesi = sesiKecil([bicara, { type: 'info', title: 'Info', body: 'b', key: 'zh:i' }]);
-    // Mode Dewasa dengan pengenalan ucapan tersedia: soal bicara memang tampil.
-    (sesi as unknown as { recognition: () => boolean }).recognition = () => true;
+    const { sesi } = sesiBicara([nihao, info]);
     const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
     klik(akar, 'Lagi tidak bisa bicara');
     expect(sesi.userSpeakingOff).toBe(true);
     expect(akar.querySelector('.toast')?.textContent).toContain('Soal berbicara dimatikan');
     expect(petunjukSekarang(akar)).toBe('Info');
   });
+
+  it('kursus Inggris memakai pengenalan en-US dan penilaian per kata', async () => {
+    const ing: Exercise = { type: 'speak', key: 'en:s1', prompt: 'Say it', question: "I'm OK", audio: "I'm OK" };
+    const { pengenal, sesi } = sesiBicara([ing, info]);
+    sesi.progress.setLanguage('english');
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    klik(akar, 'Ketuk untuk bicara');
+    expect(pengenal.mulai).toEqual(['en-US']);
+    await act(async () => { pengenal.selesaikan({ status: 'ok', heard: ['I am okay'] }); });
+    expect(akar.querySelector('.bicara__terdengar--lulus')).not.toBeNull();
+  });
+});
+
+describe('pelajaran bersoal bicara dimainkan dengan pengenalan ucapan palsu', () => {
+  for (const bahasa of ['mandarin', 'english'] as const) {
+    it(`kursus ${bahasa}: tiap soal bicara diucapkan, dinilai benar, dan pelajaran selesai`, async () => {
+      const pengenal = new PengenalPalsu();
+      const sesi = sesiUji({ recognizer: pengenal });
+      sesi.modes.chooseAdult();
+      sesi.progress.setLanguage(bahasa);
+      sesi.progress.setFreeMode(true);
+      const semua = allLessons(materiNyata(bahasa)).filter((l) => l.exercises.some((e) => e.type === 'speak'));
+      expect(semua.length).toBeGreaterThan(20);
+      const langkah = process.env.SEMUA_PELAJARAN ? 1 : 6;
+      for (const l of semua.filter((_, i) => i % langkah === 0)) {
+        const { akar } = await bukaAlamat(sesi, `/pelajaran/${l.id}`);
+        for (const s of l.exercises.map((e) => adapted(e, false, false)).filter((e): e is Exercise => e !== null)) {
+          expect(adaHasil(akar), `${l.id} berakhir terlalu cepat`).toBe(false);
+          if (s.type !== 'speak') { jawab(akar, s, true); continue; }
+          klik(akar, 'Ketuk untuk bicara');
+          // Pengenal "mendengar" kalimat target apa adanya.
+          await act(async () => { pengenal.selesaikan({ status: 'ok', heard: [s.question ?? ''] }); });
+          expect(akar.querySelector('.bicara__terdengar--lulus'), `${l.id}: ${s.question}`).not.toBeNull();
+          klik(akar, 'Periksa');
+          klik(akar, 'Lanjut');
+        }
+        expect(adaHasil(akar), l.id).toBe(true);
+        expect(sesi.progress.isCompleted(l), l.id).toBe(true);
+      }
+    }, 600_000);
+  }
 });
 
 describe('semua jenis soal di materi punya tampilan', () => {

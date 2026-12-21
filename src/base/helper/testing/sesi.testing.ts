@@ -2,8 +2,8 @@
 import { act } from '@testing-library/react';
 import { Session, type SessionDeps } from '@service/session.service';
 import { MemoryStorage } from '@base/security/storage.service';
-import type { NamaEfek, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
-import { materiNyata } from './materi.testing';
+import type { HasilDengar, NamaEfek, RecognitionPort, SesiDengar, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
+import { materiNyata, pinyinNyataMentah } from './materi.testing';
 
 /** Pengacak tetap (LCG) supaya urutan opsi di tes selalu sama. */
 export function acakTetap(benih = 7): () => number {
@@ -36,13 +36,36 @@ export class EfekPalsu implements SoundPort {
   play(efek: NamaEfek): void { this.diputar.push(efek); }
 }
 
+/** Pengenal ucapan palsu: tes menentukan kapan dan apa hasilnya lewat `selesaikan`. */
+export class PengenalPalsu implements RecognitionPort {
+  supported = true;
+  available = true;
+  /** Bahasa tiap kali mulai mendengarkan. */
+  mulai: string[] = [];
+  /** Berapa kali `stop` dan `cancel` dipanggil. */
+  berhenti = 0;
+  dibatalkan = 0;
+  private selesai: ((h: HasilDengar) => void) | null = null;
+  private sementara: ((t: string) => void) | undefined;
+  listen(bahasa: string, onSementara?: (teks: string) => void): SesiDengar {
+    this.mulai.push(bahasa);
+    this.sementara = onSementara;
+    const hasil = new Promise<HasilDengar>((r) => { this.selesai = r; });
+    return { stop: () => { this.berhenti++; }, cancel: () => { this.dibatalkan++; }, hasil };
+  }
+  /** Mengirim teks sementara ke layar. */
+  teksSementara(teks: string): void { this.sementara?.(teks); }
+  /** Menyelesaikan sesi mendengarkan yang sedang berjalan. */
+  selesaikan(hasil: HasilDengar): void { if (hasil.status === 'ditolak') this.available = false; this.selesai?.(hasil); }
+}
+
 /** Sesi uji: materi nyata dari public/data (zh dan en), penyimpanan baru, suara dan efek palsu. */
 export function sesiUji(deps: SessionDeps = {}): Session & { suara: SuaraPalsu; efek: EfekPalsu } {
   const suara = new SuaraPalsu();
   const efek = new EfekPalsu();
   const sesi = new Session({
     storage: new MemoryStorage(),
-    fetcher: (url) => Promise.resolve(materiNyata(url.includes('course_en') ? 'english' : 'mandarin')),
+    fetcher: (url) => Promise.resolve(url.includes('pinyin') ? pinyinNyataMentah() : materiNyata(url.includes('course_en') ? 'english' : 'mandarin')),
     speech: suara,
     sound: efek,
     random: acakTetap(),

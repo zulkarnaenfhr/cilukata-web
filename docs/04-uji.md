@@ -96,6 +96,14 @@ Perubahan kecil yang disengaja: tombol Esc di kotak tanya hanya menutup kotak it
 Temuan saat uji dev: Vite menolak nama mode `local`, jadi `npm run dev` memakai mode development yang dipetakan ke `environment.local.ts`.
 Belum bisa diuji di sini: tampilan di browser sungguhan (daftar periksa di bawah masih berlaku, karena tampilan ditulis ulang).
 
+## T15 Pengenalan ucapan, penilai ucapan, tabel pinyin (K3)
+Perintah: `npm run check`, `npm run build`.
+Hasil: 436 tes lulus (73 baru), 0 gagal; typecheck dan check:data bersih; build sukses (css 21,4 kB, js 303,6 kB; `pinyin.json` 41 KB dimuat hanya bila perlu).
+Dicakup: `RecognitionService` dengan mesin palsu (mencari `SpeechRecognition` lalu `webkitSpeechRecognition`, tanpa mesin = tidak didukung, hasil dan alternatif disusun tanpa kembar, `no-speech`, galat jaringan, izin ditolak menandai "tidak tersedia" sepanjang sesi, `cancel` membuang hasil terlambat); `PinyinTable` dan pemuat (bentuk diperiksa, galat bila rusak, cache); tabel nyata (41 KB, 9.564 aksara, tiap aksara satu bacaan, semua aksara soal bicara Mandarin ada, `李明` jadi `lǐmíng`); `SpeechGrader` (Hanzi ke pinyin tanpa nada, angka, bunyi mirip 0,85, ambang 0,5 untuk kalimat pendek dan 0,6 untuk panjang, kata Inggris dengan singkatan dan angka dieja); layar soal bicara (tombol mik, teks sementara, "Terdengar", lulus/tidak, ulangi, tidak ada suara, galat boleh coba lagi, izin ditolak melewati soal dengan toast dan nilai tidak berkurang, mikrofon dimatikan saat pindah soal, tanpa jalur ketik); Mode Anak tidak pernah menampilkan soal bicara walau browser punya pengenalan; `Session` memuat tabel pinyin hanya bila perlu dan pinyin nama Mandarin memakainya.
+Pencocokan Swift: `SpeechGrader.swift` ASLI dijalankan pada 4.386 pasangan [diucapkan, target] (Mandarin dan Inggris; keluarannya di `tests/data/acuan-ucapan.json`). Skor dan keputusan lulus identik pada semua pasangan yang dibandingkan. Sebanyak 82 pasangan (1,9 persen) dilewati karena memuat aksara langka yang bacaan pertamanya di kamus berbeda dari bacaan transformasi Apple; tes membatasi bagian itu di bawah 3 persen.
+Perbedaan yang diketahui: iOS menurunkan pinyin dengan transformasi Apple (`mandarinToLatin`), web memakai tabel dari `hanzi.sqlite` (bacaan pertama tiap aksara; dibuat `npm run bangun-pinyin`). Aksara berbunyi ganda hanya dihitung satu bunyi (di iOS juga per aksara, tanpa konteks).
+Belum bisa diuji di sini: pengenalan ucapan nyata dan izin mikrofon di browser sungguhan (daftar periksa di bawah, bagian T15).
+
 ## Daftar periksa browser nyata (T10-T14)
 Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), atau pakai alamat preview yang sedang jalan. Periksa di Chrome desktop, Safari iPhone, dan Chrome Android.
 1. Tampilan (T10): lebar 360 px nyaman tanpa gulir samping; layar >= 900 px peta dua kolom; sasaran ketuk tidak terlalu kecil; fokus papan ketik terlihat; Tab/Enter/Esc jalan; pengaturan "kurangi gerakan" dihormati.
@@ -110,3 +118,12 @@ Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), at
    - Perangkat tanpa suara Mandarin (mis. Chrome Linux tanpa paket suara): tampil peringatan di peta dan toast sekali di pelajaran; soal dengar berubah menjadi "Apa arti kalimat ini?".
    - Mode senyap perangkat/volume nol: aplikasi tidak error.
 5. Catat browser dan versi untuk tiap hal yang gagal.
+
+## Daftar periksa browser nyata (T15, Mode Dewasa)
+1. Chrome desktop atau Android (alamat HTTPS atau localhost): pilih Mode Dewasa di Profil, buka pelajaran yang punya soal bicara (mis. pelajaran awal Bagian 1). Ketuk tombol mikrofon, izinkan, ucapkan kalimat; teks sementara muncul, lalu "Terdengar: ..." dengan tanda lulus bila benar.
+2. Ucapkan kalimat yang salah: tidak lulus, tombol berubah menjadi "Ulangi"; Periksa menghasilkan salah dan soal diulang.
+3. Diam saja: muncul "Belum ada suara yang tertangkap".
+4. Tolak izin mikrofon: soal dilewati dengan pemberitahuan dan nilai tidak berkurang; soal bicara berikutnya tidak muncul lagi di sesi itu.
+5. Safari iPhone dan Firefox: bila browser tidak punya pengenalan ucapan, tidak ada soal bicara sama sekali.
+6. Mode Anak: tidak pernah ada soal bicara maupun permintaan mikrofon.
+7. Catat browser dan versi untuk tiap hal yang gagal.

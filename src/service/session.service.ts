@@ -8,7 +8,11 @@ import { MemoryStorage, type KeyValueStore } from '@base/security/storage.servic
 import { filterForMode, ModeStore } from './mode-store.service';
 import { ProgressStore } from './progress-store.service';
 import { speakingOff } from './speech-policy.service';
-import { EFEK_KOSONG, SUARA_KOSONG, type SoundPort, type SpeechPort } from '@base/entity/speech-port.model';
+import { SpeechGrader } from './speech-grader.service';
+import { PinyinTable } from '@base/entity/pinyin-table.model';
+import { loadPinyin } from '@resolver/pinyin.resolver';
+import { EFEK_KOSONG, PENGENAL_KOSONG, SUARA_KOSONG, type RecognitionPort, type SoundPort, type SpeechPort } from '@base/entity/speech-port.model';
+import type { SpeechJudge } from './grading.service';
 
 /** Bahan yang bisa diganti saat membuat sesi (tes memberi tiruan). */
 export interface SessionDeps {
@@ -20,8 +24,8 @@ export interface SessionDeps {
   random?: () => number;
   /** Waktu sekarang (md), untuk lama pelajaran. */
   now?: () => number;
-  /** Apakah browser punya pengenalan ucapan (dipasang di T15; sampai saat itu selalu tidak ada). */
-  recognitionAvailable?: () => boolean;
+  /** Pengenalan ucapan; bawaan: tidak ada (soal bicara dilewati). */
+  recognizer?: RecognitionPort;
 }
 
 /** Pemilik data aplikasi. */
@@ -30,6 +34,7 @@ export class Session {
   readonly modes: ModeStore;
   readonly speech: SpeechPort;
   readonly sound: SoundPort;
+  readonly recognizer: RecognitionPort;
   readonly random: () => number;
   readonly now: () => number;
   /** Tampilkan pinyin (atau cara baca) di bawah teks. Pengaturannya di Profil (T16). */
@@ -43,7 +48,8 @@ export class Session {
   /** Peringatan "tidak ada suara" di layar pelajaran sudah ditampilkan sekali. */
   voiceWarningShown = false;
   private readonly fetcher: DataFetcher | undefined;
-  private readonly recognition: () => boolean;
+  /** Tabel pinyin bila sudah dimuat (lihat `loadPinyin`). */
+  private pinyin: PinyinTable | null = null;
   /** Materi siap tampil menurut bahasa, mode, dan nama (diganti bila salah satunya berubah). */
   private prepared: { key: string; course: Course } | null = null;
 
@@ -56,7 +62,7 @@ export class Session {
     this.random = deps.random ?? Math.random;
     this.now = deps.now ?? (() => Date.now());
     this.fetcher = deps.fetcher;
-    this.recognition = deps.recognitionAvailable ?? (() => false);
+    this.recognizer = deps.recognizer ?? PENGENAL_KOSONG;
   }
 
   /** Bahasa yang sedang dipelajari. */
@@ -72,7 +78,29 @@ export class Session {
   get voiceMissing(): boolean { return !this.speech.hasVoice(this.voiceLanguage); }
 
   /** Soal bicara mati: Mode Anak selalu, Dewasa bila browser tidak punya pengenalan ucapan, atau pelajar memintanya. */
-  get speakingOff(): boolean { return this.userSpeakingOff || speakingOff(this.modes.mode, this.recognition()); }
+  get speakingOff(): boolean { return this.userSpeakingOff || speakingOff(this.modes.mode, this.recognizer.available); }
+
+  /** Tabel pinyin yang sudah dimuat; tabel kosong bila belum (aksara dipakai apa adanya). */
+  get pinyinTable(): PinyinTable { return this.pinyin ?? new PinyinTable(); }
+
+  /**
+   * Memuat tabel pinyin (sekali). Gagal memuat tidak menghentikan apa pun: penilaian jatuh ke pencocokan
+   * aksara apa adanya dan pinyin nama memakai Hanzi apa adanya. Mengembalikan true bila tabel siap.
+   */
+  async loadPinyin(): Promise<boolean> {
+    if (this.pinyin) return true;
+    try {
+      this.pinyin = await loadPinyin(this.fetcher);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Penilai ucapan untuk soal bicara (`isCorrectHeard`). Memakai tabel pinyin yang sudah dimuat. */
+  get judge(): SpeechJudge {
+    return new SpeechGrader(this.pinyinTable).judge;
+  }
 
   /** Nama pembicara tokoh utama di dialog (Hanzi di kursus Mandarin, nama Latin di kursus Inggris). */
   get speaker(): string { return speakerName(this.progress.learnerName(), this.language); }
@@ -82,7 +110,9 @@ export class Session {
    * lalu urutan pelajarannya diberikan ke `ProgressStore`. Hasil dipakai ulang selama pengaturannya sama.
    */
   async course(): Promise<Course> {
-    const learner = this.progress.learnerName();
+    // Pinyin nama Mandarin butuh tabel; tanpa nama Mandarin tabel tidak perlu dimuat.
+    if (this.progress.chineseName !== '') await this.loadPinyin();
+    const learner = this.progress.learnerName(this.pinyin ? (hz) => this.pinyin!.teks(hz) : undefined);
     const key = [this.language, this.modes.restricted ? 'anak' : 'dewasa', learner.hz, learner.py, learner.id].join('|');
     if (this.prepared?.key !== key) {
       const course = await loadCourse(this.language, { learner, filter: filterForMode(this.modes.mode) }, this.fetcher);

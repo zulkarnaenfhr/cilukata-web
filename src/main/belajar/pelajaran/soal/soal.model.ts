@@ -24,4 +24,6 @@ export interface PropsSoal {
   ubahDraf: (draf: Draf) => void;
   /** Jawaban sudah diperiksa: tunjukkan mana yang benar dan salah, lalu kunci. */
   diperiksa: boolean;
+  /** Soal bicara: mikrofon tidak bisa dipakai, jadi halaman melewati soal ini tanpa merugikan skor. */
+  lewatiBicara?: () => void;
 }

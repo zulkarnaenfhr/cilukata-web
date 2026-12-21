@@ -1,0 +1,141 @@
+// Tes pengenalan ucapan browser dengan mesin palsu: hasil, alternatif, izin ditolak, galat, dan pembatalan.
+import { describe, expect, it } from 'vitest';
+import { RecognitionService, kumpulkanUcapan, pembuatMesinBrowser, type MesinPengenal, type PeristiwaHasil } from './recognition.service';
+
+/** Mesin palsu yang bisa digerakkan tes. */
+class MesinPalsu implements MesinPengenal {
+  lang = '';
+  continuous = true;
+  interimResults = false;
+  maxAlternatives = 1;
+  onresult: ((e: PeristiwaHasil) => void) | null = null;
+  onerror: ((e: { error: string }) => void) | null = null;
+  onend: (() => void) | null = null;
+  dimulai = 0;
+  dihentikan = 0;
+  dibatalkan = 0;
+  gagalMulai = false;
+  start(): void { if (this.gagalMulai) throw new Error('sudah jalan'); this.dimulai++; }
+  stop(): void { this.dihentikan++; }
+  abort(): void { this.dibatalkan++; }
+  /** Mengirim satu hasil: tiap potong adalah daftar alternatif. */
+  hasil(...potong: string[][]): void { this.onresult?.({ results: potong.map((alt) => alt.map((transcript) => ({ transcript }))) }); }
+}
+
+/** Layanan dengan satu mesin palsu yang dikembalikan lewat `mesin`. */
+function buat(): { layanan: RecognitionService; mesin: MesinPalsu } {
+  const mesin = new MesinPalsu();
+  return { layanan: new RecognitionService(() => mesin), mesin };
+}
+
+describe('kumpulkanUcapan', () => {
+  it('satu potong: terbaik di depan lalu alternatif, tanpa kembar dan tanpa yang kosong', () => {
+    expect(kumpulkanUcapan([[{ transcript: '你好' }, { transcript: '泥好' }, { transcript: '你好' }, { transcript: ' ' }]])).toEqual(['你好', '泥好']);
+  });
+  it('beberapa potong disambung; alternatif potongan tidak dipakai', () => {
+    expect(kumpulkanUcapan([[{ transcript: '你好' }, { transcript: 'x' }], [{ transcript: '吗' }]])).toEqual(['你好吗']);
+  });
+  it('kosong tetap kosong', () => {
+    expect(kumpulkanUcapan([])).toEqual([]);
+  });
+});
+
+describe('RecognitionService', () => {
+  it('mengatur mesin: bahasa, satu ucapan, teks sementara, lima alternatif', () => {
+    const { layanan, mesin } = buat();
+    layanan.listen('zh-CN');
+    expect(mesin).toMatchObject({ lang: 'zh-CN', continuous: false, interimResults: true, maxAlternatives: 5, dimulai: 1 });
+  });
+
+  it('hasil ok berisi transkripsi terbaik dan alternatif; teks sementara diteruskan', async () => {
+    const { layanan, mesin } = buat();
+    const sementara: string[] = [];
+    const sesi = layanan.listen('zh-CN', (t) => sementara.push(t));
+    mesin.hasil(['你']);
+    mesin.hasil(['你好', '泥好']);
+    mesin.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好', '泥好'] });
+    expect(sementara).toEqual(['你', '你好']);
+  });
+
+  it('stop meminta mesin berhenti; hasil menunggu onend', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('en-US');
+    mesin.hasil(['hello']);
+    sesi.stop();
+    expect(mesin.dihentikan).toBe(1);
+    mesin.onend?.();
+    expect((await sesi.hasil).status).toBe('ok');
+  });
+
+  it('tanpa suara: tidakAda (galat no-speech atau berakhir kosong)', async () => {
+    const a = buat();
+    const sa = a.layanan.listen('zh-CN');
+    a.mesin.onerror?.({ error: 'no-speech' });
+    a.mesin.onend?.();
+    expect(await sa.hasil).toEqual({ status: 'tidakAda' });
+    const b = buat();
+    const sb = b.layanan.listen('zh-CN');
+    b.mesin.onend?.();
+    expect(await sb.hasil).toEqual({ status: 'tidakAda' });
+  });
+
+  it('izin ditolak atau mikrofon tidak ada: ditolak, lalu pengenalan tidak tersedia dan tidak mulai lagi', async () => {
+    for (const galat of ['not-allowed', 'service-not-allowed', 'audio-capture']) {
+      const { layanan, mesin } = buat();
+      expect(layanan.available).toBe(true);
+      const sesi = layanan.listen('zh-CN');
+      mesin.onerror?.({ error: galat });
+      mesin.onend?.();
+      expect(await sesi.hasil).toEqual({ status: 'ditolak' });
+      expect(layanan.supported).toBe(true);
+      expect(layanan.available).toBe(false);
+      const lagi = layanan.listen('zh-CN');
+      expect(await lagi.hasil).toEqual({ status: 'ditolak' });
+      expect(mesin.dimulai).toBe(1);
+    }
+  });
+
+  it('galat lain (mis. jaringan) menjadi galat dan pengenalan tetap tersedia', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    mesin.onerror?.({ error: 'network' });
+    mesin.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'galat' });
+    expect(layanan.available).toBe(true);
+  });
+
+  it('cancel mematikan mesin dan menyelesaikan dengan batal; peristiwa susulan diabaikan', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    sesi.cancel();
+    expect(mesin.dibatalkan).toBe(1);
+    expect(mesin.onend).toBeNull();
+    expect(await sesi.hasil).toEqual({ status: 'batal' });
+  });
+
+  it('mesin yang gagal dimulai atau gagal dibuat menjadi galat', async () => {
+    const { layanan, mesin } = buat();
+    mesin.gagalMulai = true;
+    expect(await layanan.listen('zh-CN').hasil).toEqual({ status: 'galat' });
+    const rusak = new RecognitionService(() => { throw new Error('tak bisa'); });
+    expect(await rusak.listen('zh-CN').hasil).toEqual({ status: 'galat' });
+  });
+
+  it('browser tanpa pengenalan ucapan: tidak didukung dan tidak tersedia', async () => {
+    const tanpa = new RecognitionService(null);
+    expect(tanpa.supported).toBe(false);
+    expect(tanpa.available).toBe(false);
+    expect(await tanpa.listen('zh-CN').hasil).toEqual({ status: 'galat' });
+  });
+});
+
+describe('pembuatMesinBrowser', () => {
+  it('memakai SpeechRecognition, lalu webkitSpeechRecognition, atau null bila tak ada', () => {
+    class A { lang = 'a'; }
+    class B { lang = 'b'; }
+    expect(pembuatMesinBrowser({} as Window)).toBeNull();
+    expect((pembuatMesinBrowser({ webkitSpeechRecognition: B } as unknown as Window)!() as unknown as B).lang).toBe('b');
+    expect((pembuatMesinBrowser({ SpeechRecognition: A, webkitSpeechRecognition: B } as unknown as Window)!() as unknown as A).lang).toBe('a');
+  });
+});

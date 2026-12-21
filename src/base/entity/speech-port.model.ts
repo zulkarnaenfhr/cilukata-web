@@ -41,5 +41,45 @@ export const SUARA_KOSONG: SpeechPort = {
   unlock() {},
 };
 
+/** Hasil satu kali mendengarkan ucapan pelajar. */
+export type HasilDengar =
+  /** Ada ucapan; `heard[0]` transkripsi terbaik, sisanya alternatif. */
+  | { status: 'ok'; heard: string[] }
+  /** Tidak ada suara yang tertangkap. */
+  | { status: 'tidakAda' }
+  /** Izin mikrofon ditolak atau mikrofon tidak ada; pengenalan tidak bisa dipakai lagi di sesi ini. */
+  | { status: 'ditolak' }
+  /** Mesin gagal (mis. jaringan putus); boleh dicoba lagi. */
+  | { status: 'galat' }
+  /** Dibatalkan oleh layar (pindah soal). */
+  | { status: 'batal' };
+
+/** Satu sesi mendengarkan yang sedang berjalan. */
+export interface SesiDengar {
+  /** Berhenti mendengarkan dan minta hasilnya. */
+  stop(): void;
+  /** Membuang sesi tanpa hasil. */
+  cancel(): void;
+  /** Selesai saat mesin berhenti. Tidak pernah gagal; kegagalan jadi status. */
+  hasil: Promise<HasilDengar>;
+}
+
+/** Pengenalan ucapan (mikrofon ke teks) bawaan browser. */
+export interface RecognitionPort {
+  /** Browser punya pengenalan ucapan. */
+  readonly supported: boolean;
+  /** Bisa dipakai sekarang: didukung dan izin belum ditolak. */
+  readonly available: boolean;
+  /** Mulai mendengarkan dalam `bahasa` ("zh-CN"); `onSementara` menerima teks sementara. Harus dari ketukan pengguna. */
+  listen(bahasa: string, onSementara?: (teks: string) => void): SesiDengar;
+}
+
+/** Pengenalan kosong: tidak didukung (bawaan sebelum yang nyata dipasang, dan untuk tes). */
+export const PENGENAL_KOSONG: RecognitionPort = {
+  supported: false,
+  available: false,
+  listen() { return { stop() {}, cancel() {}, hasil: Promise.resolve({ status: 'galat' }) }; },
+};
+
 /** Efek kosong. */
 export const EFEK_KOSONG: SoundPort = { play() {} };

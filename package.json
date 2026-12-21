@@ -16,7 +16,8 @@
     "typecheck": "tsc --noEmit",
     "check:data": "node tools/periksa-materi.mjs",
     "check": "npm run typecheck && npm test && npm run check:data",
-    "salin-materi": "node tools/salin-materi.mjs"
+    "salin-materi": "node tools/salin-materi.mjs",
+    "bangun-pinyin": "node tools/bangun-pinyin.mjs"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

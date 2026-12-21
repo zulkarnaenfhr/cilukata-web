@@ -1,6 +1,7 @@
 // Menyusun sesi untuk browser sungguhan: penyimpanan localStorage, suara bawaan perangkat, dan efek wav.
 // Dipisah dari `main.ts` supaya bisa dites dengan mesin suara dan pemutar palsu.
 import { defaultStorage, type KeyValueStore } from '@base/security/storage.service';
+import { pembuatMesinBrowser, RecognitionService, type PembuatMesin } from './recognition.service';
 import { SoundFX, type PemutarBerkas } from './sound-fx.service';
 import { SpeechService, type MesinSuara, type UcapanBrowser } from './speech.service';
 import { Session } from './session.service';
@@ -17,6 +18,8 @@ export interface BahanBrowser {
   /** Jendela tempat pembuka kunci suara dipasang. */
   win?: Window;
   batasMs?: number;
+  /** Pembuat mesin pengenal ucapan; null berarti browser tidak punya. Bawaan: dari jendela browser. */
+  mesinPengenal?: PembuatMesin | null;
 }
 
 /** Sesi browser beserta fungsi memasang pembuka kunci suara (ketukan pertama). */
@@ -43,7 +46,8 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
     ...(bahan.buatPemutar ? { buat: bahan.buatPemutar } : {}),
     aktif: () => session.soundEffectsOn && !session.listeningOff,
   });
-  session = new Session({ storage: bahan.storage ?? defaultStorage(), speech, sound });
+  const recognizer = new RecognitionService(bahan.mesinPengenal !== undefined ? bahan.mesinPengenal : pembuatMesinBrowser(win));
+  session = new Session({ storage: bahan.storage ?? defaultStorage(), speech, sound, recognizer });
   return {
     session,
     pasangPembukaSuara() {

@@ -3,9 +3,10 @@
 import { App } from '@app/app.component';
 import type { Course, Exercise } from '@base/entity/course.model';
 import { clearCourseCache } from '@resolver/course.resolver';
-import type { Session } from '@service/session.service';
+import type { Session, SessionDeps } from '@service/session.service';
 import { act, cleanup, fireEvent, render, type RenderResult } from '@testing-library/react';
 import { vi } from 'vitest';
+import { pinyinNyataMentah } from './materi.testing';
 import { sesiUji, tunggu } from './sesi.testing';
 
 /** Render terakhir, dilepas sebelum membuka alamat berikutnya. */
@@ -50,7 +51,7 @@ export function ketuk(e: Element | null | undefined): void {
 }
 
 /** Sesi dengan satu kursus kecil buatan (satu pelajaran "t-1") dan Mode Dewasa, untuk tes yang butuh soal tertentu. */
-export function sesiKecil(soal: Exercise[], tambahan: Partial<Course> = {}): Session & { suara: ReturnType<typeof sesiUji>['suara']; efek: ReturnType<typeof sesiUji>['efek'] } {
+export function sesiKecil(soal: Exercise[], tambahan: Partial<Course> = {}, deps: SessionDeps = {}): Session & { suara: ReturnType<typeof sesiUji>['suara']; efek: ReturnType<typeof sesiUji>['efek'] } {
   const kursus: Course = {
     title: 'Uji',
     sections: [{ id: 's1', title: 'Bagian uji', subtitle: 'Sub', units: [
@@ -62,7 +63,7 @@ export function sesiKecil(soal: Exercise[], tambahan: Partial<Course> = {}): Ses
     ...tambahan,
   };
   clearCourseCache();
-  const sesi = sesiUji({ fetcher: () => Promise.resolve(kursus) });
+  const sesi = sesiUji({ fetcher: (url) => Promise.resolve(url.includes('pinyin') ? pinyinNyataMentah() : kursus), ...deps });
   sesi.modes.chooseAdult();
   return sesi;
 }
@@ -140,7 +141,7 @@ export function jawab(akar: HTMLElement, soal: Exercise, benar: boolean): void {
       return;
     }
     case 'speak':
-      // Sebelum penilaian ucapan ada (T15) soal bicara hanya bacaan: Periksa langsung aktif.
+      // Tanpa pengenalan ucapan soal bicara hanya bacaan: Periksa langsung aktif.
       klik(akar, 'Periksa');
       klik(akar, 'Lanjut');
       return;

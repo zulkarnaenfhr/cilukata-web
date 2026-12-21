@@ -1,5 +1,6 @@
 // Pemuat data untuk halaman Pelajaran: materi, lalu pelajaran yang diminta, memastikan sudah terbuka, dan menunggu
-// daftar suara siap (supaya tahu soal dengar bisa dikerjakan atau harus diganti soal baca).
+// daftar suara siap (supaya tahu soal dengar bisa dikerjakan atau harus diganti soal baca). Bila soal bicara menyala,
+// tabel pinyin untuk menilai ucapan ikut dimuat.
 import type { Lesson } from '@base/entity/course.model';
 import { cariPelajaran } from '@base/helper/util/unit.util';
 import type { Session } from '@service/session.service';
@@ -17,5 +18,7 @@ export async function resolvePelajaran(session: Session, lessonId: string): Prom
   if (!temu) return { status: 'tidak-ada' };
   if (!session.progress.isUnlocked(temu.lesson)) return { status: 'terkunci' };
   await session.speech.ready();
+  // Soal bicara butuh tabel pinyin untuk menilai; bila gagal dimuat, penilaian memakai aksara apa adanya.
+  if (!session.speakingOff) await session.loadPinyin();
   return { status: 'siap', lesson: temu.lesson };
 }

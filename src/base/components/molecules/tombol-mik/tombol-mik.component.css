@@ -1,0 +1,10 @@
+/* Gaya komponen tombol-mik. Warna hanya lewat variabel tema. */
+.tombol-mik {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 64px; padding: 8px 16px;
+  background: var(--kartu); color: var(--pilihan); border: 2px solid var(--garis); border-radius: 14px; font-size: 17px; font-weight: 800;
+}
+.tombol-mik[data-merekam="ya"] { background: var(--pilihan-muda); border: 3px solid var(--pilihan); }
+.tombol-mik[data-merekam="ya"] .tombol-mik__ikon { animation: denyut 1s ease-in-out infinite; }
+.tombol-mik:disabled { background: var(--nonaktif); color: var(--teks-nonaktif); border-color: var(--nonaktif); cursor: default; }
+@keyframes denyut { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .tombol-mik[data-merekam="ya"] .tombol-mik__ikon { animation: none; } }

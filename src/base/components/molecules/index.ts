@@ -8,4 +8,5 @@ export * from './opsi-jawaban';
 export * from './sakelar';
 export * from './spanduk-unit';
 export * from './tombol-lewati';
+export * from './tombol-mik';
 export * from './tombol-suara';

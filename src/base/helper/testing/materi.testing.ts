@@ -4,6 +4,7 @@ import path from 'node:path';
 import type { AppLanguage } from '@base/entity/app-language.model';
 import { languageInfo } from '@base/entity/app-language.model';
 import { allLessons, type Course, type Exercise } from '@base/entity/course.model';
+import { PinyinTable, periksaPinyin } from '@base/entity/pinyin-table.model';
 import { parseCourse } from '@resolver/course.resolver';
 
 /** Cache materi mentah per bahasa supaya tiap berkas tes tidak membaca ulang 3,6 MB. */
@@ -28,4 +29,18 @@ export function semuaSoal(c: Course): Exercise[] {
 /** Soal contoh dengan kolom bebas; dipakai tes aturan kecil. */
 export function soal(type: Exercise['type'], isi: Partial<Exercise> = {}): Exercise {
   return { type, ...isi };
+}
+
+/** Isi mentah `public/data/pinyin.json` (dibaca sekali). */
+let pinyinMentah: unknown;
+
+/** Isi mentah berkas tabel pinyin nyata. */
+export function pinyinNyataMentah(): unknown {
+  pinyinMentah ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'data', 'pinyin.json'), 'utf8'));
+  return pinyinMentah;
+}
+
+/** Tabel pinyin nyata dari public/data (tanpa jaringan). */
+export function tabelPinyinNyata(): PinyinTable {
+  return new PinyinTable(periksaPinyin(pinyinNyataMentah()).suku);
 }

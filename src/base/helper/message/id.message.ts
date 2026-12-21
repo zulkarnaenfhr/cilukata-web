@@ -154,6 +154,15 @@ export const PESAN = {
   'dialog.berikutnya': 'Baris berikutnya ({n}/{total})',
   'dialog.gelembung': '{nama}: {teks}. Ketuk untuk mendengar.',
   'bicara.petunjuk': 'Ucapkan kalimat ini',
+  'bicara.mulai': 'Ketuk untuk bicara',
+  'bicara.selesai': 'Selesai bicara',
+  'bicara.ulangi': 'Ulangi',
+  'bicara.mendengarkan': 'Mendengarkan...',
+  'bicara.terdengar': 'Terdengar: {teks}',
+  'bicara.tidakAda': 'Belum ada suara yang tertangkap. Coba lagi, lebih dekat ke mikrofon.',
+  'bicara.galat': 'Pengenalan suara belum bisa dipakai sekarang. Coba lagi, atau ketuk "Lagi tidak bisa bicara".',
+  'bicara.ditolak': 'Mikrofon tidak bisa dipakai, jadi soal bicara dilewati. Nilaimu tidak berkurang.',
+  'bicara.privasi': 'Suaramu diproses oleh pengenal suara browser dan bisa dikirim ke server browser itu. Tidak ada rekaman yang disimpan di sini.',
   'bicara.catatan': 'Ucapanmu belum bisa dinilai di sini. Bacakan kalimat ini dengan suara keras, lalu lanjut. Tidak ada nilai yang berkurang.',
 } as const;
 

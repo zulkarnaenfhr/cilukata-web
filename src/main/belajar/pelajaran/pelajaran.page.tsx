@@ -144,6 +144,14 @@ function PelajaranIsi({ lesson }: { lesson: Lesson }) {
     tampilkan();
   };
 
+  /** Mikrofon tidak bisa dipakai (izin ditolak): soal bicara dilewati tanpa merugikan skor, sisanya ikut menyesuaikan. */
+  const lewatiKarenaMik = (): void => {
+    session.speech.stop();
+    tampilToast(pesan('bicara.ditolak'));
+    run.skip(session.listeningOff, session.speakingOff);
+    tampilkan();
+  };
+
   /** Memeriksa jawaban dan menampilkan umpan balik. */
   const periksa = (soal: Exercise): void => {
     if (umpan) return;
@@ -178,7 +186,7 @@ function PelajaranIsi({ lesson }: { lesson: Lesson }) {
       <h1 className="sr-saja">{pesan('pelajaran.judulSr', { judul: lesson.title })}</h1>
       <KepalaPelajaran nilai={kemajuan} onTutup={() => { void keluar(); }} />
       <IsiPelajaran isiRef={isiRef}>
-        {soal ? <SoalView key={langkah} soal={soal} session={session} ubahDraf={setDraf} diperiksa={umpan !== null} /> : null}
+        {soal ? <SoalView key={langkah} soal={soal} session={session} ubahDraf={setDraf} diperiksa={umpan !== null} lewatiBicara={lewatiKarenaMik} /> : null}
       </IsiPelajaran>
       <BawahPelajaran umpan={umpan !== null}>
         {umpan ? (
