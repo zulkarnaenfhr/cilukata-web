@@ -8,10 +8,10 @@ Isi hasil (bentuk baris dijelaskan di src/base/entity/kamus.model.ts):
   indeks.json       daftar isi: versi data, jumlah, dan kunci pertama tiap potongan
   py/NNN.json       kata menurut pinyin polos (pencarian pinyin dan awalan Hanzi)
   awal.json         aksara pertama kata -> potongan py yang memuatnya
-  baris/NNN.json    kata menurut urutan keumuman (id), 1000 per berkas (hasil dari en/ dan isi/)
+  baris/NNN.json    kata menurut urutan keumuman (id), 500 per berkas (hasil dari en/ dan isi/)
   id.json           kata yang punya arti Indonesia
   en/NNN.json       kata Inggris -> id kata (paling cocok dulu)
-  isi/NNN.json      aksara -> id kata lain yang memuatnya
+  isi/NNN.json      aksara -> id semua kata lain yang memuatnya
   huruf/NNN.json    keterangan dan goresan tiap aksara, menurut rentang kode aksara
   daftar-huruf.json aksara yang punya goresan, dan yang disembunyikan di Mode Anak
   kalimat.json      contoh kalimat
@@ -43,8 +43,8 @@ BATAS_PY = 220 * 1024
 BATAS_EN = 150 * 1024
 BATAS_ISI = 150 * 1024
 BATAS_HURUF = 250 * 1024
-BARIS_PER_BERKAS = 1000
-# Paling banyak id per kata Inggris dan per aksara (iOS menampilkan paling banyak 60 dan 40).
+BARIS_PER_BERKAS = 500
+# Paling banyak id per kata Inggris (iOS menampilkan paling banyak 60).
 MAKS_ID = 60
 
 
@@ -110,14 +110,14 @@ def baca_anak(berkas, db):
 
 
 def baca_kata(db, anak):
-    """Semua kata terurut menurut keumuman; id baru = urutannya. Mengembalikan (baris, pinyin polos, kunci urut isi)."""
+    """Semua kata terurut menurut keumuman; id baru = urutannya. Mengembalikan (baris, pinyin polos)."""
     hasil = []
     kueri = "SELECT id, simp, trad, py, pyp, en, idn, cls, book, rank FROM words ORDER BY rank, id"
     for nomor, (asli, simp, trad, py, pyp, en, idn, cls, buku, rank) in enumerate(db.execute(kueri)):
         baris = [nomor, simp, "" if trad == simp else trad, py, en, idn or "", cls or "", 1 if buku else 0]
         if asli in anak:
             baris.append(anak[asli]["en"] if anak[asli]["en"] is not None else 0)
-        hasil.append((baris, pyp, (-baris[7], rank, len(simp), nomor)))
+        hasil.append((baris, pyp))
     return hasil
 
 
@@ -125,7 +125,7 @@ def tulis_pinyin(kata):
     """py/ dan awal.json. Kata berpinyin polos sama selalu satu potongan."""
     urut = sorted(kata, key=lambda k: (k[1], k[0][0]))
     kelompok = []
-    for baris, pyp, _ in urut:
+    for baris, pyp in urut:
         if not kelompok or kelompok[-1][0] != pyp:
             kelompok.append((pyp, []))
         kelompok[-1][1].append(baris)
@@ -148,7 +148,7 @@ def tulis_inggris(kata):
     """en/: daftar [kata, [id]] terurut."""
     daftar = {}
     persis = {}
-    for baris, _, _ in kata:
+    for baris, _ in kata:
         arti = arti_persis(baris[4])
         for t in kata_inggris(baris[4]):
             daftar.setdefault(t, []).append((0 if t in arti or f"to {t}" in arti else 1, baris[0]))
@@ -161,15 +161,15 @@ def tulis_inggris(kata):
 
 
 def tulis_isi(kata, huruf):
-    """isi/: aksara -> id kata lain yang memuatnya (buku dulu, lalu yang umum, lalu yang pendek)."""
+    """isi/: aksara -> id semua kata lain yang memuatnya, terpendek dulu lalu yang umum (urutan pencarian iOS)."""
     daftar = {}
-    for baris, _, urut in kata:
+    for baris, _ in kata:
         for c in set(baris[1]):
             if (han(c) or c in huruf) and baris[1] != c:
-                daftar.setdefault(c, []).append(urut)
+                daftar.setdefault(c, []).append((len(baris[1]), baris[0]))
     butir = []
     for c in sorted(daftar):
-        ids = [u[3] for u in sorted(daftar[c])[:MAKS_ID]]
+        ids = [i for _, i in sorted(daftar[c])]
         butir.append((besar({c: ids}), (c, ids)))
     potongan = potong(butir, BATAS_ISI)
     for i, p in enumerate(potongan):

@@ -38,6 +38,7 @@ async function alamatUji(): Promise<{ alamat: string; sesi: ReturnType<typeof se
   return [
     { alamat: '/peta', sesi },
     { alamat: '/profil', sesi },
+    { alamat: '/kamus', sesi },
     { alamat: `/panduan/${unitBerpanduan.id}`, sesi },
     { alamat: `/pelajaran/${pertama.id}`, sesi },
     { alamat: '/tidak-ada-halaman-ini', sesi },
@@ -81,7 +82,7 @@ describe('aksesibilitas dasar semua halaman', () => {
     const { akar } = await bukaAlamat(sesiUji(), '/profil');
     const nav = akar.querySelector('nav');
     expect(nav?.getAttribute('aria-label')).toBe('Menu utama');
-    expect(nav?.querySelectorAll('a[href^="#/"]')).toHaveLength(2);
+    expect(nav?.querySelectorAll('a[href^="#/"]')).toHaveLength(4);
     expect(nav?.querySelectorAll('[aria-current="page"]')).toHaveLength(1);
   });
 });

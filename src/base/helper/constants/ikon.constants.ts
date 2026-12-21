@@ -37,6 +37,8 @@ export const BENTUK: Record<string, string> = {
   peta: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
   orang: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
   pensil: '<path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M14 6l4 4"/>',
+  cari: '<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>',
+  kamus: '<path d="M4 5c3-2 6-1 8 1 2-2 5-3 8-1v14c-3-1-6 0-8 2-2-2-5-3-8-2z"/><path d="M12 6v15"/>',
   ulang: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>',
 };
 

@@ -1,0 +1,7 @@
+/* Gaya komponen baris-kalimat. Warna hanya lewat variabel tema. */
+.baris-kalimat { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 44px; padding: 10px; border: 2px solid var(--garis); border-radius: 12px; background: var(--kartu); color: var(--teks); text-align: left; }
+.baris-kalimat > .ikon { margin-top: 4px; color: var(--pilihan); }
+.baris-kalimat__teks { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.baris-kalimat__hz { font-size: 18px; font-weight: 500; }
+.baris-kalimat__py { font-size: 15px; font-weight: 600; color: var(--pilihan); }
+.baris-kalimat__idn { font-size: 15px; color: var(--teks-kedua); }

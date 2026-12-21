@@ -124,17 +124,22 @@ describe('indeks Inggris (en/) dan kata yang memuat aksara (isi/)', () => {
     expect(pertama[4].toLowerCase().split(/\/|; /).some((d) => d === 'eat' || d === 'to eat')).toBe(true);
   });
 
-  it('daftar kata per aksara: semuanya memuat aksara itu dan lebih panjang dari aksaranya', () => {
+  it('daftar kata per aksara: lengkap, terpendek dulu lalu yang umum', () => {
     isi.forEach((p, i) => {
       expect(Object.keys(p)[0]).toBe(indeks.isi[i]);
       for (const [ch, ids] of Object.entries(p)) {
-        expect(ids.length).toBeLessThanOrEqual(60);
+        let sebelum = [0, -1];
         for (const id of ids) {
           const simp = semua[id]![1];
+          const urut = [[...simp].length, id];
           if (!simp.includes(ch) || simp === ch) throw new Error(`${ch}: ${simp}`);
+          if (urut[0]! < sebelum[0]! || (urut[0] === sebelum[0] && id <= sebelum[1]!)) throw new Error(`urutan ${ch}: ${simp}`);
+          sebelum = urut;
         }
       }
     });
+    const harap = semua.filter((b) => b[1].includes('学') && b[1] !== '学').length;
+    expect(isi.map((p) => p['学']).find(Boolean)).toHaveLength(harap);
   });
 });
 

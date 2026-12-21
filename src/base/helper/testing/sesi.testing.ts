@@ -4,6 +4,7 @@ import { Session, type SessionDeps } from '@service/session.service';
 import { MemoryStorage } from '@base/security/storage.service';
 import type { PwaPort, StatusPwa } from '@base/entity/pwa-port.model';
 import type { HasilDengar, NamaEfek, RecognitionPort, SesiDengar, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
+import { kamusNyata } from './kamus.testing';
 import { materiNyata, pinyinNyataMentah } from './materi.testing';
 
 /** Pengacak tetap (LCG) supaya urutan opsi di tes selalu sama. */
@@ -71,13 +72,13 @@ export class PwaPalsu implements PwaPort {
   atur(status: StatusPwa): void { act(() => { this.status = status; for (const f of [...this.pendengar]) f(); }); }
 }
 
-/** Sesi uji: materi nyata dari public/data (zh dan en), penyimpanan baru, suara dan efek palsu. */
+/** Sesi uji: materi dan kamus nyata dari public/data (zh dan en), penyimpanan baru, suara dan efek palsu. */
 export function sesiUji(deps: SessionDeps = {}): Session & { suara: SuaraPalsu; efek: EfekPalsu } {
   const suara = new SuaraPalsu();
   const efek = new EfekPalsu();
   const sesi = new Session({
     storage: new MemoryStorage(),
-    fetcher: (url) => Promise.resolve(url.includes('pinyin') ? pinyinNyataMentah() : materiNyata(url.includes('course_en') ? 'english' : 'mandarin')),
+    fetcher: (url) => (url.includes('/kamus/') ? kamusNyata(url) : Promise.resolve(url.includes('pinyin') ? pinyinNyataMentah() : materiNyata(url.includes('course_en') ? 'english' : 'mandarin'))),
     speech: suara,
     sound: efek,
     random: acakTetap(),

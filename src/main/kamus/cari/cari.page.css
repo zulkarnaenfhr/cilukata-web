@@ -1,0 +1,14 @@
+/* Gaya halaman Kamus. Warna hanya lewat variabel tema. */
+.bertab .kamus { gap: 12px; padding: 16px 16px 24px; }
+.kamus__tips { display: flex; flex-direction: column; gap: 8px; }
+.kamus__tips dl { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.kamus__tip { display: flex; gap: 8px; }
+.kamus__tip dt { flex: none; width: 84px; font-weight: 800; color: var(--pilihan); }
+.kamus__tip dd { margin: 0; color: var(--teks-kedua); }
+.kamus__sumber { font-size: 14px; }
+.kamus__pesan { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0; text-align: center; }
+.kamus__hasil { margin: 0; padding: 0; list-style: none; }
+.kamus__inggris { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--nonaktif); }
+.kamus__kata { font-size: 18px; font-weight: 700; }
+.kamus__baca { font-size: 15px; font-weight: 600; color: var(--pilihan); }
+.kamus__unit { font-size: 12px; color: var(--teks-kedua); }

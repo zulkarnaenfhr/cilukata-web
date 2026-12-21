@@ -1,0 +1,10 @@
+/* Gaya komponen baris-kata. Warna hanya lewat variabel tema. */
+.baris-kata { display: flex; flex-direction: column; gap: 3px; min-height: 44px; padding: 10px 4px; border-bottom: 1px solid var(--nonaktif); color: var(--teks); text-decoration: none; }
+.baris-kata__atas { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.baris-kata__simp { font-size: 22px; font-weight: 500; }
+.baris-kata__trad { font-size: 15px; color: var(--teks-kedua); }
+.baris-kata__py { font-size: 15px; font-weight: 600; color: var(--pilihan); }
+.baris-kata__atas .lencana { margin-left: auto; }
+.baris-kata__idn, .baris-kata__en { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 15px; }
+.baris-kata__idn { font-weight: 600; }
+.baris-kata__en { color: var(--teks-kedua); }

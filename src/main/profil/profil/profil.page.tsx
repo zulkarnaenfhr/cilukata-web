@@ -75,7 +75,7 @@ function ProfilIsi({ course }: { course: Course }) {
   const ketMode = !session.modes.hasChosen ? pesan('profil.mode.belum') : pesan(mode === 'dewasa' ? 'profil.mode.dewasa.isi' : 'profil.mode.anak.isi');
 
   return (
-    <TataLetakBertab aktif="profil">
+    <TataLetakBertab aktif="profil" tanpaMenulis={inggris}>
       <TataLetakSatuKolom akarRef={akar} kelas="profil">
         <h1 className="sr-saja" tabIndex={-1}>{pesan('profil.judul')}</h1>
         <div className="profil__kolom">

@@ -1,0 +1,4 @@
+/* Gaya komponen kisi-hanzi. Warna hanya lewat variabel tema. */
+.kisi { display: block; max-width: 100%; height: auto; border-radius: 6px; background: var(--kartu); }
+.kisi__garis { fill: none; stroke: var(--salah); stroke-opacity: 0.22; stroke-width: 4; stroke-dasharray: 24 20; }
+.kisi__tepi { fill: none; stroke: var(--salah); stroke-opacity: 0.45; stroke-width: 8; }

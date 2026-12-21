@@ -1,0 +1,99 @@
+// Halaman Kamus (tab Kamus). Kursus Mandarin: cari dengan Hanzi, pinyin, bahasa Indonesia, atau bahasa Inggris
+// (padanan `DictionaryView` di iOS). Kursus Inggris: kosakata dari materi (`kamus-inggris.component.tsx`).
+// Riwayat, kartu hafalan, tulisan tangan, dan pembaca teks belum ada di web.
+import { PenandaMemuat, Tombol } from '@base/components/atoms';
+import { BarisKata, KolomCari } from '@base/components/molecules';
+import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
+import type { EntriKamus } from '@base/entity/kamus.model';
+import { pesan, type KunciPesan } from '@base/helper/message/id.message';
+import { useHalaman, useLangganan, useSession } from '@base/hooks';
+import { useEffect, useState } from 'react';
+import { KamusInggris } from './kamus-inggris.component';
+import './cari.page.css';
+
+/** Jeda sesudah ketikan terakhir sebelum mencari (md), supaya tidak mengambil data di setiap huruf. */
+export const JEDA_CARI = 250;
+
+/** Halaman Kamus. */
+export function CariPage() {
+  const session = useSession();
+  useLangganan(session.progress);
+  return session.language === 'english' ? <KamusInggris /> : <CariMandarin />;
+}
+
+/** Hasil untuk satu kata kunci: daftar, atau gagal memuat. */
+type Hasil = { q: string; daftar: EntriKamus[] | null };
+
+/** Tips mencari di halaman awal. */
+const TIPS: readonly [KunciPesan, KunciPesan][] = [
+  ['kamus.tips.hanzi', 'kamus.tips.hanzi.isi'], ['kamus.tips.pinyin', 'kamus.tips.pinyin.isi'],
+  ['kamus.tips.idn', 'kamus.tips.idn.isi'], ['kamus.tips.en', 'kamus.tips.en.isi'],
+];
+
+/** Kamus Mandarin. */
+function CariMandarin() {
+  const session = useSession();
+  const akar = useHalaman<HTMLElement>(pesan('kamus.judul'));
+  const [q, setQ] = useState(session.pencarian);
+  const [hasil, setHasil] = useState<Hasil | null>(null);
+  /** Naik saat "Coba lagi" ditekan. */
+  const [ulang, setUlang] = useState(0);
+  const kosong = q.trim() === '';
+
+  useEffect(() => {
+    session.pencarian = q;
+    if (q.trim() === '') { setHasil(null); return; }
+    let batal = false;
+    const jadwal = window.setTimeout(() => {
+      session.kamus.search(q).then(
+        (daftar) => { if (!batal) setHasil({ q, daftar }); },
+        () => { if (!batal) setHasil({ q, daftar: null }); },
+      );
+    }, JEDA_CARI);
+    return () => { batal = true; window.clearTimeout(jadwal); };
+  }, [q, session, ulang]);
+
+  const mencari = !kosong && hasil?.q !== q;
+  return (
+    <TataLetakBertab aktif="kamus">
+      <TataLetakSatuKolom akarRef={akar} kelas="kamus">
+        <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kamus.judul')}</h1>
+        <KolomCari nilai={q} contoh={pesan('kamus.cari.contoh')} onUbah={setQ} />
+        <div role="status">{mencari ? <p className="teks-kedua">{pesan('kamus.mencari')}</p> : null}</div>
+
+        {kosong ? (
+          <section className="kamus__tips" aria-labelledby="kamus-tips">
+            <h2 id="kamus-tips" className="judul">{pesan('kamus.tips')}</h2>
+            <dl>
+              {TIPS.map(([nama, isi]) => (
+                <div key={nama} className="kamus__tip"><dt>{pesan(nama)}</dt><dd>{pesan(isi)}</dd></div>
+              ))}
+            </dl>
+            <p className="teks-kedua kamus__sumber">{pesan('kamus.sumber')}</p>
+          </section>
+        ) : null}
+
+        {!kosong && hasil && hasil.daftar === null && !mencari ? (
+          <div className="kamus__pesan" role="alert">
+            <p>{pesan('kamus.galat')}</p>
+            <Tombol gaya="kedua" onKlik={() => { setHasil(null); setUlang((n) => n + 1); }}>{pesan('galat.cobaLagi')}</Tombol>
+          </div>
+        ) : null}
+
+        {!kosong && !mencari && hasil?.daftar?.length === 0 ? (
+          <div className="kamus__pesan">
+            <p role="status">{pesan('kamus.kosong')}</p>
+            <Tombol gaya="kedua" onKlik={() => setQ('')}>{pesan('kamus.kosong.tombol')}</Tombol>
+          </div>
+        ) : null}
+
+        {!kosong && hasil?.daftar && hasil.daftar.length > 0 ? (
+          <ul className="kamus__hasil" aria-label={pesan('kamus.hasil')} aria-busy={mencari}>
+            {hasil.daftar.map((e) => <li key={e.id}><BarisKata entri={e} /></li>)}
+          </ul>
+        ) : null}
+        {mencari && !hasil?.daftar?.length ? <PenandaMemuat /> : null}
+      </TataLetakSatuKolom>
+    </TataLetakBertab>
+  );
+}

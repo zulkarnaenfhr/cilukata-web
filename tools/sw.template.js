@@ -8,6 +8,9 @@
 // - Versi baru TIDAK langsung mengambil alih: ia menunggu pesan `LEWATI_TUNGGU` dari halaman (tombol "Perbarui sekarang"),
 //   supaya pelajaran yang sedang jalan tidak berubah di tengah jalan. Pemasangan pertama langsung aktif.
 // - Cache versi lama dibuang saat versi baru aktif.
+// - Potongan kamus (`data/kamus/`, puluhan MB) TIDAK ikut DAFTAR. Potongan disimpan saat pertama dipakai di cache
+//   terpisah `kamus-cilukata` (tidak dibuang saat aplikasi berganti versi). Alamatnya membawa `?v=<versi data>`;
+//   daftar isinya (`indeks.json`) selalu dicoba dari jaringan dulu, dan potongan versi lain dibuang.
 // - Hanya permintaan GET ke alamat yang sama (same-origin) yang dilayani. Halaman (navigasi) selalu dijawab `index.html`
 //   dari cache karena aplikasi satu halaman dengan alamat `#/rute`. Yang tidak ada di cache diambil dari jaringan.
 const VERSI = '__VERSI__';
@@ -20,6 +23,43 @@ const DASAR = new URL('./', self.location.href);
 /** Alamat lengkap sebuah berkas di DAFTAR. */
 const alamat = (jalur) => new URL(jalur, DASAR).href;
 const ALAMAT_INDEKS = alamat('index.html');
+/** Awalan alamat potongan kamus, daftar isinya, dan nama cache-nya. */
+const FOLDER_KAMUS = alamat('data/kamus/');
+const INDEKS_KAMUS = FOLDER_KAMUS + 'indeks.json';
+const CACHE_KAMUS = 'kamus-cilukata';
+
+/** Menyimpan salinan jawaban; ruang penuh tidak menggagalkan permintaannya. */
+const simpan = (cache, permintaan, jawaban) => cache.put(permintaan, jawaban.clone()).catch(() => {});
+
+/** Daftar isi kamus: jaringan dulu (supaya versi data terbaru ketahuan), salinan bila putus. */
+async function daftarIsiKamus(permintaan) {
+  const cache = await caches.open(CACHE_KAMUS);
+  try {
+    const jawaban = await fetch(permintaan);
+    if (!jawaban.ok) return (await cache.match(permintaan, { ignoreVary: true })) || jawaban;
+    const { versi } = await jawaban.clone().json();
+    await simpan(cache, permintaan, jawaban);
+    const lama = (await cache.keys()).filter((r) => r.url !== INDEKS_KAMUS && new URL(r.url).searchParams.get('v') !== versi);
+    await Promise.all(lama.map((r) => cache.delete(r)));
+    return jawaban;
+  } catch {
+    return (await cache.match(permintaan, { ignoreVary: true })) || Response.error();
+  }
+}
+
+/** Potongan kamus: cache dulu (alamat lengkap dengan versinya), kalau belum ada diambil lalu disimpan. */
+async function potonganKamus(permintaan) {
+  const cache = await caches.open(CACHE_KAMUS);
+  const cocok = await cache.match(permintaan, { ignoreVary: true });
+  if (cocok) return cocok;
+  try {
+    const jawaban = await fetch(permintaan);
+    if (jawaban.ok) await simpan(cache, permintaan, jawaban);
+    return jawaban;
+  } catch {
+    return Response.error();
+  }
+}
 
 self.addEventListener('install', (peristiwa) => {
   peristiwa.waitUntil(
@@ -47,6 +87,10 @@ self.addEventListener('fetch', (peristiwa) => {
   if (permintaan.method !== 'GET') return;
   const url = new URL(permintaan.url);
   if (url.origin !== DASAR.origin) return;
+  if (url.href.startsWith(FOLDER_KAMUS)) {
+    peristiwa.respondWith(url.href === INDEKS_KAMUS ? daftarIsiKamus(permintaan) : potonganKamus(permintaan));
+    return;
+  }
   peristiwa.respondWith(
     caches.open(NAMA_CACHE).then(async (cache) => {
       // Halaman: selalu kerangka aplikasi (alamat `#/rute` ditangani aplikasi sendiri).

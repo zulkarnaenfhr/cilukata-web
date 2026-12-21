@@ -25,6 +25,15 @@ class CacheTiruan {
       this.isi.set(r.url, await res.text());
     }
   }
+  async put(r: { url: string } | string, res: Response): Promise<void> {
+    this.isi.set(typeof r === 'string' ? r : r.url, await res.text());
+  }
+  async keys(): Promise<{ url: string }[]> {
+    return [...this.isi.keys()].map((url) => ({ url }));
+  }
+  async delete(r: { url: string } | string): Promise<boolean> {
+    return this.isi.delete(typeof r === 'string' ? r : r.url);
+  }
   async match(r: { url: string } | string, opsi: { ignoreSearch?: boolean; ignoreVary?: boolean } = {}): Promise<Response | undefined> {
     // Seperti Cache.match asli, boleh diberi alamat (teks) atau permintaan.
     const url = typeof r === 'string' ? r : r.url;
@@ -169,5 +178,55 @@ describe('service worker: melayani permintaan', () => {
     versi = 'dua';
     d.jaringan.mockImplementation(async () => { throw new TypeError('putus'); });
     expect(await teks(await d.kirim('fetch', { request: minta('https://contoh.test/data/course.json') }))).toBe('satu:https://contoh.test/data/course.json');
+  });
+});
+
+describe('service worker: potongan kamus disimpan saat dipakai', () => {
+  const INDEKS = 'https://contoh.test/data/kamus/indeks.json';
+  const POTONGAN = 'https://contoh.test/data/kamus/py/000.json?v=aaa';
+  const teks = async (janji: unknown): Promise<string> => (await (janji as Promise<Response>)).text();
+
+  it('pemasangan tidak mengunduh apa pun dari kamus; potongan yang pernah dibuka tersedia tanpa jaringan', async () => {
+    const d = muat('v1', DAFTAR);
+    await d.kirim('install');
+    expect(d.jaringan.mock.calls.every(([r]) => !r.url.includes('kamus'))).toBe(true);
+    expect(await teks(await d.kirim('fetch', { request: minta(POTONGAN) }))).toBe(`isi:${POTONGAN}`);
+    d.jaringan.mockImplementation(async () => { throw new TypeError('putus'); });
+    expect(await teks(await d.kirim('fetch', { request: minta(POTONGAN) }))).toBe(`isi:${POTONGAN}`);
+    expect([...d.cache.get('kamus-cilukata')!.isi.keys()]).toEqual([POTONGAN]);
+  });
+
+  it('versi potongan dibedakan lewat ?v= (tidak diabaikan)', async () => {
+    const d = muat('v1', DAFTAR);
+    await d.kirim('fetch', { request: minta(POTONGAN) });
+    const baru = POTONGAN.replace('aaa', 'bbb');
+    expect(await teks(await d.kirim('fetch', { request: minta(baru) }))).toBe(`isi:${baru}`);
+    expect(d.jaringan).toHaveBeenCalledTimes(2);
+  });
+
+  it('daftar isi dari jaringan dulu; potongan versi lama dibuang; tanpa jaringan dipakai salinannya', async () => {
+    const d = muat('v1', DAFTAR);
+    await d.kirim('fetch', { request: minta(POTONGAN) });
+    d.jaringan.mockImplementation(async () => new Response('{"versi":"bbb"}'));
+    expect(await teks(await d.kirim('fetch', { request: minta(INDEKS) }))).toBe('{"versi":"bbb"}');
+    expect([...d.cache.get('kamus-cilukata')!.isi.keys()]).toEqual([INDEKS]);
+    d.jaringan.mockImplementation(async () => { throw new TypeError('putus'); });
+    expect(await teks(await d.kirim('fetch', { request: minta(INDEKS) }))).toBe('{"versi":"bbb"}');
+  });
+
+  it('jawaban galat tidak disimpan, dan tanpa salinan jadi galat jaringan', async () => {
+    const d = muat('v1', DAFTAR, 'https://contoh.test/sw.js', async () => new Response('x', { status: 404 }));
+    expect((await (await d.kirim('fetch', { request: minta(POTONGAN) }) as Promise<Response>)).status).toBe(404);
+    expect(d.cache.get('kamus-cilukata')!.isi.size).toBe(0);
+    d.jaringan.mockImplementation(async () => { throw new TypeError('putus'); });
+    expect((await (await d.kirim('fetch', { request: minta(POTONGAN) }) as Promise<Response>)).type).toBe('error');
+  });
+
+  it('versi aplikasi baru tidak membuang kamus yang sudah tersimpan', async () => {
+    const d = muat('baru', DAFTAR);
+    await d.kirim('fetch', { request: minta(POTONGAN) });
+    await d.kirim('install');
+    await d.kirim('activate');
+    expect([...d.cache.keys()].sort()).toEqual(['cilukata-baru', 'kamus-cilukata']);
   });
 });

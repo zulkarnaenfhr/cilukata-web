@@ -205,3 +205,10 @@ Belum diuji (butuh perangkat nyata): Safari iPhone, VoiceOver, mikrofon dan suar
 - Perintah: `npm run bangun-kamus` (Python bawaan, membaca `hanzi.sqlite` dan `kamus_anak.json` repo iOS tanpa mengubahnya). Hasil: 319 berkas, 55,6 MB di `public/data/kamus/`, asal dicatat di `ASAL.json`.
 - Tes: `tests/data/kamus.spec.ts` (jumlah 125.264 kata, 9.574 huruf, 2.165 kalimat; batas ukuran; indeks menunjuk kata yang benar; tanda Mode Anak sama dengan `kamus_anak.json`), `pinyin-cari.util.spec.ts`, `kamus.model.spec.ts`.
 - Ukuran `dist/` dengan kamus sekitar 62 MB. Batas unggah Vercel Hobby yang dipakai sebagai acuan: 100 MB (tidak diverifikasi ulang ke dokumentasi Vercel).
+
+## T20 Pemuat kamus, cache, dan layar cari (K10)
+- `resolver/kamus.resolver.ts` (potongan diambil saat dipakai, `?v=versi`), `service/hanzi-db.service.ts` (port `HanziDB.swift`), service worker menyimpan potongan yang pernah dibuka di cache `kamus-cilukata` (tidak ikut pra-simpan).
+- Layar: `/kamus` (cari Hanzi/pinyin/Indonesia/Inggris; kursus Inggris memakai kosakata materi), `/kamus/kata/:kata/:id`, tab Kamus. Mode Anak memakai daftar aman.
+- Perkiraan unduhan satu pencarian (diukur di tes, sebelum kompresi): 0,5 sampai 2,6 MB, lalu tersimpan.
+- Belum dibawa dari iOS: tulisan tangan, pembaca teks, riwayat, simpan ke kartu hafalan (T23), tombol "unduh seluruh kamus".
+- `npm run check`: 650 tes lulus.

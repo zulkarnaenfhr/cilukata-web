@@ -1,0 +1,13 @@
+/* Gaya halaman detail kamus (kata dan aksara). Warna hanya lewat variabel tema. */
+.bertab .detail { gap: 18px; padding: 12px 16px 24px; }
+.detail__bar { display: flex; }
+.detail__kepala { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.detail__simp { font-size: 48px; font-weight: 500; line-height: 1.2; }
+.detail__py { font-size: 22px; font-weight: 600; color: var(--pilihan); }
+.detail__suara { display: flex; flex: none; flex-direction: column; gap: 10px; }
+.detail__lencana { display: flex; flex-wrap: wrap; gap: 8px; }
+.detail__arti { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.detail__label { font-size: 12px; font-weight: 800; color: var(--pilihan); }
+.detail__idn { font-size: 19px; font-weight: 700; }
+.detail__daftar { margin: 0; padding-left: 22px; }
+.detail__bagian { display: flex; flex-direction: column; gap: 10px; }

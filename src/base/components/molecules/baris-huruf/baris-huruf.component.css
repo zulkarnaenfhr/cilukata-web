@@ -1,0 +1,7 @@
+/* Gaya komponen baris-huruf. Warna hanya lewat variabel tema. */
+.baris-huruf { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 4px 0; color: var(--teks); text-decoration: none; }
+.baris-huruf__kotak { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border: 2px solid var(--garis); border-radius: 8px; background: var(--kartu); font-size: 30px; font-weight: 500; }
+.baris-huruf__teks { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.baris-huruf__py { font-size: 15px; font-weight: 600; color: var(--pilihan); }
+.baris-huruf__arti { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; font-size: 15px; color: var(--teks-kedua); }
+.baris-huruf__goresan { font-size: 12px; color: var(--teks-kedua); }

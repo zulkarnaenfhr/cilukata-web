@@ -144,7 +144,7 @@ function PetaIsi({ course }: { course: Course }) {
   const lembarTerbuka = dipilih !== null;
 
   return (
-    <TataLetakBertab aktif="belajar">
+    <TataLetakBertab aktif="belajar" tanpaMenulis={session.language === 'english'}>
       <TataLetakIndukRincian
         akarRef={akar}
         judul={<h1 className="sr-saja" tabIndex={-1}>{pesan('peta.judul')}</h1>}

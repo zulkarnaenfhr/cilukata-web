@@ -5,6 +5,8 @@ import type { Course } from '@base/entity/course.model';
 import { speakerName } from '@base/entity/learner-name.model';
 import { loadCourse, type DataFetcher } from '@resolver/course.resolver';
 import { isPersisted, MemoryStorage, requestPersistence, type KeyValueStore, type PersistentStorageApi } from '@base/security/storage.service';
+import { PemuatKamus } from '@resolver/kamus.resolver';
+import { HanziDB } from './hanzi-db.service';
 import { filterForMode, ModeStore } from './mode-store.service';
 import { ProgressStore } from './progress-store.service';
 import { speakingOff } from './speech-policy.service';
@@ -59,6 +61,11 @@ export class Session {
   private readonly penyimpananBrowser: PersistentStorageApi | undefined;
   /** Tabel pinyin bila sudah dimuat (lihat `loadPinyin`). */
   private pinyin: PinyinTable | null = null;
+  /** Kata kunci terakhir di Kamus, supaya kembali dari halaman detail tidak mengulang dari awal. */
+  pencarian = '';
+  /** Potongan kamus yang sudah diambil (dipakai bersama kedua mode). */
+  private readonly pemuatKamus: PemuatKamus;
+  private dbKamus: HanziDB | null = null;
   /** Materi siap tampil menurut bahasa, mode, dan nama (diganti bila salah satunya berubah). */
   private prepared: { key: string; course: Course } | null = null;
 
@@ -71,6 +78,7 @@ export class Session {
     this.random = deps.random ?? Math.random;
     this.now = deps.now ?? (() => Date.now());
     this.fetcher = deps.fetcher;
+    this.pemuatKamus = new PemuatKamus(deps.fetcher);
     this.penyimpananBrowser = deps.penyimpananBrowser;
     this.recognizer = deps.recognizer ?? PENGENAL_KOSONG;
     this.pwa = deps.pwa ?? PWA_KOSONG;
@@ -95,6 +103,12 @@ export class Session {
   get listeningOffEnds(): number | null { return this.userListeningOff ? this.listeningOffUntil : null; }
   /** Saat soal bicara menyala lagi (md), atau null bila sedang menyala. */
   get speakingOffEnds(): number | null { return this.userSpeakingOff ? this.speakingOffUntil : null; }
+
+  /** Kamus menurut mode yang berlaku sekarang (Mode Anak memakai daftar aman). */
+  get kamus(): HanziDB {
+    if (this.dbKamus?.restricted !== this.modes.restricted) this.dbKamus = new HanziDB(this.pemuatKamus, this.modes.restricted);
+    return this.dbKamus;
+  }
 
   /** Bahasa yang sedang dipelajari. */
   get language(): AppLanguage { return this.progress.language; }
