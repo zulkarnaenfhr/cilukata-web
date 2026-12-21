@@ -1,0 +1,166 @@
+# Bagian 19 · Menambah dan meluaskan (N2), unit 131-133: 上に, ばかりか, はもちろん.
+
+@bagian ja-s19 | Bagian 19 · Menambah dan meluaskan | 追加と範囲 | Menambah keterangan, memberi contoh utama, dan menyebut jangkauan | N2
+
+@unit ja-b131 | うえに | Selain itu juga
+@panduan 上に
+**上に** berarti **selain ... , juga**: **朗らかな上に、親切です** (ceria dan juga baik).
+@panduan Searah
+Dua hal yang digabung harus searah: baik dengan baik, buruk dengan buruk. Kata sifat な memakai **な上に**.
+@kata Sifat yang disukai
+温厚[おんこう] | lembut dan tenang
+気[き]さく | mudah diajak bicara
+朗[ほが]らか | ceria
+謙虚[けんきょ] | rendah hati
+寛大[かんだい] | lapang hati
+思慮深[しりょぶか]い | penuh pertimbangan
+活発[かっぱつ] | lincah dan aktif
+社交的[しゃこうてき] | pandai bergaul
+礼儀正[れいぎただ]しい | sopan santun
+しっかり者[もの] | orang yang bisa diandalkan
+@kata Sifat yang merepotkan
+内気[うちき] | pemalu dan tertutup
+臆病[おくびょう] | penakut
+気[き]まぐれ | suka berubah-ubah
+無愛想[ぶあいそう] | tidak ramah
+大[おお]ざっぱ | serampangan, tidak rinci
+神経質[しんけいしつ] | terlalu peka dan mudah cemas
+せっかち | tidak sabaran
+強引[ごういん] | suka memaksa
+欲張[よくば]り | serakah
+強情[ごうじょう] | tidak mau mengalah
+@kata Penampilan
+身[み]なり | cara berpakaian
+上品[じょうひん] | anggun dan berkelas
+清潔[せいけつ] | bersih terawat
+小柄[こがら] | bertubuh kecil
+大柄[おおがら] | bertubuh besar
+目[め]つき | sorot mata
+顔[かお]つき | raut wajah
+体格[たいかく] | perawakan
+雰囲気[ふんいき] | suasana yang terasa
+愛嬌[あいきょう] | daya tarik yang ramah
+@kalimat Juga begitu
+兄[あに]~は~朗[ほが]らか~な 上[うえ]~に、~親切[しんせつ] です 。 | Kakak laki-laki saya ceria dan juga baik hati.
+この~町[まち]~は~静[しず]か~な 上[うえ]~に、~便利[べんり] です 。 | Kota ini tenang dan juga praktis.
+姉[あね]~は~礼儀正[れいぎただ]しい 上[うえ]~に、~思慮深[しりょぶか]い です 。 | Kakak perempuan saya sopan dan juga penuh pertimbangan.
+弟[おとうと]~は~せっかち~な 上[うえ]~に、~大[おお]ざっぱ です 。 | Adik saya tidak sabaran dan juga serampangan.
+新[あたら]しい~先生[せんせい]~は~気[き]さくで、~話[はな]し やすい です 。 | Guru baru itu ramah dan enak diajak bicara.
+雨[あめ]~が 降[ふ]った 上[うえ]~に、~雷[かみなり]~も 鳴[な]りました 。 | Sudah hujan, ditambah lagi ada guntur.
+? Isi yang kosong: "Kakak saya ceria dan juga baik hati." | 兄[あに] は 朗[ほが]らか な ＿ 、 親切[しんせつ] です 。 | 上[うえ]に | ために | とおりに
+@dialog Percakapan: Kapten baru | Seperti apa orangnya
+Yumi: 新[あたら]しい~主将[しゅしょう]~は どんな 人[ひと] です か 。 | Kapten yang baru orangnya seperti apa?
+Andi: 温厚[おんこう]~な 上[うえ]に 、~しっかり者[もの] です 。 | Lembut dan juga bisa diandalkan.
+Yumi: 内気[うちき] だ と 聞[き]きました が 。 | Katanya dia pemalu.
+Andi: 最初[さいしょ] は そう でした が 、 今[いま] は 活発[かっぱつ] です 。 | Awalnya begitu, tapi sekarang dia aktif.
+Yumi: 会[あ]って みたい です ね 。 | Saya ingin bertemu dengannya.
+Andi: 明日[あした] の 練習[れんしゅう] に 来[く]る はず です 。 | Besok dia mestinya datang latihan.
+
+@unit ja-b132 | ばかりか | Bukan hanya, bahkan
+@panduan ばかりか
+**ばかりか** berarti **bukan hanya ... , bahkan**: **公園ばかりか、歩道もきれいです**.
+@panduan Bersama も
+Bagian kedua hampir selalu memakai **も**. Artinya mirip **だけでなく**, tetapi rasa terkejutnya lebih kuat.
+@kata Jalan di kota
+駐車場[ちゅうしゃじょう] | tempat parkir
+歩道[ほどう] | trotoar
+車道[しゃどう] | badan jalan untuk kendaraan
+大通[おおどお]り | jalan raya besar
+路地[ろじ] | gang sempit
+広場[ひろば] | alun-alun
+噴水[ふんすい] | air mancur
+街路樹[がいろじゅ] | pohon di tepi jalan
+街灯[がいとう] | lampu jalan
+高層[こうそう]ビル | gedung pencakar langit
+@kata Bangunan umum
+公民館[こうみんかん] | balai warga
+保健所[ほけんじょ] | dinas kesehatan
+消防署[しょうぼうしょ] | kantor pemadam kebakaran
+警察署[けいさつしょ] | kantor polisi
+裁判所[さいばんしょ] | gedung pengadilan
+工場[こうじょう] | pabrik
+清掃工場[せいそうこうじょう] | pabrik pengolah sampah
+発電所[はつでんしょ] | pembangkit listrik
+下水道[げすいどう] | saluran air limbah
+歩道橋[ほどうきょう] | jembatan penyeberangan
+@kata Masalah lingkungan
+悪臭[あくしゅう] | bau busuk
+振動[しんどう] | getaran
+空[あ]き家[や] | rumah kosong
+放置自転車[ほうちじてんしゃ] | sepeda yang ditinggalkan sembarangan
+治安[ちあん] | keamanan lingkungan
+不法投棄[ふほうとうき] | pembuangan sampah liar
+大気[たいき] | udara di atmosfer
+水質[すいしつ] | mutu air
+緑化[りょくか] | penghijauan
+公害[こうがい] | pencemaran yang merugikan warga
+@kalimat Bahkan juga
+この~町[まち]~は~公園[こうえん]~ばかりか、~歩道[ほどう]~も きれい です 。 | Di kota ini bukan hanya taman, trotoarnya pun bersih.
+あの~路地[ろじ]~は~暗[くら]い ばかりか、~街灯[がいとう]~も ありません 。 | Gang itu bukan hanya gelap, lampu jalan pun tidak ada.
+工場[こうじょう]~の~音[おと]~ばかりか、~悪臭[あくしゅう]~にも 困[こま]って います 。 | Bukan hanya suara pabrik, bau busuknya pun mengganggu.
+大通[おおどお]り~に~高層[こうそう]ビル~が 並[なら]んで います 。 | Gedung pencakar langit berjajar di jalan raya.
+放置自転車[ほうちじてんしゃ]~は~歩[ある]く~人[ひと]~の 邪魔[じゃま]~に なります 。 | Sepeda yang ditinggalkan sembarangan menghalangi pejalan kaki.
+駐車場[ちゅうしゃじょう]~の~隣[となり]~に~交番[こうばん]~が あります 。 | Di sebelah tempat parkir ada pos polisi.
+? Isi yang kosong: "Bukan hanya gelap, lampu jalan pun tidak ada." | この 路地[ろじ] は 暗[くら]い ＿ 、 街灯[がいとう] も ありません 。 | ばかりか | とおりに | ついでに
+@dialog Percakapan: Enak ditinggali | Bertanya pada tetangga
+Andi: この~町[まち]~は 住[す]みやすい です か 。 | Apakah kota ini enak ditinggali?
+Obasan: はい 。 静[しず]か な ばかりか 、 治安[ちあん] も いい です 。 | Iya. Bukan hanya tenang, keamanannya juga baik.
+Andi: 子[こ]ども が 遊[あそ]べる ところ は あります か 。 | Ada tempat anak-anak bermain?
+Obasan: 駅[えき] の 前[まえ] に 広場[ひろば] が あります 。 | Ada alun-alun di depan stasiun.
+Andi: 困[こま]って いる こと は あります か 。 | Ada yang menyusahkan?
+Obasan: 空[あ]き家[や] が 増[ふ]えて いる こと です 。 | Rumah kosongnya makin banyak.
+
+@unit ja-b133 | はもちろん | Tentu saja, juga
+@panduan はもちろん
+**はもちろん** berarti **... tentu saja, bahkan juga**: **味はもちろん、色もきれいです**.
+@panduan Yang sudah pasti
+Hal sebelum **はもちろん** dianggap sudah jelas. Perhatian ditujukan pada hal sesudahnya, yang memakai **も**.
+@kata Rasa di mulut
+歯[は]ごたえ | kerenyahan saat digigit
+舌[した] | lidah
+舌触[したざわ]り | rasa sentuhan di lidah
+旨味[うまみ] | rasa gurih
+酸味[さんみ] | rasa asam
+塩辛[しおから]い | asin sekali
+脂[あぶら]っこい | berlemak dan berminyak
+あっさり | ringan, tidak berlemak
+もちもち | kenyal lembut
+しゃきしゃき | renyah segar
+@kata Sayur dan bumbu
+大根[だいこん] | lobak
+人参[にんじん] | wortel
+玉[たま]ねぎ | bawang bombai
+じゃがいも | kentang
+きゅうり | mentimun
+ほうれん草[そう] | bayam
+白菜[はくさい] | sawi putih
+大豆[だいず] | kedelai
+わさび | wasabi
+しょうが | jahe
+@kata Jenis hidangan
+定食[ていしょく] | menu paket
+丼[どんぶり] | nasi mangkuk berlauk
+鍋料理[なべりょうり] | masakan panci
+漬物[つけもの] | acar Jepang
+煮物[にもの] | masakan rebus berbumbu
+揚[あ]げ物[もの] | gorengan
+焼[や]き魚[ざかな] | ikan bakar
+汁物[しるもの] | hidangan berkuah
+和食[わしょく] | masakan Jepang
+洋食[ようしょく] | masakan Barat
+@kalimat Apalagi itu
+和食[わしょく]~は~味[あじ] は~もちろん、~色[いろ]~も きれい です 。 | Masakan Jepang enak rasanya, warnanya pun cantik.
+母[はは]~は~和食[わしょく] は~もちろん、~洋食[ようしょく]~も 上手[じょうず] です 。 | Ibu pandai masakan Jepang, masakan Barat pun pandai.
+この~大根[だいこん]~は~柔[やわ]らかくて、~おいしい です 。 | Lobak ini empuk dan enak.
+揚[あ]げ物[もの]~は~脂[あぶら]っこい です が、~好[す]き です 。 | Gorengan itu berminyak, tapi saya suka.
+この~汁物[しるもの]~は~旨味[うまみ]~が たっぷり です 。 | Sup ini kaya rasa gurih.
+わさび~は~辛[から]い です が、~香[かお]り~が いい です 。 | Wasabi itu pedas, tapi aromanya enak.
+? Isi yang kosong: "Ibu pandai masakan Jepang, masakan Barat pun pandai." | 母[はは] は 和食[わしょく] ＿ 、 洋食[ようしょく] も 上手[じょうず] です 。 | は もちろん | の あまり | の とおりに
+@dialog Percakapan: Menu andalan | Di rumah makan
+Andi: この~店[みせ]~で~人気[にんき]~が ある の は 何[なん] です か 。 | Apa yang paling disukai di rumah makan ini?
+Tenin: 焼[や]き魚[ざかな] の 定食[ていしょく] です 。 | Menu paket ikan bakar.
+Andi: 量[りょう] は 多[おお]い です か 。 | Porsinya banyak?
+Tenin: はい 。 味[あじ] は~もちろん 、 量[りょう] も たっぷり です 。 | Banyak. Rasanya enak, porsinya pun penuh.
+Andi: では 、 それ を お願[ねが]いします 。 | Kalau begitu, saya pesan itu.
+Tenin: かしこまりました 。 少々[しょうしょう]お待[ま]ちください 。 | Baik. Mohon tunggu sebentar.
+
