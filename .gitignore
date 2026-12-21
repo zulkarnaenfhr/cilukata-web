@@ -6,3 +6,6 @@ coverage/
 playwright-report/
 test-results/
 *.log
+
+# Tautan proyek Vercel dan hasil bangunnya, hanya untuk komputer ini
+.vercel/
