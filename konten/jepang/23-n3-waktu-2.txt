@@ -1,0 +1,161 @@
+# Bagian 10 · Waktu dan proses (N3), unit 77-79: きる dan かけ, たびに, ついでに.
+
+@unit ja-b77 | きる かけ | Sampai habis dan setengah jalan
+@panduan きります
+Kata kerja tanpa ます ditambah **きります** berarti melakukan **sampai habis**. Bentuk **きれません** berarti tidak sanggup sampai habis.
+@panduan かけ
+Kata kerja tanpa ます ditambah **かけ** berarti **baru setengah jalan**: **食べかけのパン** (roti yang baru dimakan sebagian).
+@kata Sampai habis
+食[た]べきります | menghabiskan makanan
+使[つか]いきります | memakai sampai habis
+読[よ]みきります | menamatkan bacaan
+走[はし]りきります | menuntaskan lari
+売[う]り切[き]れます | terjual habis
+疲[つか]れきります | lelah total
+出[だ]しきります | mengerahkan seluruh tenaga
+覚[おぼ]えきれません | tak sanggup menghafal semuanya
+数[かぞ]えきれません | tak terhitung banyaknya
+食[た]べきれません | tak sanggup menghabiskan
+@kata Setengah jalan
+食[た]べかけ | baru dimakan sebagian
+読[よ]みかけ | baru dibaca sebagian
+飲[の]みかけ | baru diminum sebagian
+書[か]きかけ | baru ditulis sebagian
+やりかけ | pekerjaan yang belum rampung
+半分[はんぶん] | setengah
+残[のこ]り | sisa
+残[のこ]ります | tersisa
+残[のこ]します | menyisakan
+余[あま]ります | berlebih
+@kata Sampai tuntas
+全体[ぜんたい] | keseluruhan
+一部[いちぶ] | sebagian kecil
+ほとんど | hampir semuanya
+ぴったり | pas, tidak lebih tidak kurang
+たっぷり | berlimpah
+根気[こんき] | ketekunan
+限界[げんかい] | batas kemampuan
+完成[かんせい] | rampungnya karya
+仕上[しあ]げます | merampungkan
+やり遂[と]げます | berhasil menunaikan tugas berat
+@kalimat Habis atau belum
+お弁当[べんとう]~を 食[た]べきりました 。 | Saya sudah menghabiskan bekal.
+量[りょう]~が~多[おお]くて 食[た]べきれません 。 | Porsinya banyak sehingga saya tak sanggup menghabiskan.
+机[つくえ]~の~上[うえ]~に~食[た]べかけ~の~パン が あります 。 | Di atas meja ada roti yang baru dimakan sebagian.
+この 本[ほん]~は~まだ 読[よ]みかけ です 。 | Buku ini masih baru saya baca sebagian.
+新[あたら]しい~ノート~を~もう 使[つか]いきりました 。 | Buku catatan baru itu sudah habis saya pakai.
+最後[さいご]~まで 走[はし]りきる こと が できました 。 | Saya berhasil menuntaskan lari sampai akhir.
+? Isi yang kosong: "Terlalu banyak, saya tak sanggup menghabiskannya." | 多[おお]すぎて 食[た]べ ＿ 。 | きれません | かけません | 出[だ]しません
+@dialog Percakapan: Sisa pesta | Beres-beres sesudah acara
+Sensei: ジュース は まだ 残[のこ]って います か 。 | Apakah jusnya masih ada?
+Andi: いいえ 、 もう 飲[の]みきりました 。 | Tidak, sudah habis diminum.
+Sensei: カレー は どう です か 。 | Bagaimana dengan karinya?
+Andi: 多[おお]くて 食[た]べきれません~でした 。 | Terlalu banyak, kami tidak sanggup menghabiskan.
+Sensei: 残[のこ]り は 冷蔵庫[れいぞうこ]~に 入[い]れて ください 。 | Sisanya masukkan ke kulkas, ya.
+Andi: はい 、 わかりました 。 | Baik, saya mengerti.
+
+@unit ja-b78 | たびに | Setiap kali
+@panduan たびに
+Bentuk kamus atau kata benda + の ditambah **たびに** berarti **setiap kali**: **この写真を見るたびに、旅行を思い出します**.
+@panduan 毎回 dan 普段
+**毎回** berarti setiap kali (tiap putaran), sedangkan **普段** berarti pada hari-hari biasa.
+@kata Seberapa sering
+毎回[まいかい] | setiap putaran
+普段[ふだん] | pada hari biasa
+久[ひさ]しぶり | setelah sekian lama
+何度[なんど]も | berkali-kali
+改[あらた]めて | sekali lagi dengan sungguh-sungguh
+相変[あいか]わらず | masih sama seperti dulu
+毎年[まいとし] | setiap tahun
+毎月[まいつき] | setiap bulan
+一年中[いちねんじゅう] | sepanjang tahun
+@kata Kenangan
+アルバム | album foto
+懐[なつ]かしい | membuat rindu masa lalu
+記憶[きおく] | ingatan
+出来事[できごと] | kejadian
+場面[ばめん] | adegan
+表情[ひょうじょう] | raut wajah
+感想[かんそう] | kesan sesudah mengalami
+成長[せいちょう] | pertumbuhan
+幼[おさな]い | masih kecil sekali
+当時[とうじ] | masa itu
+@kata Jalan-jalan
+土産話[みやげばなし] | cerita oleh-oleh
+絵[え]はがき | kartu pos bergambar
+記念写真[きねんしゃしん] | foto kenang-kenangan
+名物[めいぶつ] | sajian khas daerah
+名所[めいしょ] | tempat terkenal
+博物館[はくぶつかん] | museum
+展覧会[てんらんかい] | pameran
+訪[おとず]れます | mendatangi suatu tempat
+眺[なが]めます | memandangi
+感[かん]じます | merasakan
+@kalimat Setiap kali
+この~写真[しゃしん]~を~見[み]る たびに 旅行[りょこう]~を~思[おも]い出[だ]します 。 | Setiap kali melihat foto ini, saya teringat perjalanan itu.
+京都[きょうと]~に~行[い]く たびに 抹茶[まっちゃ]~を~飲[の]みます 。 | Setiap kali pergi ke Kyoto, saya minum matcha.
+祖母[そぼ]~に~会[あ]う たびに 背[せ]~が~伸[の]びた と~言[い]われます 。 | Setiap kali bertemu nenek, saya dibilang tambah tinggi.
+試合[しあい]~の たびに 母[はは]~が~お弁当[べんとう]~を~作[つく]って くれます 。 | Setiap ada pertandingan, ibu membuatkan saya bekal.
+この~歌[うた]~を~聞[き]く たびに 元気[げんき]~に~なります 。 | Setiap kali mendengar lagu ini, saya jadi bersemangat.
+博物館[はくぶつかん]~へ~行[い]く たびに 新[あたら]しい~発見[はっけん]~が~あります 。 | Setiap kali ke museum, selalu ada penemuan baru.
+? Isi yang kosong: "Setiap kali membaca buku ini, saya menangis." | この 本[ほん] を 読[よ]む ＿ 、 泣[な]いて しまいます 。 | たびに | まえに | ために
+@dialog Percakapan: Album lama | Melihat foto masa kecil
+Yumi: この アルバム は 何[なん]です か 。 | Album apa ini?
+Andi: 子[こ]ども~の~とき~の 写真[しゃしん] です 。 | Foto-foto waktu saya kecil.
+Yumi: 幼[おさな]くて かわいい です ね 。 | Masih kecil sekali, lucu, ya.
+Andi: これ を 見[み]る たびに 、 当時[とうじ]~の~こと を 思[おも]い出[だ]します 。 | Setiap kali melihatnya, saya teringat masa itu.
+Yumi: ここ は どこ です か 。 | Ini di mana?
+Andi: 動物園[どうぶつえん] です 。 懐[なつ]かしい です 。 | Di kebun binatang. Jadi rindu.
+
+@unit ja-b79 | ついでに | Sekalian
+@panduan ついでに
+**ついでに** berarti **sekalian**: saat melakukan satu urusan, kita kerjakan juga urusan lain: **散歩のついでにパンを買いました**.
+@panduan Bentuk sebelumnya
+Di depan **ついでに** bisa kata kerja bentuk kamus, bentuk た, atau kata benda + **の**.
+@kata Urusan
+市役所[しやくしょ] | balai kota
+手続[てつづ]き | pengurusan administrasi
+配達[はいたつ] | pengantaran barang
+郵送[ゆうそう] | pengiriman lewat pos
+封筒[ふうとう] | amplop
+はがき | kartu pos
+小包[こづつみ] | bingkisan pos
+両替[りょうがえ] | penukaran uang
+支払[しはら]い | pembayaran
+用件[ようけん] | pokok keperluan
+@kata Pertokoan
+商店街[しょうてんがい] | jalan pertokoan
+八百屋[やおや] | toko sayur
+パン屋[や] | toko roti
+文房具屋[ぶんぼうぐや] | toko alat tulis
+薬局[やっきょく] | apotek
+値段[ねだん] | harga barang
+割引[わりびき] | potongan harga
+特売[とくばい] | obral
+行列[ぎょうれつ] | antrean panjang
+定休日[ていきゅうび] | hari tutup rutin toko
+@kata Sekali jalan
+引[ひ]き受[う]けます | menyanggupi
+頼[たの]みます | meminta tolong
+預[あず]けます | menitipkan
+出[だ]します | mengirim, mengeluarkan
+回[まわ]ります | berkeliling
+遠回[とおまわ]り | jalan memutar
+近道[ちかみち] | jalan pintas
+外出[がいしゅつ] | bepergian keluar rumah
+買[か]い忘[わす]れ | barang yang lupa dibeli
+@kalimat Sekalian
+散歩[さんぽ]~の ついでに パン~を~買[か]いました 。 | Sekalian jalan-jalan, saya membeli roti.
+郵便局[ゆうびんきょく]~へ~行[い]く ついでに この~手紙[てがみ]~を~出[だ]して ください 。 | Sekalian ke kantor pos, tolong kirimkan surat ini.
+買[か]い物[もの]~の ついでに 薬局[やっきょく]~に~寄[よ]りました 。 | Sekalian berbelanja, saya singgah di apotek.
+本[ほん]~を~返[かえ]す ついでに 新[あたら]しい~本[ほん]~を~借[か]りました 。 | Sekalian mengembalikan buku, saya meminjam buku baru.
+部屋[へや]~を~掃除[そうじ]する ついでに 本棚[ほんだな]~も~整理[せいり]しました 。 | Sekalian membersihkan kamar, saya juga merapikan rak buku.
+弟[おとうと]~を~迎[むか]える ついでに 牛乳[ぎゅうにゅう]~を~買[か]います 。 | Sekalian menjemput adik, saya akan membeli susu.
+? Isi yang kosong: "Sekalian jalan-jalan, saya membeli roti." | 散歩[さんぽ] の ＿ に パン を 買[か]いました 。 | ついで | たび | まえ
+@dialog Percakapan: Titipan ibu | Sebelum berangkat
+Okasan: アンディ 、 どこ~へ 行[い]きます か 。 | Andi, mau pergi ke mana?
+Andi: 本屋[ほんや]~へ 行[い]きます 。 | Mau ke toko buku.
+Okasan: じゃあ 、 ついでに パン屋[や]~に~も 寄[よ]って ください 。 | Kalau begitu, sekalian mampir juga ke toko roti, ya.
+Andi: はい 。 何[なに]~を 買[か]います か 。 | Baik. Beli apa?
+Okasan: メロン パン を 二[ふた]つ お願[ねが]いします 。 | Tolong dua roti melon.
+Andi: わかりました 。 帰[かえ]り道[みち]~に 買[か]います 。 | Mengerti. Saya beli waktu pulang.
