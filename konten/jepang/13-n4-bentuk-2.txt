@@ -1,0 +1,154 @@
+# Bagian 5 · Bentuk-bentuk baru (N4), unit 43-45: たり dan saran, lampau kata sifat, pendapat.
+
+@unit ja-b43 | たり と ほうがいい | Contoh kegiatan dan saran
+@panduan たり、たりします
+Untuk menyebut beberapa kegiatan sebagai contoh, pakai bentuk た ditambah **り**, lalu tutup dengan **します**: **本を読んだり、散歩したりします** (membaca buku, berjalan-jalan, dan semacamnya).
+@panduan Memberi saran
+**Bentuk た + ほうがいいです** berarti sebaiknya melakukan: **寝たほうがいいです** (sebaiknya tidur).
+**Bentuk ない + ほうがいいです** berarti sebaiknya tidak: **行かないほうがいいです**.
+@kata Saran dan contoh
+早[はや]く 寝[ね]た ほうが いい です | sebaiknya cepat tidur
+休[やす]んだ ほうが いい です | sebaiknya beristirahat
+薬[くすり] を 飲[の]んだ ほうが いい です | sebaiknya minum obat
+行[い]かない ほうが いい です | sebaiknya tidak pergi
+触[さわ]らない ほうが いい です | sebaiknya tidak disentuh
+読[よ]んだり 書[か]いたり します | membaca, menulis, dan semacamnya
+見[み]たり 聞[き]いたり します | melihat, mendengar, dan semacamnya
+行[い]ったり 来[き]たり します | mondar-mandir
+@kata Kesehatan
+健康[けんこう] | kesehatan
+睡眠[すいみん] | tidur yang dibutuhkan tubuh
+栄養[えいよう] | gizi
+体操[たいそう] | senam
+手洗[てあら]い | cuci tangan
+うがい | berkumur
+マスク | masker
+けが | luka, cedera
+体温[たいおん] | suhu badan
+@kata Menjaga badan
+疲[つか]れます | menjadi lelah
+眠[ねむ]い | mengantuk
+気[き] を つけます | berhati-hati
+治[なお]ります | sembuh
+磨[みが]きます | menyikat, menggosok
+浴[あ]びます | mengguyur badan
+太[ふと]ります | bertambah gemuk
+休憩[きゅうけい]します | rehat sejenak
+@kalimat Saran sehari-hari
+早[はや]く 寝[ね]た ほうが いい です 。 | Sebaiknya cepat tidur.
+熱[ねつ]~が~あります から 、 学校[がっこう]~を 休[やす]んだ ほうが いい です 。 | Karena demam, sebaiknya tidak masuk sekolah.
+夜[よる]~は~コーヒー を 飲[の]まない ほうが いい です 。 | Malam hari sebaiknya tidak minum kopi.
+よく~手[て]~を 洗[あら]った ほうが いい です 。 | Sebaiknya sering mencuci tangan.
+週末[しゅうまつ]~は 本[ほん]~を~読[よ]んだり~散歩[さんぽ]したり します 。 | Akhir pekan saya membaca buku, berjalan-jalan, dan semacamnya.
+日曜日[にちようび]~は 掃除[そうじ]したり~洗濯[せんたく]したり します 。 | Hari Minggu saya bersih-bersih, mencuci baju, dan semacamnya.
+? Mana yang berarti "sebaiknya beristirahat"? | | 休[やす]んだ ほうが いい です | 休[やす]まない ほうが いい です | 休[やす]んで は いけません
+? Isi yang kosong: "membaca buku, menonton televisi, dan semacamnya" | 本[ほん] を 読[よ]んだり 、 テレビ を ＿ します 。 | 見[み]たり | 見[み]たら | 見[み]ても
+@dialog Percakapan: Sakit kepala | Saran teman
+Yumi: どうしました か 。 | Ada apa?
+Andi: 少[すこ]し~頭[あたま] が 痛[いた]い です 。 | Kepala saya agak sakit.
+Yumi: じゃあ 、 早[はや]く 帰[かえ]った ほうが いい です よ 。 | Kalau begitu, sebaiknya cepat pulang.
+Andi: でも 、 今日[きょう] は クラブ が あります 。 | Tetapi hari ini ada klub.
+Yumi: 今日[きょう]~は~クラブ へ 行[い]かない ほうが いい です 。 | Hari ini sebaiknya tidak ikut klub.
+Andi: そう です ね 。 先生[せんせい] に 言[い]います 。 | Betul juga. Saya akan bilang ke guru.
+
+@unit ja-b44 | かこ の かんそう | Kesan yang sudah lewat
+@panduan Kata sifat い yang sudah lewat
+Ganti **い** dengan **かった**: **楽しい → 楽しかった**. Yang menyangkal: **暑くない → 暑くなかった**. Khusus **いい** menjadi **よかった**.
+@panduan Kata sifat な dan kata benda
+Ganti **です** dengan **でした**: **静かでした**, **雨でした**. Menyangkal: **暇じゃありませんでした**.
+@kata Waktu itu
+楽[たの]しかった です | menyenangkan waktu itu
+おもしろかった です | seru waktu itu
+暑[あつ]かった です | panas waktu itu
+寒[さむ]かった です | dingin waktu itu
+よかった です | syukurlah, bagus sekali
+静[しず]か でした | tenang waktu itu
+雨[あめ] でした | hujan waktu itu
+高[たか]くなかった です | tidak mahal waktu itu
+@kata Perasaan
+嬉[うれ]しい | gembira
+悲[かな]しい | sedih
+寂[さび]しい | kesepian
+怖[こわ]い | menakutkan
+恥[は]ずかしい | malu
+面倒[めんどう] | merepotkan
+びっくりします | terkejut
+がっかりします | kecewa
+安心[あんしん]します | merasa lega
+@kata Acara sekolah
+運動会[うんどうかい] | pekan olahraga sekolah
+文化祭[ぶんかさい] | festival seni sekolah
+遠足[えんそく] | karyawisata satu hari
+修学旅行[しゅうがくりょこう] | darmawisata menginap dari sekolah
+試合[しあい] | pertandingan
+発表会[はっぴょうかい] | pementasan hasil latihan
+入学式[にゅうがくしき] | upacara penerimaan murid baru
+卒業式[そつぎょうしき] | upacara kelulusan
+思[おも]い出[で] | kenangan
+@kalimat Menceritakan kesan
+遠足[えんそく] は とても 楽[たの]しかった です 。 | Karyawisatanya sangat menyenangkan.
+試験[しけん] は あまり 難[むずか]しくなかった です 。 | Ujiannya tidak begitu sulit.
+昨日[きのう] は 暇[ひま] じゃありません でした 。 | Kemarin saya tidak senggang.
+運動会[うんどうかい]~の~日[ひ]~は 雨[あめ] でした 。 | Pada hari pekan olahraga turun hujan.
+映画[えいが] は ちょっと 怖[こわ]かった です 。 | Filmnya agak menakutkan.
+試合[しあい]~に~勝[か]って 嬉[うれ]しかった です 。 | Saya gembira karena menang pertandingan.
+? Bentuk lampau dari いいです: | | よかった です | いかった です | いい でした
+? Mana yang berarti "waktu itu tidak panas"? | | 暑[あつ]くなかった です | 暑[あつ]かった です | 暑[あつ]くない です
+@dialog Percakapan: Pekan olahraga | Bagaimana kemarin?
+Yumi: 運動会[うんどうかい] は どう でした か 。 | Bagaimana pekan olahraganya?
+Andi: とても 楽[たの]しかった です 。 | Sangat menyenangkan.
+Yumi: 天気[てんき] は よかった です か 。 | Apakah cuacanya bagus?
+Andi: いいえ 、 あまり よくなかった です 。 | Tidak, kurang bagus.
+Andi: でも 、 私[わたし]~の~クラス~は 勝[か]ちました 。 | Tetapi kelas saya menang.
+Yumi: それ は よかった です ね 。 | Wah, syukurlah.
+
+@unit ja-b45 | とおもいます | Bentuk biasa dan pendapat
+@panduan Bentuk biasa
+Bentuk biasa adalah bentuk tanpa **です** dan **ます**: **行く, 行かない, 行った, 暑い**. Untuk kata sifat な dan kata benda dipakai **だ**: **静かだ**, **雨だ**.
+@panduan と思います
+Bentuk biasa ditambah **と思います** berarti "menurut saya" atau "saya kira": **いいと思います**, **雨だと思います**.
+@kata Menurut saya
+いい と 思[おも]います | menurut saya bagus
+難[むずか]しい と 思[おも]います | menurut saya sulit
+静[しず]か だ と 思[おも]います | menurut saya tenang
+雨[あめ] だ と 思[おも]います | saya kira akan hujan
+来[く]る と 思[おも]います | saya kira dia akan datang
+来[こ]ない と 思[おも]います | saya kira dia tidak akan datang
+帰[かえ]った と 思[おも]います | saya kira dia sudah pulang
+違[ちが]う と 思[おも]います | menurut saya bukan begitu
+@kata Berpendapat
+意見[いけん] | pendapat
+賛成[さんせい] | setuju
+反対[はんたい] | tidak setuju
+正[ただ]しい | benar, tepat
+まちがい | kekeliruan
+ほんとう | kenyataan, sungguh
+うそ | bohong
+たしかに | memang benar
+考[かんが]えます | memikirkan
+@kata Mencari keputusan
+決[き]めます | memutuskan
+選[えら]びます | memilih
+相談[そうだん]します | berdiskusi untuk minta saran
+説明[せつめい]します | menjelaskan
+調[しら]べます | mencari tahu
+信[しん]じます | percaya
+理科[りか] | pelajaran IPA
+算数[さんすう] | berhitung di SD
+数学[すうがく] | matematika
+@kalimat Menyampaikan pendapat
+この 本[ほん] は おもしろい と 思[おも]います 。 | Menurut saya buku ini menarik.
+明日[あした]~は~雨[あめ] だ と 思[おも]います 。 | Saya kira besok hujan.
+田中[たなか]~さん~は~来[こ]ない と 思[おも]います 。 | Saya kira Tanaka tidak akan datang.
+数学[すうがく] は 大切[たいせつ] だ と 思[おも]います 。 | Menurut saya matematika penting.
+アンディ~さん~は~どう 思[おも]います か 。 | Bagaimana menurutmu, Andi?
+先生[せんせい]~は~もう 帰[かえ]った と 思[おも]います 。 | Saya kira Bu Guru sudah pulang.
+? Isi yang kosong: "Menurut saya ini sulit." | これ は 難[むずか]しい ＿ 思[おも]います 。 | と | を | は
+? Bentuk biasa dari 行きました: | | 行[い]った | 行[い]きた | 行[い]くた
+@dialog Percakapan: Tema festival | Diskusi kelompok
+Yumi: 文化祭[ぶんかさい]~で~何[なに] を します か 。 | Di festival sekolah kita akan membuat apa?
+Andi: 劇[げき] が いい と 思[おも]います 。 | Menurut saya sandiwara bagus.
+Yumi: たしかに おもしろい です ね 。 でも 、 練習[れんしゅう] が 大変[たいへん] だ と 思[おも]います 。 | Memang seru. Tetapi menurut saya latihannya berat.
+Andi: じゃあ 、 お店[みせ] は どう です か 。 | Kalau begitu, bagaimana kalau membuka kedai?
+Yumi: 私[わたし] は 賛成[さんせい] です 。 | Saya setuju.
+Andi: 明日[あした]~みんな に 相談[そうだん]しましょう 。 | Besok ayo kita diskusikan dengan semua.

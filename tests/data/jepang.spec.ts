@@ -126,6 +126,7 @@ describe('bangunKursus', () => {
     ['baris kata tanpa arti', '@kata K\nいえ', /arti/],
     ['huruf bukan kana', '@huruf H\nあ x', /kana/],
     ['direktif tidak dikenal', '@apa x', /tidak dikenal/],
+    ['pilihan soal ? bukan teks Jepang', '@kata K\nいえ | rumah\n? Apa artinya? | | rumah | pintu', /berbahasa Jepang/],
     ['dialog tanpa pembicara', '@dialog D | J\nこんにちは | halo', /pembicara/],
   ])('menolak %s dengan nama berkas dan baris', (_nama, isi, pola) => {
     const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n${isi}\n`;

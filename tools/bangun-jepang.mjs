@@ -22,6 +22,7 @@ const WARNA = '#58CC02';
 /** Tanda baca yang menjadi kata tersendiri (ikut ditulis, tidak ikut jadi ubin atau romaji). */
 const TANDA = /^[。、？！]$/;
 const HAN = /[\p{Script=Han}々]/u;
+const JEPANG = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 /** Kanji dengan bacaannya: 学生[がくせい]. */
 const BERBACAAN = /([\p{Script=Han}々]+)\[([^\]]+)\]/gu;
 /** Partikel yang bisa saling menggantikan; tidak boleh menjadi ubin pengecoh bila pasangannya ada di jawaban. */
@@ -108,6 +109,8 @@ function urai({ nama, teks }, bagian) {
     if (baris.startsWith('?')) {
       const [tanya, teksJp = '', ...opsi] = bidang(baris.slice(1));
       if (!tanya || opsi.filter(Boolean).length < 2) galat('soal ? butuh: pertanyaan | teks Jepang | benar | salah ...');
+      // Pilihan dibaca sebagai teks Jepang (spasi hilang), jadi arti berbahasa Indonesia tidak boleh di sini.
+      if (opsi.some((o) => !JEPANG.test(o))) galat('pilihan soal ? harus berbahasa Jepang');
       pelajaran.buatan.push({ tanya, jp: teksJp ? jepang(teksJp, galat) : null, opsi: opsi.map((o) => jepang(o, galat)) });
       continue;
     }

@@ -95,7 +95,7 @@ Buang **い** dari bentuk ない, lalu tambahkan **くてもいいです**: **�
 部屋[へや] を 片付[かたづ]けなければ なりません 。 | Saya harus merapikan kamar.
 お金[かね] は 払[はら]わなくて も いい です 。 | Tidak perlu membayar.
 母[はは] を 手伝[てつだ]わなければ なりません 。 | Saya harus membantu ibu.
-? Apa arti 行かなければなりません? | | harus pergi | tidak perlu pergi | dilarang pergi
+? Mana yang berarti "harus pergi"? | | 行[い]かなければ なりません | 行[い]かなくて も いい です | 行[い]って は いけません
 ? Mana yang berarti "tidak perlu datang"? | | 来[こ]なくて も いい です | 来[こ]なければ なりません | 来[き]て も いい です
 @dialog Percakapan: Hari Sabtu | Ada tugas apa?
 Yumi: 土曜日[どようび] に 遊[あそ]びません か 。 | Mau bermain hari Sabtu?

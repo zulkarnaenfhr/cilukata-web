@@ -1,0 +1,208 @@
+# Bagian 6 · Menyambung kalimat (N4), unit 46-49: kutipan, keterangan kata benda, とき, sebelum dan sesudah.
+
+@bagian ja-s6 | Bagian 6 · Menyambung kalimat | ぶんをつなぐ | Mengutip ucapan, menerangkan benda, serta menyatakan waktu, urutan, dan alasan. | N4
+
+@unit ja-b46 | といいました | Mengutip dan bertanya tahu
+@panduan と言いました
+Ucapan orang lain diikuti **と言いました**. Kata di depan **と** boleh bentuk biasa (**行くと言いました**, bilang akan pergi) atau ucapan aslinya.
+@panduan か知っていますか
+Kata tanya ditambah **か知っていますか** berarti "tahukah kamu ...?": **駅はどこか知っていますか** (tahukah kamu di mana stasiunnya?).
+Jawabannya **知っています** (tahu) atau **知りません** (tidak tahu).
+@kata Kata orang
+行[い]く と 言[い]いました | bilang akan pergi
+来[こ]ない と 言[い]いました | bilang tidak akan datang
+楽[たの]しかった と 言[い]いました | bilang tadi menyenangkan
+好[す]き だ と 言[い]いました | bilang suka
+何[なん] と 言[い]いました か | tadi bilang apa
+知[し]っています | tahu
+知[し]りません | tidak tahu
+どこ か 知[し]っています か | tahukah di mana
+いつ か 知[し]っています か | tahukah kapan
+@kata Kabar dan pesan
+電話[でんわ]します | menelepon
+伝[つた]えます | menyampaikan
+連絡[れんらく]します | memberi kabar, menghubungi
+返事[へんじ] | balasan, jawaban
+伝言[でんごん] | pesan titipan
+知[し]らせ | pemberitahuan
+メール | surel
+放送[ほうそう] | siaran, pengumuman lewat pengeras suara
+うわさ | kabar burung
+@kata Orang dan ruang di sekolah
+校長[こうちょう]先生[せんせい] | kepala sekolah
+担任[たんにん] | wali kelas
+先輩[せんぱい] | kakak kelas, senior
+後輩[こうはい] | adik kelas, junior
+同級生[どうきゅうせい] | teman seangkatan
+職員室[しょくいんしつ] | ruang guru
+体育館[たいいくかん] | gedung olahraga
+屋上[おくじょう] | atap gedung
+受付[うけつけ] | meja penerima tamu
+@kalimat Menyampaikan kata orang
+先生[せんせい]~は~明日[あした]~テスト が ある と 言[い]いました 。 | Guru bilang besok ada tes.
+ゆみ~さん~は 行[い]かない と 言[い]いました 。 | Yumi bilang tidak akan pergi.
+母[はは]~は 早[はや]く~帰[かえ]って ください と 言[い]いました 。 | Ibu bilang, pulanglah cepat.
+トイレ~は どこ か 知[し]っています か 。 | Tahukah kamu di mana toiletnya?
+試合[しあい]~が いつ か 知[し]りません 。 | Saya tidak tahu kapan pertandingannya.
+先輩[せんぱい]~は 何[なん] と 言[い]いました か 。 | Tadi kakak kelas bilang apa?
+? Isi yang kosong: "Kakak bilang akan pulang." | 兄[あに] は 帰[かえ]る ＿ 言[い]いました 。 | と | を | は
+? Isi yang kosong: "Tahukah kamu di mana stasiunnya?" | 駅[えき] は どこ ＿ 知[し]っています か 。 | か | を | に
+@dialog Percakapan: Pesan dari guru | Latihan dibatalkan
+Yumi: 先生[せんせい] は 何[なん] と 言[い]いました か 。 | Tadi guru bilang apa?
+Andi: 今日[きょう]~の 練習[れんしゅう] は ない と 言[い]いました 。 | Beliau bilang latihan hari ini tidak ada.
+Yumi: どうして か 知[し]っています か 。 | Kamu tahu kenapa?
+Andi: いいえ 、 知[し]りません 。 | Tidak, saya tidak tahu.
+Yumi: じゃあ 、 田中[たなか]~さん に 連絡[れんらく]します ね 。 | Kalau begitu, saya akan mengabari Tanaka, ya.
+Andi: はい 、 お願[ねが]いします 。 | Ya, tolong.
+
+@unit ja-b47 | めいし の せつめい | Menerangkan kata benda
+@panduan Keterangan di depan
+Dalam bahasa Jepang, keterangan diletakkan **sebelum** kata bendanya, dengan kata kerja bentuk biasa: **私が作ったケーキ** (kue yang saya buat).
+@panduan Ciri orang
+**眼鏡をかけている人** berarti orang yang berkacamata. **髪が長い人** berarti orang yang berambut panjang.
+@kata Yang mana?
+私[わたし] が 作[つく]った ケーキ | kue yang saya buat
+母[はは] が 買[か]った 服[ふく] | baju yang dibeli ibu
+先生[せんせい] が 書[か]いた 本[ほん] | buku yang ditulis guru
+昨日[きのう] 見[み]た 映画[えいが] | film yang ditonton kemarin
+弟[おとうと] が 描[か]いた 絵[え] | gambar buatan adik laki-laki
+眼鏡[めがね] を かけている 人[ひと] | orang yang berkacamata
+帽子[ぼうし] を かぶっている 子[こ] | anak yang memakai topi
+走[はし]っている 犬[いぬ] | anjing yang sedang berlari
+@kata Penampilan dan sifat
+背[せ] | tinggi badan
+髪[かみ] | rambut
+声[こえ] | suara
+笑顔[えがお] | wajah tersenyum
+性格[せいかく] | kepribadian
+優[やさ]しい | lembut hati
+厳[きび]しい | tegas, disiplin
+明[あか]るい | ceria, terang
+おとなしい | pendiam
+@kata Barang-barang
+ぬいぐるみ | boneka kain
+絵本[えほん] | buku cerita bergambar
+文房具[ぶんぼうぐ] | alat tulis
+水筒[すいとう] | botol minum
+手袋[てぶくろ] | sarung tangan
+マフラー | syal
+指輪[ゆびわ] | cincin
+贈[おく]り物[もの] | hadiah, bingkisan
+忘[わす]れ物[もの] | barang yang ketinggalan
+@kalimat Menerangkan
+これ~は 私[わたし]~が~作[つく]った ケーキ です 。 | Ini kue yang saya buat.
+帽子[ぼうし]~を~かぶっている 子[こ]~は 誰[だれ] です か 。 | Siapa anak yang memakai topi itu?
+昨日[きのう]~見[み]た 映画[えいが]~は おもしろかった です 。 | Film yang saya tonton kemarin seru.
+髪[かみ]~が~長[なが]い 人[ひと]~は 田中[たなか]~さん です 。 | Orang yang berambut panjang itu Tanaka.
+これ~は 姉[あね]~が~使[つか]っていた かばん です 。 | Ini tas yang dulu dipakai kakak perempuan saya.
+本[ほん]~を~読[よ]んでいる 人[ひと]~は 兄[あに] です 。 | Orang yang sedang membaca buku itu kakak laki-laki saya.
+? Mana yang berarti "buku yang saya beli"? | | 私[わたし] が 買[か]った 本[ほん] | 本[ほん] を 買[か]った 私[わたし] | 私[わたし] の 本[ほん] を 買[か]った
+? Isi yang kosong: "orang yang memakai topi" | 帽子[ぼうし] を ＿ 人[ひと] | かぶっている | はいている | 着[き]ている
+@dialog Percakapan: Melihat foto | Siapa di foto ini?
+Yumi: これ~は~遠足[えんそく]~で~撮[と]った 写真[しゃしん] です 。 | Ini foto yang diambil waktu karyawisata.
+Andi: 眼鏡[めがね]~を~かけている 人[ひと]~は 誰[だれ] です か 。 | Siapa orang yang berkacamata itu?
+Yumi: 担任[たんにん]~の~先生[せんせい] です 。 | Itu wali kelas saya.
+Andi: 優[やさ]しい 先生[せんせい] です か 。 | Apakah gurunya lembut hati?
+Yumi: はい 。 でも 、 ときどき 厳[きび]しい です 。 | Ya. Tetapi kadang-kadang tegas.
+
+@unit ja-b48 | とき | Ketika
+@panduan とき
+**とき** berarti "ketika". Kata benda memakai **の**, kata sifat な memakai **な**: **子どものとき**, **暇なとき**, **寒いとき**.
+@panduan Sebelum atau sesudah
+**出かけるとき** (ketika akan berangkat) terjadi sebelum berangkat. **帰ったとき** (ketika sudah pulang) terjadi sesudah sampai.
+@kata Ketika
+子[こ]ども の とき | waktu masih kecil
+暇[ひま] な とき | saat senggang
+寒[さむ]い とき | saat udara dingin
+寝[ね]る とき | ketika akan tidur
+起[お]きた とき | ketika baru bangun
+困[こま]った とき | saat mengalami kesulitan
+出[で]かける とき | ketika akan berangkat
+帰[かえ]った とき | ketika sudah pulang
+@kata Penanda waktu
+最初[さいしょ] | yang pertama, mula-mula
+最後[さいご] | yang terakhir
+将来[しょうらい] | masa depan
+昔[むかし] | zaman dulu
+最近[さいきん] | akhir-akhir ini
+今朝[けさ] | tadi pagi
+夕[ゆう]べ | tadi malam
+今夜[こんや] | nanti malam
+途中[とちゅう] | di tengah perjalanan
+@kata Kejadian
+困[こま]ります | kebingungan, kesulitan
+泣[な]きます | menangis
+怒[おこ]ります | marah
+褒[ほ]めます | memuji
+叱[しか]ります | memarahi
+迷[まよ]います | tersesat
+慣[な]れます | menjadi terbiasa
+思[おも]い出[だ]します | teringat
+謝[あやま]ります | meminta maaf
+@kalimat Waktu kejadian
+子[こ]ども の とき 、 よく~泣[な]きました 。 | Waktu kecil saya sering menangis.
+寝[ね]る とき 、 電気[でんき]~を~消[け]します 。 | Ketika akan tidur, saya mematikan lampu.
+困[こま]った とき は 、 先生[せんせい]~に~相談[そうだん]して ください 。 | Saat ada kesulitan, berdiskusilah dengan guru.
+道[みち]~に~迷[まよ]った とき 、 交番[こうばん]~で~聞[き]きました 。 | Ketika tersesat, saya bertanya di pos polisi.
+暇[ひま] な とき 、 何[なに]~を します か 。 | Apa yang kamu lakukan saat senggang?
+うち~に 帰[かえ]った とき 、 ただいま~と~言[い]います 。 | Ketika sampai di rumah, saya mengucapkan "tadaima".
+? Isi yang kosong: "waktu masih kecil" | 子[こ]ども ＿ とき | の | な | に
+? Isi yang kosong: "saat senggang" | 暇[ひま] ＿ とき | な | の | に
+@dialog Percakapan: Masa kecil | Waktu kamu kecil
+Andi: 子[こ]ども の とき 、 何[なに] が 好[す]き でした か 。 | Waktu kecil, kamu suka apa?
+Yumi: ぬいぐるみ が 大好[だいす]き でした 。 | Saya sangat suka boneka kain.
+Yumi: 寝[ね]る とき も 一緒[いっしょ] でした 。 | Waktu tidur pun selalu bersama.
+Andi: かわいい です ね 。 | Lucu sekali.
+Yumi: アンディ~さん は ？ | Kalau kamu, Andi?
+Andi: 私[わたし] は よく 外[そと] で 遊[あそ]びました 。 | Saya sering bermain di luar.
+
+@unit ja-b49 | まえに と あとで | Sebelum dan sesudah
+@panduan まえに
+Bentuk kamus ditambah **まえに** berarti sebelum: **寝るまえに** (sebelum tidur). Kata benda memakai **の**: **授業のまえに**.
+@panduan あとで dan てから
+Bentuk た ditambah **あとで** berarti sesudah: **食べたあとで**. Bentuk て ditambah **から** berarti "setelah itu baru": **手を洗ってから食べます**.
+@kata Urutan
+寝[ね]る まえ に | sebelum tidur
+食[た]べる まえ に | sebelum makan
+出[で]かける まえ に | sebelum berangkat
+授業[じゅぎょう] の まえ に | sebelum pelajaran
+食[た]べた あと で | sesudah makan
+授業[じゅぎょう] の あと で | sesudah pelajaran
+手[て] を 洗[あら]って から | setelah mencuci tangan dulu
+宿題[しゅくだい] を して から | setelah mengerjakan PR dulu
+@kata Bersiap-siap
+目覚[めざ]まし時計[どけい] | jam weker
+歯磨[はみが]き | kegiatan sikat gigi
+着替[きが]えます | berganti pakaian
+支度[したく]します | bersiap-siap
+準備[じゅんび]します | mempersiapkan
+並[なら]びます | berbaris, antre
+戻[もど]ります | kembali
+寄[よ]ります | mampir
+帰[かえ]り道[みち] | jalan pulang
+@kata Sehari di sekolah
+朝礼[ちょうれい] | apel pagi
+給食[きゅうしょく] | makan siang yang disediakan sekolah
+昼休[ひるやす]み | istirahat siang
+放課後[ほうかご] | sepulang sekolah
+部活[ぶかつ] | kegiatan klub
+練習[れんしゅう] | latihan
+当番[とうばん] | giliran piket
+自習[じしゅう] | belajar mandiri
+会議[かいぎ] | rapat
+@kalimat Sebelum dan sesudah
+寝[ね]る まえ に 歯[は]~を~磨[みが]きます 。 | Sebelum tidur saya menyikat gigi.
+食[た]べる まえ に 手[て]~を~洗[あら]いましょう 。 | Ayo cuci tangan sebelum makan.
+授業[じゅぎょう] の あと で 部活[ぶかつ]~に~行[い]きます 。 | Sesudah pelajaran saya pergi ke kegiatan klub.
+宿題[しゅくだい]~を~して から 、 テレビ~を~見[み]ます 。 | Saya mengerjakan PR dulu, baru menonton televisi.
+晩[ばん]ご飯[はん]~を~食[た]べた あと で 、 お皿[さら]~を~洗[あら]います 。 | Sesudah makan malam, saya mencuci piring.
+出[で]かける まえ に 天気[てんき]~を~調[しら]べます 。 | Sebelum berangkat saya mengecek cuaca.
+? Mana yang berarti "sebelum makan"? | | 食[た]べる まえ に | 食[た]べた まえ に | 食[た]べて まえ に
+? Mana yang berarti "sesudah makan"? | | 食[た]べた あと で | 食[た]べる あと で | 食[た]べて あと で
+@dialog Percakapan: Sepulang sekolah | Rencana hari ini
+Yumi: 放課後[ほうかご] 、 何[なに] を します か 。 | Sepulang sekolah kamu mau apa?
+Andi: 部活[ぶかつ]~の~あと で 、 図書館[としょかん]~に~行[い]きます 。 | Sesudah kegiatan klub, saya ke perpustakaan.
+Yumi: 図書館[としょかん] の あと で 、 一緒[いっしょ] に 帰[かえ]りません か 。 | Sesudah dari perpustakaan, mau pulang bersama?
+Andi: いい です よ 。 | Boleh saja.
+Yumi: じゃあ 、 帰[かえ]る まえ に 連絡[れんらく]して ください 。 | Kalau begitu, kabari saya sebelum pulang.
+Andi: はい 、 わかりました 。 | Baik.
