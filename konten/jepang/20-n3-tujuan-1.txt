@@ -1,0 +1,217 @@
+# Bagian 9 · Tujuan dan keputusan (N3), unit 67-70: ために, ように, ことになる, ことがある.
+
+@bagian ja-s9 | Bagian 9 · Tujuan dan keputusan | もくてき と けってい | Menyatakan tujuan, keputusan, aturan, dan hal yang baru terjadi. | N3
+
+@unit ja-b67 | ために | Demi tujuan
+@panduan ために
+Bentuk kamus ditambah **ために** berarti **untuk / demi**: **通訳になるために勉強します** (belajar untuk menjadi penerjemah).
+@panduan のために
+Sesudah kata benda dipakai **のために**: **家族のために** (demi keluarga).
+@kata Cita-cita
+通訳[つうやく] | penerjemah lisan
+作家[さっか] | pengarang buku
+獣医[じゅうい] | dokter hewan
+建築家[けんちくか] | arsitek
+画家[がか] | pelukis
+消防士[しょうぼうし] | petugas pemadam
+科学者[かがくしゃ] | ilmuwan
+美容師[びようし] | penata rambut
+職業[しょくぎょう] | profesi
+希望[きぼう] | harapan
+@kata Berlatih
+目指[めざ]します | mengejar cita-cita
+鍛[きた]えます | menggembleng (tubuh)
+身[み]につけます | menguasai (keterampilan)
+役立[やくだ]ちます | berguna
+積[つ]み重[かさ]ねます | menumpuk sedikit demi sedikit
+応援[おうえん]します | mendukung, memberi sorakan
+優勝[ゆうしょう]します | menjadi juara pertama
+大会[たいかい] | turnamen
+選手[せんしゅ] | pemain, atlet
+代表[だいひょう] | wakil
+@kata Modal berusaha
+才能[さいのう] | bakat
+経験[けいけん] | pengalaman
+知識[ちしき] | pengetahuan
+技術[ぎじゅつ] | teknik
+基本[きほん] | hal dasar
+体力[たいりょく] | stamina
+集中力[しゅうちゅうりょく] | daya konsentrasi
+方法[ほうほう] | metode
+熱心[ねっしん] | tekun dan bersemangat
+@kalimat Untuk apa?
+大会[たいかい]~で~優勝[ゆうしょう]する ために 毎日[まいにち]~走[はし]っています 。 | Saya berlari tiap hari untuk menjadi juara turnamen.
+通訳[つうやく]~に~なる ために 英語[えいご]~を~勉強[べんきょう]しています 。 | Saya belajar bahasa Inggris untuk menjadi penerjemah.
+健康[けんこう]~の~ために~野菜[やさい] を 食[た]べます 。 | Demi kesehatan, saya makan sayur.
+家族[かぞく]~の~ために~料理[りょうり] を 作[つく]ります 。 | Saya memasak demi keluarga.
+この 辞書[じしょ]~は~勉強[べんきょう]~に 役立[やくだ]ちます 。 | Kamus ini berguna untuk belajar.
+友[とも]だち~を~応援[おうえん]する ために 試合[しあい]~に~行[い]きました 。 | Saya pergi ke pertandingan untuk mendukung teman.
+? Isi yang kosong: "Saya menabung untuk membeli sepeda." | 自転車[じてんしゃ] を 買[か]う ＿ 、 貯金[ちょきん]しています 。 | ために | ながら | ことに
+? Isi yang kosong: "Ayah bekerja demi keluarga." | 父[ちち] は 家族[かぞく] ＿ ために 働[はたら]いています 。 | の | を | に
+@dialog Percakapan: Cita-cita | Ingin jadi apa?
+Yumi: アンディ~さん の 夢[ゆめ] は 何[なん]です か 。 | Apa impian Andi?
+Andi: 獣医[じゅうい]~に~なる こと です 。 | Menjadi dokter hewan.
+Yumi: その~ために~何[なに]~か して います か 。 | Apakah ada yang kamu lakukan untuk itu?
+Andi: はい 、 理科[りか] の 本[ほん] を 読[よ]んで います 。 | Ya, saya membaca buku IPA.
+Yumi: いい 夢[ゆめ] です ね 。 応援[おうえん]します 。 | Impian yang bagus. Saya dukung.
+Andi: ありがとう 。 ゆみ~さん も 頑張[がんば]って ください 。 | Terima kasih. Yumi juga semangat, ya.
+
+@unit ja-b68 | ように | Agar bisa, agar tidak
+@panduan ように
+**ように** berarti **agar**. Dipakai sesudah bentuk mampu atau bentuk ない: **忘れないようにメモします** (mencatat agar tidak lupa).
+@panduan ように と ために
+**ために** untuk tujuan yang kita lakukan sendiri (**勝つために**). **ように** untuk keadaan yang kita harapkan (**勝てるように**, **遅れないように**).
+@kata Kondisi badan
+予防[よぼう] | pencegahan
+虫歯[むしば] | gigi berlubang
+歯[は]ブラシ | sikat gigi
+爪[つめ] | kuku
+肌[はだ] | kulit tubuh
+姿勢[しせい] | sikap badan
+視力[しりょく] | ketajaman mata
+体調[たいちょう] | kondisi badan
+日焼[ひや]け | kulit gosong terkena matahari
+食欲[しょくよく] | nafsu makan
+@kata Menjaga diri
+防[ふせ]ぎます | mencegah
+避[さ]けます | menghindari
+控[ひか]えます | membatasi, mengurangi
+確[たし]かめます | memastikan
+温[あたた]めます | menghangatkan
+冷[ひ]やします | mendinginkan
+乾[かわ]かします | mengeringkan
+暮[く]らします | menjalani hidup
+眠[ねむ]ります | terlelap
+@kata Barang dan kebiasaan
+目薬[めぐすり] | obat tetes mata
+ばんそうこう | plester luka
+日焼[ひや]け止[ど]め | tabir surya
+水分[すいぶん] | cairan tubuh
+塩分[えんぶん] | kadar garam
+睡眠不足[すいみんぶそく] | kurang tidur
+熱中症[ねっちゅうしょう] | sakit akibat kepanasan
+症状[しょうじょう] | gejala
+早寝[はやね] | tidur lebih awal
+習慣[しゅうかん] | kebiasaan
+@kalimat Agar
+忘[わす]れない ように ノート~に~書[か]きます 。 | Saya menulis di buku catatan agar tidak lupa.
+虫歯[むしば]~に~ならない ように 歯[は]~を~磨[みが]きます 。 | Saya menyikat gigi agar gigi tidak berlubang.
+よく 眠[ねむ]れる ように 早[はや]く~寝[ね]ます 。 | Saya tidur lebih awal agar bisa tidur nyenyak.
+熱中症[ねっちゅうしょう]~を~防[ふせ]ぐ ために 水[みず]~を~飲[の]みます 。 | Saya minum air untuk mencegah sakit akibat kepanasan.
+後[うし]ろ~の~人[ひと]~も 見[み]える ように 大[おお]きく~書[か]いて ください 。 | Tolong tulis besar-besar agar orang di belakang juga bisa melihat.
+遅[おく]れない ように 早[はや]く~家[いえ]~を~出[で]ました 。 | Saya keluar rumah lebih awal agar tidak terlambat.
+? Isi yang kosong: "Saya memasang alarm agar bisa bangun pagi." | 朝[あさ] 早[はや]く 起[お]きられる ＿ 、 目覚[めざ]まし時計[どけい] を かけます 。 | ように | ながら | ことに
+@dialog Percakapan: Di ruang kesehatan | Kurang tidur
+Sensei: 最近[さいきん]~体調[たいちょう] は どう です か 。 | Bagaimana kondisi badanmu akhir-akhir ini?
+Andi: 少[すこ]し 睡眠不足[すいみんぶそく] です 。 | Saya agak kurang tidur.
+Sensei: 寝[ね]る~まえに ゲーム~を~しない ように して ください 。 | Usahakan tidak main gim sebelum tidur.
+Andi: はい 。 朝[あさ] 起[お]きられる ように 早寝[はやね]します 。 | Baik. Saya akan tidur cepat agar bisa bangun pagi.
+Sensei: 水[みず] を 飲[の]む こと も 忘[わす]れないで ください 。 | Jangan lupa juga minum air.
+Andi: はい 、 気[き]をつけます 。 | Baik, saya akan hati-hati.
+
+@unit ja-b69 | ことになる | Sudah diputuskan
+@panduan ことになりました
+Bentuk kamus atau ない ditambah **ことになりました** berarti **diputuskan bahwa ...**, biasanya bukan keputusan kita sendiri.
+@panduan ことになっています
+**ことになっています** menyatakan aturan atau jadwal yang berlaku: **上履きをはくことになっています** (aturannya memakai sepatu dalam).
+@kata Pengumuman
+決定[けってい] | keputusan
+変更[へんこう] | perubahan rencana
+開催[かいさい] | penyelenggaraan
+全員[ぜんいん] | semua orang
+係[かかり] | petugas bagian
+担当[たんとう] | penanggung jawab
+委員[いいん] | anggota panitia
+会長[かいちょう] | ketua
+生徒会[せいとかい] | OSIS
+日程[にってい] | jadwal acara
+@kata Tata tertib
+校則[こうそく] | tata tertib sekolah
+提出物[ていしゅつぶつ] | tugas yang dikumpulkan
+遅刻[ちこく] | keterlambatan
+早退[そうたい] | pulang lebih awal
+持[も]ち込[こ]み | membawa barang masuk
+服装[ふくそう] | cara berpakaian
+名札[なふだ] | label nama
+上履[うわば]き | sepatu dalam ruangan
+下駄箱[げたばこ] | rak sepatu
+放送室[ほうそうしつ] | ruang siaran
+@kata Kegiatan sekolah
+転校[てんこう]します | pindah sekolah
+引[ひ]っ越[こ]します | pindah rumah
+集[あつ]まります | berkumpul
+行事[ぎょうじ] | acara tahunan
+保護者[ほごしゃ] | wali murid
+参観日[さんかんび] | hari kunjungan orang tua
+司会[しかい] | pembawa acara
+合唱[がっしょう] | paduan suara
+演劇[えんげき] | drama panggung
+@kalimat Keputusan dan aturan
+来週[らいしゅう]~から~制服[せいふく] が 変[か]わる こと に なりました 。 | Diputuskan mulai minggu depan seragamnya berganti.
+学校[がっこう]~では 上履[うわば]き~を~はく こと に なっています 。 | Di sekolah, aturannya memakai sepatu dalam ruangan.
+私[わたし]~は~合唱[がっしょう]~の~係[かかり]~を~する こと に なりました 。 | Saya ditunjuk menjadi petugas paduan suara.
+遅刻[ちこく]した~人[ひと]~は~名前[なまえ]~を~書[か]く こと に なっています 。 | Aturannya, orang yang terlambat menulis nama.
+運動会[うんどうかい]~は~土曜日[どようび]~に 行[おこな]われる こと に なりました 。 | Diputuskan pekan olahraga diadakan hari Sabtu.
+教室[きょうしつ]~では 携帯[けいたい]~を~使[つか]わない こと に なっています 。 | Di kelas, aturannya tidak memakai ponsel.
+? Isi yang kosong: "Aturannya, kami bersih-bersih sepulang pelajaran." | 放課後[ほうかご] は 掃除[そうじ]する こと ＿ なっています 。 | に | を | で
+@dialog Percakapan: Festival budaya | Siapa bertugas apa?
+Yumi: アンディ~さん 、 文化祭[ぶんかさい] の こと を 聞[き]きました か 。 | Andi, sudah dengar soal festival budaya?
+Andi: はい 。 今年[ことし]~は~演劇[えんげき] を する こと に なりました ね 。 | Ya. Tahun ini diputuskan mementaskan drama, ya.
+Yumi: 私[わたし]~は~司会[しかい] を する こと に なりました 。 | Saya ditunjuk menjadi pembawa acara.
+Andi: そう です か 。 頑張[がんば]って ください 。 | Begitu, ya. Semangat.
+Yumi: アンディ~さん は 何[なに] の 係[かかり] です か 。 | Andi petugas bagian apa?
+Andi: ポスター~を~描[か]く 係[かかり] です 。 | Saya bagian menggambar poster.
+
+@unit ja-b70 | ことがある | Kadang-kadang
+@panduan ことがあります
+Bentuk kamus atau ない ditambah **ことがあります** berarti **kadang-kadang**. Jangan tertukar dengan **たことがあります** (pernah).
+@panduan ことはありません
+Bentuk kamus ditambah **ことはありません** berarti **tidak perlu**: **心配することはありません** (tidak perlu khawatir).
+@kata Kadang terjadi
+たまに | sesekali
+めったに | jarang sekali (dengan bentuk negatif)
+よく | sering
+偶然[ぐうぜん] | secara kebetulan
+うっかり | tidak sengaja karena lengah
+つい | tanpa sadar
+寝言[ねごと] | igauan saat tidur
+居眠[いねむ]り | ketiduran sambil duduk
+独[ひと]り言[ごと] | bicara sendiri
+勘違[かんちが]い | salah sangka
+@kata Gejolak hati
+緊張[きんちょう]します | merasa gugup
+不安[ふあん] | cemas
+落[お]ち込[こ]みます | menjadi murung
+焦[あせ]ります | panik karena terburu-buru
+落[お]ち着[つ]きます | menjadi tenang
+感動[かんどう]します | terharu
+興奮[こうふん]します | bersemangat meluap-luap
+退屈[たいくつ] | bosan
+満足[まんぞく] | puas
+気持[きも]ち | perasaan
+@kata Menenangkan hati
+深呼吸[しんこきゅう] | tarik napas dalam
+悩[なや]みます | bingung memikirkan masalah
+打[う]ち明[あ]けます | mencurahkan isi hati
+慰[なぐさ]めます | menghibur yang sedih
+気分[きぶん] | suasana hati
+勇気[ゆうき] | keberanian
+気分転換[きぶんてんかん] | penyegaran pikiran
+頼[たよ]ります | mengandalkan
+気[き]にします | ambil pusing
+@kalimat Kadang begitu
+発表[はっぴょう]~の~まえ~は 緊張[きんちょう]する こと が あります 。 | Sebelum presentasi, saya kadang gugup.
+たまに~朝[あさ]ご飯[はん]~を~食[た]べない こと が あります 。 | Sesekali saya tidak sarapan.
+先生[せんせい]~も~たまに~漢字[かんじ]~を~間違[まちが]える こと が あります 。 | Guru pun sesekali salah menulis kanji.
+心配[しんぱい]する こと は ありません 。 | Tidak perlu khawatir.
+一人[ひとり]~で~悩[なや]む こと は ありません 。 | Kamu tidak perlu memikirkannya sendirian.
+緊張[きんちょう]した とき は 深呼吸[しんこきゅう]します 。 | Saat gugup, saya menarik napas dalam.
+? Isi yang kosong: "Saya kadang ketiduran di kereta." | 電車[でんしゃ] で 居眠[いねむ]りする こと ＿ あります 。 | が | を | に
+? Isi yang kosong: "Tidak perlu terburu-buru." | 急[いそ]ぐ こと ＿ ありません 。 | は | を | に
+@dialog Percakapan: Cemas | Sehari sebelum presentasi
+Yumi: アンディ~さん 、 どうしました か 。 | Andi, ada apa?
+Andi: 明日[あした] の 発表[はっぴょう] の こと が 不安[ふあん] です 。 | Saya cemas soal presentasi besok.
+Yumi: 私[わたし]~も~緊張[きんちょう]する こと が あります よ 。 | Saya juga kadang gugup, lho.
+Andi: ゆみ~さん も です か 。 | Yumi juga?
+Yumi: ええ 。 その~とき は ゆっくり~深呼吸[しんこきゅう]します 。 | Ya. Saat itu saya menarik napas dalam pelan-pelan.
+Andi: 気持[きも]ち が 落[お]ち着[つ]きました 。 ありがとう 。 | Perasaan saya jadi tenang. Terima kasih.

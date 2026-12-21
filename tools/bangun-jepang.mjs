@@ -26,7 +26,11 @@ const JEPANG = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
 /** Kanji dengan bacaannya: 学生[がくせい]. */
 const BERBACAAN = /([\p{Script=Han}々]+)\[([^\]]+)\]/gu;
 /** Partikel yang bisa saling menggantikan; tidak boleh menjadi ubin pengecoh bila pasangannya ada di jawaban. */
-const RANCU = [['は', 'が'], ['へ', 'に'], ['に', 'と'], ['に', 'で'], ['に', 'から'], ['の', 'が'], ['から', 'ので'], ['です', 'だ']];
+const RANCU = [['は', 'が'], ['へ', 'に'], ['に', 'と'], ['に', 'で'], ['に', 'から'], ['の', 'が'], ['から', 'ので'], ['です', 'だ'],
+  ['ほど', 'くらい'], ['ほど', 'ぐらい'], ['くらい', 'ぐらい'], ['ために', 'ように'], ['らしい', 'みたい'], ['らしいです', 'みたいです'],
+  ['みたい', 'ようです'], ['みたいです', 'ようです'], ['らしいです', 'ようです'], ['あいだに', 'うちに']];
+/** Kalimat ingin atau mampu: を dan が sama-sama bisa dipakai. */
+const WO_GA = /たい|[えけげせてねべめれ](る|ます|ません)/;
 
 /**
  * Teks Jepang beranotasi menjadi tulisan, bacaan per kata, romaji, dan ubin susun. Kata dipisah spasi; tanda `~`
@@ -177,7 +181,7 @@ const susun = (b, kolam, benih) => {
   // Kata yang sudah ada di jawaban (termasuk di dalam ubin gabungan) dan partikel rancu tidak ditawarkan.
   // ね dan よ juga tidak: menambahkannya di akhir tetap menghasilkan kalimat yang benar.
   const dilarang = new Set([...b.ubin, ...b.lepas, 'ね', 'よ']);
-  for (const [x, y] of b.hz.includes('たい') ? [...RANCU, ['を', 'が']] : RANCU) {
+  for (const [x, y] of WO_GA.test(b.hz) ? [...RANCU, ['を', 'が']] : RANCU) {
     if (b.lepas.includes(x)) dilarang.add(y);
     if (b.lepas.includes(y)) dilarang.add(x);
   }

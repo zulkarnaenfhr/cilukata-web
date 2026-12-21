@@ -121,6 +121,25 @@ describe('bangunKursus', () => {
     }
   });
 
+  it('pengecoh ubin tidak menawarkan padanan N3 (ほど/くらい, ように/ために, らしい/みたい, を/が pada bentuk mampu)', () => {
+    const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n@kalimat K
+泣[な]きたい ほど うれしい です 。 | Senang sampai ingin menangis.
+死[し]ぬ くらい 寒[さむ]い 。 | Dingin sekali.
+勝[か]つ ために 走[はし]ります 。 | Lari demi menang.
+勝[か]てる ように 走[はし]ります 。 | Lari agar bisa menang.
+雨[あめ] らしい です 。 | Katanya hujan.
+雨[あめ] みたい です 。 | Sepertinya hujan.
+雨[あめ] の ようです 。 | Seperti hujan.
+本[ほん] が 読[よ]めます 。 | Bisa membaca buku.
+字[じ] を 書[か]きます 。 | Menulis huruf.
+`;
+    const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
+    const rancu = [['ほど', 'くらい'], ['くらい', 'ほど'], ['ために', 'ように'], ['ように', 'ために'], ['らしい', 'みたい'], ['みたい', 'らしい'], ['みたい', 'ようです'], ['ようです', 'みたい'], ['が', 'を']];
+    for (const s of soal) {
+      for (const [a, b] of rancu) if (s.answer!.includes(a!)) expect(s.distractors, s.question).not.toContain(b);
+    }
+  });
+
   it.each([
     ['kanji tanpa bacaan', '@kata K\n学生 | pelajar', /kanji tanpa bacaan/],
     ['baris kata tanpa arti', '@kata K\nいえ', /arti/],
