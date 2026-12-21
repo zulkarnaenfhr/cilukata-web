@@ -13,22 +13,23 @@ src/
   app/            App.component, app.routes (daftar rute), router, session.provider, pembatas-galat, main.tsx (titik masuk)
   base/           semua yang dipakai bersama (global)
     entity/         tipe dan model data: course.model.ts, app-language.model.ts, app-mode.model.ts, ...
-    security/       penyimpanan: storage.service.ts, versioned-store.service.ts, raw-backup.service.ts
+    security/       penyimpanan: storage.service.ts (termasuk persist), versioned-store.service.ts, raw-backup.service.ts
     helper/
       constants/      tema.constants.ts (SATU-SATUNYA tempat warna dan huruf), ikon.constants.ts
       message/        id.message.ts (SEMUA teks layar), peringatan-suara.message.ts
-      util/           fungsi kecil: rute, waktu, markdown, teks, css, unit
+      util/           fungsi kecil: rute, waktu, markdown, teks, css, unit, tingkat, unduh, berkas
       testing/        pembantu tes (sesi palsu, buka alamat, jawab soal); bukan bagian aplikasi
-    hooks/          use-*.hook.ts: use-session, use-router, use-langganan, use-pemuat, use-halaman, use-tunda, use-tanya
+    hooks/          use-*.hook.ts: use-session, use-router, use-langganan, use-pemuat, use-halaman, use-tunda, use-tanya, use-pwa
     components/     atomic design: atoms/ molecules/ organisms/ templates/ (+ arsitektur.spec.ts)
-  service/        aturan tanpa tampilan: *.service.ts (progress-store, lesson-run, content-filter, grading, speech, sound-fx, session, ...)
-  resolver/       *.resolver.ts: pemuat data sebelum halaman tampil (course, peta, panduan-unit, pelajaran)
+  service/        aturan tanpa tampilan: *.service.ts (progress-store, lesson-run, content-filter, grading, speech, recognition, speech-grader, sound-fx, backup, pwa, petunjuk-pasang, session, ...)
+  resolver/       *.resolver.ts: pemuat data sebelum halaman tampil (course, peta, panduan-unit, pelajaran, pinyin, profil)
   main/           halaman, per alur: belajar/{peta, panduan-unit, pelajaran (+ soal/), hasil}, profil/profil, error/{tidak-ada, galat}
   environments/   environment.ts (bawaan) dan environment.{local,dev,prod}.ts
   assets/         styles/app.css (hanya aturan global); tempat fonts/ icons/ image/ dibuat bila dipakai
-public/           data/ (materi hasil salinan + ASAL.json), sounds/ (4 efek wav; tetap di sini karena disalin skrip dan dibaca lewat alamat tetap)
-tests/data/       tes isi materi (materi.spec.ts) dan acuan Swift
-tools/            skrip Node: salin-materi.mjs, periksa-materi.mjs
+public/           data/ (materi hasil salinan + ASAL.json + pinyin.json), sounds/ (4 efek wav), icons/ (ikon.svg + PNG), manifest.webmanifest, _headers
+tests/data/       tes isi materi, tabel pinyin, dan acuan hasil Swift asli (*.json)
+tests/pwa/        tes service worker, plugin PWA, manifest dan ikon
+tools/            skrip Node: salin-materi, periksa-materi, kunci-soal, bangun-pinyin, bangun-ikon, pwa-plugin + sw.template.js, uji-offline
 docs/             dokumen proyek
 ```
 Aturan nama: berkas `kebab-case` dengan akhiran jenis (`x.model.ts`, `x.service.ts`, `x.resolver.ts`, `x.util.ts`, `x.constants.ts`, `x.message.ts`, `use-x.hook.ts`, `x.component.tsx`, `x.page.tsx`). Tes ada di sebelah berkasnya (`x.service.spec.ts`, `x.page.spec.tsx`); hanya tes isi materi yang di `tests/data/`.
@@ -42,11 +43,11 @@ Letaknya `src/base/components/<tingkat>/<nama>/` berisi `nama.component.tsx`, `n
 
 | Tingkat | Arti | Boleh mengimpor | Contoh nyata |
 |---|---|---|---|
-| atoms | satu elemen dasar, tanpa tahu materi | tidak ada komponen lain | `Tombol`, `Ikon`, `Panda`, `Lencana`, `BatangKemajuan`, `Toast`, `Kartu`, `TeksMarkdown` |
-| molecules | gabungan beberapa atom untuk satu fungsi kecil | atoms | `TombolSuara`, `OpsiJawaban`, `KartuPelajaran`, `Sakelar`, `KotakTanya`, `GelembungPercakapan` |
-| organisms | bagian layar yang utuh | atoms, molecules | `DaftarUnit`, `PanelMulai`, `PanelUmpan`, `BilahStatistik`, `KartuSoal`, `BarisContoh` |
-| templates | kerangka tata letak halaman, tanpa isi | atoms, molecules, organisms | `TataLetakIndukRincian` (peta), `TataLetakPelajaran`, `TataLetakSatuKolom` |
-| halaman (`src/main`) | menyusun template dengan data nyata | semuanya | `PetaPage`, `PelajaranPage`, `PanduanUnitPage` |
+| atoms | satu elemen dasar, tanpa tahu materi | tidak ada komponen lain | `Tombol`, `Ikon`, `Panda`, `Lencana`, `BatangKemajuan`, `Toast`, `Kartu`, `TeksMarkdown`, `SaklarGeser` |
+| molecules | gabungan beberapa atom untuk satu fungsi kecil | atoms | `TombolSuara`, `TombolMik`, `OpsiJawaban`, `KartuPelajaran`, `Sakelar`, `KotakTanya`, `GelembungPercakapan`, `BarisPengaturan`, `GrupPilihan`, `KotakAngka`, `KartuPemberitahuan` |
+| organisms | bagian layar yang utuh | atoms, molecules | `DaftarUnit`, `PanelMulai`, `PanelUmpan`, `BilahStatistik`, `KartuSoal`, `BarisContoh`, `NavigasiBawah`, `PemberitahuanAplikasi` |
+| templates | kerangka tata letak halaman, tanpa isi | atoms, molecules, organisms | `TataLetakBertab`, `TataLetakIndukRincian` (peta), `TataLetakPelajaran`, `TataLetakSatuKolom` |
+| halaman (`src/main`) | menyusun template dengan data nyata | semuanya | `PetaPage`, `ProfilPage`, `PelajaranPage`, `PanduanUnitPage` |
 
 Aturan: tidak ada impor terbalik (atom tidak boleh mengimpor molekul, dst.), tidak ada impor antar komponen sejajar di satu tingkat, dan komponen tidak mengimpor dari `src/main`. Aturan ini dijaga `src/base/components/arsitektur.spec.ts` (membaca berkas dan gagal bila ada pelanggaran). Komponen yang khusus satu halaman dan tidak dipakai ulang boleh tinggal di folder halaman itu (contoh: `pilih-bahasa.component.tsx` di folder peta, komponen soal di `pelajaran/soal/`).
 Catatan klasifikasi: `BarisContoh` dan `KartuSoal` organisme (bukan molekul) karena memuat `TombolSuara` yang molekul; `Tombol` tidak punya prop ikon, ikon diberikan sebagai anak (`<Tombol><Ikon .../>Teks</Tombol>`) supaya atom tidak mengimpor atom.
@@ -77,6 +78,9 @@ Catatan klasifikasi: `BarisContoh` dan `KartuSoal` organisme (bukan molekul) kar
 | `npm run build:dev` | bangun dengan `environment.dev.ts` |
 | `npm run preview` | menjalankan hasil bangun |
 | `SEMUA_PELAJARAN=1 npx vitest run` | semua tes, memainkan seluruh pelajaran (lebih lama) |
+| `npm run uji:offline` | uji offline dan pembaruan di Chrome sungguhan (setelah `npm run build`) |
+| `npm run bangun-ikon` | membuat ulang ikon PNG dari `public/icons/ikon.svg` |
+| `npm run bangun-pinyin` | membuat ulang `public/data/pinyin.json` dari repo iOS |
 
 ## Aturan penulisan
 Berkas `kebab-case`, tipe dan komponen `PascalCase`, fungsi `camelCase`. Semua kode dan tes memakai komentar Indonesia per fungsi. Kunci simpan `cilukata.<nama>.v<N>`.
@@ -210,4 +214,9 @@ Memilih service worker sendiri (bukan `vite-plugin-pwa`) karena kebutuhannya kec
 - **Sisi halaman**: `PwaService` (`src/service/pwa.service.ts`, mengikuti `PwaPort` di `src/base/entity/pwa-port.model.ts`) mendaftarkan `./sw.js` hanya pada hasil bangun (`import.meta.env.PROD` di `main.tsx`; server pengembangan tidak), memantau status (`tidak-aktif`, `mendaftar`, `siap-offline`, `pembaruan`), memeriksa versi baru tiap halaman kembali terlihat, dan memuat ulang halaman hanya setelah pelajar menekan "Perbarui sekarang" dan versi baru benar-benar mengambil alih. Hook `usePwa()`; organisme `PemberitahuanAplikasi` (molekul `KartuPemberitahuan`) tampil di Peta dan Profil; Profil menyebut status offline.
 - **Petunjuk pasang iOS**: `PetunjukPasang` (`src/service/petunjuk-pasang.service.ts`) tampil di iPhone/iPad yang membuka lewat browser (bukan dari layar utama) sampai ditutup (tersimpan di `cilukata.petunjuk-pasang.v1`).
 - **Tes**: vitest (`tests/pwa/`, spec service dan komponen) dan uji Chrome sungguhan `npm run uji:offline` (setelah `npm run build`; butuh Chrome terpasang; menguji offline setelah server dimatikan dan seluruh alur pembaruan).
+
+## Tata letak dan aksesibilitas (T18)
+- **Lebar**: dirancang mulai 360 px. Isi maksimum 700 px di tengah; dari 900 px Peta menjadi dua kolom (daftar 460 px, panel pelajaran di kanan) dan Profil dua kolom (profil, statistik, cadangan di kiri; pengaturan di kanan). Navigasi bawah (64 px, aman terhadap area bawah iPhone) ada di Peta dan Profil. Sudah dilihat di Chrome pada 360, 820, dan 1280 px (tangkapan layar sementara saat T18).
+- **Aksesibilitas yang dijaga tes**: `src/app/aksesibilitas.spec.tsx` memeriksa tiap halaman (Peta, Profil, Panduan, Pelajaran, tidak ketemu): satu `h1`, satu `main`, tanpa loncatan tingkat judul, semua tombol dan tautan dan saklar dan radio punya nama, semua isian berlabel, id unik, tanpa `tabindex` positif; `index.html` berbahasa `id` dan tidak mengunci zoom. Tes CSS memeriksa kontras warna (WCAG AA), sasaran ketuk 44 px, fokus terlihat, dan `prefers-reduced-motion`. Pembaca layar: judul halaman menerima fokus tiap pindah halaman, hasil jawaban dan pesan penting memakai `role="status"` atau `alert`, kartu pelajaran bernama lengkap dengan statusnya, ikon hanya hiasan (`aria-hidden`).
+- **Yang belum bisa diuji otomatis**: pengalaman dengan VoiceOver dan TalkBack, dan tampilan di Safari. Lihat panduan uji browser nyata di `docs/04-uji.md`.
 

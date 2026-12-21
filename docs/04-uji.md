@@ -129,6 +129,29 @@ Ikon: `public/icons/ikon.svg` (panda Xiongxiong di latar ungu tema, isi dalam 80
 Temuan saat uji: Chrome menolak jendela di bawah sekitar 500 px sehingga ikon 192 tergambar terpotong; kini hanya 512 digambar Chrome dan ukuran lain dikecilkan dengan `sips`.
 Belum bisa diuji di sini: Safari iPhone (pemasangan layar utama, batas penyimpanan, perilaku service worker iOS) dan Firefox (daftar periksa di bawah).
 
+## T18 Poles tata letak dan aksesibilitas, panduan uji perangkat nyata (K9)
+Tata letak dilihat langsung di Chrome sungguhan (tangkapan layar dari hasil build, lebar 360, 820, dan 1280 px; Peta baru dan Peta dengan kemajuan, panel pelajaran, dan Profil utuh):
+- 360 px: satu kolom, tidak ada gulir ke samping, kartu pelajaran, panel "Mulai" (muncul dari bawah), tombol "Main", dan navigasi bawah tidak saling menimpa; Profil berurutan (profil, bahasa, statistik, target, cadangan, pengaturan, latihan suara, tentang).
+- 820 px (tablet berdiri): isi di tengah (maks 700 px), panel pelajaran tetap dari bawah.
+- 1280 px: Peta dua kolom (daftar di kiri, rincian pelajaran di kanan) dan Profil dua kolom (profil, statistik, cadangan di kiri; pengaturan di kanan).
+- Temuan: tidak ada tumpang tindih atau teks terpotong; tidak ada yang perlu diubah. Satu hal yang tampak di tangkapan layar penuh Profil (navigasi bawah muncul di tengah halaman) hanya karena alat memotret halaman utuh dengan bilah yang menempel di layar; di layar biasa bilah ada di dasar.
+- Tes baru `src/app/aksesibilitas.spec.tsx` (4 tes): tiap halaman memiliki satu `h1` dan satu `main`, tanpa loncatan tingkat judul, semua tombol, tautan, saklar, dan radio bernama, semua isian berlabel, id unik, tanpa `tabindex` positif; kartu peta bernama lengkap dengan statusnya; navigasi bawah bernama "Menu utama" dengan satu `aria-current`; `index.html` berbahasa `id`, zoom tidak dikunci.
+- Kontras warna, sasaran ketuk 44 px, fokus terlihat, dan gerak berkurang sudah dijaga tes CSS sejak T10 dan T16.
+
+### Gerbang fase 1
+Perintah dan hasil asli dicatat di bagian "Hasil gerbang fase 1" di bawah.
+
+## Panduan uji di perangkat nyata (fase 1)
+Tujuan: hal yang tidak bisa dibuktikan tes otomatis (suara asli, mikrofon, sentuhan, Safari, pembaca layar). Siapkan alamat dari `npm run build` lalu `npm run preview` (komputer) atau tempat uji sementara di hosting (untuk iPhone dan Android; mikrofon, suara, dan pemasangan butuh https). Daftar periksa tiap area ada di bagian bernama T10 sampai T17 di atas; berikut urutan ringkas yang cukup untuk satu putaran:
+1. **Komputer, Chrome**: buka, pilih Mode Dewasa di Profil, selesaikan satu pelajaran Bagian 1 sampai layar hasil; buka Profil, ubah nama menjadi nama Mandarin, buat cadangan, atur ulang kemajuan, pulihkan dari cadangan.
+2. **Komputer, Safari dan Firefox**: pelajaran yang sama; catat bila suara Mandarin tidak ada (Profil menjelaskan cara memasang suara) dan bila soal bicara tidak tersedia (seharusnya hilang dengan sopan, bukan galat).
+3. **iPhone Safari (ukuran 360 sampai 430 px)**: Mode Anak; suara terdengar saat tombol suara diketuk (iPhone butuh ketukan pertama); putar telepon ke samping (landscape) lalu kembali; keyboard layar tidak menutup tombol "Periksa"; pasang ke Layar Utama lalu buka dari sana.
+4. **Android Chrome**: soal bicara dengan mikrofon (izin mikrofon diminta sekali; tolak izin, aplikasi tetap bisa lanjut); pemasangan lewat menu "Pasang aplikasi".
+5. **Tanpa internet**: lihat daftar periksa T17.
+6. **Pembaca layar (VoiceOver di iPhone atau Mac)**: buka Peta, geser antar kartu (setiap kartu menyebut judul dan statusnya), buka satu pelajaran, jawab soal pilihan (opsi dibaca sebagai pilihan, hasil benar atau salah dibacakan), pindah ke Profil lewat navigasi bawah (judul halaman dibacakan).
+7. **Layar lebar dan zoom**: jendela 1280 px (dua kolom), zoom browser 200 persen (tidak ada yang terpotong atau menumpuk).
+Catat untuk tiap kegagalan: perangkat, browser dan versi, langkah, hasil yang terlihat.
+
 ## Daftar periksa browser nyata (T10-T14)
 Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), atau pakai alamat preview yang sedang jalan. Periksa di Chrome desktop, Safari iPhone, dan Chrome Android.
 1. Tampilan (T10): lebar 360 px nyaman tanpa gulir samping; layar >= 900 px peta dua kolom; sasaran ketuk tidak terlalu kecil; fokus papan ketik terlihat; Tab/Enter/Esc jalan; pengaturan "kurangi gerakan" dihormati.
@@ -170,3 +193,10 @@ Butuh alamat https (atau `localhost`) dari hasil build: `npm run build` lalu `np
 5. Pastikan hosting menyajikan `sw.js` dan `index.html` tanpa cache (lihat `public/_headers` untuk Cloudflare Pages).
 6. Catat browser dan versi untuk tiap hal yang gagal.
 
+
+## Hasil gerbang fase 1 (21 Des 2026)
+- `npm run check` (typecheck, vitest, periksa-materi): typecheck bersih; 84 berkas, 577 tes lulus, 0 gagal; `periksa-materi: semua baik`.
+- `npm run build`: sukses (js 333,6 kB, css sekitar 26 kB); `sw.js: versi 5ab98f874762, 16 berkas disimpan offline`.
+- `SEMUA_PELAJARAN=1 npx vitest run`: 84 berkas, 577 tes lulus, 0 gagal (seluruh pelajaran kedua bahasa dimainkan; jumlah tes sama karena mode ini hanya memperluas isi tes yang sudah ada).
+- `npm run uji:offline` (Chrome sungguhan): 10 dari 10 pemeriksaan lulus.
+Belum diuji (butuh perangkat nyata): Safari iPhone, VoiceOver, mikrofon dan suara Mandarin di perangkat pelajar, Firefox. Panduan ada di bagian "Panduan uji di perangkat nyata".
