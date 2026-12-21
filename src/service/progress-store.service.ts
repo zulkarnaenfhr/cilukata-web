@@ -6,9 +6,11 @@ import type { AppLanguage } from '@base/entity/app-language.model';
 import { isAppLanguage } from '@base/entity/app-language.model';
 import type { Course, CourseUnit, Lesson } from '@base/entity/course.model';
 import { allLessons } from '@base/entity/course.model';
+import { idKata } from '@base/helper/util/kata.util';
 import { DEFAULT_NAME, makeLearnerName, type LearnerName, type PinyinOf } from '@base/entity/learner-name.model';
 import { defaultStorage, type KeyValueStore } from '@base/security/storage.service';
 import { storageKey, VersionedStore } from '@base/security/versioned-store.service';
+import { jadwalBerikut, type Penilaian } from './jadwal.service';
 
 /** Status kartu pelajaran di peta belajar. Selalu ditampilkan sebagai ikon dan tulisan. */
 export type LessonStatus = 'selesai' | 'sekarang' | 'terbuka' | 'dilewati' | 'terkunci';
@@ -27,6 +29,18 @@ export interface Mistake {
 export type LessonRef = Pick<Lesson, 'id'>;
 
 /** Bentuk data yang disimpan di `cilukata.progress.v1` (isi versi 1). Kolom baru harus opsional. */
+/** Jadwal satu kata ulangan kosakata yang sudah pernah diulang. */
+export interface JadwalKata {
+  box: number;
+  /** Jatuh tempo (milidetik). */
+  due: number;
+  /** Hari pertama kali diulang ("yyyy-MM-dd"), untuk batas kata baru per hari. */
+  first: string;
+}
+
+/** Paling banyak kata baru yang dikenalkan ulangan kosakata per hari. */
+export const KATA_BARU_PER_HARI = 10;
+
 export interface ProgressData {
   /** id pelajaran -> berapa kali selesai. */
   completed: Record<string, number>;
@@ -54,6 +68,8 @@ export interface ProgressData {
   warmupDay: string | null;
   /** Ajakan tes penempatan di peta sudah ditutup atau tesnya sudah dijawab (T25). */
   placementDismissed: boolean;
+  /** Jadwal ulangan kosakata per kata "kata|cara baca" (T26). */
+  vocab: Record<string, JadwalKata>;
 }
 
 /** Nilai awal untuk pelajar baru. */
@@ -62,7 +78,7 @@ export function defaultProgress(): ProgressData {
     completed: {}, skipped: [], xp: 0, streak: 0, lastStudyKey: null, dailyXP: {}, dailyGoal: 30,
     freeMode: false, userName: DEFAULT_NAME, chineseName: '', language: 'mandarin', mistakes: {},
     soundEffects: true, showPinyin: true, examBest: {}, warmupDay: null,
-    placementDismissed: false,
+    placementDismissed: false, vocab: {},
   };
 }
 
@@ -87,6 +103,17 @@ function countMap(v: unknown): Record<string, number> | null {
   return out;
 }
 
+/** Jadwal ulangan kosakata tersimpan; null bila ada yang tidak masuk akal. */
+function jadwalMap(v: unknown): Record<string, JadwalKata> | null {
+  if (!isRecord(v)) return null;
+  const out: Record<string, JadwalKata> = {};
+  for (const [k, j] of Object.entries(v)) {
+    if (!isRecord(j) || !isCount(j.box) || !isCount(j.due) || typeof j.first !== 'string') return null;
+    out[k] = { box: j.box, due: j.due, first: j.first };
+  }
+  return out;
+}
+
 /** Memeriksa data tersimpan dan melengkapi kolom yang belum ada. null bila tidak masuk akal. */
 export function validateProgress(raw: unknown): ProgressData | null {
   if (!isRecord(raw)) return null;
@@ -94,7 +121,8 @@ export function validateProgress(raw: unknown): ProgressData | null {
   const completed = countMap(raw.completed ?? {});
   const dailyXP = countMap(raw.dailyXP ?? {});
   const examBest = countMap(raw.examBest ?? {});
-  if (!completed || !dailyXP || !examBest) return null;
+  const vocab = jadwalMap(raw.vocab ?? {});
+  if (!completed || !dailyXP || !examBest || !vocab) return null;
   const skipped = raw.skipped ?? [];
   if (!Array.isArray(skipped) || !skipped.every((s) => typeof s === 'string')) return null;
   if (!isCount(raw.xp ?? 0) || !isCount(raw.streak ?? 0)) return null;
@@ -122,6 +150,7 @@ export function validateProgress(raw: unknown): ProgressData | null {
     examBest,
     warmupDay: typeof raw.warmupDay === 'string' ? raw.warmupDay : null,
     placementDismissed: raw.placementDismissed === true,
+    vocab,
   };
 }
 
@@ -387,6 +416,34 @@ export class ProgressStore {
   dismissPlacement(): void {
     this.data.placementDismissed = true;
     this.save();
+  }
+
+  // MARK: Ulangan kosakata
+
+  /** Jadwal ulangan per kata. */
+  get vocab(): Readonly<Record<string, JadwalKata>> { return this.data.vocab; }
+
+  /** Kartu yang menunggu: yang jatuh tempo dulu, lalu kata baru sebanyak sisa jatah hari ini. */
+  vocabWaiting<T extends { word: string; py: string }>(words: readonly T[]): T[] {
+    const sekarang = this.clock().getTime();
+    const jadwal = (w: T): JadwalKata | undefined => {
+      const id = idKata(w.word, w.py);
+      return Object.hasOwn(this.data.vocab, id) ? this.data.vocab[id] : undefined;
+    };
+    const tempo = words
+      .flatMap((w) => { const j = jadwal(w); return j && j.due <= sekarang ? [{ w, due: j.due }] : []; })
+      .sort((a, b) => a.due - b.due)
+      .map((x) => x.w);
+    const jatah = Math.max(0, KATA_BARU_PER_HARI - Object.values(this.data.vocab).filter((j) => j.first === this.todayKey).length);
+    return [...tempo, ...words.filter((w) => !jadwal(w)).slice(0, jatah)];
+  }
+
+  /** Menilai satu kartu: jadwal ulang dan hari beruntun, tanpa XP. */
+  reviewVocab(id: string, nilai: Penilaian): void {
+    const sekarang = this.clock().getTime();
+    const lama = Object.hasOwn(this.data.vocab, id) ? this.data.vocab[id]! : { box: 0, due: sekarang, first: this.todayKey };
+    this.data.vocab[id] = { ...jadwalBerikut(lama.box, nilai, sekarang), first: lama.first };
+    this.recordStudy();
   }
 
   // MARK: Hari beruntun

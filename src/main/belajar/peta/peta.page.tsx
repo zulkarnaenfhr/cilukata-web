@@ -2,7 +2,7 @@
 // dan satu tombol "Main" di bawah. Di layar lebar (>= 900 px) daftar di kiri dan panel mulai di kanan,
 // di layar sempit panel menjadi lembar bawah. Padanan `HomeView` di iOS, termasuk
 // ajakan tes penempatan, kartu ujian akhir
-// unit, dan tombol Buku kesalahan. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
+// unit, serta tombol Buku kesalahan dan Ulangan kosakata. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
 import { Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
 import { KartuPemberitahuan, KotakTanya } from '@base/components/molecules';
 import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, PanelMulai, PemberitahuanAplikasi, type ButirPelajaran } from '@base/components/organisms';
@@ -17,6 +17,7 @@ import { resolvePeta } from '@resolver/peta.resolver';
 import { lulusUjian, ujianTersedia } from '@service/exam.service';
 import { tampilkanAjakan } from '@service/placement.service';
 import { entriBuku } from '@service/review.service';
+import { kataUlangan } from '@service/vocab-review.service';
 import { Fragment, useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
 import { PilihBahasa } from './pilih-bahasa.component';
 import './peta.page.css';
@@ -110,6 +111,8 @@ function PetaIsi({ course }: { course: Course }) {
   const pilih = useCallback((p: Pilihan) => setDipilih(p), []);
   // Jumlah soal buku yang bisa ditampilkan (bahasa dan mode ini).
   const jumlahSalah = useMemo(() => entriBuku(progress.mistakes, course).length, [course, versi, progress]);
+  // Kartu ulangan kosakata yang menunggu.
+  const jumlahUlang = useMemo(() => progress.vocabWaiting(kataUlangan(course, progress)).length, [course, versi, progress]);
   const pelajarBaru = progress.isNewLearner;
 
   // Daftar bagian dan unit: dibuat ulang hanya bila kemajuan atau materi berubah, bukan tiap kali panel dibuka.
@@ -180,7 +183,7 @@ function PetaIsi({ course }: { course: Course }) {
           </>
         )}
         daftar={daftar}
-        bawah={<BilahMain buku={{ jumlah: jumlahSalah, onBuka: () => router.go('/buku') }} judulSekarang={sekarang?.title ?? null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
+        bawah={<BilahMain ulang={{ jumlah: jumlahUlang, onBuka: () => router.go('/ulangan') }} buku={{ jumlah: jumlahSalah, onBuka: () => router.go('/buku') }} judulSekarang={sekarang?.title ?? null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
         rincian={dipilih ? (
           <PanelMulai
             judul={dipilih.lesson.title} subjudul={dipilih.lesson.subtitle} ikon={dipilih.lesson.icon}

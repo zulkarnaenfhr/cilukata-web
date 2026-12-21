@@ -347,6 +347,10 @@ export const PESAN = {
   'tes.ajakan.tombol': 'Coba tes penempatan',
   'tes.ajakan.tutup': 'Tutup ajakan tes penempatan',
 
+  // ---- ulangan kosakata ----
+  'kosakata.judul': 'Ulangan kosakata',
+  'kosakata.tombol': 'Ulangan kosakata · {n} kartu',
+
   // ---- kartu hafalan ----
   'kartu.judul': 'Kartu hafalan',
   'kartu.simpan': 'Simpan ke kartu hafalan',

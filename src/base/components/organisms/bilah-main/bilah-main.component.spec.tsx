@@ -28,4 +28,13 @@ describe('BilahMain', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Buku kesalahan, 3 soal' }));
     expect(buka).toHaveBeenCalled();
   });
+
+  it('tombol Ulangan kosakata hanya bila ada kartu yang menunggu', () => {
+    const buka = vi.fn();
+    const { rerender } = render(<BilahMain judulSekarang="Salam" onMain={() => {}} onKeSekarang={() => {}} ulang={{ jumlah: 0, onBuka: buka }} />);
+    expect(screen.queryByRole('button', { name: /Ulangan kosakata/ })).toBeNull();
+    rerender(<BilahMain judulSekarang="Salam" onMain={() => {}} onKeSekarang={() => {}} ulang={{ jumlah: 7, onBuka: buka }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Ulangan kosakata · 7 kartu' }));
+    expect(buka).toHaveBeenCalled();
+  });
 });
