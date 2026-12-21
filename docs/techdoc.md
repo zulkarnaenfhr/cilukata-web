@@ -108,6 +108,7 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - Nama kunci lewat `storageKey(nama)` = `cilukata.<nama>.v1`. Akhiran `.v1` adalah generasi amplop (naik hanya bila bentuk `{v, data}` berubah); versi isi ada di dalam amplop.
 - Dipakai oleh `ProgressStore` (T6), pilihan mode dan bahasa (T9), `LibraryStore` (fase 2).
 - Tes: `versioned-store.service.spec.ts`, `raw-backup.service.spec.ts`, `storage.service.spec.ts` (di sebelah berkasnya).
+- Beberapa tab: `loadBerubah()` memberi isi terbaru bila tab lain sudah menulis. `ProgressStore`, `LibraryStore`, dan `ModeStore` punya `segarkan()`; **tiap fungsi yang mengubah data harus memanggilnya di awal**, supaya tidak menimpa tab lain. `Session.segarkan()` dipanggil saat peristiwa `storage` dan `pageshow` (`browser-session.service.ts`); bila mode menjadi dibatasi atau bahasa berganti, `nomorHalaman` naik dan router dibuat ulang.
 
 ## Penilaian jawaban (T5)
 - `src/service/grading.service.ts`: fungsi murni padanan penilaian di `Course.swift`: `isCorrectChoice` (opsi pertama di data = benar), `isCorrectTiles` (spasi diabaikan, kosong salah), `isMatch`, `correctAnswerText`, `canBecomeReading`, dan `adapted(soal, listeningOff, speakingOff)`.
@@ -146,6 +147,7 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - `src/service/speech-policy.service.ts`: `speakingOff(mode, adaPengenalan)`: di Mode Anak (dan belum dipilih) soal bicara selalu mati walau browser punya pengenalan ucapan, tanpa jalur ketik; di Dewasa mati hanya bila browser tidak mendukung. Hasilnya diberikan ke `LessonRun` dan `adapted`.
 - Bahasa tersimpan di `ProgressStore` (`setLanguage`, `cilukata.progress.v1`), sama dengan iOS.
 - Tes: `mode-store.service.spec.ts`.
+- Pemakaian pertama: selama `hasChosen` salah, `App` hanya menampilkan `PilihModePage` (`src/main/mode/pilih/`), di alamat mana pun. Di tes, `sesiUji()` otomatis memilih Mode Anak; `sesiUji({ pengunjungBaru: true })` membiarkannya.
 
 ## Kerangka layar (T10, React sejak T14b)
 - **React tanpa pustaka tambahan**: halaman dan komponen adalah fungsi React. Teks selalu masuk sebagai teks (React tidak menafsirkannya sebagai HTML); satu-satunya `dangerouslySetInnerHTML` ada di `Ikon` dan `Panda` untuk SVG tetap buatan sendiri (data tetap, bukan masukan pengguna).
@@ -174,6 +176,7 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 - Pilihan: opsi pertama di data benar, urutan diacak sekali; empat opsi pendek (<= 6 huruf) dua kolom. Sesudah Periksa: benar hijau bertanda centang, pilihan salah merah bertanda silang, sisanya nonaktif; teks "Benar"/"Salah" tersembunyi untuk pembaca layar. Fokus pindah ke judul panel umpan balik.
 - Dengar: dua tombol suara (normal, pelan), dibacakan otomatis 0,4 detik setelah muncul. Bila perangkat tak punya suara bahasa belajar, `Session.listeningOff` benar dan `LessonRun` memakai `adapted` (soal dengar menjadi "Apa arti kalimat ini?" atau dilewati).
 - Tes: `pelajaran.page.spec.tsx` dengan pembantu `main-soal.testing.tsx` (`bukaAlamat`, `sesiKecil` untuk kursus buatan, `jawab` memainkan satu soal lewat DOM, `ketuk`, `majuWaktu` untuk pewaktu palsu).
+- Keluar di tengah sesi: `useRouter().jaga(cegah)` menahan tombol kembali atau alamat lain (alamat dikembalikan lalu ditanya "Keluar dulu?") dan memasang peringatan `beforeunload`. `router.go()` tidak ditahan.
 
 ## Soal: susun, pasangkan, percakapan, umpan balik (T13)
 - `susun-soal`: bank ubin (jawaban + pengecoh, diacak) dan area susunan. Ketuk ubin bank memasukkannya (ubin bank menjadi "hantu": tak terlihat dan nonaktif, tetapi tempatnya tetap), ketuk ubin di susunan mengeluarkannya. Ubin kembar tetap dua objek berbeda (dibedakan nomornya). Penilaian lewat `isCorrectTiles` (spasi diabaikan). Sesudah Periksa ubin terkunci (hijau/merah) dan jawaban benar dibacakan 0,55 detik kemudian (Hanzi, atau kalimat di kursus Inggris). Area susunan `aria-live="polite"`.

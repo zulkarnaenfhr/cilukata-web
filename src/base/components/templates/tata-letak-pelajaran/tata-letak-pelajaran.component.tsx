@@ -4,8 +4,8 @@ import type { ReactNode, Ref } from 'react';
 import './tata-letak-pelajaran.component.css';
 
 /** Kerangka layar pelajaran (`main`). Layar hasil juga memakai kerangka ini tanpa bagian lainnya. */
-export function TataLetakPelajaran({ akarRef, children }: { akarRef?: Ref<HTMLElement>; children: ReactNode }) {
-  return <main ref={akarRef} className="layar pelajaran-layar">{children}</main>;
+export function TataLetakPelajaran({ akarRef, kelas, children }: { akarRef?: Ref<HTMLElement>; kelas?: string; children: ReactNode }) {
+  return <main ref={akarRef} className={`layar pelajaran-layar${kelas ? ` ${kelas}` : ''}`}>{children}</main>;
 }
 
 /** Wilayah isi soal; `isiRef` dipakai halaman untuk menggulir ke atas saat soal berganti. */

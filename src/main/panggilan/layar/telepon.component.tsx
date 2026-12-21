@@ -125,7 +125,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
 
   const giliranmu = t.fase === 'giliranmu';
   return (
-    <TataLetakPelajaran akarRef={akar}>
+    <TataLetakPelajaran akarRef={akar} kelas="telepon">
       <header className="telepon__kepala">
         <div className="telepon__siapa">
           <h1 className="judul" tabIndex={-1}>{nama}</h1>

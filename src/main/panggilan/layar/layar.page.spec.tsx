@@ -2,6 +2,7 @@
 // XP, Mode Anak tanpa mikrofon, dan alamat yang tidak sah. Dijalankan lewat aplikasi lengkap dengan data nyata.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bukaAlamat, ketuk, klik, majuWaktu, tombolBerteks, tutupSemua } from '@base/helper/testing/main-soal.testing';
+import { cssSemua } from '@base/helper/testing/css.testing';
 import { PengenalPalsu, sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { act, fireEvent, within } from '@testing-library/react';
 
@@ -340,5 +341,14 @@ describe('layar telepon: alamat tidak sah', () => {
     vi.useRealTimers();
     await tunggu(5);
     expect(window.location.hash).toBe('#/panggilan');
+  });
+});
+
+describe('layar telepon: ponsel dimiringkan', () => {
+  // Ukuran nyatanya diperiksa di Chrome oleh `npm run uji:offline`; jsdom tidak menghitung tata letak.
+  it('layar percakapan diberi kelas sendiri, dan di layar pendek mendatar menjadi dua kolom', async () => {
+    const akar = await telepon(sesiUji(), '/panggilan/lina/b1');
+    expect(akar.querySelector('main')!.classList.contains('telepon')).toBe(true);
+    expect(cssSemua()).toMatch(/@media \(orientation: landscape\) and \(max-height: 500px\)\s*\{\s*\.layar\.pelajaran-layar\.telepon\s*\{[^}]*grid-template-columns/);
   });
 });

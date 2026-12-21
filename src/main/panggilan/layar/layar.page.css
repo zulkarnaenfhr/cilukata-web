@@ -49,3 +49,14 @@
 .ringkasan__angka { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 /* Layar sangat pendek (ponsel dimiringkan): gambar tokoh disembunyikan supaya teks tetap terbaca. */
 @media (max-height: 500px) { .telepon__panggung { display: none; } }
+/* Ponsel dimiringkan: percakapan di kiri dan cara menjawab di kanan, supaya keduanya mendapat tinggi penuh. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .layar.pelajaran-layar.telepon { display: grid; max-width: none; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto minmax(0, 1fr); }
+  .telepon > .telepon__kepala { grid-column: 1 / -1; }
+  .telepon > .pel__isi, .telepon > .pel__bawah { min-height: 0; overflow-y: auto; }
+  .telepon > .pel__bawah { padding-top: 12px; border-top: 0; border-left: 2px solid var(--nonaktif); }
+  .telepon .telepon__bantuan { max-height: none; flex: none; }
+  .telepon__dering { gap: 6px; padding: 8px 24px; }
+  .telepon__dering .telepon__lingkar { width: 96px; height: 96px; }
+  .telepon__dering .telepon__lingkar svg { width: 82px; height: auto; }
+}

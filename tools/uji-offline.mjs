@@ -94,6 +94,8 @@ async function utama() {
 
     // 1. Kunjungan pertama: service worker terpasang dan semua berkas tersimpan.
     await buka(alamat);
+    periksa('pemakaian pertama: layar "Siapa yang main?" tampil', await tunggu('pilih mode', () => jalankan('document.querySelector("h1")?.textContent === "Siapa yang main?"')));
+    await jalankan('[...document.querySelectorAll("button")].find(b => b.textContent.startsWith("Anak")).click()');
     await tunggu('peta tampil', () => jalankan('!!document.querySelector("[data-pelajaran]")'));
     await jalankan('navigator.serviceWorker.ready.then(() => true)');
     const daftarSw = fs.readFileSync(path.join(DIST, 'sw.js'), 'utf8');
@@ -125,12 +127,34 @@ async function utama() {
     periksa('offline: tab Video Call menampilkan teman bicara dan topik', await tunggu('hub', () => jalankan('document.querySelectorAll(".kartu-tokoh").length === 4 && document.querySelectorAll(".baris-topik").length > 5')));
     await jalankan('location.hash = "#/panggilan/lina/b1"');
     periksa('offline: panggilan tersambung dan kalimat tokoh tampil', await tunggu('telepon', () => jalankan('!!document.querySelector(".telepon__hz")?.textContent'), 30000));
+    // Ponsel dimiringkan (740x360): dering muat tanpa gulir, kalimat tokoh terbaca utuh, dan tombol jawab tampil.
+    await kirim('Emulation.setDeviceMetricsOverride', { width: 740, height: 360, deviceScaleFactor: 1, mobile: true });
+    await jalankan('location.hash = "#/panggilan"');
+    await tunggu('hub lagi', () => jalankan('!!document.querySelector(".baris-topik")'));
+    await jalankan('location.hash = "#/panggilan/lina/b1"');
+    await tunggu('dering', () => jalankan('!!document.querySelector(".telepon__dering")'));
+    const dering = await jalankan('(() => { const d = document.querySelector(".telepon__dering"); return { bawah: Math.round(d.querySelector(".btn").getBoundingClientRect().bottom), gulir: d.parentElement.scrollHeight - d.parentElement.clientHeight }; })()');
+    periksa('ponsel miring: layar berdering muat tanpa gulir', dering.bawah <= 360 && dering.gulir <= 0, `bawah tombol ${dering.bawah}px, lebih ${dering.gulir}px`);
+    await tunggu('telepon miring', () => jalankan('!!document.querySelector(".telepon__hz")?.textContent'), 30000);
+    const miring = await jalankan(`(() => {
+      const isi = document.querySelector(".pel__isi").getBoundingClientRect();
+      const teks = [...document.querySelectorAll(".telepon__kartu p")].at(-1).getBoundingClientRect();
+      const kendali = document.querySelector(".telepon__kendali").getBoundingClientRect();
+      return { isi: Math.round(isi.height), teks: Math.round(teks.bottom), batas: Math.round(isi.bottom), kendali: Math.round(kendali.bottom) };
+    })()`);
+    periksa('ponsel miring: kalimat, pinyin, arti, dan tugas terbaca tanpa gulir', miring.isi >= 220 && miring.teks <= miring.batas, `tinggi isi ${miring.isi}px, teks sampai ${miring.teks} dari ${miring.batas}`);
+    periksa('ponsel miring: tombol jawab tampil', miring.kendali <= 360, `sampai ${miring.kendali}px`);
+    await kirim('Emulation.clearDeviceMetricsOverride');
     periksa('offline: efek suara tersedia', await jalankan('fetch("./sounds/correct.wav").then(r => r.ok)'));
     await jalankan('location.hash = "#/peta"');
     await tunggu('peta lagi', () => jalankan('!!document.querySelector("[data-pelajaran]")'));
     const idPertama = await jalankan('document.querySelector("[data-pelajaran]").dataset.pelajaran');
     await jalankan(`location.hash = "#/pelajaran/${idPertama}"`);
     periksa('offline: halaman pelajaran terbuka', await tunggu('pelajaran', () => jalankan('!!document.querySelector(".soal, .pelajaran, [data-fokus]") || document.querySelector("main")?.className.includes("pelajaran")')));
+    await jalankan('history.back()');
+    periksa('"kembali" di tengah pelajaran bertanya dulu', await tunggu('kotak tanya', () => jalankan('!!document.querySelector("[role=alertdialog]") && location.hash.startsWith("#/pelajaran/")')));
+    await jalankan('[...document.querySelectorAll("[role=alertdialog] button")].find(b => b.textContent === "Keluar").click()');
+    periksa('sesudah "Keluar" kembali ke peta', await tunggu('peta sesudah keluar', () => jalankan('location.hash === "#/peta" && !!document.querySelector("[data-pelajaran]")')));
 
     await jalankan('location.hash = "#/kamus/huruf/%E5%A5%BD"');
     periksa('offline: aksara yang pernah dibuka tetap tampil (dimuat ulang dari cache)', await tunggu('detail offline', async () => {
