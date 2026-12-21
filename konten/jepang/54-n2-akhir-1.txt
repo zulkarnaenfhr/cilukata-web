@@ -1,0 +1,164 @@
+# Bagian 26 · Menjelang N1 (N2), unit 173-175: を問わず, にかかわらず, はともかく.
+
+@bagian ja-s26 | Bagian 26 · Menjelang N1 | 仕上げ | Ragam resmi untuk pengumuman, penilaian, dan acara, sebagai penutup N2 | N2
+
+@unit ja-b173 | を問わず | Tanpa memandang
+@panduan を問わず
+Kata benda ditambah **を問わず** berarti **tanpa memandang**: **年齢を問わず、誰でも参加できます** (siapa pun bisa ikut, tanpa memandang umur).
+@panduan Ragam pengumuman
+Sering muncul di poster dan lowongan. Kata di depannya biasanya berupa jenis atau pasangan lawan kata: **昼夜を問わず** (siang maupun malam).
+@kata Latar peserta
+国籍[こくせき] | kewarganegaraan
+学歴[がくれき] | riwayat pendidikan
+昼夜[ちゅうや] | siang dan malam
+経歴[けいれき] | riwayat pengalaman
+職種[しょくしゅ] | jenis pekerjaan
+流派[りゅうは] | aliran dalam seni
+洋[よう]の~東西[とうざい] | Timur maupun Barat
+老若男女[ろうにゃくなんにょ] | tua muda, laki-laki dan perempuan
+有無[うむ] | ada atau tidaknya
+新旧[しんきゅう] | baru dan lama
+@kata Lomba terbuka
+公募[こうぼ] | mengundang karya dari umum
+募集要項[ぼしゅうようこう] | ketentuan pendaftaran
+参加資格[さんかしかく] | syarat peserta
+先着順[せんちゃくじゅん] | urutan siapa cepat dia dapat
+入選[にゅうせん] | lolos seleksi karya
+副賞[ふくしょう] | hadiah tambahan
+主催[しゅさい] | penyelenggaraan
+協賛[きょうさん] | dukungan sponsor
+出品[しゅっぴん] | mengirim karya untuk dipamerkan
+佳作[かさく] | karya yang dipuji tetapi tidak juara
+@kata Bidang seni
+舞踊[ぶよう] | seni tari tradisional
+短歌[たんか] | puisi pendek tiga puluh satu suku
+漫才[まんざい] | lawak dua orang
+紙芝居[かみしばい] | cerita bergambar yang dipertunjukkan
+影絵[かげえ] | pertunjukan bayangan
+切[き]り絵[え] | seni gunting kertas
+水彩画[すいさいが] | lukisan cat air
+油絵[あぶらえ] | lukisan cat minyak
+刺繍[ししゅう] | sulaman
+腹話術[ふくわじゅつ] | seni bicara tanpa menggerakkan bibir
+@kalimat Siapa pun boleh
+年齢[ねんれい]~を 問[と]わず、~誰[だれ]~でも 参加[さんか]できます 。 | Tanpa memandang umur, siapa pun bisa ikut.
+経験[けいけん]~の~有無[うむ]~を 問[と]わず、~募集[ぼしゅう]して います 。 | Kami menerima pendaftar, berpengalaman atau tidak.
+この~公園[こうえん]~は~昼夜[ちゅうや]~を 問[と]わず~利用[りよう]できます 。 | Taman ini bisa dipakai siang maupun malam.
+国籍[こくせき]~を 問[と]わず、~多[おお]く~の~人[ひと]~が 応募[おうぼ]しました 。 | Banyak orang mendaftar tanpa memandang kewarganegaraan.
+申[もう]し込[こ]み~は~先着順[せんちゃくじゅん] です 。 | Pendaftaran berlaku siapa cepat dia dapat.
+私[わたし]~の~絵[え]~が 入選[にゅうせん]しました 。 | Gambar saya lolos seleksi.
+? Isi yang kosong: "Tanpa memandang umur, siapa pun bisa ikut." | 年齢[ねんれい] ＿ 、 誰[だれ] で も 参加[さんか]できます 。 | を 問[と]わず | をもとに | を 中心[ちゅうしん]に
+@dialog Percakapan: Lomba gambar | Membaca poster
+Yumi: この~コンクール~は~誰[だれ]~でも 出[だ]せます か 。 | Apakah siapa pun bisa mengirim karya ke lomba ini?
+Andi: はい 。 年齢[ねんれい]~を 問[と]わず~応募[おうぼ]できる そうです 。 | Bisa. Katanya tanpa memandang umur.
+Yumi: 締[し]め切[き]り は いつ です か 。 | Kapan batas waktunya?
+Andi: 来月[らいげつ]の 十日[とおか] です 。 | Tanggal sepuluh bulan depan.
+Yumi: じゃあ 、 海[うみ] の 絵[え] を かいて みます 。 | Kalau begitu, saya coba menggambar laut.
+Andi: いい です ね 。 僕[ぼく] も 出[だ]します 。 | Bagus. Saya juga ikut mengirim.
+
+@unit ja-b174 | にかかわらず | Tidak peduli
+@panduan にかかわらず
+Kata benda ditambah **にかかわらず** berarti **tidak peduli**: **天気にかかわらず、大会は行われます** (lomba tetap diadakan, apa pun cuacanya).
+@panduan Beda dengan にもかかわらず
+**にもかかわらず** berarti **meskipun** untuk keadaan yang sudah nyata. **にかかわらず** berarti apa pun keadaannya, hasilnya sama.
+@kata Aturan perpustakaan
+開館[かいかん] | gedung dibuka untuk umum
+休館日[きゅうかんび] | hari gedung tutup
+貸出期間[かしだしきかん] | lama masa pinjam
+延滞[えんたい] | terlambat mengembalikan
+閲覧室[えつらんしつ] | ruang baca
+蔵書[ぞうしょ] | koleksi buku
+入場料[にゅうじょうりょう] | biaya masuk
+無料券[むりょうけん] | karcis gratis
+割引券[わりびきけん] | kupon potongan harga
+雨天決行[うてんけっこう] | tetap jalan walau hujan
+@kata Ketentuan
+一律[いちりつ] | sama rata untuk semua
+厳守[げんしゅ] | wajib ditaati ketat
+注意事項[ちゅういじこう] | hal yang perlu diperhatikan
+持参[じさん] | membawa sendiri
+着用[ちゃくよう] | mengenakan perlengkapan
+提示[ていじ] | menunjukkan kartu atau surat
+申告[しんこく] | melaporkan secara resmi
+届[とど]け出[で] | pemberitahuan tertulis
+事後[じご] | sesudah kejadian
+随時[ずいじ] | sewaktu-waktu
+@kata Fasilitas umum
+温水[おんすい]プール | kolam renang air hangat
+科学館[かがくかん] | museum ilmu pengetahuan
+案内所[あんないじょ] | pusat informasi
+券売機[けんばいき] | mesin penjual karcis
+改札口[かいさつぐち] | gerbang pemeriksaan karcis
+駐輪場[ちゅうりんじょう] | tempat parkir sepeda
+授乳室[じゅにゅうしつ] | ruang menyusui
+喫茶室[きっさしつ] | ruang minum kecil
+非常階段[ひじょうかいだん] | tangga darurat
+@kalimat Apa pun itu
+天気[てんき] に かかわらず、~大会[たいかい]~は 行[おこな]われます 。 | Apa pun cuacanya, lomba tetap diadakan.
+年齢[ねんれい] に かかわらず、~料金[りょうきん]~は 同[おな]じ です 。 | Berapa pun umurnya, biayanya sama.
+参加[さんか]する~しない に かかわらず、~返事[へんじ]~を ください 。 | Ikut atau tidak, mohon beri jawaban.
+曜日[ようび] に かかわらず、~この~店[みせ]~は~九時[くじ]~に 開[あ]きます 。 | Hari apa pun, toko ini buka pukul sembilan.
+館内[かんない]~では~飲食[いんしょく]~は ご遠慮[えんりょ]~ください 。 | Mohon tidak makan dan minum di dalam gedung.
+入口[いりぐち]~で~学生証[がくせいしょう]~を 見[み]せて ください 。 | Tolong tunjukkan kartu pelajar di pintu masuk.
+? Isi yang kosong: "Apa pun cuacanya, lomba tetap diadakan." | 天気[てんき] ＿ 、 大会[たいかい] は 行[おこな]われます 。 | に かかわらず | に 比[くら]べて | に よると
+@dialog Percakapan: Meminjam buku | Di perpustakaan
+Andi: この~本[ほん]~は~何日[なんにち]~借[か]りられます か 。 | Buku ini bisa dipinjam berapa hari?
+Tenin: 本[ほん]の~種類[しゅるい] に かかわらず 、~二週間[にしゅうかん] です 。 | Jenis buku apa pun, dua minggu.
+Andi: 何冊[なんさつ] まで 借[か]りられます か 。 | Boleh pinjam sampai berapa buku?
+Tenin: 一人[ひとり] 五冊[ごさつ] まで です 。 | Satu orang sampai lima buku.
+Andi: 返[かえ]す 日[ひ] が 休[やす]み だったら 、 どう します か 。 | Kalau hari pengembaliannya libur, bagaimana?
+Tenin: 入口[いりぐち] の 箱[はこ] に 入[い]れて ください 。 | Masukkan ke kotak di pintu masuk.
+
+@unit ja-b175 | はともかく | Terlepas dari
+@panduan はともかく
+Kata benda ditambah **はともかく** berarti **soal ... biar dulu**: **見た目はともかく、味はいいです** (soal tampilannya biar dulu, rasanya enak).
+@panduan Menggeser pokok bicara
+Bagian kedua dianggap lebih penting daripada bagian pertama. **さておき** artinya dekat dengan **ともかく**.
+@kata Menilai barang
+外見[がいけん] | tampilan luar
+中身[なかみ] | isi di dalam
+値打[ねう]ち | nilai sebuah barang
+使[つか]い勝手[かって] | enak tidaknya dipakai
+着心地[きごこち] | rasa saat dikenakan
+履[は]き心地[ごこち] | rasa saat alas kaki dipakai
+座[すわ]り心地[ごこち] | rasa saat diduduki
+耐久性[たいきゅうせい] | daya tahan lama
+実用性[じつようせい] | kegunaan nyata
+完成度[かんせいど] | tingkat kematangan hasil
+@kata Urutan kepentingan
+二[に]の次[つぎ] | urusan belakangan
+肝心[かんじん] | paling pokok
+要点[ようてん] | inti pembicaraan
+本題[ほんだい] | pokok bahasan utama
+余談[よだん] | obrolan sampingan
+当面[とうめん] | untuk sementara waktu ini
+ひとまず | untuk sekarang dulu
+とりあえず | yang penting ini dulu
+いずれ | suatu saat nanti
+追[お]って | menyusul kemudian
+@kata Tanggapan pembeli
+不評[ふひょう] | tanggapan buruk
+賛否[さんぴ] | setuju dan tidak setuju
+絶賛[ぜっさん] | pujian setinggi-tingginya
+口[くち]コミ | ulasan dari mulut ke mulut
+批評[ひひょう] | kritik terhadap karya
+掘[ほ]り出[だ]し物[もの] | barang bagus yang ditemukan murah
+粗悪品[そあくひん] | barang bermutu jelek
+新製品[しんせいひん] | produk baru
+中古品[ちゅうこひん] | barang bekas
+特売品[とくばいひん] | barang obral
+@kalimat Itu urusan nanti
+見[み]た目[め] は ともかく、~味[あじ]~は いい です 。 | Soal tampilannya biar dulu, rasanya enak.
+値段[ねだん] は ともかく、~使[つか]いやすさ~が 大切[たいせつ] です 。 | Soal harga biar dulu, yang penting enak dipakai.
+結果[けっか] は ともかく、~最後[さいご]~まで 走[はし]りました 。 | Terlepas dari hasilnya, saya berlari sampai akhir.
+上手[じょうず]か~どうか は ともかく、~楽[たの]しく 歌[うた]いましょう 。 | Mahir atau tidak biar dulu, ayo menyanyi dengan gembira.
+冗談[じょうだん] は さておき、~本題[ほんだい]~に 入[はい]りましょう 。 | Bercandanya cukup dulu, ayo masuk ke pokok bahasan.
+この~靴[くつ]~は~履[は]き心地[ごこち]~が いい です 。 | Sepatu ini enak dipakai.
+? Isi yang kosong: "Soal tampilannya biar dulu, rasanya enak." | 見[み]た目[め] ＿ 、 味[あじ] は いい です 。 | は ともかく | に よって | を はじめ
+@dialog Percakapan: Kue buatan sendiri | Di dapur
+Yumi: ケーキ~を 作[つく]りました が 、~少[すこ]し つぶれて しまいました 。 | Saya membuat kue, tetapi agak penyok.
+Andi: 形[かたち] は ともかく 、~いい 香[かお]り が します よ 。 | Soal bentuknya biar dulu, harum sekali, lho.
+Yumi: 一口[ひとくち] 食[た]べて みて ください 。 | Coba cicipi sesuap.
+Andi: おいしい です 。 甘[あま]さ も ちょうど いい です 。 | Enak. Manisnya juga pas.
+Yumi: よかった 。 次[つぎ]は きれいに 作[つく]ります 。 | Syukurlah. Lain kali saya buat yang rapi.
+Andi: また 味見[あじみ]させて ください ね 。 | Biarkan saya mencicipi lagi, ya.
