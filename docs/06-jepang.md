@@ -1,6 +1,6 @@
 # Bahasa Jepang: Dasar, N5, N4, N3, dan N2
 
-Status: Dasar dan N5 (ja-b1 sampai ja-b38, 802 kata) N4 (ja-b39 sampai ja-b66, 738 kata dan bentuk baru), serta N3 (ja-b67 sampai ja-b118, 1.517 kata) sudah ditulis. N2 (ja-b119 sampai ja-b178, sekitar 1.800 kata) sedang ditulis: paruh pertama ja-b119 sampai ja-b148. Semua materi ditulis AI dan belum dicek penutur asli; aplikasi menandai N2 dan N1 sebagai **beta** (kepala bagian di peta dan "Tentang").
+Status: Dasar dan N5 (ja-b1 sampai ja-b38, 802 kata) N4 (ja-b39 sampai ja-b66, 738 kata dan bentuk baru), serta N3 (ja-b67 sampai ja-b118, 1.517 kata) sudah ditulis. N2 (ja-b119 sampai ja-b178, sekitar 1.800 kata) baru separuh: paruh pertama (ja-b119 sampai ja-b148, 900 kata) sudah ditulis, paruh kedua belum. Semua materi ditulis AI dan belum dicek penutur asli; aplikasi menandai N2 dan N1 sebagai **beta** (kepala bagian di peta dan "Tentang").
 
 Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bangun-jepang` membuat `public/data/course_ja.json` (Dasar dan N5) serta satu berkas per tingkat di atasnya (`course_ja_n4.json`, `course_ja_n3.json`, `course_ja_n2.json`); jangan diedit tangan. `npm run check` memeriksanya. Tingkat berkas mengikuti kolom tingkat di `@bagian`. Target N5 sekitar 800 kata (`@kata`), N4 sekitar 700 kata baru, N3 sekitar 1.500 kata baru, N2 sekitar 1.800 kata baru; 6 sampai 9 kata per pelajaran, 3 sampai 5 pelajaran per unit.
 

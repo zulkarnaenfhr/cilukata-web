@@ -17,7 +17,7 @@ Di depan kata benda dipakai **に応じた**: **距離に応じた送料** (ongk
 配送[はいそう] | pengantaran barang
 送料[そうりょう] | ongkos kirim
 @kata Barang dagangan
-品物[しなもの] | barang
+値札[ねふだ] | label harga
 商品[しょうひん] | produk yang dijual
 新商品[しんしょうひん] | produk baru
 陳列[ちんれつ] | penataan barang pajangan
@@ -41,7 +41,7 @@ Di depan kata benda dipakai **に応じた**: **距離に応じた送料** (ongk
 @kalimat Menyesuaikan
 年齢[ねんれい]~に 応[おう]じて、~値段[ねだん]~が 変[か]わります 。 | Harganya berubah sesuai usia.
 用途[ようと]~に 応[おう]じて、~道具[どうぐ]~を 選[えら]びます 。 | Saya memilih alat sesuai kegunaannya.
-予算[よさん]~に 応[おう]じて、~品物[しなもの]~を 決[き]めます 。 | Saya menentukan barang sesuai anggaran.
+予算[よさん]~に 応[おう]じて、~商品[しょうひん]~を 決[き]めます 。 | Saya menentukan barang sesuai anggaran.
 距離[きょり]~に 応[おう]じた~送料[そうりょう] です 。 | Ini ongkos kirim menurut jarak.
 保証書[ほしょうしょ]~は~大切[たいせつ]に しまって ください 。 | Simpanlah kartu garansi baik-baik.
 この~服[ふく]~は~試着[しちゃく]できます か 。 | Apakah baju ini boleh dicoba?
@@ -90,7 +90,7 @@ Batang ます + **次第** berarti **begitu selesai**. Kata benda + **次第で*
 赤点[あかてん] | nilai di bawah batas lulus
 暗算[あんざん] | berhitung di luar kepala
 左右[さゆう]します | sangat menentukan
-見込[みこ]み | prospek
+弱点[じゃくてん] | titik lemah
 合否[ごうひ] | lulus atau tidaknya
 @kalimat Semua tergantung
 努力[どりょく] 次第[しだい]~で、~成績[せいせき]~は~上[あ]がります 。 | Tergantung usaha, nilai bisa naik.

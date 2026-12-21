@@ -8,7 +8,7 @@
 @panduan Cara menyambung
 Kata benda memakai **の際に**: **下車の際に**. Kata kerja memakai bentuk kamus atau bentuk た: **切符を買う際に**.
 @kata Perjalanan
-旅客[りょかく] | penumpang (istilah resmi)
+車掌[しゃしょう] | kondektur kereta
 乗客[じょうきゃく] | orang yang sedang naik kendaraan
 座席[ざせき] | tempat duduk di kendaraan
 指定席[していせき] | kursi bernomor pesanan

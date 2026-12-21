@@ -10,7 +10,7 @@ Sesudahnya biasanya kewajiban atau tekad: **守らなければなりません**,
 @kata Organisasi
 組織[そしき] | organisasi
 団体[だんたい] | perkumpulan
-会員[かいいん] | anggota perkumpulan
+顧問[こもん] | guru pembina klub
 役員[やくいん] | pengurus
 副会長[ふくかいちょう] | wakil ketua
 書記[しょき] | sekretaris pengurus
@@ -31,7 +31,7 @@ Sesudahnya biasanya kewajiban atau tekad: **守らなければなりません**,
 役目[やくめ] | tugas yang diemban
 @kata Sikap anggota
 責任感[せきにんかん] | rasa tanggung jawab
-任務[にんむ] | penugasan
+献身[けんしん] | pengabdian sepenuh hati
 自覚[じかく] | kesadaran diri
 熱意[ねつい] | antusiasme
 誠実[せいじつ] | tulus dan jujur

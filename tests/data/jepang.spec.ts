@@ -159,6 +159,23 @@ describe('bangunKursus', () => {
     }
   });
 
+  it('pengecoh ubin tidak menawarkan padanan N2 (ものの/が, からには/以上は, つつも/ながら, ばかりに/せいで)', () => {
+    const rancu = [['際', '時'], ['最中', '途中'], ['上で', 'あとで'], ['以上は', 'からには'], ['上に', 'ばかりか'], ['ばかりか', 'だけでなく'],
+      ['はもちろん', 'だけでなく'], ['ことから', 'ので'], ['ことから', 'ため'], ['ばかりに', 'せいで'], ['ばかりに', 'ために'], ['だけあって', 'だけに'],
+      ['基づいて', '沿って'], ['基づいて', '応じて'], ['沿って', '応じて'], ['応じて', 'よって'], ['次第で', 'によって'], ['ものの', 'が'],
+      ['ものの', 'けれど'], ['ものの', 'のに'], ['にもかかわらず', 'のに'], ['にもかかわらず', 'ものの'], ['つつも', 'ながら'], ['つつも', 'ながらも'],
+      ['ながらも', 'ながら'], ['ながらも', 'ものの']];
+    const baca = (x: string) => x.replace(/際|最中|途中|上|以上|基|沿|応|次第|時/g, (k) => `${k}[か]`);
+    for (const [a, b] of rancu) {
+      for (const [ada, lain] of [[a!, b!], [b!, a!]]) {
+        const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n@kalimat K\nねこ ${baca(ada!)} いぬ です 。 | Satu.\nとり ${baca(lain!)} うま です 。 | Dua.\n`;
+        const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
+        expect(soal[0]!.answer).toContain(ada);
+        expect(soal[0]!.distractors, `${ada}/${lain}`).not.toContain(lain);
+      }
+    }
+  });
+
   it.each([
     ['kanji tanpa bacaan', '@kata K\n学生 | pelajar', /kanji tanpa bacaan/],
     ['baris kata tanpa arti', '@kata K\nいえ', /arti/],

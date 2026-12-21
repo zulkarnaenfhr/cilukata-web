@@ -13,7 +13,7 @@
 和室[わしつ] | kamar gaya Jepang
 洋室[ようしつ] | kamar gaya Barat
 寝室[しんしつ] | kamar tidur
-客間[きゃくま] | ruang tamu
+床[とこ]の間[ま] | ceruk untuk pajangan
 ベランダ | beranda
 障子[しょうじ] | pintu geser kertas tipis
 @kata Isi rumah
@@ -31,7 +31,7 @@
 生計[せいけい] | penghidupan sehari-hari
 質素[しっそ] | sederhana dan hemat
 贅沢[ぜいたく] | mewah
-倹約[けんやく] | hidup irit
+暮[く]らしぶり | keadaan hidup sehari-hari seseorang
 日当[ひあ]たり | sinar matahari yang masuk
 風通[かぜとお]し | aliran udara
 居心地[いごこち] | rasa nyaman di suatu tempat
@@ -156,7 +156,7 @@ Kalimatnya biasa diakhiri penyangkalan atau larangan: **わけではありませ
 ? Isi yang kosong: "Masih muda bukan berarti tidak bisa sakit." | 若[わか]い ＿ 、 病気[びょうき] に ならない わけ で は ありません 。 | から と いって | おかげ で | に 応[おう]じて
 @dialog Percakapan: Susah tidur | Di ruang dokter
 Dokter: 最近[さいきん] 、~よく 眠[ねむ]れます か 。 | Belakangan ini tidurmu nyenyak?
-Andi: いいえ 。 胃[い]~も 少[すこ]し 痛[いた]い です 。 | Tidak. Lambung saya juga agak sakit.
+Andi: いいえ 。 胃[い]~も~少[すこ]し 痛[いた]い です 。 | Tidak. Lambung saya juga agak sakit.
 Dokter: ストレス が 原因[げんいん] かもしれません ね 。 | Mungkin penyebabnya stres.
 Andi: まだ 若[わか]い から 大丈夫[だいじょうぶ] だ と 思[おも]って いました 。 | Saya kira tidak apa-apa karena masih muda.
 Dokter: 若[わか]い から~と~いって 、 油断[ゆだん]して は いけません 。 | Masih muda bukan berarti boleh lengah.

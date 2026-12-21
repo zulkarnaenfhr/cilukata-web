@@ -130,7 +130,7 @@ Bayangkan ada garis: sungai, rel, tanda panah, atau rencana. Kita bergerak mengi
 曲[ま]がり角[かど] | tikungan
 目印[めじるし] | penanda
 矢印[やじるし] | tanda panah
-経路[けいろ] | jalur perjalanan
+標識[ひょうしき] | rambu jalan
 横切[よこぎ]ります | memotong jalan
 通[とお]り過[す]ぎます | melewati
 引[ひ]き返[かえ]します | berbalik kembali
