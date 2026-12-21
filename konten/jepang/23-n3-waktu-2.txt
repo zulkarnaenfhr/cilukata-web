@@ -26,7 +26,7 @@ Kata kerja tanpa ます ditambah **かけ** berarti **baru setengah jalan**: **�
 残[のこ]り | sisa
 残[のこ]ります | tersisa
 残[のこ]します | menyisakan
-余[あま]ります | berlebih
+余[あま]ります | lebih dari yang dibutuhkan
 @kata Sampai tuntas
 全体[ぜんたい] | keseluruhan
 一部[いちぶ] | sebagian kecil

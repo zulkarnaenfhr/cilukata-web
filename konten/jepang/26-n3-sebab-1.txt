@@ -1,0 +1,163 @@
+# Bagian 12 · Sebab, ukuran, dan perbandingan (N3), unit 87-89: おかげで dan せいで, ため, ほど dan くらい.
+
+@bagian ja-s12 | Bagian 12 · Sebab dan perbandingan | りゆう と くらべかた | Berkat, gara-gara, sebab resmi, seberapa parah, dan membandingkan. | N3
+
+@unit ja-b87 | おかげで せいで | Berkat dan gara-gara
+@panduan おかげで
+**おかげで** berarti **berkat**, untuk hasil yang baik: **先生のおかげで合格できました**.
+@panduan せいで
+**せいで** berarti **gara-gara**, untuk hasil yang buruk: **大雨のせいで中止になりました**. Jangan dipakai untuk menyalahkan orang di depannya.
+@kata Berkat bantuan
+指導[しどう] | bimbingan
+助言[じょげん] | nasihat saran
+支援[しえん] | bantuan dukungan
+恩人[おんじん] | orang yang berjasa
+幸[しあわ]せ | kebahagiaan
+幸運[こううん] | keberuntungan
+成績[せいせき] | nilai rapor
+点数[てんすう] | skor
+上達[じょうたつ] | keterampilan yang makin baik
+回復[かいふく] | pemulihan kesehatan
+@kata Gara-gara
+迷惑[めいわく] | hal yang merepotkan orang
+被害[ひがい] | kerusakan yang diderita
+損[そん] | kerugian
+不注意[ふちゅうい] | kecerobohan
+騒音[そうおん] | kebisingan
+遅延[ちえん] | keterlambatan jadwal kendaraan
+欠航[けっこう] | pembatalan penerbangan
+混雑[こんざつ] | keadaan penuh sesak
+大雨[おおあめ] | hujan lebat
+強風[きょうふう] | angin kencang
+@kata Di rumah sakit
+骨折[こっせつ] | patah tulang
+ねんざ | keseleo
+入院[にゅういん] | rawat inap
+退院[たいいん] | pulang dari rumah sakit
+お見舞[みま]い | menjenguk orang sakit
+治療[ちりょう] | pengobatan
+包帯[ほうたい] | perban
+注射[ちゅうしゃ] | suntikan
+看病[かんびょう] | merawat orang sakit
+下[さ]がります | turun (suhu, angka)
+@kalimat Hasil baik dan buruk
+先生[せんせい]~の おかげで 合格[ごうかく]できました 。 | Berkat guru, saya bisa lulus.
+友[とも]だち~が~手伝[てつだ]って~くれた おかげで 早[はや]く~終[お]わりました 。 | Berkat teman membantu, pekerjaan cepat selesai.
+大雨[おおあめ]~の せいで 試合[しあい]~が~中止[ちゅうし]~に~なりました 。 | Gara-gara hujan lebat, pertandingan dibatalkan.
+寝坊[ねぼう]した せいで バス~に~乗[の]れませんでした 。 | Gara-gara bangun kesiangan, saya tidak bisa naik bus.
+薬[くすり]~の おかげで 熱[ねつ]~が~下[さ]がりました 。 | Berkat obat, demamnya turun.
+雨[あめ]~の せいで 道[みち]~が~混雑[こんざつ]しています 。 | Gara-gara hujan, jalanan penuh sesak.
+? Isi yang kosong: "Berkat ibu, saya jadi sehat." | 母[はは] の ＿ 、 元気[げんき] に なりました 。 | おかげで | せいで | ながら
+@dialog Percakapan: Hasil ulangan | Berkat kakak
+Yumi: テスト は どう でした か 。 | Bagaimana ulangannya?
+Andi: 点数[てんすう] が とても よかった です 。 | Skor saya bagus sekali.
+Yumi: おめでとう ございます 。 | Selamat.
+Andi: 兄[あに]~が~教[おし]えて くれた おかげ です 。 | Itu berkat kakak laki-laki saya yang mengajari.
+Yumi: いい お兄[にい]さん です ね 。 | Kakakmu baik, ya.
+Andi: はい 。 でも 、 兄[あに] の ゲーム の せいで 寝坊[ねぼう]する こと も あります 。 | Ya. Tetapi gara-gara gim milik kakak, saya kadang juga kesiangan.
+
+@unit ja-b88 | ため | Karena, di pengumuman resmi
+@panduan ため sebagai sebab
+**ため** juga berarti **karena**, biasa dipakai di pengumuman dan berita: **大雪のため、電車が遅れています**.
+@panduan Tujuan atau sebab?
+Sesudah kegiatan yang **akan dilakukan**, **ために** berarti tujuan. Sesudah **kejadian** seperti salju atau mati listrik, **ため** berarti sebab.
+@kata Gangguan alam
+大雪[おおゆき] | salju lebat
+土砂崩[どしゃくず]れ | tanah longsor
+津波[つなみ] | gelombang tsunami
+噴火[ふんか] | letusan gunung
+断水[だんすい] | aliran air ledeng terputus
+浸水[しんすい] | kemasukan air banjir
+暴風[ぼうふう] | angin badai
+高温[こうおん] | suhu tinggi
+低温[ていおん] | suhu rendah
+湿気[しっけ] | udara lembap
+@kata Di stasiun
+当駅[とうえき] | stasiun ini
+列車[れっしゃ] | rangkaian kereta
+運転[うんてん] | menjalankan kendaraan
+見合[みあ]わせ | ditunda sambil menunggu keadaan
+運休[うんきゅう] | jadwal kendaraan ditiadakan
+点検[てんけん] | pemeriksaan berkala
+車内[しゃない] | di dalam gerbong
+改札[かいさつ] | gerbang tiket
+乗[の]り換[か]え | pindah kereta
+ホーム | peron
+@kata Siaga bencana
+警報[けいほう] | peringatan bahaya
+備[そな]え | persiapan menghadapi bahaya
+防災[ぼうさい] | pencegahan bencana
+命[いのち] | nyawa
+被災地[ひさいち] | daerah terdampak bencana
+復旧[ふっきゅう] | pulihnya layanan umum
+停止[ていし] | berhentinya suatu fungsi
+再開[さいかい] | dimulai kembali
+安全確認[あんぜんかくにん] | pengecekan keamanan
+@kalimat Pengumuman
+大雪[おおゆき]~の ため 、 電車[でんしゃ]~が~遅[おく]れています 。 | Karena salju lebat, kereta terlambat.
+工事[こうじ]~の ため 、 この~道[みち]~は~通[とお]れません 。 | Karena ada pekerjaan konstruksi, jalan ini tidak bisa dilewati.
+点検[てんけん]~の ため 、 エレベーター~は~使[つか]えません 。 | Karena pemeriksaan berkala, lift tidak bisa dipakai.
+台風[たいふう]~の ため 、 明日[あした]~の~授業[じゅぎょう]~は 休[やす]み です 。 | Karena topan, pelajaran besok diliburkan.
+停電[ていでん]~の ため 、 電気[でんき]~が~つきません 。 | Karena listrik padam, lampunya tidak menyala.
+強[つよ]い~風[かぜ]~の ため 、 運動会[うんどうかい]~は~延期[えんき]~に~なりました 。 | Karena angin kencang, pekan olahraga ditunda.
+? Isi yang kosong: "Karena pemeriksaan berkala, lift tidak bisa dipakai." | 点検[てんけん] の ＿ 、 エレベーター は 使[つか]えません 。 | ため | ように | まま
+@dialog Percakapan: Kereta berhenti | Di peron
+Yumi: 電車[でんしゃ] が 来[き]ません ね 。 | Keretanya tidak datang, ya.
+Andi: 放送[ほうそう] を 聞[き]きましょう 。 | Ayo dengarkan pengumumannya.
+Ekiin: 大雨[おおあめ]~の ため 、 運転[うんてん]~を~見合[みあ]わせて います 。 | Karena hujan lebat, operasional kereta kami hentikan sementara.
+Yumi: いつ 再開[さいかい]します か 。 | Kapan dijalankan lagi?
+Andi: 一時間[いちじかん]~ぐらい かかる ようです 。 | Sepertinya butuh sekitar satu jam.
+Yumi: じゃあ 、 バス で 帰[かえ]りましょう 。 | Kalau begitu, kita pulang naik bus.
+
+@unit ja-b89 | ほど くらい | Sampai-sampai
+@panduan ほど dan くらい
+**ほど** atau **くらい** menunjukkan **seberapa parah atau hebat**: **涙が出るほど笑いました** (tertawa sampai keluar air mata).
+@panduan Ungkapan
+**山ほど** berarti banyak sekali, seperti menggunung: **宿題が山ほどあります**.
+@kata Tubuh kita
+涙[なみだ] | air mata
+汗[あせ] | keringat
+息[いき] | napas
+心臓[しんぞう] | jantung
+指先[ゆびさき] | ujung jari
+足元[あしもと] | tempat kaki berpijak
+まぶた | kelopak mata
+ほお | pipi
+ひざ | lutut
+肩[かた] | bahu
+@kata Reaksi badan
+凍[こご]えます | membeku kedinginan
+震[ふる]えます | gemetar
+あふれます | meluap
+倒[たお]れます | roboh, ambruk
+叫[さけ]びます | berteriak
+飛[と]び上[あ]がります | terlonjak ke atas
+しびれます | kesemutan
+声[こえ]がかれます | suara menjadi serak
+見[み]とれます | terpana memandang
+@kata Seberapa hebat
+ものすごい | dahsyat
+非常[ひじょう]に | amat (ragam resmi)
+かなり | lumayan banyak
+ずいぶん | jauh melebihi dugaan
+大変[たいへん] | repot dan berat
+ぐっすり | tidur pulas
+くたくた | capek sampai lunglai
+ぺこぺこ | lapar sekali
+からから | kering kehausan
+びしょびしょ | basah kuyup
+@kalimat Sampai-sampai
+涙[なみだ]~が~出[で]る ほど 笑[わら]いました 。 | Saya tertawa sampai keluar air mata.
+声[こえ]~が~かれる ほど 応援[おうえん]しました 。 | Saya bersorak sampai suara serak.
+指[ゆび]~が~痛[いた]くなる くらい ピアノ~を~練習[れんしゅう]しました 。 | Saya berlatih piano sampai jari terasa sakit.
+今日[きょう]~は~凍[こご]える ほど 寒[さむ]い です 。 | Hari ini dinginnya sampai membekukan.
+宿題[しゅくだい]~が~山[やま] ほど あります 。 | PR saya menggunung.
+歩[ある]けない くらい 疲[つか]れました 。 | Saya capek sampai tidak sanggup berjalan.
+? Isi yang kosong: "Saya tertawa sampai keluar air mata." | 涙[なみだ] が 出[で]る ＿ 笑[わら]いました 。 | ほど | ながら | まえに
+@dialog Percakapan: Sepulang lomba | Capek sekali
+Okasan: 汗[あせ] で びしょびしょ です よ 。 | Kamu basah kuyup oleh keringat.
+Andi: 倒[たお]れる ほど 走[はし]りました 。 | Saya berlari sampai mau ambruk.
+Okasan: のど も からから です か 。 | Tenggorokanmu juga kering?
+Andi: はい 。 水[みず]~を~たくさん 飲[の]みたい です 。 | Ya. Saya ingin minum air banyak-banyak.
+Okasan: 今日[きょう]~は ぐっすり 眠[ねむ]れそうです ね 。 | Malam ini sepertinya kamu bisa tidur pulas.
+Andi: はい 。 お腹[なか] も ぺこぺこ です 。 | Ya. Perut saya juga lapar sekali.
