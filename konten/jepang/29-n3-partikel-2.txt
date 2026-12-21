@@ -1,0 +1,160 @@
+# Bagian 13 · Gabungan partikel (N3), unit 97-99: にとって, として, とともに / につれて.
+
+@unit ja-b97 | にとって | Bagi seseorang
+@panduan にとって
+Orang ditambah **にとって** berarti **bagi** atau **buat**: **私にとって家族は一番大切です**. Sesudahnya berisi penilaian.
+@panduan にとって dan に対して
+**にとって** menyatakan sudut pandang, sedangkan **に対して** menyatakan sikap kepada seseorang.
+@kata Yang berharga
+宝物[たからもの] | harta kesayangan
+生[い]きがい | hal yang membuat hidup berarti
+誇[ほこ]り | kebanggaan
+支[ささ]え | sandaran penguat
+存在[そんざい] | keberadaan
+価値[かち] | nilai harga
+魅力[みりょく] | daya tarik
+憧[あこが]れ | sosok idaman
+平和[へいわ] | perdamaian
+心[こころ] | hati
+@kata Perasaan
+喜[よろこ]び | sukacita
+悩[なや]み | hal yang dirisaukan
+苦労[くろう] | jerih payah
+負担[ふたん] | beban
+夢中[むちゅう] | asyik sekali
+ありがたい | patut disyukuri
+かけがえのない | tak tergantikan
+当[あ]たり前[まえ] | sudah sewajarnya
+重要[じゅうよう] | sangat penting
+大事[だいじ]にします | menjaga baik-baik
+@kata Orang dekat
+恩師[おんし] | guru yang berjasa
+相棒[あいぼう] | rekan setia
+幼[おさな]なじみ | teman sejak kecil
+身内[みうち] | sanak keluarga
+大人[おとな]たち | orang-orang dewasa
+自分自身[じぶんじしん] | diri sendiri
+味方[みかた] | pihak yang membela
+励[はげ]みます | giat berusaha
+頼[たの]もしい | bisa diandalkan
+@kalimat Bagi
+私[わたし]~に~とって~家族[かぞく]~は 一番[いちばん] 大切[たいせつ] です 。 | Bagi saya keluarga paling penting.
+子[こ]ども~に~とって~遊[あそ]び~は 勉強[べんきょう] です 。 | Bagi anak-anak, bermain itu belajar.
+この~写真[しゃしん]~は~祖母[そぼ]~に~とって 宝物[たからもの] です 。 | Foto ini harta kesayangan bagi nenek.
+私[わたし]~に~とって~漢字[かんじ]~は 難[むずか]しい です 。 | Bagi saya kanji itu sulit.
+学生[がくせい]~に~とって~この~本[ほん]~は 値段[ねだん] が 高[たか]い です 。 | Bagi pelajar, buku ini mahal harganya.
+人[ひと]~に~とって~水[みず]~は~なくては ならない もの です 。 | Bagi manusia, air adalah sesuatu yang harus ada.
+? Isi yang kosong: "Bagi saya keluarga paling penting." | 私[わたし] ＿ 家族[かぞく] は 一番[いちばん] 大切[たいせつ] です 。 | にとって | について | によると
+@dialog Percakapan: Harta kesayangan | Apa hartamu?
+Yumi: アンディ さん の 宝物[たからもの] は 何[なん] です か 。 | Apa harta kesayanganmu, Andi?
+Andi: この 時計[とけい] です 。 祖父[そふ] に もらいました 。 | Jam ini. Pemberian dari kakek.
+Yumi: すてき です ね 。 | Bagus sekali, ya.
+Andi: 古[ふる]い です が 、 私[わたし] に~とって は 大切[たいせつ]な もの です 。 | Memang tua, tetapi bagi saya ini barang penting.
+Yumi: 私[わたし] に~とって は 友[とも]だち が 一番[いちばん] の 支[ささ]え です 。 | Bagi saya, teman adalah sandaran nomor satu.
+Andi: それ も かけがえのない もの です ね 。 | Itu juga sesuatu yang tak tergantikan, ya.
+
+@unit ja-b98 | として | Sebagai
+@panduan として
+Kata benda ditambah **として** berarti **sebagai**: **クラスの代表として話します** (berbicara sebagai wakil kelas).
+@panduan Contoh lain
+**趣味として絵をかいています** berarti menggambar sebagai hobi.
+@kata Tugas dan jabatan
+委員長[いいんちょう] | ketua kelas atau panitia
+主将[しゅしょう] | kapten tim
+監督[かんとく] | pelatih kepala atau sutradara
+審判[しんぱん] | wasit
+案内役[あんないやく] | pemandu tamu
+役割[やくわり] | peran
+立場[たちば] | posisi seseorang
+資格[しかく] | sertifikat keahlian
+リーダー | pemimpin
+記念[きねん] | kenang-kenangan
+@kata Profesi
+俳優[はいゆう] | pemeran
+声優[せいゆう] | pengisi suara
+漫画家[まんがか] | komikus
+翻訳家[ほんやくか] | penerjemah tulisan
+研究者[けんきゅうしゃ] | peneliti
+弁護士[べんごし] | pengacara
+大工[だいく] | tukang kayu
+漁師[りょうし] | nelayan
+駅員[えきいん] | petugas stasiun
+保育士[ほいくし] | pengasuh anak
+@kata Berkiprah
+活躍[かつやく]します | tampil gemilang
+活動[かつどう]します | berkegiatan
+当選[とうせん]します | menang pemilihan
+務[つと]めます | mengemban tugas
+志[こころざ]します | bertekad menekuni
+認[みと]められます | diakui
+有名[ゆうめい]になります | menjadi terkenal
+経験[けいけん]を積[つ]みます | menimba pengalaman
+招[まね]かれます | diundang
+@kalimat Sebagai
+クラス~の~代表[だいひょう]~と して 発表[はっぴょう]します 。 | Saya berpidato sebagai wakil kelas.
+兄[あに]~は~サッカー~の~主将[しゅしょう]~と して 活躍[かつやく]して います 。 | Kakak laki-laki saya tampil gemilang sebagai kapten sepak bola.
+趣味[しゅみ]~と して~ピアノ を 習[なら]って います 。 | Saya belajar piano sebagai hobi.
+この~町[まち]~は~温泉[おんせん]の 町[まち]~と して 有名[ゆうめい] です 。 | Kota kecil ini terkenal sebagai kota pemandian air panas.
+留学生[りゅうがくせい]~と して~日本[にほん]へ 来[き]ました 。 | Saya datang ke Jepang sebagai pelajar asing.
+委員長[いいんちょう]~と して 意見[いけん] を まとめます 。 | Sebagai ketua, saya merangkum pendapat.
+? Isi yang kosong: "Saya berpidato sebagai wakil kelas." | クラス の 代表[だいひょう] ＿ 発表[はっぴょう]します 。 | として | について | によって
+@dialog Percakapan: Pemilihan ketua | Siapa ketuanya?
+Yumi: 今年[ことし] の 委員長[いいんちょう] は 誰[だれ] です か 。 | Siapa ketua kelas tahun ini?
+Andi: 私[わたし] が 選[えら]ばれました 。 | Saya yang terpilih.
+Yumi: おめでとう ございます 。 | Selamat.
+Andi: リーダー と して 頑張[がんば]りたい と 思[おも]います 。 | Saya ingin berusaha keras sebagai pemimpin.
+Yumi: 私[わたし] も 手伝[てつだ]います よ 。 | Saya juga akan membantu.
+Andi: ありがとう 。 頼[たよ]りに して います 。 | Terima kasih. Saya mengandalkanmu.
+
+@unit ja-b99 | につれて | Seiring
+@panduan につれて
+Kata kerja bentuk kamus ditambah **につれて** berarti **seiring**: **大きくなるにつれて、服が小さくなります**.
+@panduan とともに
+**とともに** juga berarti **seiring** atau **bersamaan dengan**: **年とともに体力が落ちます**.
+@kata Pertumbuhan
+身長[しんちょう] | tinggi badan
+体重[たいじゅう] | berat badan
+記憶力[きおくりょく] | daya ingat
+進歩[しんぽ] | kemajuan
+変化[へんか] | perubahan
+発達[はったつ] | perkembangan tubuh atau teknik
+年々[ねんねん] | tahun demi tahun
+日[ひ]ごとに | hari demi hari
+少[すこ]しずつ | sedikit demi sedikit
+次々[つぎつぎ]と | satu demi satu
+@kata Alam yang berubah
+蕾[つぼみ] | kuncup
+実[み] | buah pada pohon
+芽生[めば]え | tunas yang mulai muncul
+開花[かいか] | mekarnya bunga
+満開[まんかい] | mekar penuh
+新緑[しんりょく] | hijau daun muda
+日差[ひざ]し | sorot matahari
+夕暮[ゆうぐ]れ | senja
+気圧[きあつ] | tekanan udara
+標高[ひょうこう] | ketinggian dari laut
+@kata Bergerak berubah
+進[すす]みます | bergerak maju
+近[ちか]づきます | kian mendekat
+遠[とお]ざかります | kian menjauh
+上[あ]がります | naik
+枯[か]れます | layu mengering
+実[みの]ります | berbuah masak
+縮[ちぢ]みます | menyusut
+徐々[じょじょ]に | secara berangsur
+ますます | kian bertambah
+@kalimat Seiring
+春[はる]~が 近[ちか]づく~に~つれて 暖[あたた]かく なります 。 | Seiring musim semi mendekat, udara menjadi hangat.
+山[やま] を 登[のぼ]る~に~つれて 気温[きおん] が 下[さ]がります 。 | Seiring kita mendaki gunung, suhu udara turun.
+大[おお]きく なる~に~つれて 服[ふく] が 小[ちい]さく なります 。 | Seiring tubuh membesar, baju terasa mengecil.
+時間[じかん]~が たつ~に~つれて 上手[じょうず]~に~なりました 。 | Seiring waktu berlalu, saya menjadi pandai.
+経済[けいざい]~の~発展[はってん]~と ともに 生活[せいかつ] が 変[か]わりました 。 | Seiring perkembangan ekonomi, kehidupan berubah.
+年[とし]~と ともに 考[かんが]え方[かた] も 変[か]わります 。 | Seiring umur, cara berpikir pun berubah.
+? Isi yang kosong: "Seiring musim semi mendekat, udara menjadi hangat." | 春[はる] が 近[ちか]づく ＿ 暖[あたた]かく なります 。 | につれて | によると | として
+@dialog Percakapan: Tinggi badan | Sudah besar
+Yumi: 弟[おとうと]さん 、 大[おお]きく なりました ね 。 | Adik laki-lakimu sudah besar, ya.
+Andi: はい 。 身長[しんちょう] が 十[じっ]センチ 伸[の]びました 。 | Ya. Tinggi badannya bertambah sepuluh senti.
+Yumi: すごい です ね 。 | Hebat, ya.
+Andi: 大[おお]きく なる に~つれて 、 よく 食[た]べる ようになりました 。 | Seiring membesar, dia jadi banyak makan.
+Yumi: 服[ふく] も すぐ 小[ちい]さく なる でしょう 。 | Bajunya juga pasti cepat kekecilan.
+Andi: ええ 。 母[はは] は 大変[たいへん] だ と 言[い]って います 。 | Ya. Kata ibu, repot.
