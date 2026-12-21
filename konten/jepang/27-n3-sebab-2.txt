@@ -1,0 +1,161 @@
+# Bagian 12 · Sebab, ukuran, dan perbandingan (N3), unit 90-92: ば〜ほど, ほど〜ない, に比べて.
+
+@unit ja-b90 | ば〜ほど | Semakin, semakin
+@panduan ば〜ほど
+Bentuk ば lalu kata yang sama ditambah **ほど** berarti **semakin ... semakin**: **練習すればするほど上手になります**.
+@panduan Kata sifat
+Untuk kata sifat い: **多ければ多いほどいいです** (semakin banyak semakin baik).
+@kata Sifat lanjutan
+詳[くわ]しい | terperinci
+親[した]しい | akrab
+激[はげ]しい | sangat keras, sengit
+鋭[するど]い | tajam
+豊[ゆた]か | kaya, berlimpah
+盛[さか]ん | digemari di mana-mana
+快適[かいてき] | nyaman
+手軽[てがる] | praktis dan mudah
+身近[みぢか] | dekat dengan keseharian
+貴重[きちょう] | berharga dan langka
+@kata Belajar kanji
+暗記[あんき] | hafalan
+朗読[ろうどく] | membaca nyaring
+書[か]き取[と]り | latihan dikte
+例文[れいぶん] | kalimat contoh
+熟語[じゅくご] | kata majemuk kanji
+訓読[くんよ]み | cara baca asli Jepang
+音読[おんよ]み | cara baca asal Cina
+部首[ぶしゅ] | unsur pokok huruf kanji
+画数[かくすう] | jumlah goresan
+書[か]き順[じゅん] | urutan goresan
+@kata Makin maju
+繰[く]り返[かえ]します | mengulang-ulang
+深[ふか]まります | makin mendalam
+高[たか]まります | makin meningkat
+広[ひろ]がります | meluas
+増[ふ]やします | menambah banyaknya
+減[へ]らします | membuat jadi lebih sedikit
+完璧[かんぺき] | sempurna
+順調[じゅんちょう] | lancar sesuai rencana
+効果[こうか] | hasil yang terasa
+@kalimat Semakin
+練習[れんしゅう]すれば する ほど 上手[じょうず]~に~なります 。 | Semakin berlatih, semakin pandai.
+本[ほん]~は~読[よ]めば 読[よ]む ほど おもしろくなります 。 | Buku itu semakin dibaca semakin seru.
+例文[れいぶん]~は~多[おお]ければ 多[おお]い ほど いい です 。 | Kalimat contoh semakin banyak semakin baik.
+日本語[にほんご]~は~勉強[べんきょう]すれば する ほど 楽[たの]しくなります 。 | Semakin dipelajari, bahasa Jepang semakin menyenangkan.
+早[はや]ければ 早[はや]い ほど いい です 。 | Semakin cepat semakin baik.
+この~歌[うた]~は~聞[き]けば 聞[き]く ほど 好[す]きに~なります 。 | Semakin didengar, saya semakin suka lagu ini.
+? Isi yang kosong: "Semakin berlatih, semakin pandai." | 練習[れんしゅう]すれば する ＿ 上手[じょうず] に なります 。 | ほど | まで | ために
+@dialog Percakapan: Belajar kanji | Susah tetapi seru
+Yumi: 漢字[かんじ]~は 難[むずか]しい です ね 。 | Kanji itu susah, ya.
+Andi: はい 。 でも 、 勉強[べんきょう]すれば する ほど おもしろくなります 。 | Ya. Tetapi semakin dipelajari semakin seru.
+Yumi: どんな 方法[ほうほう] で 覚[おぼ]えて います か 。 | Kamu menghafalnya dengan cara apa?
+Andi: 部首[ぶしゅ] を 見[み]て 、 何度[なんど]も 書[か]きます 。 | Saya melihat unsur pokoknya, lalu menulisnya berkali-kali.
+Yumi: 書[か]き順[じゅん] も 大切[たいせつ] です ね 。 | Urutan goresan juga penting, ya.
+Andi: はい 。 繰[く]り返[かえ]せば 繰[く]り返[かえ]す ほど 覚[おぼ]えられます 。 | Ya. Semakin diulang, semakin mudah dihafal.
+
+@unit ja-b91 | ほど〜ない | Tidak se-...
+@panduan AはBほど〜ない
+**AはBほど〜ない** berarti **A tidak se-... B**: **私は兄ほど速く走れません** (saya tidak bisa lari secepat kakak).
+@panduan ほど〜はない
+**ほど〜はありません** atau **くらい〜はありません** berarti **tidak ada yang se-...**: **家族ほど大切なものはありません**.
+@kata Ukuran
+面積[めんせき] | luas wilayah
+距離[きょり] | jarak
+幅[はば] | lebar
+高[たか]さ | ketinggian
+深[ふか]さ | kedalaman
+速[はや]さ | kecepatan
+人口[じんこう] | jumlah penduduk
+温度[おんど] | derajat panas benda
+湿度[しつど] | kadar kelembapan
+数[かず] | banyaknya
+@kata Wajah bumi
+大陸[たいりく] | benua
+海岸[かいがん] | pesisir
+半島[はんとう] | semenanjung
+平野[へいや] | dataran rendah
+盆地[ぼんち] | cekungan dikelilingi gunung
+丘[おか] | bukit
+谷[たに] | lembah
+気候[きこう] | iklim
+熱帯[ねったい] | daerah tropis
+都会[とかい] | kota besar
+@kata Angka pembanding
+最高[さいこう] | paling tinggi, paling hebat
+最低[さいてい] | paling rendah
+以上[いじょう] | sekian ke atas
+以下[いか] | sekian ke bawah
+未満[みまん] | di bawah, tidak termasuk
+程度[ていど] | kadar kira-kira
+差[さ] | selisih
+約[やく] | kurang lebih
+平均[へいきん] | rata-rata
+@kalimat Tidak se-...
+今年[ことし]~の~夏[なつ]~は~去年[きょねん] ほど 暑[あつ]くない です 。 | Musim panas tahun ini tidak sepanas tahun lalu.
+私[わたし]~は~兄[あに] ほど 速[はや]く~走[はし]れません 。 | Saya tidak bisa berlari secepat kakak laki-laki saya.
+この~町[まち]~は~都会[とかい] ほど にぎやか では ありません 。 | Kota kecil ini tidak seramai kota besar.
+家族[かぞく] ほど 大切[たいせつ]な もの~は ありません 。 | Tidak ada yang sepenting keluarga.
+母[はは]~の~料理[りょうり] くらい おいしい~もの~は ありません 。 | Tidak ada yang seenak masakan ibu.
+数学[すうがく]~は~理科[りか] ほど 得意[とくい] では ありません 。 | Di matematika saya tidak sepandai di IPA.
+? Isi yang kosong: "Tidak ada yang sepenting keluarga." | 家族[かぞく] ＿ 大切[たいせつ]な もの は ありません 。 | ほど | まで | ばかり
+@dialog Percakapan: Musim panas | Panas mana?
+Yumi: 今日[きょう]~も 暑[あつ]い です ね 。 | Hari ini panas juga, ya.
+Andi: ええ 。 でも 、 昨日[きのう] ほど 暑[あつ]くない です よ 。 | Ya. Tetapi tidak sepanas kemarin.
+Yumi: 東京[とうきょう]~の~夏[なつ]~も 暑[あつ]い らしいです 。 | Kabarnya musim panas Tokyo juga panas.
+Andi: はい 。 湿度[しつど]~が 高[たか]い そうです 。 | Ya. Katanya kelembapannya tinggi.
+Yumi: 涼[すず]しい 朝[あさ] ほど いい 時間[じかん] は ない と 思[おも]います 。 | Menurut saya tidak ada waktu yang seenak pagi yang sejuk.
+Andi: 私[わたし]~も そう 思[おも]います 。 | Saya juga berpikir begitu.
+
+@unit ja-b92 | にくらべて | Dibandingkan dengan
+@panduan に比べて
+Kata benda ditambah **に比べて** berarti **dibandingkan dengan**: **昨日に比べて、今日は涼しいです**.
+@panduan と比べると
+**と比べると** artinya hampir sama: kalau dibandingkan dengan.
+@kata Dulu dan sekarang
+現代[げんだい] | zaman sekarang
+過去[かこ] | masa lalu
+以前[いぜん] | dahulu
+以降[いこう] | sejak saat itu ke depan
+発展[はってん] | perkembangan pesat
+生活[せいかつ] | kehidupan sehari-hari
+便利[べんり]さ | kepraktisan
+社会[しゃかい] | masyarakat
+産業[さんぎょう] | industri
+農業[のうぎょう] | pertanian
+@kata Teknologi
+通信[つうしん] | komunikasi jarak jauh
+画面[がめん] | layar
+検索[けんさく]します | mencari lewat internet
+保存[ほぞん]します | menyimpan data
+削除[さくじょ]します | menghapus data
+充電[じゅうでん] | mengisi daya
+電池[でんち] | baterai
+動画[どうが] | video
+インターネット | internet
+パスワード | kata sandi
+@kata Membandingkan
+比[くら]べます | membandingkan
+比較[ひかく] | hasil pembandingan
+優[すぐ]れています | unggul
+劣[おと]ります | kalah mutunya
+増加[ぞうか] | pertambahan
+減少[げんしょう] | penyusutan jumlah
+割合[わりあい] | persentase bagian
+傾向[けいこう] | kecenderungan
+一般的[いっぱんてき] | lazim pada umumnya
+伝[つた]わります | tersampaikan
+@kalimat Dibandingkan
+昨日[きのう]~に~比[くら]べて~今日[きょう]~は 涼[すず]しい です 。 | Dibandingkan kemarin, hari ini sejuk.
+兄[あに]~に~比[くら]べて~弟[おとうと]~は~背[せ] が 高[たか]い です 。 | Dibandingkan kakak laki-laki, adik laki-laki saya lebih tinggi.
+都会[とかい]~に~比[くら]べて~田舎[いなか]~は 静[しず]か です 。 | Dibandingkan kota besar, desa lebih tenang.
+以前[いぜん]~に~比[くら]べて~生活[せいかつ]~が 便利[べんり]~に~なりました 。 | Dibandingkan dulu, kehidupan menjadi lebih praktis.
+去年[きょねん]~と~比[くら]べる と 、 かなり 上手[じょうず]~に~なりました 。 | Kalau dibandingkan tahun lalu, sudah jauh lebih pandai.
+日本[にほん]~に~比[くら]べて~インドネシア~は 暑[あつ]い です 。 | Dibandingkan Jepang, Indonesia lebih panas.
+? Isi yang kosong: "Dibandingkan kemarin, hari ini sejuk." | 昨日[きのう] ＿ 比[くら]べて 、 今日[きょう] は 涼[すず]しい です 。 | に | を | が
+@dialog Percakapan: Cerita kakek | Dulu dan sekarang
+Andi: おじいさん 、 昔[むかし]~の~生活[せいかつ]~は どう でした か 。 | Kek, bagaimana kehidupan dulu?
+Ojiisan: 今[いま]~に~比[くら]べて 不便[ふべん] でした 。 | Dibandingkan sekarang, serba tidak praktis.
+Andi: 携帯[けいたい] は ありました か 。 | Apakah sudah ada ponsel?
+Ojiisan: いいえ 。 よく 手紙[てがみ] を 書[か]きました 。 | Belum. Kakek sering menulis surat.
+Andi: 今[いま]~は インターネット で すぐ 送[おく]れます 。 | Sekarang bisa langsung dikirim lewat internet.
+Ojiisan: でも 、 手紙[てがみ]~の~ほうが 気持[きも]ち が 伝[つた]わります よ 。 | Tetapi lewat surat, perasaan lebih tersampaikan, lho.
