@@ -1,0 +1,160 @@
+# Bagian 15 · Syarat, harapan, dan permintaan (N3), unit 110-112: させてもらえませんか, べきです, ように言います.
+
+@unit ja-b110 | させてもらえませんか | Bolehkah saya
+@panduan させてもらえませんか
+Bentuk kausatif て ditambah **もらえませんか** dipakai untuk minta izin dengan sopan: **写真を撮らせてもらえませんか** (bolehkah saya memotret?).
+@panduan させてください
+**させてください** berarti **izinkan saya**, sedikit lebih langsung.
+@kata Ruang di sekolah
+図書室[としょしつ] | ruang perpustakaan sekolah
+理科室[りかしつ] | laboratorium IPA
+音楽室[おんがくしつ] | ruang musik
+運動場[うんどうじょう] | lapangan olahraga
+部室[ぶしつ] | ruang klub
+校長[こうちょう] | kepala sekolah
+教頭[きょうとう] | wakil kepala sekolah
+入部[にゅうぶ] | bergabung dengan klub
+見学[けんがく] | kunjungan melihat-lihat
+欠席届[けっせきとどけ] | surat izin tidak masuk
+@kata Surat dan izin
+申込書[もうしこみしょ] | formulir pendaftaran
+締切日[しめきりび] | hari batas pengumpulan
+署名[しょめい] | tanda tangan nama
+印鑑[いんかん] | stempel nama
+理由書[りゆうしょ] | surat penjelasan alasan
+参加費[さんかひ] | biaya ikut serta
+見本[みほん] | contoh barang
+貸[か]し出[だ]し | peminjaman
+返却[へんきゃく] | pengembalian
+延長[えんちょう] | perpanjangan waktu
+@kata Hal yang diminta
+撮影[さつえい] | pengambilan gambar
+録音[ろくおん] | rekaman suara
+展示[てんじ] | pameran
+使用[しよう]します | menggunakan
+利用[りよう]します | memanfaatkan fasilitas
+交代[こうたい]します | bergantian
+欠場[けつじょう]します | batal ikut bertanding
+遅刻[ちこく]の連絡[れんらく] | kabar akan terlambat
+付[つ]き添[そ]います | mendampingi
+@kalimat Bolehkah
+この~本[ほん] を 使[つか]わせて もらえません か 。 | Bolehkah saya memakai buku ini?
+写真[しゃしん] を 撮[と]らせて もらえません か 。 | Bolehkah saya memotret?
+今日[きょう]~は 早[はや]く 帰[かえ]らせて ください 。 | Izinkan saya pulang cepat hari ini.
+その~仕事[しごと] を 私[わたし]~に やらせて ください 。 | Izinkan saya mengerjakan tugas itu.
+電話[でんわ] を 貸[か]して もらえません か 。 | Bolehkah saya dipinjami telepon?
+部活[ぶかつ] を 見学[けんがく]させて もらえません か 。 | Bolehkah saya melihat-lihat kegiatan klub?
+? Isi yang kosong: "Bolehkah saya memotret?" | 写真[しゃしん] を 撮[と]らせて ＿ か 。 | もらえません | ください | ほしい
+@dialog Percakapan: Minta izin | Di ruang guru
+Andi: 先生[せんせい] 、 お願[ねが]い が あります 。 | Pak Guru, saya punya permintaan.
+Sensei: 何[なん] です か 。 | Apa itu?
+Andi: 放課後[ほうかご] 、 理科室[りかしつ] を 使[つか]わせて もらえません か 。 | Sepulang sekolah, bolehkah saya memakai laboratorium IPA?
+Sensei: 何[なに] を する の です か 。 | Mau mengerjakan apa?
+Andi: 実験[じっけん] の 練習[れんしゅう] を したい です 。 | Saya ingin berlatih percobaan.
+Sensei: いい です よ 。 私[わたし] も 一緒[いっしょ]に 行[い]きます 。 | Boleh. Bapak ikut juga.
+
+@unit ja-b111 | べきです | Seharusnya
+@panduan べきです
+Bentuk kamus ditambah **べきです** berarti **seharusnya**: **約束は守るべきです** (janji seharusnya ditepati).
+@panduan べきではありません
+Larangan halusnya **べきではありません**: tidak sepantasnya. **する** bisa menjadi **すべき**.
+@kata Hak dan kewajiban
+法律[ほうりつ] | undang-undang
+義務[ぎむ] | kewajiban
+権利[けんり] | hak
+責任[せきにん] | tanggung jawab
+常識[じょうしき] | pengetahuan umum soal kepantasan
+公共[こうきょう] | milik umum
+禁止事項[きんしじこう] | daftar larangan
+交通安全[こうつうあんぜん] | keselamatan di jalan
+順番[じゅんばん] | giliran
+割[わ]り込[こ]み | menyerobot antrean
+@kata Saling peduli
+優先席[ゆうせんせき] | kursi prioritas
+妊婦[にんぷ] | ibu hamil
+車[くるま]いす | kursi roda
+点字[てんじ] | huruf braille
+手話[しゅわ] | bahasa isyarat
+寄付[きふ] | sumbangan
+献血[けんけつ] | donor darah
+尊重[そんちょう]します | menghargai pendapat
+助[たす]け合[あ]います | saling menolong
+思[おも]いやります | bertenggang rasa
+@kata Menjaga bumi
+清掃[せいそう] | kerja bakti bersih-bersih
+再利用[さいりよう] | pemakaian ulang
+省[しょう]エネ | hemat energi
+リサイクル | daur ulang
+汚染[おせん] | pencemaran
+温暖化[おんだんか] | pemanasan global
+排気[はいき]ガス | asap knalpot
+森林[しんりん] | hutan luas
+絶滅[ぜつめつ] | kepunahan
+@kalimat Seharusnya
+約束[やくそく]~は 守[まも]る べき です 。 | Janji seharusnya ditepati.
+お年寄[としよ]り~に~は 席[せき] を 譲[ゆず]る べき です 。 | Kita seharusnya memberikan kursi kepada orang lanjut usia.
+自分[じぶん]~の~ごみ~は 持[も]ち帰[かえ]る べき です 。 | Sampah sendiri seharusnya dibawa pulang.
+人[ひと]~の~悪口[わるぐち] を 言[い]う べき では ありません 。 | Tidak sepantasnya menjelek-jelekkan orang.
+自然[しぜん] を もっと 大切[たいせつ]~に す べき です 。 | Alam seharusnya lebih dijaga.
+学生[がくせい]~は もっと 本[ほん] を 読[よ]む べき だ と 思[おも]います 。 | Menurut saya pelajar seharusnya lebih banyak membaca buku.
+? Isi yang kosong: "Janji seharusnya ditepati." | 約束[やくそく] は 守[まも]る ＿ です 。 | べき | ばかり | ほしい
+@dialog Percakapan: Di dalam kereta | Kursi prioritas
+Yumi: あそこ に おばあさん が 立[た]って います ね 。 | Di sana ada nenek yang berdiri, ya.
+Andi: 席[せき] を 譲[ゆず]る べき です ね 。 | Seharusnya kita memberikan kursi.
+Yumi: 一緒[いっしょ]に 声[こえ] を かけましょう 。 | Ayo kita sapa bersama.
+Andi: すみません 、 どうぞ 座[すわ]って ください 。 | Permisi, silakan duduk.
+Obaasan: まあ 、 ありがとう 。 助[たす]かります 。 | Wah, terima kasih. Terbantu sekali.
+Andi: いいえ 、 どういたしまして 。 | Tidak apa-apa, sama-sama.
+
+@unit ja-b112 | ように言います | Berpesan agar
+@panduan ように言います
+Bentuk kamus atau ない ditambah **ように言います** berarti **menyuruh atau berpesan agar**: **早く寝るように言われました**.
+@panduan ように頼みます
+**ように頼みます** berarti **meminta tolong agar**. Orang yang dipesani ditandai **に**.
+@kata Pesan dan perintah
+指示[しじ] | petunjuk dari atasan
+忠告[ちゅうこく] | nasihat peringatan
+命令[めいれい] | perintah tegas
+依頼[いらい] | permintaan resmi
+号令[ごうれい] | aba-aba
+伝言[でんごん]を預[あず]かります | menerima titipan pesan
+知[し]らせます | mengabari
+呼[よ]び出[だ]します | memanggil seseorang
+従[したが]います | menuruti
+黙[だま]ります | diam tak bicara
+@kata Di kelas
+教科書[きょうかしょ] | buku pelajaran
+下敷[したじ]き | alas tulis
+連絡帳[れんらくちょう] | buku penghubung orang tua
+通知表[つうちひょう] | rapor
+時間割[じかんわり] | jadwal pelajaran
+出欠[しゅっけつ] | daftar hadir
+起立[きりつ] | berdiri serentak
+着席[ちゃくせき] | duduk kembali
+整列[せいれつ] | berbaris rapi
+私語[しご] | mengobrol saat pelajaran
+@kata Tugas kelas
+班長[はんちょう] | ketua regu
+各自[かくじ] | masing-masing orang
+配布[はいふ] | pembagian lembaran
+回収[かいしゅう] | pengumpulan kembali
+点呼[てんこ] | absen dengan memanggil nama
+写[うつ]します | menyalin tulisan
+手[て]を挙[あ]げます | mengacungkan tangan
+当番表[とうばんひょう] | daftar piket
+繰[く]り返[かえ]し言[い]います | berulang-ulang mengatakan
+@kalimat Berpesan agar
+先生[せんせい]~は~生徒[せいと]~に 静[しず]か~に する ように 言[い]いました 。 | Guru menyuruh para siswa agar tenang.
+母[はは]~に 早[はや]く 帰[かえ]る ように 言[い]われました 。 | Saya dipesani ibu agar cepat pulang.
+遅[おく]れない ように 言[い]って ください 。 | Tolong katakan agar jangan terlambat.
+友[とも]だち~に 本[ほん] を 返[かえ]す ように 頼[たの]みました 。 | Saya meminta teman agar mengembalikan buku.
+医者[いしゃ]~に 甘[あま]い もの を 食[た]べない ように 言[い]われました 。 | Saya dinasihati dokter agar tidak makan yang manis.
+アンディ さん~に 電話[でんわ]する ように 伝[つた]えて ください 。 | Tolong sampaikan kepada Andi agar menelepon.
+? Isi yang kosong: "Saya dipesani ibu agar cepat pulang." | 母[はは] に 早[はや]く 帰[かえ]る ＿ 言[い]われました 。 | ように | ために | ほど
+@dialog Percakapan: Titip pesan | Lewat teman
+Yumi: 先生[せんせい] は 何[なん] と 言[い]いましたか 。 | Guru bilang apa?
+Andi: 明日[あした] 体育館[たいいくかん] に 集[あつ]まる ように 言[い]いました 。 | Beliau berpesan agar besok berkumpul di gedung olahraga.
+Yumi: 何時[なんじ] です か 。 | Jam berapa?
+Andi: 八時[はちじ] まで に 来[く]る ように って 。 | Katanya datang paling lambat jam delapan.
+Yumi: ケン さん に も 知[し]らせましょう 。 | Ayo kita kabari Ken juga.
+Andi: じゃ 、 私[わたし] が 電話[でんわ]します 。 | Kalau begitu, saya yang menelepon.
