@@ -1,0 +1,164 @@
+# Bagian 22 · Tidak bisa tidak (N2), unit 149-151: ざるを得ない, ずにはいられない, わけにはいかない.
+
+@bagian ja-s22 | Bagian 22 · Tidak bisa tidak | せざるを得ない | Mengatakan "terpaksa", "tidak tahan untuk tidak", dan "tidak boleh begitu saja" | N2
+
+@unit ja-b149 | ざるを得ない | Terpaksa
+@panduan ざるを得ない
+Batang bentuk ない ditambah **ざるを得ない** berarti **terpaksa**: **雨なので、中止せざるを得ません** (karena hujan, terpaksa dibatalkan).
+@panduan Ragam resmi
+Dipakai dalam bahasa resmi saat tidak ada pilihan lain walaupun tidak ingin. **する** menjadi **せざるを得ない**.
+@kata Keputusan berat
+辞退[じたい] | menolak secara halus
+撤回[てっかい] | penarikan kembali
+縮小[しゅくしょう] | pengecilan skala
+廃止[はいし] | penghapusan aturan
+譲歩[じょうほ] | mengalah dalam berunding
+妥協[だきょう] | jalan tengah
+保留[ほりゅう] | ditahan dulu
+撤退[てったい] | mundur dari suatu tempat
+打[う]ち切[き]り | penghentian di tengah jalan
+返上[へんじょう] | merelakan hak sendiri
+@kata Keadaan yang memaksa
+都合上[つごうじょう] | demi alasan kepraktisan
+人手不足[ひとでぶそく] | kekurangan tenaga
+制約[せいやく] | pembatasan
+経営難[けいえいなん] | kesulitan keuangan usaha
+品切[しなぎ]れ | barang habis terjual
+欠陥[けっかん] | cacat bawaan
+満席[まんせき] | kursi penuh
+落石[らくせき] | batu jatuh
+燃料[ねんりょう] | bahan bakar
+支障[ししょう] | gangguan yang menghalangi
+@kata Menyikapi
+認[みと]めます | mengakui
+取[と]りやめます | membatalkan rencana
+見送[みおく]ります | melewatkan kesempatan kali ini
+受[う]け入[い]れます | menerima keadaan
+やむを得[え]ず | dengan terpaksa
+仕方[しかた]なく | apa boleh buat
+切[き]り詰[つ]めます | menghemat ketat
+切[き]り替[か]えます | beralih ke cara lain
+思[おも]いとどまります | mengurungkan niat
+しぶしぶ | dengan berat hati
+@kalimat Terpaksa
+悪天候[あくてんこう]~の~ため、~大会[たいかい]~を 中止[ちゅうし]せざる を 得[え]ません 。 | Karena cuaca buruk, lomba terpaksa dibatalkan.
+熱[ねつ]~が あるので、~学校[がっこう]~を 休[やす]まざる を 得[え]ません 。 | Karena demam, saya terpaksa tidak masuk sekolah.
+予算[よさん]~が 足[た]りないので、~計画[けいかく]~を 見直[みなお]さざる を 得[え]ません 。 | Karena anggaran kurang, rencana terpaksa ditinjau ulang.
+台風[たいふう]で~電車[でんしゃ]~が 止[と]まり、~歩[ある]いて 帰[かえ]らざる を 得[え]ませんでした 。 | Kereta berhenti karena topan, jadi saya terpaksa pulang jalan kaki.
+この~結果[けっか]~は 認[みと]めざる を 得[え]ません 。 | Hasil ini mau tidak mau harus diakui.
+雨[あめ]~の~ため、~遠足[えんそく]~は 延期[えんき]に なりました 。 | Karena hujan, piknik diundur.
+? Isi yang kosong: "Karena cuaca buruk, lomba terpaksa dibatalkan." | 悪天候[あくてんこう] の ため 、 大会[たいかい] を 中止[ちゅうし]せ ＿ 。 | ざる を 得[え]ません | た こと が あります | ながら 歩[ある]きます
+@dialog Percakapan: Piknik batal | Pagi yang hujan
+Yumi: 今日[きょう]~の~遠足[えんそく]~は どう なります か 。 | Bagaimana piknik hari ini?
+Andi: この~雨[あめ]~では 、~延期[えんき]せざる を 得[え]ない そうです 。 | Dengan hujan begini, katanya terpaksa diundur.
+Yumi: 残念[ざんねん] です ね 。 お弁当[べんとう] を 作[つく]りました 。 | Sayang sekali. Saya sudah buat bekal.
+Andi: 教室[きょうしつ]~で~一緒[いっしょ]に 食[た]べません か 。 | Mau makan bersama di kelas?
+Yumi: いい です ね 。 そう しましょう 。 | Ide bagus. Ayo begitu.
+Andi: 来週[らいしゅう] は 晴[は]れる と いい です ね 。 | Semoga minggu depan cerah.
+
+@unit ja-b150 | ずにはいられない | Tidak tahan untuk tidak
+@panduan ずにはいられない
+Batang bentuk ない ditambah **ずにはいられない** berarti **tidak tahan untuk tidak**: **笑わずにはいられません** (tidak tahan untuk tidak tertawa).
+@panduan Muncul dari hati
+Dipakai untuk perasaan atau gerakan yang muncul sendiri dan sulit ditahan. **する** menjadi **せずにはいられない**.
+@kata Gerak perasaan
+共感[きょうかん] | ikut merasakan yang sama
+衝撃[しょうげき] | rasa terguncang
+同感[どうかん] | sependapat
+爆笑[ばくしょう] | tertawa meledak
+号泣[ごうきゅう] | menangis tersedu keras
+切[せつ]なさ | rasa pilu
+衝動[しょうどう] | dorongan hati mendadak
+胸騒[むなさわ]ぎ | firasat yang menggelisahkan
+親近感[しんきんかん] | rasa dekat
+もどかしさ | rasa gemas tidak sabar
+@kata Reaksi tubuh
+吹[ふ]き出[だ]します | tertawa mendadak
+聞[き]き入[い]ります | menyimak dengan asyik
+口出[くちだ]し | ikut campur bicara
+身震[みぶる]い | badan gemetar
+鳥肌[とりはだ] | bulu kuduk merinding
+涙[なみだ]ぐみます | mata berkaca-kaca
+見惚[みほ]れます | terpikat memandang
+うなずきます | mengangguk
+のぞき込[こ]みます | melongok ke dalam
+目[め]を~細[ほそ]めます | menyipitkan mata karena senang
+@kata Yang memancing reaksi
+名場面[めいばめん] | adegan yang terkenal
+迫力[はくりょく] | daya yang menggetarkan
+健気[けなげ] | tabah dan mengharukan
+愛[あい]らしい | imut menggemaskan
+滑稽[こっけい] | lucu menggelikan
+悲惨[ひさん] | memilukan
+美談[びだん] | kisah yang terpuji
+光景[こうけい] | pemandangan suatu kejadian
+絶景[ぜっけい] | pemandangan yang luar biasa indah
+@kalimat Tidak tahan
+その~話[はなし]~を 聞[き]いて、~泣[な]かず に は いられません でした 。 | Mendengar cerita itu, saya tidak tahan untuk tidak menangis.
+子犬[こいぬ]~を 見[み]る と、~触[さわ]らず に は いられません 。 | Kalau melihat anak anjing, saya tidak tahan untuk tidak menyentuhnya.
+弟[おとうと]の~顔[かお]~を 見[み]て、~笑[わら]わず に は いられません でした 。 | Melihat muka adik, saya tidak tahan untuk tidak tertawa.
+続[つづ]き~が 気[き]に なって、~読[よ]まず に は いられません 。 | Penasaran lanjutannya, saya tidak tahan untuk tidak membaca.
+困[こま]って いる~人[ひと]~を 見[み]る と、~手伝[てつだ]わず に は いられません 。 | Kalau melihat orang kesulitan, saya tidak tahan untuk tidak menolong.
+すばらしい~演奏[えんそう]~に~拍手[はくしゅ]~を 送[おく]りました 。 | Kami memberi tepuk tangan untuk permainan musik yang hebat.
+? Isi yang kosong: "Saya tidak tahan untuk tidak tertawa." | 笑[わら]わ ＿ いられません 。 | ず に は | ながら も | と いって
+@dialog Percakapan: Habis menonton film | Di depan bioskop
+Yumi: 映画[えいが]~は どう でした か 。 | Bagaimana filmnya?
+Andi: 最後[さいご]~の~場面[ばめん]~で 、~泣[な]かず に は いられません でした 。 | Di adegan terakhir, saya tidak tahan untuk tidak menangis.
+Yumi: 私[わたし] も です 。 犬[いぬ] が 健気[けなげ] でした ね 。 | Saya juga. Anjingnya tabah sekali, ya.
+Andi: 原作[げんさく] の 本[ほん] も 読[よ]みたく なりました 。 | Saya jadi ingin membaca buku aslinya juga.
+Yumi: うち に あります よ 。 貸[か]しましょう か 。 | Ada di rumah saya. Mau saya pinjamkan?
+Andi: ぜひ お願[ねが]いします 。 | Mau sekali, tolong ya.
+
+@unit ja-b151 | わけにはいかない | Tidak bisa begitu saja
+@panduan わけにはいかない
+Bentuk kamus ditambah **わけにはいかない** berarti **tidak boleh begitu saja**: **約束したので、休むわけにはいきません** (sudah janji, jadi tidak bisa absen).
+@panduan Karena alasan, bukan kemampuan
+Bukan soal tidak sanggup, melainkan ada alasan kepantasan atau tanggung jawab. **ないわけにはいかない** berarti **harus**.
+@kata Tanggung jawab
+任務[にんむ] | misi yang diberikan
+担当者[たんとうしゃ] | orang yang menangani
+手本[てほん] | contoh untuk ditiru
+世話役[せわやく] | pengurus yang merawat
+引率[いんそつ] | memimpin rombongan
+模範[もはん] | teladan
+係員[かかりいん] | petugas di tempat
+飼育係[しいくがかり] | petugas pemelihara hewan
+図書委員[としょいいん] | petugas perpustakaan murid
+部長[ぶちょう] | ketua klub atau bagian
+@kata Alasan menahan diri
+面目[めんもく] | muka atau kehormatan diri
+世間体[せけんてい] | pandangan orang sekitar
+体裁[ていさい] | penampilan di mata orang
+義理[ぎり] | kewajiban balas budi
+誠意[せいい] | ketulusan hati
+内緒[ないしょ] | diam-diam dari orang lain
+恩返[おんがえ]し | balas budi
+道理[どうり] | hal yang masuk akal
+節度[せつど] | tahu batas
+しきたり | adat kebiasaan turun-temurun
+@kata Yang dihindari
+すっぽかします | tidak datang tanpa kabar
+漏[も]らします | membocorkan
+放[ほう]り出[だ]します | menelantarkan tugas
+投[な]げ出[だ]します | menyerah di tengah jalan
+見捨[みす]てます | meninggalkan orang yang butuh
+無断[むだん] | tanpa izin
+抜[ぬ]け駆[が]け | mendahului teman diam-diam
+告[つ]げ口[ぐち] | mengadu diam-diam
+仮病[けびょう] | pura-pura sakit
+言[い]い逃[のが]れ | mengelak dengan alasan
+@kalimat Tidak bisa
+大事[だいじ]な~試合[しあい]~なので、~休[やす]む わけ に は いきません 。 | Karena pertandingan penting, saya tidak bisa absen.
+これは~友達[ともだち]~の~秘密[ひみつ]~なので、~話[はな]す わけ に は いきません 。 | Ini rahasia teman, jadi tidak boleh saya ceritakan.
+今日[きょう]~は~掃除[そうじ]~の~当番[とうばん]~なので、~先[さき]に 帰[かえ]る わけ に は いきません 。 | Hari ini giliran saya bersih-bersih, jadi tidak bisa pulang duluan.
+一度[いちど] 引[ひ]き受[う]けた~仕事[しごと]~を 投[な]げ出[だ]す わけ に は いきません 。 | Tugas yang sudah disanggupi tidak boleh ditinggalkan.
+先生[せんせい]~の~誕生日[たんじょうび]~なので、~行[い]かない わけ に は いきません 。 | Karena ulang tahun guru, saya harus datang.
+後輩[こうはい]~の~手本[てほん]~に ならなければ なりません 。 | Saya harus menjadi contoh bagi adik kelas.
+? Isi yang kosong: "Ini rahasia, jadi tidak boleh saya ceritakan." | 秘密[ひみつ] なので 、 話[はな]す ＿ 。 | わけ に は いきません | こと が できます | ように して います
+@dialog Percakapan: Diajak pergi | Ada latihan
+Yumi: 明日[あした] 、~一緒[いっしょ]に 買[か]い物[もの]~に 行[い]きません か 。 | Besok mau belanja bersama?
+Andi: すみません 。 練習[れんしゅう]~を 休[やす]む わけ に は いかない んです 。 | Maaf. Saya tidak bisa absen latihan.
+Yumi: 大会[たいかい] が 近[ちか]い んです か 。 | Lombanya sudah dekat?
+Andi: はい 。 それに 私[わたし] は リーダー です 。 | Iya. Lagi pula saya ketua regu.
+Yumi: じゃあ 、 また 今度[こんど] に しましょう 。 | Kalau begitu, lain kali saja.
+Andi: 日曜日[にちようび] なら 大丈夫[だいじょうぶ] です よ 。 | Kalau hari Minggu bisa, lho.
