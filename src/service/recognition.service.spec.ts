@@ -1,6 +1,6 @@
 // Tes pengenalan ucapan browser dengan mesin palsu: hasil, alternatif, izin ditolak, galat, dan pembatalan.
-import { describe, expect, it } from 'vitest';
-import { RecognitionService, kumpulkanUcapan, pembuatMesinBrowser, type MesinPengenal, type PeristiwaHasil } from './recognition.service';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, kumpulkanUcapan, pembuatMesinBrowser, type MesinPengenal, type PeristiwaHasil } from './recognition.service';
 
 /** Mesin palsu yang bisa digerakkan tes. */
 class MesinPalsu implements MesinPengenal {
@@ -137,5 +137,66 @@ describe('pembuatMesinBrowser', () => {
     expect(pembuatMesinBrowser({} as Window)).toBeNull();
     expect((pembuatMesinBrowser({ webkitSpeechRecognition: B } as unknown as Window)!() as unknown as B).lang).toBe('b');
     expect((pembuatMesinBrowser({ SpeechRecognition: A, webkitSpeechRecognition: B } as unknown as Window)!() as unknown as A).lang).toBe('a');
+  });
+});
+
+describe('RecognitionService: mesin yang diam (Safari dan iPhone)', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('pelajar selesai bicara tetapi mesin tidak berhenti sendiri: dihentikan, lalu hasilnya tetap dipakai', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    mesin.hasil(['你好']);
+    vi.advanceTimersByTime(JEDA_DIAM);
+    expect(mesin.dihentikan).toBe(1);
+    // onend tidak pernah datang.
+    vi.advanceTimersByTime(TUNGGU_SELESAI);
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好'] });
+    expect(mesin.dibatalkan).toBe(1);
+  });
+
+  it('hasil yang terus datang menunda penghentian', () => {
+    const { layanan, mesin } = buat();
+    layanan.listen('zh-CN');
+    mesin.hasil(['你']);
+    vi.advanceTimersByTime(JEDA_DIAM - 1);
+    mesin.hasil(['你好']);
+    vi.advanceTimersByTime(JEDA_DIAM - 1);
+    expect(mesin.dihentikan).toBe(0);
+  });
+
+  it('tombol "selesai bicara" tanpa onend: tetap dijawab', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    mesin.hasil(['谢谢']);
+    sesi.stop();
+    vi.advanceTimersByTime(TUNGGU_SELESAI);
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['谢谢'] });
+  });
+
+  it('mesin tidak memberi apa pun: berakhir "tidakAda", bukan menggantung', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    vi.advanceTimersByTime(TUNGGU_BICARA + TUNGGU_SELESAI);
+    expect(await sesi.hasil).toEqual({ status: 'tidakAda' });
+    expect(mesin.dihentikan).toBe(1);
+  });
+
+  it('mesin membatalkan sendiri sesudah mendengar sesuatu: ucapan tidak dibuang', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    mesin.hasil(['你好']);
+    mesin.onerror?.({ error: 'aborted' });
+    mesin.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好'] });
+  });
+
+  it('mesin membatalkan sendiri tanpa mendengar apa pun: dilaporkan, bukan diam', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    mesin.onerror?.({ error: 'aborted' });
+    mesin.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'tidakAda' });
   });
 });

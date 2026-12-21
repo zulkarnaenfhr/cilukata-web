@@ -40,6 +40,13 @@ export function pembuatMesinBrowser(win: Window = window): PembuatMesin | null {
 /** Galat yang berarti mikrofon tidak bisa dipakai sama sekali (izin ditolak atau tidak ada mikrofon). */
 const GALAT_IZIN = new Set(['not-allowed', 'service-not-allowed', 'audio-capture']);
 
+/** Lama menunggu ucapan pertama sebelum mesin dihentikan (md). */
+export const TUNGGU_BICARA = 10000;
+/** Diam selama ini sesudah ucapan terakhir berarti pelajar sudah selesai bicara (md). */
+export const JEDA_DIAM = 2000;
+/** Lama menunggu `onend` sesudah mesin diminta berhenti (md). */
+export const TUNGGU_SELESAI = 2000;
+
 /** Teks terbaik dan alternatifnya dari daftar hasil mesin, tanpa yang kosong atau kembar. */
 export function kumpulkanUcapan(hasil: ArrayLike<HasilPotong>): string[] {
   const potong = Array.from(hasil);
@@ -73,9 +80,45 @@ export class RecognitionService implements RecognitionPort {
     let galat: HasilDengar | null = null;
     let selesai!: (h: HasilDengar) => void;
     const hasil = new Promise<HasilDengar>((r) => { selesai = r; });
+
+    // Safari (terutama di iPhone) kadang tidak pernah berhenti sendiri dan tidak mengirim `onend`.
+    // Tanpa penjaga waktu di bawah, layar terus "mendengarkan" dan pelajar tidak mendapat jawaban.
+    let jaga: ReturnType<typeof setTimeout> | undefined;
+    let tamat = false;
+    const jadwalkan = (md: number, fn: () => void): void => {
+      clearTimeout(jaga);
+      jaga = setTimeout(fn, md);
+    };
+    const lepas = (): void => {
+      tamat = true;
+      clearTimeout(jaga);
+      mesin.onresult = null;
+      mesin.onerror = null;
+      mesin.onend = null;
+    };
+    /** Menutup sesi dengan apa yang sudah didapat. Ucapan yang terlanjur terdengar tidak dibuang. */
+    const tutup = (): void => {
+      if (tamat) return;
+      lepas();
+      if (galat?.status === 'ditolak') selesai(galat);
+      else if (didengar.length > 0) selesai({ status: 'ok', heard: didengar });
+      // "batal" dari mesin sendiri (bukan dari `cancel`) tetap harus memberi pesan ke pelajar.
+      else selesai(galat && galat.status !== 'batal' ? galat : { status: 'tidakAda' });
+    };
+    const hentikan = (): void => {
+      if (tamat) return;
+      jadwalkan(TUNGGU_SELESAI, () => {
+        tutup();
+        try { mesin.abort(); } catch { /* sudah berhenti */ }
+      });
+      try { mesin.stop(); } catch { /* sudah berhenti */ }
+    };
+
     mesin.onresult = (e) => {
       didengar = kumpulkanUcapan(e.results);
-      if (didengar[0]) onSementara?.(didengar[0]);
+      if (!didengar[0]) return;
+      jadwalkan(JEDA_DIAM, hentikan);
+      onSementara?.(didengar[0]);
     };
     mesin.onerror = (e) => {
       if (GALAT_IZIN.has(e.error)) { this.ditolak = true; galat = { status: 'ditolak' }; }
@@ -83,18 +126,13 @@ export class RecognitionService implements RecognitionPort {
       else if (e.error === 'aborted') galat = { status: 'batal' };
       else galat = { status: 'galat' };
     };
-    mesin.onend = () => {
-      if (galat && galat.status !== 'tidakAda') selesai(galat);
-      else if (didengar.length > 0) selesai({ status: 'ok', heard: didengar });
-      else selesai(galat ?? { status: 'tidakAda' });
-    };
-    try { mesin.start(); } catch { selesai({ status: 'galat' }); }
+    mesin.onend = tutup;
+    jadwalkan(TUNGGU_BICARA, hentikan);
+    try { mesin.start(); } catch { lepas(); selesai({ status: 'galat' }); }
     return {
-      stop: () => { try { mesin.stop(); } catch { /* sudah berhenti */ } },
+      stop: hentikan,
       cancel: () => {
-        mesin.onresult = null;
-        mesin.onerror = null;
-        mesin.onend = null;
+        lepas();
         try { mesin.abort(); } catch { /* sudah berhenti */ }
         selesai({ status: 'batal' });
       },
