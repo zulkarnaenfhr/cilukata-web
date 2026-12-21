@@ -1,0 +1,211 @@
+# Bagian 7 · Kemampuan, perubahan, pengandaian (N4), unit 53-56: potensial, なる, niat, たら.
+
+@bagian ja-s7 | Bagian 7 · Bisa dan kalau | できる と もし | Menyatakan kemampuan, perubahan, niat, pengandaian, dan perkiraan. | N4
+
+@unit ja-b53 | かのうけい | Bentuk potensial: bisa
+@panduan Membuat "bisa"
+Kata kerja yang berubah bunyi: ubah bunyi i menjadi e, lalu **ます**: **読みます → 読めます** (bisa membaca), **話します → 話せます**.
+Kata kerja yang cukup ganti **ます**: tambahkan **られます**: **食べます → 食べられます**.
+Pengecualian: **します → できます**, **来ます → 来られます** (dibaca **こられます**).
+@panduan Partikel が
+Dengan bentuk "bisa", benda yang dibicarakan biasanya ditandai **が**: **漢字が読めます** (bisa membaca kanji).
+@kata Bisa
+読[よ]めます | bisa membaca
+書[か]けます | bisa menulis
+話[はな]せます | bisa berbicara
+泳[およ]げます | bisa berenang
+行[い]けます | bisa pergi
+食[た]べられます | bisa makan
+見[み]られます | bisa menonton
+来[こ]られます | bisa datang
+できます | bisa melakukan
+@kata Belajar bahasa
+外国語[がいこくご] | bahasa asing
+中国語[ちゅうごくご] | bahasa Mandarin
+発音[はつおん] | pelafalan
+会話[かいわ] | percakapan
+文法[ぶんぽう] | tata bahasa
+単語[たんご] | kosakata
+翻訳[ほんやく] | terjemahan
+能力[のうりょく] | kemampuan
+自信[じしん] | rasa percaya diri
+@kata Alam yang terasa
+見[み]えます | terlihat dengan sendirinya
+聞[き]こえます | terdengar dengan sendirinya
+景色[けしき] | pemandangan
+森[もり] | hutan
+湖[みずうみ] | danau
+島[しま] | pulau
+太陽[たいよう] | matahari
+雲[くも] | awan
+空気[くうき] | udara
+@kalimat Yang bisa dan tidak
+私[わたし]~は~漢字[かんじ]~が~少[すこ]し 読[よ]めます 。 | Saya bisa membaca sedikit kanji.
+百[ひゃく]メートル 泳[およ]げます か 。 | Bisakah kamu berenang seratus meter?
+この 水[みず]~は 飲[の]めません 。 | Air ini tidak bisa diminum.
+朝[あさ]~早[はや]く 起[お]きられません 。 | Saya tidak bisa bangun pagi-pagi.
+窓[まど]~から~海[うみ] が 見[み]えます 。 | Dari jendela terlihat laut.
+明日[あした]~は 来[こ]られます か 。 | Bisakah kamu datang besok?
+? Bentuk "bisa" dari 読みます: | | 読[よ]めます | 読[よ]みます | 読[よ]みられます
+? Bentuk "bisa" dari 食べます: | | 食[た]べられます | 食[た]べえます | 食[た]べります
+@dialog Percakapan: Bahasa | Kamu bisa bahasa apa?
+Yumi: アンディ~さん~は~外国語[がいこくご] が できます か 。 | Andi, apakah kamu bisa bahasa asing?
+Andi: はい 、 英語[えいご]~と~日本語[にほんご]~が~少[すこ]し 話[はな]せます 。 | Ya, saya bisa sedikit bahasa Inggris dan Jepang.
+Yumi: 漢字[かんじ] も 読[よ]めます か 。 | Kanji juga bisa dibaca?
+Andi: 簡単[かんたん] な 漢字[かんじ] は 読[よ]めます 。 | Kanji yang mudah bisa saya baca.
+Andi: でも 、 まだ 自信[じしん] が ありません 。 | Tetapi saya belum percaya diri.
+Yumi: とても 上手[じょうず] です よ 。 | Kamu pandai sekali, kok.
+
+@unit ja-b54 | なります | Menjadi dan membiasakan
+@panduan なります
+**なります** berarti menjadi. Kata sifat い: **い → くなります** (**暑くなります**). Kata sifat な dan kata benda: **になります** (**上手になります**).
+@panduan ようになります dan ようにしています
+**読めるようになりました** berarti sekarang sudah bisa membaca. **起きるようにしています** berarti berusaha membiasakan bangun.
+@kata Berubah menjadi
+大[おお]きく なります | menjadi besar
+暑[あつ]く なります | menjadi panas
+よく なります | membaik
+上手[じょうず] に なります | menjadi pandai
+元気[げんき] に なります | menjadi sehat kembali
+読[よ]める よう に なります | menjadi bisa membaca
+起[お]きる よう に しています | membiasakan diri bangun
+短[みじか]く します | memendekkan
+@kata Jenjang usia
+大人[おとな] | orang dewasa
+赤[あか]ちゃん | bayi
+幼稚園[ようちえん] | taman kanak-kanak
+小学生[しょうがくせい] | murid SD
+中学校[ちゅうがっこう] | SMP
+高校[こうこう] | SMA
+高校生[こうこうせい] | siswa SMA
+大学[だいがく] | universitas
+大学生[だいがくせい] | mahasiswa
+@kata Perubahan
+増[ふ]えます | bertambah
+減[へ]ります | berkurang
+変[か]わります | berubah
+伸[の]びます | bertambah panjang atau tinggi
+育[そだ]ちます | tumbuh
+咲[さ]きます | mekar
+散[ち]ります | berguguran
+冷[ひ]えます | menjadi dingin
+暗[くら]い | gelap
+@kalimat Yang berubah
+日本語[にほんご]~が~少[すこ]し~話[はな]せる よう に なりました 。 | Sekarang saya sudah bisa berbicara sedikit bahasa Jepang.
+弟[おとうと]~は~背[せ]~が 高[たか]く なりました 。 | Adik laki-laki saya sekarang jadi tinggi.
+毎朝[まいあさ]~六時[ろくじ]~に 起[お]きる よう に しています 。 | Saya membiasakan bangun pukul enam tiap pagi.
+テレビ~を~見[み]る~時間[じかん]~が 減[へ]りました 。 | Waktu menonton televisi berkurang.
+天気[てんき] が よく なりました 。 | Cuacanya sudah membaik.
+公園[こうえん]~の~桜[さくら] が 咲[さ]きました 。 | Bunga sakura di taman sudah mekar.
+? Mana yang berarti "menjadi panas"? | | 暑[あつ]く なります | 暑[あつ]い に なります | 暑[あつ] に なります
+? Mana yang berarti "menjadi pandai"? | | 上手[じょうず] に なります | 上手[じょうず]く なります | 上手[じょうず] な なります
+@dialog Percakapan: Lama tidak bertemu | Kamu sudah besar
+Obasan: アンディ~くん 、 大[おお]きく なりました ね 。 | Andi, kamu sudah besar, ya.
+Andi: はい 、 中学生[ちゅうがくせい] に なりました 。 | Ya, saya sudah jadi siswa SMP.
+Obasan: 勉強[べんきょう] は どう です か 。 | Bagaimana pelajarannya?
+Andi: 難[むずか]しく なりました 。 でも 、 おもしろい です 。 | Makin sulit. Tetapi menarik.
+Obasan: 泳[およ]げる よう に なりました か 。 | Sekarang sudah bisa berenang?
+Andi: はい 、 泳[およ]げる よう に なりました 。 | Ya, sudah bisa berenang.
+
+@unit ja-b55 | つもり と よてい | Niat dan rencana
+@panduan つもり dan 予定
+Bentuk kamus atau ない ditambah **つもりです** berarti berniat: **行くつもりです**. **予定です** berarti sudah dijadwalkan: **帰る予定です**.
+@panduan Bentuk "ayo" yang santai
+**行きましょう → 行こう**, **食べましょう → 食べよう**, **しましょう → しよう**. Ditambah **と思っています**, artinya sedang berniat: **行こうと思っています**.
+@kata Niat
+行[い]く つもり です | berniat pergi
+行[い]かない つもり です | berniat tidak pergi
+帰[かえ]る 予定[よてい] です | dijadwalkan pulang
+行[い]こう | ayo pergi (santai)
+食[た]べよう | ayo makan (santai)
+しよう | ayo lakukan
+休[やす]もう | ayo istirahat (santai)
+行[い]こう と 思[おも]っています | sedang berpikir untuk pergi
+始[はじ]める こと に しました | sudah memutuskan untuk memulai
+@kata Bepergian
+旅館[りょかん] | penginapan gaya Jepang
+予約[よやく] | pemesanan tempat
+出発[しゅっぱつ] | keberangkatan
+到着[とうちゃく] | kedatangan
+荷物[にもつ] | bagasi, koper
+案内[あんない] | pemanduan
+観光[かんこう] | wisata melihat-lihat
+外国[がいこく] | luar negeri
+留学[りゅうがく] | belajar di luar negeri
+@kata Target
+目標[もくひょう] | target
+計画[けいかく] | rancangan kegiatan
+貯金[ちょきん] | tabungan
+挑戦[ちょうせん] | tantangan
+参加[さんか]します | ikut serta
+申[もう]し込[こ]みます | mendaftar
+通[かよ]います | pergi secara rutin
+習[なら]います | belajar dari seorang pengajar
+集合[しゅうごう]します | berkumpul di satu titik
+@kalimat Rencana saya
+夏休[なつやす]み~に~京都[きょうと]~へ 行[い]く つもり です 。 | Saya berniat pergi ke Kyoto saat libur musim panas.
+来年[らいねん]~から~ピアノ~を 習[なら]おう と 思[おも]っています 。 | Saya berpikir untuk les piano mulai tahun depan.
+飛行機[ひこうき]~は~八時[はちじ]~に 出発[しゅっぱつ]する 予定[よてい] です 。 | Pesawat dijadwalkan berangkat pukul delapan.
+今日[きょう]~は~どこ~へ~も 行[い]かない つもり です 。 | Hari ini saya berniat tidak pergi ke mana-mana.
+毎日[まいにち]~日記[にっき]~を 書[か]く こと に しました 。 | Saya memutuskan untuk menulis buku harian tiap hari.
+一緒[いっしょ] に 帰[かえ]ろう 。 | Ayo pulang bersama.
+? Bentuk "ayo" santai dari 行きます: | | 行[い]こう | 行[い]きよう | 行[い]くよう
+? Bentuk "ayo" santai dari 食べます: | | 食[た]べよう | 食[た]べろう | 食[た]びよう
+@dialog Percakapan: Libur panjang | Mau ke mana?
+Yumi: 冬休[ふゆやす]み は どう する つもり です か 。 | Libur musim dingin kamu mau bagaimana?
+Andi: 家族[かぞく]~と~旅行[りょこう]する 予定[よてい] です 。 | Saya dijadwalkan bepergian bersama keluarga.
+Yumi: いい です ね 。 どこ へ 行[い]きます か 。 | Asyik. Pergi ke mana?
+Andi: バリ~へ 行[い]こう と 思[おも]っています 。 | Kami berpikir untuk pergi ke Bali.
+Yumi: 旅館[りょかん] は 予約[よやく]しました か 。 | Penginapannya sudah dipesan?
+Andi: いいえ 、 これから です 。 | Belum, baru akan dipesan.
+
+@unit ja-b56 | たら | Kalau sudah, kalau
+@panduan たら
+Bentuk た ditambah **ら** berarti "kalau" atau "sesudah": **雨が降ったら**, **着いたら**. Kata sifat い: **安かったら**. Kata benda dan sifat な: **雨だったら**, **暇だったら**.
+@panduan よかったら
+**よかったら** berarti "kalau kamu mau", dipakai untuk mengajak dengan halus.
+@kata Kalau
+雨[あめ] だったら | kalau hujan
+暇[ひま] だったら | kalau senggang
+安[やす]かったら | kalau murah
+行[い]ったら | kalau pergi
+着[つ]いたら | sesudah sampai nanti
+終[お]わったら | sesudah selesai nanti
+よかったら | kalau kamu mau
+わからなかったら | kalau tidak mengerti
+寒[さむ]くなかったら | kalau tidak dingin
+@kata Kegiatan untuk orang lain
+終[お]わります | selesai
+始[はじ]まります | dimulai
+届[とど]きます | tiba (kiriman)
+起[お]こします | membangunkan
+迎[むか]えます | menjemput
+送[おく]ります | mengirim
+呼[よ]びます | memanggil
+訪[たず]ねます | mengunjungi
+断[ことわ]ります | menolak ajakan atau permintaan
+@kata Cuaca buruk
+雷[かみなり] | petir
+霧[きり] | kabut
+天気予報[てんきよほう] | prakiraan cuaca
+洪水[こうずい] | banjir
+曇[くも]ります | menjadi mendung
+止[や]みます | reda
+積[つ]もります | menumpuk (salju)
+濡[ぬ]れます | menjadi basah
+乾[かわ]きます | menjadi kering
+@kalimat Kalau begitu
+雨[あめ] だったら 、 うち に います 。 | Kalau hujan, saya di rumah saja.
+駅[えき] に 着[つ]いたら 、 電話[でんわ]して ください 。 | Kalau sudah sampai di stasiun, teleponlah.
+宿題[しゅくだい]~が~終[お]わったら 、 遊[あそ]びましょう 。 | Kalau PR sudah selesai, ayo bermain.
+安[やす]かったら 、 買[か]います 。 | Kalau murah, saya beli.
+わからなかったら 、 聞[き]いて ください 。 | Kalau tidak mengerti, tanyalah.
+雨[あめ] が 止[や]んだら 、 出[で]かけよう 。 | Kalau hujan sudah reda, ayo berangkat.
+? Mana yang berarti "kalau hujan"? | | 雨[あめ] だったら | 雨[あめ] かったら | 雨[あめ] たら
+? Mana yang berarti "kalau murah"? | | 安[やす]かったら | 安[やす]いだったら | 安[やす]いたら
+@dialog Percakapan: Janji bersyarat | Kalau cuaca bagus
+Andi: 明日[あした]~晴[は]れたら 、 公園[こうえん]~へ 行[い]きません か 。 | Kalau besok cerah, mau ke taman?
+Yumi: いい です ね 。 雨[あめ] だったら 、 どう します か 。 | Boleh. Kalau hujan, bagaimana?
+Andi: 雨[あめ] だったら 、 うち で 映画[えいが] を 見[み]ましょう 。 | Kalau hujan, ayo menonton film di rumahku.
+Yumi: わかりました 。 起[お]きたら 、 天気予報[てんきよほう] を 見[み]ます 。 | Baik. Sesudah bangun, saya akan lihat prakiraan cuaca.
+Andi: じゃあ 、 九時[くじ]~に~電話[でんわ]します ね 。 | Kalau begitu, saya telepon pukul sembilan, ya.

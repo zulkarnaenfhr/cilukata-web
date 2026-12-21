@@ -1,0 +1,154 @@
+# Bagian 6 · Menyambung kalimat (N4), unit 50-52: ながら dan 方, ので, のに.
+
+@unit ja-b50 | ながら と かた | Sambil dan cara
+@panduan ながら
+Buang **ます**, lalu tambahkan **ながら** untuk dua kegiatan bersamaan: **歩きながら** (sambil berjalan). Kegiatan utamanya disebut terakhir.
+@panduan 方 (かた)
+Buang **ます**, lalu tambahkan **方** untuk menyebut cara: **読み方** (cara membaca), **使い方** (cara memakai).
+@kata Sambil dan cara
+歩[ある]き ながら | sambil berjalan
+食[た]べ ながら | sambil makan
+聞[き]き ながら | sambil mendengarkan
+歌[うた]い ながら | sambil bernyanyi
+読[よ]み方[かた] | cara membaca
+使[つか]い方[かた] | cara memakai
+作[つく]り方[かた] | cara membuat
+書[か]き方[かた] | cara menulis
+@kata Di jalan
+曲[ま]がります | berbelok
+渡[わた]ります | menyeberang
+通[とお]ります | melewati
+止[と]まります | berhenti
+信号[しんごう] | lampu lalu lintas
+交差点[こうさてん] | perempatan
+横断歩道[おうだんほどう] | zebra cross
+橋[はし] | jembatan
+角[かど] | belokan, sudut jalan
+@kata Memasak
+材料[ざいりょう] | bahan
+切[き]ります | memotong
+焼[や]きます | memanggang
+煮[に]ます | merebus dengan bumbu
+混[ま]ぜます | mengaduk, mencampur
+入[い]れます | memasukkan
+包丁[ほうちょう] | pisau dapur
+砂糖[さとう] | gula
+塩[しお] | garam
+@kalimat Petunjuk
+音楽[おんがく]~を~聞[き]き ながら 勉強[べんきょう]します 。 | Saya belajar sambil mendengarkan musik.
+歩[ある]き ながら 携帯[けいたい]~を~見[み]ないで ください 。 | Tolong jangan melihat ponsel sambil berjalan.
+この 漢字[かんじ]~の~読[よ]み方[かた]~を 教[おし]えて ください 。 | Tolong ajari cara membaca kanji ini.
+次[つぎ]~の~角[かど]~を~右[みぎ]~に 曲[ま]がって ください 。 | Tolong belok kanan di belokan berikutnya.
+橋[はし]~を~渡[わた]って 、 まっすぐ~行[い]って ください 。 | Seberangi jembatan, lalu jalan lurus.
+赤信号[あかしんごう] で は 止[と]まらなければ なりません 。 | Saat lampu merah harus berhenti.
+? Mana yang berarti "cara memakai"? | | 使[つか]い方[かた] | 使[つか]って方[かた] | 使[つか]いながら
+? Mana yang berarti "sambil makan"? | | 食[た]べ ながら | 食[た]べる ながら | 食[た]べて ながら
+@dialog Percakapan: Memasak bersama | Membuat kari
+Andi: カレー~の~作[つく]り方[かた] を 知[し]っています か 。 | Kamu tahu cara membuat kari?
+Yumi: はい 、 簡単[かんたん] です よ 。 | Ya, mudah, lho.
+Yumi: まず 、 野菜[やさい]~と~肉[にく]~を~切[き]って ください 。 | Pertama, potong sayur dan daging.
+Andi: はい 。 切[き]った あと で 、 どう します か 。 | Baik. Sesudah dipotong, lalu bagaimana?
+Yumi: 鍋[なべ] に 水[みず]~と~一緒[いっしょ]~に 入[い]れて ください 。 | Masukkan ke panci bersama air.
+Andi: おいしそう な におい です ね 。 | Aromanya sepertinya enak.
+
+@unit ja-b51 | ので と て | Menyebut alasan
+@panduan ので
+**ので** berarti "karena" dan terdengar lebih halus daripada **から**. Kata sifat な dan kata benda memakai **な**: **雨なので**, **暇なので**.
+@panduan て, くて, で
+Untuk menyambung: **安くておいしい** (murah dan enak), **静かできれい** (tenang dan bersih). Bentuk て juga bisa menyatakan alasan: **遅れてすみません** (maaf, saya terlambat).
+@kata Karena dan dan
+雨[あめ] な ので | karena hujan
+暑[あつ]い ので | karena udaranya panas
+忙[いそが]しい ので | karena sibuk
+暇[ひま] な ので | karena sedang senggang
+遅[おく]れて すみません | maaf, saya terlambat
+安[やす]くて おいしい | murah dan enak
+静[しず]か で きれい | tenang dan bersih
+聞[き]いて 安心[あんしん]しました | lega mendengarnya
+@kata Halangan
+事故[じこ] | kecelakaan
+渋滞[じゅうたい] | kemacetan
+寝坊[ねぼう]します | bangun kesiangan
+故障[こしょう]します | rusak, mogok
+間[ま]に合[あ]います | masih sempat, tepat waktu
+中止[ちゅうし] | pembatalan
+延期[えんき] | penundaan
+台風[たいふう] | topan
+停電[ていでん] | listrik padam
+@kata Ciri benda
+柔[やわ]らかい | empuk, lembut
+硬[かた]い | keras
+薄[うす]い | tipis
+厚[あつ]い | tebal
+太[ふと]い | besar batangnya
+細[ほそ]い | ramping, kecil batangnya
+深[ふか]い | dalam
+浅[あさ]い | dangkal
+珍[めずら]しい | langka, tidak biasa
+@kalimat Memberi alasan
+雨[あめ] な ので 、 試合[しあい]~は~中止[ちゅうし] です 。 | Karena hujan, pertandingan dibatalkan.
+バス~が~来[こ]なかった ので 、 遅[おく]れました 。 | Karena bus tidak datang, saya terlambat.
+遅[おく]れて~すみません 。 | Maaf, saya terlambat.
+この 店[みせ]~は 安[やす]くて おいしい です 。 | Kedai ini murah dan enak.
+私[わたし]~の~町[まち]~は 静[しず]か~で~きれい です 。 | Kota saya tenang dan bersih.
+昨日[きのう]~は~熱[ねつ]~が~あった ので 、 休[やす]みました 。 | Kemarin saya demam, jadi saya tidak masuk.
+? Isi yang kosong: "karena hujan" | 雨[あめ] ＿ ので | な | だ | の
+? Mana yang berarti "murah dan enak"? | | 安[やす]くて おいしい | 安[やす]いで おいしい | 安[やす]いだ おいしい
+@dialog Percakapan: Datang terlambat | Ada apa di jalan?
+Andi: 遅[おく]れて すみません 。 | Maaf, saya terlambat.
+Guru: どう しました か 。 | Ada apa?
+Andi: 事故[じこ] が あった ので 、 バス~が~遅[おく]れました 。 | Ada kecelakaan, jadi busnya terlambat.
+Guru: そう です か 。 けが は ありません か 。 | Oh, begitu. Kamu tidak terluka?
+Andi: はい 、 大丈夫[だいじょうぶ] です 。 | Ya, saya tidak apa-apa.
+Guru: 大丈夫[だいじょうぶ] な ので 、 安心[あんしん]しました 。 | Syukurlah tidak apa-apa, saya lega.
+
+@unit ja-b52 | のに | Padahal
+@panduan のに
+**のに** berarti "padahal": hasilnya tidak seperti yang diharapkan, sering dengan rasa kecewa. **勉強したのに、失敗しました** (padahal sudah belajar, saya gagal).
+@panduan な sebelum のに
+Sama seperti **ので**, kata sifat な dan kata benda memakai **な**: **簡単なのに**, **日曜日なのに**.
+@kata Padahal
+勉強[べんきょう]した のに | padahal sudah belajar
+雨[あめ] な のに | padahal hujan
+寒[さむ]い のに | padahal dingin
+約束[やくそく]した のに | padahal sudah berjanji
+日曜日[にちようび] な のに | padahal hari Minggu
+簡単[かんたん] な のに | padahal mudah
+行[い]きたかった のに | padahal ingin pergi
+来[こ]なかった のに | padahal tidak datang
+@kata Sifat keadaan
+簡単[かんたん] | mudah, sederhana
+複雑[ふくざつ] | rumit
+必要[ひつよう] | diperlukan
+特別[とくべつ] | istimewa
+普通[ふつう] | biasa saja
+自由[じゆう] | bebas
+安全[あんぜん] | aman
+危険[きけん] | bahaya
+立派[りっぱ] | hebat, mengagumkan
+@kata Usaha dan hasil
+頑張[がんば]ります | berjuang sebaik mungkin
+努力[どりょく]します | berusaha terus-menerus
+成功[せいこう]します | berhasil
+失敗[しっぱい]します | gagal
+合格[ごうかく]します | lulus ujian
+勝[か]ちます | menang
+負[ま]けます | kalah
+間違[まちが]えます | keliru
+諦[あきら]めます | menyerah
+@kalimat Tidak sesuai harapan
+たくさん~勉強[べんきょう]した のに 、 失敗[しっぱい]しました 。 | Padahal sudah banyak belajar, saya gagal.
+雨[あめ] な のに 、 傘[かさ] が ありません 。 | Padahal hujan, saya tidak punya payung.
+薬[くすり]~を~飲[の]んだ のに 、 熱[ねつ] が 下[さ]がりません 。 | Padahal sudah minum obat, demamnya tidak turun.
+約束[やくそく]した のに 、 友[とも]だち~は 来[き]ません でした 。 | Padahal sudah berjanji, teman saya tidak datang.
+簡単[かんたん] な のに 、 間違[まちが]えました 。 | Padahal mudah, saya keliru.
+毎日[まいにち]~練習[れんしゅう]した のに 、 試合[しあい] に 負[ま]けました 。 | Padahal berlatih tiap hari, saya kalah dalam pertandingan.
+? Isi yang kosong: "padahal hari Minggu" | 日曜日[にちようび] ＿ のに | な | だ | の
+? Isi yang kosong: "Padahal sudah belajar, saya gagal." | 勉強[べんきょう]した ＿ 、 失敗[しっぱい]しました 。 | のに | ので | まえに
+@dialog Percakapan: Setelah pertandingan | Jangan menyerah
+Yumi: 元気[げんき] が ありません ね 。 | Kamu kelihatan tidak bersemangat, ya.
+Andi: たくさん~練習[れんしゅう]した のに 、 負[ま]けました 。 | Padahal sudah banyak berlatih, saya kalah.
+Yumi: 残念[ざんねん] です ね 。 でも 、 とても 立派[りっぱ] でした よ 。 | Sayang sekali. Tetapi tadi kamu hebat sekali.
+Andi: ありがとう 。 次[つぎ]~は 勝[か]ちたい です 。 | Terima kasih. Lain kali saya ingin menang.
+Yumi: 諦[あきら]めないで ください ね 。 | Jangan menyerah, ya.
+Andi: はい 、 頑張[がんば]ります 。 | Ya, saya akan berjuang.

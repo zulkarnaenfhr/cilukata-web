@@ -44,11 +44,11 @@ Jawabannya **知っています** (tahu) atau **知りません** (tidak tahu).
 母[はは]~は 早[はや]く~帰[かえ]って ください と 言[い]いました 。 | Ibu bilang, pulanglah cepat.
 トイレ~は どこ か 知[し]っています か 。 | Tahukah kamu di mana toiletnya?
 試合[しあい]~が いつ か 知[し]りません 。 | Saya tidak tahu kapan pertandingannya.
-先輩[せんぱい]~は 何[なん] と 言[い]いました か 。 | Tadi kakak kelas bilang apa?
+先輩[せんぱい]~は~何[なん]~と 言[い]いました か 。 | Tadi kakak kelas bilang apa?
 ? Isi yang kosong: "Kakak bilang akan pulang." | 兄[あに] は 帰[かえ]る ＿ 言[い]いました 。 | と | を | は
 ? Isi yang kosong: "Tahukah kamu di mana stasiunnya?" | 駅[えき] は どこ ＿ 知[し]っています か 。 | か | を | に
 @dialog Percakapan: Pesan dari guru | Latihan dibatalkan
-Yumi: 先生[せんせい] は 何[なん] と 言[い]いました か 。 | Tadi guru bilang apa?
+Yumi: 先生[せんせい]~は~何[なん]~と 言[い]いました か 。 | Tadi guru bilang apa?
 Andi: 今日[きょう]~の 練習[れんしゅう] は ない と 言[い]いました 。 | Beliau bilang latihan hari ini tidak ada.
 Yumi: どうして か 知[し]っています か 。 | Kamu tahu kenapa?
 Andi: いいえ 、 知[し]りません 。 | Tidak, saya tidak tahu.
@@ -200,7 +200,7 @@ Bentuk た ditambah **あとで** berarti sesudah: **食べたあとで**. Bentu
 ? Mana yang berarti "sebelum makan"? | | 食[た]べる まえ に | 食[た]べた まえ に | 食[た]べて まえ に
 ? Mana yang berarti "sesudah makan"? | | 食[た]べた あと で | 食[た]べる あと で | 食[た]べて あと で
 @dialog Percakapan: Sepulang sekolah | Rencana hari ini
-Yumi: 放課後[ほうかご] 、 何[なに] を します か 。 | Sepulang sekolah kamu mau apa?
+Yumi: 放課後[ほうかご] 、~何[なに]~を します か 。 | Sepulang sekolah kamu mau apa?
 Andi: 部活[ぶかつ]~の~あと で 、 図書館[としょかん]~に~行[い]きます 。 | Sesudah kegiatan klub, saya ke perpustakaan.
 Yumi: 図書館[としょかん] の あと で 、 一緒[いっしょ] に 帰[かえ]りません か 。 | Sesudah dari perpustakaan, mau pulang bersama?
 Andi: いい です よ 。 | Boleh saja.
