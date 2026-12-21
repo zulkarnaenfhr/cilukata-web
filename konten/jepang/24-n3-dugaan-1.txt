@@ -1,0 +1,215 @@
+# Bagian 11 · Dugaan dan kesan (N3), unit 80-83: ようです, らしい, みたい, がします.
+
+@bagian ja-s11 | Bagian 11 · Dugaan dan kesan | すいそく と かんじ | Menebak, meneruskan kabar, membandingkan, dan menceritakan yang dirasakan. | N3
+
+@unit ja-b80 | ようです | Sepertinya
+@panduan ようです
+Bentuk biasa ditambah **ようです** berarti **sepertinya**, dugaan dari apa yang kita lihat atau rasakan: **雨が降ったようです**.
+@panduan のようです
+Sesudah kata benda dipakai **のようです**: **夢のようです** (seperti mimpi).
+@kata Jejak dan bukti
+足跡[あしあと] | jejak kaki
+気配[けはい] | tanda-tanda kehadiran
+様子[ようす] | keadaan yang tampak
+証拠[しょうこ] | bukti
+手[て]がかり | petunjuk awal
+指紋[しもん] | sidik jari
+犯人[はんにん] | pelaku
+探偵[たんてい] | detektif
+事件[じけん] | peristiwa perkara
+原因[げんいん] | penyebab
+@kata Menyelidiki
+推理[すいり]します | menarik kesimpulan dari petunjuk
+気[き]づきます | menyadari
+疑[うたが]います | mencurigai
+隠[かく]します | menyembunyikan
+隠[かく]れます | bersembunyi
+のぞきます | mengintip
+追[お]いかけます | mengejar
+捕[つか]まえます | menangkap
+見張[みは]ります | mengawasi
+解[と]きます | memecahkan soal
+@kata Suasana misterius
+不思議[ふしぎ] | ajaib, mengherankan
+怪[あや]しい | mencurigakan
+真[ま]っ暗[くら] | gelap gulita
+空[から]っぽ | kosong melompong
+暗号[あんごう] | sandi
+秘密[ひみつ] | rahasia
+謎[なぞ] | teka-teki
+まるで | seakan-akan
+どうやら | rupanya
+@kalimat Sepertinya
+誰[だれ]~も いない ようです 。 | Sepertinya tidak ada siapa-siapa.
+どうやら~雨[あめ]~が~降[ふ]った ようです 。 | Rupanya tadi turun hujan.
+犯人[はんにん]~は~窓[まど]~から 入[はい]った ようです 。 | Sepertinya pelakunya masuk lewat jendela.
+今日[きょう]~の~先生[せんせい]~は 忙[いそが]しい ようです 。 | Sepertinya Bapak Guru sibuk hari ini.
+まるで 夢[ゆめ] の ようです 。 | Seakan-akan seperti mimpi.
+箱[はこ]~の~中[なか]~は 空[から]っぽ の ようです 。 | Sepertinya di dalam kotak kosong.
+? Isi yang kosong: "Sepertinya adik saya sedang tidur." | 弟[おとうと] は 寝[ね]ている ＿ です 。 | よう | ついで | たび
+@dialog Percakapan: Kue yang hilang | Menjadi detektif
+Yumi: 冷蔵庫[れいぞうこ]~の ケーキ が ありません 。 | Kue di kulkas tidak ada.
+Andi: どうやら 誰[だれ]~か が 食[た]べた ようです ね 。 | Rupanya sepertinya ada yang memakannya.
+Yumi: 犯人[はんにん] は 誰[だれ]~でしょう 。 | Siapa kira-kira pelakunya?
+Andi: 机[つくえ]~の~下[した]~に 足跡[あしあと] が あります 。 | Di bawah meja ada jejak kaki.
+Yumi: 小[ちい]さい 足跡[あしあと] です ね 。 | Jejaknya kecil, ya.
+Andi: 犯人[はんにん] は 猫[ねこ] の ようです 。 | Sepertinya pelakunya kucing.
+
+@unit ja-b81 | らしいです | Kabarnya dan khasnya
+@panduan らしい: kabarnya
+Bentuk biasa atau kata benda ditambah **らしいです** berarti **kabarnya**, informasi yang kita dengar atau baca: **明日は雪らしいです**.
+@panduan らしい: khas
+Kata benda ditambah **らしい** juga berarti **khas, sesuai sifatnya**: **春らしい天気** (cuaca yang khas musim semi).
+@kata Sumber kabar
+情報[じょうほう] | informasi
+記事[きじ] | artikel berita
+番組[ばんぐみ] | acara televisi
+広告[こうこく] | iklan
+宣伝[せんでん] | promosi
+評判[ひょうばん] | nama baik di mata orang
+話題[わだい] | topik yang ramai dibicarakan
+市長[しちょう] | wali kota
+住民[じゅうみん] | warga
+首都[しゅと] | ibu kota
+@kata Kabar kota
+開店[かいてん] | pembukaan toko
+閉店[へいてん] | penutupan toko
+工事[こうじ] | pekerjaan konstruksi
+通行止[つうこうど]め | jalan ditutup
+施設[しせつ] | fasilitas
+児童館[じどうかん] | balai anak
+募集[ぼしゅう] | pembukaan pendaftaran peserta
+応募[おうぼ]します | mengirim pendaftaran
+抽選[ちゅうせん] | undian
+景品[けいひん] | hadiah undian
+@kata Ciri khas
+子[こ]どもらしい | layaknya anak-anak
+春[はる]らしい | khas musim semi
+自分[じぶん]らしい | sesuai diri sendiri
+本格的[ほんかくてき] | sungguh-sungguh seperti aslinya
+個性[こせい] | keunikan pribadi
+特徴[とくちょう] | ciri
+独特[どくとく] | unik, lain dari yang lain
+地元[じもと] | daerah asal sendiri
+全国[ぜんこく] | seluruh negeri
+@kalimat Kabarnya
+駅[えき]~の~前[まえ]~に~新[あたら]しい~店[みせ] が できる らしいです 。 | Kabarnya akan ada toko baru di depan stasiun.
+明日[あした]~は 雪[ゆき] らしいです 。 | Kabarnya besok bersalju.
+あの~店[みせ]~の~パン~は おいしい らしいです 。 | Kabarnya roti toko itu enak.
+道[みち]~の~工事[こうじ]~は~もう 終[お]わった らしいです 。 | Kabarnya perbaikan jalan sudah selesai.
+今日[きょう]~は 春[はる]らしい 天気[てんき] です ね 。 | Hari ini cuacanya khas musim semi, ya.
+自分[じぶん]らしい 絵[え] を 描[か]きたい です 。 | Saya ingin menggambar lukisan yang sesuai diri saya.
+? Isi yang kosong: "Kabarnya besok libur." | 明日[あした] は 休[やす]み ＿ です 。 | らしい | ながら | ついで
+@dialog Percakapan: Balai anak baru | Ada kabar apa?
+Yumi: 駅[えき]~の~近[ちか]く~に 児童館[じどうかん] が できる らしいです よ 。 | Kabarnya akan ada balai anak di dekat stasiun.
+Andi: ほんとう です か 。 | Sungguh?
+Yumi: はい 。 新聞[しんぶん]~の 記事[きじ] で 読[よ]みました 。 | Ya. Saya baca di artikel koran.
+Andi: そこ に 何[なに] が あります か 。 | Di sana ada apa?
+Yumi: 本格的[ほんかくてき]な 料理[りょうり] の 教室[きょうしつ] が ある らしいです 。 | Kabarnya ada kelas memasak sungguhan.
+Andi: 募集[ぼしゅう] が 始[はじ]まったら 応募[おうぼ]します 。 | Kalau pendaftaran dibuka, saya mau daftar.
+
+@unit ja-b82 | みたいです | Mirip dan seperti
+@panduan みたいです
+**みたいです** artinya mirip **ようです** tetapi lebih santai. Kata benda langsung ditempel: **羊みたいです** (seperti domba).
+@panduan みたいに dan みたいな
+**みたいに** dipakai di depan kata kerja atau kata sifat, **みたいな** di depan kata benda: **夢みたいな景色**.
+@kata Hewan
+キリン | jerapah
+ペンギン | pinguin
+イルカ | lumba-lumba
+クジラ | ikan paus
+虎[とら] | harimau
+羊[ひつじ] | domba
+亀[かめ] | kura-kura
+蝶[ちょう] | kupu-kupu
+カエル | katak
+リス | tupai
+@kata Pemandangan alam
+星空[ほしぞら] | langit berbintang
+砂浜[すなはま] | pantai berpasir
+波[なみ] | ombak
+滝[たき] | air terjun
+砂漠[さばく] | gurun
+火山[かざん] | gunung berapi
+洞窟[どうくつ] | gua
+草原[そうげん] | padang rumput
+夕日[ゆうひ] | matahari senja
+朝日[あさひ] | matahari pagi
+@kata Kesan dan rasa
+そっくり | mirip sekali
+似[に]ています | ada kemiripan
+ふわふわ | empuk dan ringan
+ぴかぴか | berkilau
+つるつる | licin halus
+ざらざら | kasar saat diraba
+どきどき | jantung berdebar
+わくわく | tak sabar saking senang
+のんびり | santai tanpa diburu
+@kalimat Seperti
+あの~雲[くも]~は 羊[ひつじ] みたいです 。 | Awan itu seperti domba.
+弟[おとうと]~は~ペンギン~みたいに 歩[ある]きます 。 | Adik laki-laki saya berjalan seperti pinguin.
+夢[ゆめ] みたいな 景色[けしき] です ね 。 | Pemandangannya seperti mimpi, ya.
+この パン は ふわふわ で 、 雲[くも] みたいです 。 | Roti ini empuk, seperti awan.
+姉[あね]~は~母[はは]~に そっくり です 。 | Kakak perempuan saya mirip sekali dengan ibu.
+明日[あした]~の~遠足[えんそく] を 考[かんが]える と 、 わくわくします 。 | Kalau memikirkan karyawisata besok, saya jadi tak sabar.
+? Isi yang kosong: "Awan itu seperti domba." | あの 雲[くも] は 羊[ひつじ] ＿ です 。 | みたい | ながら | ついで
+@dialog Percakapan: Di akuarium | Melihat lumba-lumba
+Yumi: 見[み]て ください 。 イルカ が 近[ちか]く~に 来[き]ました よ 。 | Lihat. Lumba-lumbanya mendekat.
+Andi: かわいい です ね 。 笑[わら]って いる みたいです 。 | Lucu, ya. Seperti sedang tersenyum.
+Yumi: あれ は クジラ です か 。 | Apakah itu paus?
+Andi: いいえ 、 大[おお]きい 魚[さかな] みたいです 。 | Bukan, sepertinya ikan besar.
+Yumi: ここ に いる と 、 のんびり できます ね 。 | Kalau di sini, bisa santai, ya.
+Andi: はい 。 また 来[き]たい です 。 | Ya. Saya ingin datang lagi.
+
+@unit ja-b83 | がします | Terasa, tercium, terdengar
+@panduan がします
+**音**, **声**, **におい**, atau **味** ditambah **がします** berarti sesuatu terdengar, tercium, atau terasa: **いい香りがします**.
+@panduan 気がします
+Bentuk biasa ditambah **気がします** berarti **rasanya**, perkiraan yang belum pasti: **雨が降る気がします**.
+@kata Yang dirasakan badan
+香[かお]り | aroma harum
+くさい | berbau busuk
+雑音[ざつおん] | suara bising yang mengganggu
+響[ひび]き | gema bunyi
+寒気[さむけ] | rasa menggigil
+吐[は]き気[け] | rasa mual
+頭痛[ずつう] | sakit kepala
+めまい | pusing berputar
+感触[かんしょく] | rasa saat disentuh
+鼻水[はなみず] | ingus
+@kata Rasa di lidah
+渋[しぶ]い | sepat
+香[こう]ばしい | harum gurih panggangan
+生臭[なまぐさ]い | amis
+濃[こ]い | pekat
+後味[あとあじ] | rasa yang tertinggal
+風味[ふうみ] | cita rasa
+刺激[しげき] | rasa yang menggigit
+まろやか | rasanya lembut
+さっぱり | segar dan ringan
+こってり | gurih berlemak
+@kata Firasat
+予感[よかん] | firasat
+印象[いんしょう] | kesan yang tertangkap
+違和感[いわかん] | rasa ada yang janggal
+感覚[かんかく] | daya rasa indra
+勘[かん] | naluri menebak
+期待[きたい]します | menaruh harapan
+想像[そうぞう]します | membayangkan
+なんとなく | entah mengapa
+自然[しぜん] | alami, wajar
+@kalimat Terasa begitu
+台所[だいどころ]~から~いい~香[かお]り が します 。 | Dari dapur tercium aroma harum.
+外[そと]~で~大[おお]きい~音[おと] が しました 。 | Di luar terdengar bunyi keras.
+このお茶[ちゃ]~は~少[すこ]し~渋[しぶ]い~味[あじ] が します 。 | Teh ini terasa agak sepat.
+今日[きょう]~は~雨[あめ]~が~降[ふ]る 気[き]が します 。 | Rasanya hari ini akan hujan.
+朝[あさ]~から 頭痛[ずつう] が します 。 | Sejak pagi kepala saya sakit.
+どこか~で 会[あ]った 気[き]が します 。 | Rasanya kita pernah bertemu di suatu tempat.
+? Isi yang kosong: "Tercium bau kari." | カレー の におい ＿ します 。 | が | を | へ
+@dialog Percakapan: Kue hangat | Di dapur
+Andi: いい におい が します ね 。 | Harum, ya.
+Okasan: クッキー を 焼[や]いて います 。 | Ibu sedang memanggang kue kering.
+Andi: 食[た]べて も いい です か 。 | Boleh saya makan?
+Okasan: まだ 熱[あつ]い です よ 。 一[ひと]つ なら いい です 。 | Masih panas, lho. Kalau satu boleh.
+Andi: 香[こう]ばしくて おいしいです 。 バター の 味[あじ] が します 。 | Harum gurih dan enak. Terasa menteganya.
+Okasan: うまく できた 気[き]が します 。 | Rasanya hasilnya bagus.
