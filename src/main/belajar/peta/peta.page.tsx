@@ -11,6 +11,7 @@ import { allLessons, isGraded, type Course, type CourseUnit, type Lesson } from 
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
+import { tingkatBeta } from '@base/helper/util/tingkat.util';
 import { kataIntip } from '@base/helper/util/unit.util';
 import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, useTanya } from '@base/hooks';
 import { resolvePeta } from '@resolver/peta.resolver';
@@ -136,7 +137,7 @@ function PetaIsi({ course }: { course: Course }) {
           return (
             <Fragment key={bagian.id}>
               <KartuBagian
-                judul={bagian.title} tingkat={bagian.level} subjudul={bagian.subtitle}
+                judul={bagian.title} tingkat={bagian.level} beta={tingkatBeta(bagian.level)} subjudul={bagian.subtitle}
                 selesai={semua.filter((l) => progress.isCompleted(l)).length} total={semua.length}
                 hiasan={bagian.zh && session.language !== 'english' ? bagian.zh : undefined}
                 onMulaiDariSini={terkunci && bagian.level && pertama ? () => { void mulaiDariBagian(bagian.title, bagian.level!, pertama); } : undefined}

@@ -146,6 +146,19 @@ describe('layar', () => {
     expect(akar.textContent).toContain(pesan(kunci));
   });
 
+  it('peta: hanya bagian N2 dan N1 yang berlabel beta', async () => {
+    const bagian = (n: number, level: string) => `@bagian ja-s${n} | Bagian ${n} · ${level} | か | s | ${level}\n@unit ja-b${n} | u | Unit ${level}\n@kata K\nやま | gunung\nかわ | sungai\n`;
+    const teks = ['N5', 'N3', 'N2', 'N1'].map((level, i) => bagian(i + 1, level)).join('');
+    const { akar } = await bukaAlamat(sesiJepang(bangunKursus([{ nama: '01.txt', teks }]) as Course), '/peta');
+    expect([...akar.querySelectorAll('.bagian')].map((b) => `${b.getAttribute('aria-label')} ${b.querySelector('.bagian__beta')?.textContent ?? '-'}`))
+      .toEqual(['Bagian 1 · N5 -', 'Bagian 2 · N3 -', 'Bagian 3 · N2 beta', 'Bagian 4 · N1 beta']);
+  });
+
+  it('tentang: materi Jepang ditulis AI, belum dicek penutur asli, N2 dan N1 beta', async () => {
+    const { akar } = await bukaAlamat(sesiJepang(), '/profil');
+    for (const kalimat of ['ditulis AI', 'belum dicek penutur asli', 'N2 dan N1 masih beta']) expect(akar.textContent).toContain(kalimat);
+  });
+
   it('profil menampilkan Jepang dan penjelasan nama', async () => {
     const { akar } = await bukaAlamat(sesiJepang(), '/profil');
     expect(akar.textContent).toContain('Pelajar Jepang');

@@ -8,3 +8,6 @@ export function kunciTingkat(bahasa: AppLanguage, selesai: number): KunciPesan {
   const nama = selesai < pemula ? 'pemula' : selesai < dasar ? 'dasar' : selesai < menengah ? 'menengah' : 'mahir';
   return `tingkat.${bahasa}.${nama}`;
 }
+
+/** Tingkat materi yang masih beta: ditulis AI dan belum dicek penutur asli. */
+export const tingkatBeta = (tingkat?: string): boolean => tingkat === 'N2' || tingkat === 'N1';

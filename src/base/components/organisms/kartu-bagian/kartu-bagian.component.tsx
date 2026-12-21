@@ -9,6 +9,8 @@ export interface PropsKartuBagian {
   /** Tingkat CEFR (A1, B2, ...), bila ada. */
   tingkat?: string;
   subjudul: string;
+  /** Materi uji coba: ditulis AI dan belum dicek penutur asli. */
+  beta?: boolean;
   selesai: number;
   total: number;
   /** Hiasan Hanzi besar (hanya kursus Mandarin). */
@@ -18,12 +20,13 @@ export interface PropsKartuBagian {
 }
 
 /** Kartu bagian. */
-export function KartuBagian({ judul, tingkat, subjudul, selesai, total, hiasan, onMulaiDariSini }: PropsKartuBagian) {
+export function KartuBagian({ judul, tingkat, beta, subjudul, selesai, total, hiasan, onMulaiDariSini }: PropsKartuBagian) {
   return (
     <section className="bagian" aria-label={judul}>
       <div className="bagian__atas">
         <h2 className="bagian__judul">{judul}</h2>
         {tingkat ? <span className="bagian__tingkat">{tingkat}</span> : null}
+        {beta ? <span className="bagian__beta">{pesan('peta.beta')}</span> : null}
       </div>
       <p className="bagian__sub">{subjudul}</p>
       <div className="bagian__kemajuan">

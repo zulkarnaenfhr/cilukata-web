@@ -3,6 +3,7 @@
 .bagian__atas { display: flex; align-items: center; gap: 8px; }
 .bagian__judul { color: var(--aksi); font-weight: 800; font-size: 14px; }
 .bagian__tingkat { background: var(--aksi); color: var(--teks); font-size: 12px; font-weight: 900; border-radius: 999px; padding: 3px 8px; }
+.bagian__beta { border: 1px solid var(--putih); font-size: 12px; font-weight: 900; border-radius: 999px; padding: 2px 8px; }
 .bagian__sub { margin-top: 8px; font-size: 16px; font-weight: 600; }
 .bagian__kemajuan { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; font-weight: 800; }
 .bagian__hiasan { position: absolute; top: -4px; right: 8px; font-family: var(--huruf-hanzi); font-weight: 900; font-size: 56px; opacity: 0.08; pointer-events: none; white-space: nowrap; }

@@ -20,4 +20,11 @@ describe('KartuBagian', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Mulai dari bagian ini' }));
     expect(mulai).toHaveBeenCalled();
   });
+
+  it('label "beta" di kepala bagian hanya bila diminta', () => {
+    const { container, rerender } = render(<KartuBagian judul="B" tingkat="N2" subjudul="s" selesai={0} total={1} beta />);
+    expect(container.querySelector('.bagian__beta')?.textContent).toBe('beta');
+    rerender(<KartuBagian judul="B" tingkat="N3" subjudul="s" selesai={0} total={1} />);
+    expect(container.querySelector('.bagian__beta')).toBeNull();
+  });
 });
