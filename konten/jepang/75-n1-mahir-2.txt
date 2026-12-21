@@ -1,0 +1,109 @@
+# Bagian 34 · Menuju mahir (N1), unit 217-218: ずにはおかない, てこそ (penutup N1).
+
+@unit ja-b217 | ずにはおかない | Pasti akan
+@panduan ずにはおかない
+Bentuk ない tanpa **ない** ditambah **ずにはおかない** berarti **pasti membuat ...**, tak mungkin tidak: **見る人を感動させずにはおかない** (pasti membuat yang melihat terharu). Untuk **する** menjadi **せずにはおかない**.
+@panduan Subjek benda atau kejadian
+Subjeknya hal yang berpengaruh pada orang lain (lagu, film, kata-kata), bukan orang yang berbuat dengan sengaja. Ragam tulis.
+@kata Daya pikat
+衝撃的[しょうげきてき] | mengejutkan sekali
+圧倒[あっとう] | mengalahkan dengan kekuatan besar
+圧巻[あっかん] | bagian paling menonjol
+魅了[みりょう] | memikat
+魅惑[みわく] | daya tarik yang memabukkan
+魅力的[みりょくてき] | memesona
+感化[かんか] | mengubah orang lewat pengaruh baik
+影響力[えいきょうりょく] | kekuatan memengaruhi
+刺激的[しげきてき] | merangsang
+触発[しょくはつ] | terdorong oleh sesuatu
+@kata Menggugah hati
+啓発[けいはつ] | membuka wawasan
+示唆[しさ] | petunjuk halus
+目覚[めざ]め | sadar akan sesuatu
+開眼[かいげん] | terbuka mata akan hal baru
+悟[さと]り | pemahaman mendalam
+説得力[せっとくりょく] | daya meyakinkan
+説得[せっとく] | membujuk dengan alasan
+訴[うった]えかけます | menyentuh hati orang
+感動的[かんどうてき] | mengharukan
+呼[よ]び覚[さ]まします | membangkitkan kembali
+@kata Membawa hanyut
+揺[ゆ]さぶります | mengguncang
+突[つ]き動[うご]かします | mendorong bergerak
+駆[か]り立[た]てます | mendorong dengan kuat
+引[ひ]き込[こ]みます | menarik masuk
+引[ひ]きつけます | memikat perhatian
+惹[ひ]きつけます | menarik hati
+虜[とりこ] | orang yang terpikat
+臨場感[りんじょうかん] | rasa seolah hadir di tempat
+熱演[ねつえん] | akting dengan penuh semangat
+見[み]せ場[ば] | bagian yang paling menarik
+@kalimat Pasti
+その 歌[うた]~は~聞[き]く~人[ひと]~を~感動[かんどう]させ ずには おかない 。 | Lagu itu pasti menyentuh hati siapa pun yang mendengar.
+彼[かれ]~の~熱演[ねつえん]~は~観客[かんきゃく]~を~魅了[みりょう]せ ずには おかない 。 | Aktingnya yang penuh semangat pasti memikat penonton.
+あの~映画[えいが]~は~見[み]る~人[ひと]~を~引[ひ]き込[こ]ま ずには おかない 。 | Film itu pasti menarik orang yang menontonnya.
+先生[せんせい]~の~言葉[ことば]~は~生徒[せいと]~の~心[こころ]~を~揺[ゆ]さぶら ずには おかない 。 | Kata-kata guru pasti mengguncang hati murid.
+彼女[かのじょ]~の~熱意[ねつい]~は~周[まわ]り~の~人[ひと]~を~動[うご]かさ ずには おかない 。 | Kesungguhannya pasti menggerakkan orang sekitar.
+その 絵[え]~は~見[み]る~者[もの]~を~圧倒[あっとう]せ ずには おかない 。 | Lukisan itu pasti membuat takjub yang melihatnya.
+? Isi yang kosong: "Film itu pasti menarik orang yang menontonnya." | あの 映画[えいが] は 見[み]る 人[ひと] を 引[ひ]き込[こ]ま ＿ 。 | ずには おかない | に 足[た]る | に 堪[た]えない
+@dialog Percakapan: Sesudah menonton | Di bioskop
+Yumi: あの 映画[えいが] の 最後[さいご] は すごかった です ね 。 | Akhir film itu luar biasa, ya.
+Andi: ええ 。~見[み]る 人[ひと] を 感動[かんどう]させ ずには おかない と 思[おも]います 。 | Iya. Saya kira pasti menyentuh siapa pun yang menonton.
+Yumi: 音楽[おんがく] も 臨場感[りんじょうかん] が ありました 。 | Musiknya juga terasa nyata.
+Andi: 主役[しゅやく] の 熱演[ねつえん] も 見[み]せ場[ば] でした 。 | Akting pemeran utamanya juga jadi bagian terbaik.
+Yumi: もう 一度[いちど] 見[み]たい です 。 | Aku ingin menontonnya lagi.
+Andi: 来週[らいしゅう] も 一緒[いっしょ] に 行[い]きましょう 。 | Minggu depan ayo pergi bersama lagi.
+
+@unit ja-b218 | てこそ | Barulah
+@panduan てこそ
+Bentuk て ditambah **こそ** berarti **barulah ... dengan sungguh-sungguh**: **努力してこそ、夢はかないます** (barulah dengan berusaha, mimpi terkabul).
+@panduan Penutup N1
+Dipakai untuk menegaskan syarat yang membuat sesuatu bernilai. Kalimat sesudahnya selalu menyebut hal yang baik. Selamat, kamu sudah sampai di ujung materi N1!
+@kata Proses dan hasil
+遂行[すいこう] | menuntaskan hingga akhir
+実行[じっこう] | melaksanakan
+実現[じつげん] | menjadi kenyataan
+成就[じょうじゅ] | terkabul
+苦難[くなん] | kesukaran
+試練[しれん] | ujian berat
+初[はじ]めて | barulah untuk pertama kali
+真価[しんか] | nilai yang sebenarnya
+本領[ほんりょう] | kemampuan sejati
+旅立[たびだ]ち | berangkat melangkah baru
+@kata Titik pencapaian
+新[あら]たな | yang baru
+新境地[しんきょうち] | wilayah baru yang ditemukan
+総決算[そうけっさん] | rangkuman akhir
+総括[そうかつ] | pemaparan menyeluruh
+締[し]めくくり | penutup
+到達[とうたつ] | sampai pada tujuan
+到達点[とうたつてん] | titik yang dicapai
+通過点[つうかてん] | titik persinggahan
+出発点[しゅっぱつてん] | titik awal
+原点[げんてん] | asal mula
+@kata Warisan
+次世代[じせだい] | generasi berikutnya
+後進[こうしん] | yang datang kemudian
+道[みち]しるべ | penunjuk jalan
+羅針盤[らしんばん] | kompas
+灯火[ともしび] | cahaya pelita
+糧[かて] | bekal untuk hidup
+財産[ざいさん] | kekayaan yang berharga
+結晶[けっしょう] | hasil kerja keras yang mengendap
+蓄積[ちくせき] | tertimbun terus
+継承[けいしょう] | mewarisi
+@kalimat Barulah
+努力[どりょく]して こそ 、~夢[ゆめ]~は~かないます 。 | Barulah dengan berusaha, mimpi terkabul.
+自[みずか]ら~体験[たいけん]して こそ 、~本当[ほんとう]~の~意味[いみ]~が~分[わ]かります 。 | Barulah dengan mengalami sendiri, makna sebenarnya terasa.
+失敗[しっぱい]して こそ 、~人[ひと]~は~成長[せいちょう]します 。 | Barulah dengan gagal, orang tumbuh.
+仲間[なかま]~が いて こそ 、~ここ まで~来[こ]られました 。 | Justru karena ada teman, saya bisa sampai di sini.
+この 経験[けいけん]~は~これから~の~糧[かて]~に なります 。 | Pengalaman ini akan menjadi bekal ke depan.
+N1~の~学習[がくしゅう]~は~新[あら]たな~出発点[しゅっぱつてん]~です 。 | Belajar N1 adalah titik awal yang baru.
+? Isi yang kosong: "Barulah dengan berusaha, mimpi terkabul." | 努力[どりょく]して ＿ 、 夢[ゆめ] は かないます 。 | こそ | なくして | まみれ
+@dialog Percakapan: Selesai N1 | Merayakan bersama
+Yumi: とうとう N1 の 勉強[べんきょう] が 終[お]わりました ね 。 | Akhirnya belajar N1 selesai juga, ya.
+Andi: はい 。~長[なが]い 道[みち]のり でした 。 | Iya. Jalan yang panjang.
+Yumi: 難[むずか]しい こと も たくさん ありました ね 。 | Banyak juga hal yang sulit.
+Andi: でも 、~苦労[くろう]して こそ 、~力[ちから] が 付[つ]く と 思[おも]います 。 | Tetapi menurut saya, barulah dengan bersusah payah kemampuan tumbuh.
+Yumi: これ から も 一緒[いっしょ] に 頑張[がんば]りましょう 。 | Mari terus berusaha bersama.
+Andi: はい 。~新[あたら]しい 旅立[たびだ]ち です ね 。 | Iya. Ini awal perjalanan yang baru, ya.
