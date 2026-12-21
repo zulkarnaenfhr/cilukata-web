@@ -1,0 +1,197 @@
+# Bagian 2 · Percakapan pertama, unit 14-17.
+
+@unit ja-b14 | じかん | Jam dan waktu
+@panduan Menyebut jam
+Jam memakai **時** (ji), menit memakai **分** (fun atau pun). **半** (han) berarti lewat 30 menit: **三時半** adalah 3.30 atau setengah empat.
+@panduan Tiga bacaan yang khusus
+Jam 4 dibaca **よじ**, jam 7 **しちじ**, jam 9 **くじ**.
+**から** berarti dari atau mulai, **まで** berarti sampai.
+@kata Jam dan menit
+一時[いちじ] | pukul satu (1.00) | 1時
+四時[よじ] | pukul empat (4.00) | 4時
+七時[しちじ] | pukul tujuh (7.00) | 7時
+九時[くじ] | pukul sembilan (9.00) | 9時
+三時半[さんじはん] | pukul 3.30 (setengah empat) | 3時半
+五分[ごふん] | lima menit | 5分
+十分[じゅっぷん] | sepuluh menit | 10分
+何時[なんじ] | jam berapa
+@kata Bagian hari
+今[いま] | sekarang
+朝[あさ] | pagi
+昼[ひる] | siang
+夕方[ゆうがた] | sore
+夜[よる] | malam
+午前[ごぜん] | sebelum tengah hari (a.m.)
+午後[ごご] | sesudah tengah hari (p.m.)
+@kata Kegiatan dan batas waktu
+授業[じゅぎょう] | jam pelajaran
+休[やす]み | istirahat, libur
+何分[なんぷん] | menit ke berapa
+から | dari, mulai
+まで | sampai
+時間[じかん] | waktu
+@kalimat Menanyakan waktu
+今[いま] 何時[なんじ] です か 。 | Sekarang jam berapa?
+今[いま] 七時[しちじ] です 。 | Sekarang pukul tujuh.
+授業[じゅぎょう] は 八時[はちじ] から です 。 | Pelajaran mulai pukul delapan.
+学校[がっこう] は 午後[ごご] 三時[さんじ] まで です 。 | Sekolah sampai pukul tiga sore.
+授業[じゅぎょう] は 八時[はちじ] から 二時[にじ] まで です 。 | Pelajaran dari pukul delapan sampai pukul dua.
+? Bagaimana membaca 四時? | | よじ | よんじ | しじ
+? Bagaimana membaca 九時? | | くじ | きゅうじ | こじ
+? Isi yang kosong: "sampai pukul tiga" | 三時[さんじ] ＿ | まで | から | を
+@dialog Percakapan: Jam berapa? | Menunggu pulang
+Andi: すみません 、 今[いま] 何時[なんじ] です か 。 | Permisi, sekarang jam berapa?
+Yumi: 四時半[よじはん] です 。 | Pukul setengah lima.
+Andi: 授業[じゅぎょう] は 何時[なんじ] まで です か 。 | Pelajarannya sampai jam berapa?
+Yumi: 五時[ごじ] まで です 。 | Sampai pukul lima.
+Andi: ありがとう 。 | Terima kasih.
+> Hati-hati: **四時半** (4.30) dalam bahasa Indonesia disebut setengah lima.
+
+@unit ja-b15 | ようび と ひづけ | Hari dan tanggal
+@panduan Nama hari
+Semua nama hari berakhir dengan **曜日** (youbi): bulan 月, api 火, air 水, kayu 木, emas 金, tanah 土, matahari 日.
+@panduan Bulan dan tanggal
+Nama bulan adalah angka ditambah **月** (gatsu): **五月** = Mei. Tanggal 1 sampai 10 dan tanggal 20 punya bacaan khusus, misalnya **ついたち** (tanggal 1).
+@kata Hari dalam seminggu
+月曜日[げつようび] | hari Senin
+火曜日[かようび] | hari Selasa
+水曜日[すいようび] | hari Rabu
+木曜日[もくようび] | hari Kamis
+金曜日[きんようび] | hari Jumat
+土曜日[どようび] | hari Sabtu
+日曜日[にちようび] | hari Minggu
+何曜日[なんようび] | hari apa
+@kata Hari ini dan bulan
+今日[きょう] | hari ini
+明日[あした] | besok
+昨日[きのう] | kemarin
+一月[いちがつ] | Januari | 1月
+四月[しがつ] | April | 4月
+五月[ごがつ] | Mei | 5月
+八月[はちがつ] | Agustus | 8月
+十二月[じゅうにがつ] | Desember | 12月
+@kata Tanggal
+一日[ついたち] | tanggal 1 | 1日
+二日[ふつか] | tanggal 2 | 2日
+三日[みっか] | tanggal 3 | 3日
+五日[いつか] | tanggal 5 | 5日
+十日[とおか] | tanggal 10 | 10日
+二十日[はつか] | tanggal 20 | 20日
+何日[なんにち] | tanggal berapa
+誕生日[たんじょうび] | hari ulang tahun
+@kata Ucapan dan bertanya
+いつ | kapan
+何月[なんがつ] | bulan apa
+おめでとうございます | selamat (atas hari bahagia)
+> Tanggal 4 dibaca **よっか**, 6 **むいか**, 7 **なのか**, 8 **ようか**, 9 **ここのか**.
+@kalimat Bertanya hari dan tanggal
+今日[きょう] は 月曜日[げつようび] です 。 | Hari ini hari Senin.
+明日[あした] は 何曜日[なんようび] です か 。 | Besok hari apa?
+昨日[きのう] は 日曜日[にちようび] でした 。 | Kemarin hari Minggu.
+誕生日[たんじょうび] は いつ です か 。 | Ulang tahunmu kapan?
+私[わたし] の 誕生日[たんじょうび] は 五月[ごがつ] 三日[みっか] です 。 | Ulang tahun saya tanggal 3 Mei.
+> **でした** adalah bentuk lampau dari **です**.
+? Bagaimana membaca 一日 untuk tanggal 1? | | ついたち | いちにち | ひとつ
+? Mana yang berarti hari Rabu? | | 水曜日[すいようび] | 木曜日[もくようび] | 火曜日[かようび]
+@dialog Percakapan: Ulang tahun | Kapan ulang tahunmu?
+Yumi: アンディ さん の 誕生日[たんじょうび] は いつ です か 。 | Ulang tahun Andi kapan?
+Andi: 八月[はちがつ] 十日[とおか] です 。 | Tanggal 10 Agustus.
+Yumi: え 、 明日[あした] です ね 。 | Eh, besok, ya.
+Andi: はい 、 そうです 。 | Ya, betul.
+Yumi: おめでとう ございます 。 | Selamat ulang tahun.
+> **ね** di akhir kalimat artinya kira-kira "ya, kan".
+
+@unit ja-b16 | かぞく | Keluarga
+@panduan Keluarga sendiri dan keluarga orang lain
+Saat bercerita tentang keluargamu kepada orang lain, pakai **父, 母, 兄, 姉**.
+Untuk keluarga orang lain, atau saat memanggil orang tuamu, pakai **お父さん, お母さん, お兄さん, お姉さん**.
+@panduan Ada: います
+Untuk orang dan hewan, "ada" atau "punya" memakai **います**. Yang tidak ada: **いません**. Benda yang disebut ditandai **が**.
+@kata Keluarga sendiri
+父[ちち] | ayah (saya)
+母[はは] | ibu (saya)
+兄[あに] | kakak laki-laki (saya)
+姉[あね] | kakak perempuan (saya)
+弟[おとうと] | adik laki-laki
+妹[いもうと] | adik perempuan
+祖父[そふ] | kakek (saya)
+祖母[そぼ] | nenek (saya)
+@kata Panggilan hormat
+お父[とう]さん | ayah (orang lain atau panggilan)
+お母[かあ]さん | ibu (orang lain atau panggilan)
+お兄[にい]さん | kakak laki-laki (orang lain atau panggilan)
+お姉[ねえ]さん | kakak perempuan (orang lain atau panggilan)
+子[こ]ども | anak | 子供
+両親[りょうしん] | kedua orang tua
+家族[かぞく] | keluarga
+きょうだい | saudara kandung | 兄弟
+@kata Jumlah orang
+一人[ひとり] | satu orang | 1人
+二人[ふたり] | dua orang | 2人
+三人[さんにん] | tiga orang | 3人
+四人[よにん] | empat orang | 4人
+何人[なんにん] | berapa orang
+います | ada (orang atau hewan)
+いません | tidak ada (orang atau hewan)
+かわいい | lucu, imut
+@kalimat Bercerita tentang keluarga
+私[わたし] の 家族[かぞく] は 四人[よにん] です 。 | Keluarga saya empat orang.
+弟[おとうと] が います 。 | Saya punya adik laki-laki.
+姉[あね] は いません 。 | Saya tidak punya kakak perempuan.
+父[ちち] は 会社員[かいしゃいん] です 。 | Ayah saya karyawan kantor.
+妹[いもうと] は 七歳[ななさい] です 。 | Adik perempuan saya berumur 7 tahun.
+きょうだい は 何人[なんにん] います か 。 | Ada berapa saudaramu?
+? Isi yang kosong: "Saya punya adik laki-laki." | 弟[おとうと] ＿ います 。 | が | を | の
+? Menyebut ibu sendiri saat bercerita kepada guru: | | 母[はは] | お母[かあ]さん | 姉[あね]
+@dialog Percakapan: Keluargaku | Saudara
+Yumi: アンディ さん は きょうだい が います か 。 | Andi punya saudara?
+Andi: はい 、 妹[いもうと] が います 。 | Ya, saya punya adik perempuan.
+Yumi: 妹[いもうと] さん は 何歳[なんさい] です か 。 | Adikmu umur berapa?
+Andi: 八歳[はっさい] です 。 | Delapan tahun.
+Yumi: かわいい です ね 。 | Lucu, ya.
+> **妹さん** memakai さん karena membicarakan adik orang lain.
+
+@unit ja-b17 | もちもの | Benda dan milik
+@panduan この, その, あの
+**これ, それ, あれ** berdiri sendiri. **この, その, あの** harus diikuti kata benda: **この本** (buku ini).
+@panduan Milik siapa
+**誰の** berarti "milik siapa". Jawab dengan **の**: **私のです** (punya saya).
+@kata Alat sekolah
+本[ほん] | buku
+ペン | pena
+えんぴつ | pensil | 鉛筆
+消[け]しゴム | penghapus
+辞書[じしょ] | kamus
+机[つくえ] | meja tulis
+いす | kursi | 椅子
+かばん | tas | 鞄
+@kata Barang pribadi
+傘[かさ] | payung
+時計[とけい] | jam (benda penunjuk waktu)
+鍵[かぎ] | kunci
+携帯[けいたい] | ponsel
+眼鏡[めがね] | kacamata | めがね,メガネ
+ハンカチ | saputangan
+もの | barang | 物
+@kata Menunjuk dan bertanya
+この | ... ini (diikuti benda)
+その | ... itu (dekat lawan bicara)
+あの | ... itu (jauh dari kita berdua)
+どの | ... yang mana
+誰[だれ]の | milik siapa | だれの
+私[わたし]の | milik saya
+たぶん | mungkin
+@kalimat Milik siapa
+この 本[ほん] は 私[わたし] の です 。 | Buku ini milik saya.
+その かばん は 誰[だれ] の です か 。 | Tas itu punya siapa?
+あの 傘[かさ] は 先生[せんせい] の です 。 | Payung di sana itu milik guru.
+これ は 私[わたし] の 携帯[けいたい] じゃ ありません 。 | Ini bukan ponsel saya.
+あなた の 鍵[かぎ] は どれ です か 。 | Kuncimu yang mana?
+? Isi yang kosong: "Buku ini milik saya." | ＿ 本[ほん] は 私[わたし] の です 。 | この | これ | どれ
+? Isi yang kosong: "Payung milik siapa?" | 誰[だれ] ＿ 傘[かさ] です か 。 | の | は | を
+@dialog Percakapan: Payung siapa? | Barang ketinggalan
+Yumi: この 傘[かさ] は アンディ さん の です か 。 | Apakah payung ini milik Andi?
+Andi: いいえ 、 私[わたし] の じゃ ありません 。 | Bukan, itu bukan punya saya.
+Yumi: じゃあ 、 誰[だれ] の です か 。 | Kalau begitu, punya siapa?
+Andi: たぶん 、 先生[せんせい] の です 。 | Mungkin punya guru.
+Yumi: そうです か 。 | Oh, begitu.
