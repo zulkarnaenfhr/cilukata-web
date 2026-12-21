@@ -96,7 +96,7 @@ Nama bulan adalah angka ditambah **月** (gatsu): **五月** = Mei. Tanggal 1 sa
 @dialog Percakapan: Ulang tahun | Kapan ulang tahunmu?
 Yumi: アンディ さん の 誕生日[たんじょうび] は いつ です か 。 | Ulang tahun Andi kapan?
 Andi: 八月[はちがつ] 十日[とおか] です 。 | Tanggal 10 Agustus.
-Yumi: え 、 明日[あした] です ね 。 | Eh, besok, ya.
+Yumi: え 、 今日[きょう] です ね 。 | Eh, hari ini, ya.
 Andi: はい 、 そうです 。 | Ya, betul.
 Yumi: おめでとう ございます 。 | Selamat ulang tahun.
 > **ね** di akhir kalimat artinya kira-kira "ya, kan".

@@ -183,7 +183,7 @@ Andi: はい 、 おいしい です 。 | Ya, enak.
 @dialog Percakapan: Di restoran | Memesan makanan
 Pelayan: いらっしゃいませ 。 | Selamat datang.
 Andi: すみません 、 カレー を お願[ねが]いします 。 | Permisi, saya pesan kari.
-Pelayan: お 飲[の]み物[もの] は ？ | Minumannya?
+Pelayan: お飲[の]み物[もの] は ？ | Minumannya?
 Andi: 冷[つめ]たい お茶[ちゃ] を ください 。 | Minta teh dingin.
 Andi: 水[みず] も 二[ふた]つ ください 。 | Air putihnya juga dua, ya.
 Pelayan: はい 。 | Baik.

@@ -41,7 +41,8 @@ Pada **こんにちは** dan **こんばんは**, huruf は di akhir dibaca **wa
 ? Saat pulang ke rumah kita mengucapkan... | | ただいま | いってきます | さようなら
 @dialog Percakapan: Pagi di rumah | Berangkat sekolah
 Andi: おかあさん 、 おはよう 。 | Bu, selamat pagi.
-Ibu: おはよう 。 パン 、 どうぞ 。 | Selamat pagi. Ini rotinya, silakan.
+Ibu: おはよう 。 | Selamat pagi.
+Ibu: パン 、 どうぞ 。 | Ini rotinya, silakan.
 Andi: ありがとう 。 いただきます 。 | Terima kasih. Selamat makan.
 Andi: ごちそうさまでした 。 いってきます 。 | Terima kasih, enak. Aku berangkat.
 Ibu: いってらっしゃい 。 | Hati-hati di jalan.
@@ -80,7 +81,7 @@ Tambahkan **か** di akhir untuk bertanya. **の** menghubungkan pemilik dengan 
 私[わたし] は 学生[がくせい] です 。 | Saya pelajar.
 私[わたし] の 名前[なまえ] は アンディ です 。 | Nama saya Andi.
 ゆみ さん は 日本人[にほんじん] です 。 | Yumi orang Jepang.
-お 名前[なまえ] は 何[なん] です か 。 | Siapa nama Anda?
+お名前[なまえ] は 何[なん] です か 。 | Siapa nama Anda?
 私[わたし] は 会社員[かいしゃいん] じゃ ありません 。 | Saya bukan karyawan kantor.
 > **お名前** adalah bentuk sopan untuk nama orang lain. Secara harfiah Jepang bertanya "nama Anda apa".
 ? Isi yang kosong: "Saya pelajar." | 私[わたし] ＿ 学生[がくせい] です 。 | は | を | か
