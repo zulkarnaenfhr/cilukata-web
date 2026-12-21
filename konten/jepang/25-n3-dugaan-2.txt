@@ -1,0 +1,162 @@
+# Bagian 11 · Dugaan dan kesan (N3), unit 84-86: はずがない, わけだ, がる.
+
+@unit ja-b84 | はずがありません | Tidak mungkin
+@panduan はずがありません
+**はずがありません** berarti **tidak mungkin**, karena bertentangan dengan apa yang kita tahu: **親友が約束を破るはずがありません**.
+@panduan わけがありません
+**わけがありません** artinya hampir sama, dengan nada lebih kuat: **mustahil**.
+@kata Sifat orang
+正直[しょうじき] | jujur
+素直[すなお] | mau menerima nasihat
+勤勉[きんべん] | rajin
+怠[なま]け者[もの] | pemalas
+慎重[しんちょう] | sangat berhati-hati
+積極的[せっきょくてき] | mau berinisiatif
+消極的[しょうきょくてき] | cenderung menunggu saja
+我慢強[がまんづよ]い | tahan banting
+負[ま]けず嫌[ぎら]い | tidak mau kalah
+恥[は]ずかしがり屋[や] | anak pemalu
+@kata Perbuatan kurang baik
+裏切[うらぎ]ります | mengkhianati
+ごまかします | mengelabui
+盗[ぬす]みます | mencuri
+破[やぶ]ります | merobek, melanggar janji
+サボります | bolos dari tugas
+自慢[じまん]します | menyombongkan
+意地悪[いじわる] | jahil menyakitkan
+悪口[わるくち] | omongan menjelekkan
+仲間外[なかまはず]れ | dikucilkan
+仲直[なかなお]り | berbaikan lagi
+@kata Persahabatan
+親友[しんゆう] | sahabat karib
+仲間[なかま] | kawan sekelompok
+信頼[しんらい] | kepercayaan
+友情[ゆうじょう] | persahabatan
+尊敬[そんけい]します | mengagumi dan menghormati
+けんか | pertengkaran
+誤解[ごかい] | salah paham
+理解[りかい]します | memahami
+まさか | masa iya
+絶対[ぜったい]に | pokoknya, tanpa kecuali
+@kalimat Mustahil
+あの~正直[しょうじき]な~子[こ]~が ごまかす はず が ありません 。 | Tidak mungkin anak yang jujur itu mengelabui.
+親友[しんゆう]~が~約束[やくそく]~を 破[やぶ]る はず が ありません 。 | Tidak mungkin sahabat saya melanggar janji.
+この~量[りょう]~を~一人[ひとり]~で 食[た]べきれる わけ が ありません 。 | Mustahil porsi sebanyak ini habis dimakan sendirian.
+怠[なま]け者[もの]~の~兄[あに]~が 早起[はやお]きする わけ が ありません 。 | Mustahil kakak saya yang pemalas itu bangun pagi.
+まさか~夏[なつ]~に~雪[ゆき] が 降[ふ]る わけ が ありません 。 | Masa iya, mustahil turun salju di musim panas.
+あの~人[ひと]~が~犯人[はんにん]~の はず が ありません 。 | Tidak mungkin orang itu pelakunya.
+? Isi yang kosong: "Tidak mungkin dia mengelabui." | あの 子[こ] が ごまかす はず ＿ ありません 。 | が | を | に
+@dialog Percakapan: Kabar tentang teman | Jangan cepat percaya
+Yumi: けん~くん が 掃除[そうじ] を サボった らしいです よ 。 | Kabarnya Ken bolos piket.
+Andi: まさか 。 けん~くん が サボる はず が ありません 。 | Masa. Tidak mungkin Ken bolos.
+Yumi: どうして です か 。 | Kenapa?
+Andi: いつも まじめ~に 掃除[そうじ]して います から 。 | Karena dia selalu piket dengan sungguh-sungguh.
+Yumi: じゃあ 、 誤解[ごかい] かもしれません ね 。 | Kalau begitu, mungkin salah paham.
+Andi: はい 。 けん~くん に 聞[き]いて みましょう 。 | Ya. Ayo kita tanyakan pada Ken.
+
+@unit ja-b85 | わけです | Pantas saja dan bukan berarti
+@panduan わけです
+**わけです** berarti **pantas saja** atau **jadi begitulah sebabnya**: **道理で上手なわけです**.
+@panduan わけではありません
+**わけではありません** berarti **bukan berarti**: **野菜が嫌いなわけではありません** (bukan berarti saya benci sayur).
+@kata Penegas
+なるほど | oh, saya paham sekarang
+道理[どうり]で | pantas saja
+つまり | dengan kata lain
+実[じつ]は | sebenarnya
+必[かなら]ずしも | belum tentu (dengan negatif)
+まったく | sama sekali
+別[べつ]に | tidak secara khusus (dengan negatif)
+特[とく]に | terutama
+もちろん | tentu saja
+やはり | ternyata memang
+@kata Soal makan
+好[す]き嫌[きら]い | pilih-pilih makanan
+好物[こうぶつ] | makanan kesukaan
+大盛[おおも]り | porsi besar
+おかわり | tambah satu porsi lagi
+食[た]べ残[のこ]し | makanan yang tersisa
+満腹[まんぷく] | kenyang
+空腹[くうふく] | perut kosong
+おやつ | camilan sore
+食材[しょくざい] | bahan makanan
+偏[かたよ]ります | menjadi berat sebelah
+@kata Duduk perkara
+事情[じじょう] | duduk perkara
+場合[ばあい] | dalam hal tertentu
+本音[ほんね] | isi hati yang sebenarnya
+冗談[じょうだん] | gurauan
+本気[ほんき] | bersungguh-sungguh
+当然[とうぜん] | sudah sewajarnya
+例外[れいがい] | pengecualian
+否定[ひてい]します | menyangkal
+納得[なっとく]します | menerima penjelasan
+@kalimat Jadi begitu
+道理[どうり]で 上手[じょうず]な わけ です ね 。 | Pantas saja pandai, ya.
+日本[にほん]~に~住[す]んでいた から 、 日本語[にほんご]~が 上手[じょうず]な わけ です 。 | Karena pernah tinggal di Jepang, pantas saja bahasa Jepangnya pandai.
+野菜[やさい]~が~嫌[きら]いな わけ では ありません 。 | Bukan berarti saya benci sayur.
+高[たか]い~物[もの]~が~いつも いい わけ では ありません 。 | Bukan berarti barang mahal selalu bagus.
+先生[せんせい]~は 怒[おこ]っている わけ では ありません 。 | Bukan berarti Bapak Guru sedang marah.
+朝[あさ]ご飯[はん]~を~食[た]べなかった から 、 空腹[くうふく]な わけ です 。 | Karena tidak sarapan, pantas saja perutnya kosong.
+? Isi yang kosong: "Bukan berarti saya benci sayur." | 野菜[やさい] が 嫌[きら]いな わけ ＿ ありません 。 | では | に | を
+@dialog Percakapan: Sayur di piring | Saat makan siang
+Yumi: 野菜[やさい] を 残[のこ]して います ね 。 嫌[きら]い です か 。 | Sayurmu tersisa. Tidak suka?
+Andi: 嫌[きら]いな わけ では ありません 。 | Bukan berarti tidak suka.
+Andi: さっき おやつ を たくさん 食[た]べました 。 | Tadi saya makan banyak camilan.
+Yumi: なるほど 。 だから 満腹[まんぷく]な わけ です ね 。 | Oh, begitu. Pantas saja kenyang.
+Andi: はい 。 でも 、 少[すこ]し は 食[た]べます 。 | Ya. Tetapi akan saya makan sedikit.
+Yumi: 食[た]べ残[のこ]し は もったいない です よ 。 | Sayang kalau makanan tersisa, lho.
+
+@unit ja-b86 | がります たがります | Perasaan orang lain
+@panduan がります
+Untuk perasaan **orang lain** yang terlihat, kata sifat い membuang **い** lalu ditambah **がります**: **寒い** menjadi **寒がります**. Bendanya ditandai **を**: **犬を怖がります**.
+@panduan たがります
+Keinginan orang lain memakai **たがります**: **行きたがります**. Untuk diri sendiri tetap **たい**.
+@kata Terlihat merasa
+寒[さむ]がります | tampak kedinginan
+暑[あつ]がります | tampak kegerahan
+怖[こわ]がります | tampak takut
+嬉[うれ]しがります | tampak girang
+寂[さび]しがります | tampak kesepian
+恥[は]ずかしがります | tampak malu
+面倒[めんどう]くさがります | tampak malas repot
+不思議[ふしぎ]がります | tampak heran
+ほしがります | tampak menginginkan barang
+痛[いた]がります | tampak kesakitan
+@kata Terlihat ingin
+行[い]きたがります | ingin pergi (orang lain)
+食[た]べたがります | ingin makan (orang lain)
+遊[あそ]びたがります | ingin bermain (orang lain)
+知[し]りたがります | ingin tahu (orang lain)
+帰[かえ]りたがります | ingin pulang (orang lain)
+見[み]たがります | ingin melihat (orang lain)
+やりたがります | ingin melakukan (orang lain)
+触[さわ]りたがります | ingin menyentuh (orang lain)
+聞[き]きたがります | ingin mendengar (orang lain)
+@kata Adik dan hewan kecil
+甘[あま]えます | bermanja-manja
+泣[な]き虫[むし] | anak cengeng
+人見知[ひとみし]り | malu pada orang yang belum dikenal
+好奇心[こうきしん] | rasa ingin tahu
+いたずら | keisengan
+なつきます | menjadi lengket dan jinak
+吠[ほ]えます | menggonggong
+なでます | mengelus
+子犬[こいぬ] | anak anjing
+子猫[こねこ] | anak kucing
+喜[よろこ]びます | bergembira
+@kalimat Kelihatannya
+弟[おとうと]~は~犬[いぬ] を 怖[こわ]がります 。 | Adik laki-laki saya takut pada anjing.
+妹[いもうと]~は~私[わたし]~の~物[もの] を ほしがります 。 | Adik perempuan saya selalu ingin barang milik saya.
+子犬[こいぬ]~は~外[そと]~へ 行[い]きたがっています 。 | Anak anjing itu ingin pergi ke luar.
+祖母[そぼ]~は~寒[さむ]がる ので 、 窓[まど]~を~閉[し]めます 。 | Nenek kelihatan kedinginan, jadi jendela saya tutup.
+子猫[こねこ]~は~私[わたし]~に なついて います 。 | Anak kucing itu lengket pada saya.
+赤[あか]ちゃん~は~一人[ひとり]~に~なる と 寂[さび]しがります 。 | Bayi itu tampak kesepian kalau ditinggal sendiri.
+? Isi yang kosong: "Adik saya ingin pergi ke taman." | 弟[おとうと] は 公園[こうえん] へ 行[い]き ＿ います 。 | たがって | たくて | たくで
+@dialog Percakapan: Anak anjing | Bertamu ke rumah teman
+Yumi: その 子犬[こいぬ] は かわいい です ね 。 | Anak anjing itu lucu, ya.
+Andi: はい 。 でも 、 人見知[ひとみし]り です 。 | Ya. Tetapi dia malu pada orang baru.
+Yumi: 私[わたし] を 怖[こわ]がって います か 。 | Apakah dia takut pada saya?
+Andi: いいえ 、 恥[は]ずかしがって いる ようです 。 | Tidak, sepertinya dia malu.
+Yumi: なでて も いい です か 。 | Boleh saya elus?
+Andi: はい 。 ゆっくり なでる と 喜[よろこ]びます 。 | Boleh. Kalau dielus pelan-pelan, dia senang.

@@ -134,9 +134,11 @@ describe('bangunKursus', () => {
 字[じ] を 書[か]きます 。 | Menulis huruf.
 食[た]べた ばかり です 。 | Baru makan.
 帰[かえ]った ところ です 。 | Baru pulang.
+来[く]る はず が ありません 。 | Tidak mungkin datang.
+勝[か]てる わけ が ありません 。 | Mustahil menang.
 `;
     const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
-    const rancu = [['ほど', 'くらい'], ['くらい', 'ほど'], ['ために', 'ように'], ['ように', 'ために'], ['らしい', 'みたい'], ['みたい', 'らしい'], ['みたい', 'ようです'], ['ようです', 'みたい'], ['が', 'を'], ['ばかり', 'ところ'], ['ところ', 'ばかり']];
+    const rancu = [['ほど', 'くらい'], ['くらい', 'ほど'], ['ために', 'ように'], ['ように', 'ために'], ['らしい', 'みたい'], ['みたい', 'らしい'], ['みたい', 'ようです'], ['ようです', 'みたい'], ['が', 'を'], ['ばかり', 'ところ'], ['ところ', 'ばかり'], ['はず', 'わけ'], ['わけ', 'はず']];
     for (const s of soal) {
       for (const [a, b] of rancu) if (s.answer!.includes(a!)) expect(s.distractors, s.question).not.toContain(b);
     }
