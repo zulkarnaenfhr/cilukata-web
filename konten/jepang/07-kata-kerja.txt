@@ -133,7 +133,7 @@ Jawaban singkat "belum" adalah **いいえ、まだです**.
 先週[せんしゅう]~漢字[かんじ] を 覚[おぼ]えました 。 | Minggu lalu saya menghafal kanji.
 宿題[しゅくだい] を 忘[わす]れました 。 | Saya lupa PR.
 ? Mana yang artinya "sudah makan"? | | 食[た]べました | 食[た]べません | 食[た]べます
-? Mana yang artinya "kemarin tidak minum"? | | 飲[の]みませんでした | 飲[の]みました | 飲[の]みます
+? Mana yang artinya "kemarin tidak minum"? | | 飲[の]みません でした | 飲[の]みました | 飲[の]みます
 @dialog Percakapan: Lupa | Besok ada ujian
 Yumi: もう~宿題[しゅくだい] を しました か 。 | Apakah kamu sudah mengerjakan PR?
 Andi: いいえ 、 まだ です 。 | Tidak, belum.

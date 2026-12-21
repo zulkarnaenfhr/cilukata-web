@@ -82,7 +82,7 @@ Hal yang disukai atau dikuasai ditandai **が**: **猫が好きです** (suka ku
 私[わたし]~は~猫[ねこ] が 好[す]き です 。 | Saya suka kucing.
 あまり 便利[べんり] じゃ ありません 。 | Tidak begitu praktis.
 ゆみ~さん~は~インドネシア語[ご] が 上手[じょうず] です 。 | Yumi pandai berbahasa Indonesia.
-? Isi yang kosong: "kota yang tenang" | 静[しず]か ＿ 町[まち] | な | の | い
+? Isi yang kosong: "kota yang tenang" | 静[しず]か ＿ 町[まち] | な | に | い
 ? Isi yang kosong: "Saya suka kucing." | 猫[ねこ] ＿ 好[す]き です 。 | が | で | へ
 @dialog Percakapan: Makanan kesukaan | Suka ikan?
 Yumi: アンディ~さん~は~魚[さかな] が 好[す]き です か 。 | Apakah Andi suka ikan?

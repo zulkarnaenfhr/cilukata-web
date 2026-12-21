@@ -13,7 +13,7 @@ Pada **こんにちは** dan **こんばんは**, huruf は di akhir dibaca **wa
 こんばんは | selamat malam (saat bertemu) | 今晩は
 おやすみなさい | selamat tidur
 さようなら | selamat tinggal
-また明日[あした] | sampai besok
+また 明日[あした] | sampai besok
 はい | ya
 いいえ | tidak
 @kata Terima kasih dan maaf

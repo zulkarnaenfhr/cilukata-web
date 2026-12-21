@@ -1,0 +1,192 @@
+# Bagian 4 · Lanjutan N5, unit 35-38 (ajakan, tubuh, jumlah, perbandingan).
+
+@unit ja-b35 | さそい と やくそく | Ajakan dan janji
+@panduan ませんか dan ましょう
+**ませんか** mengajak dengan halus: **映画を見ませんか** (Mau menonton film bersama?).
+**ましょう** berarti "ayo": **行きましょう** (ayo pergi). **ましょうか** menanyakan pendapat: **何時に会いましょうか** (Bertemu jam berapa, ya?).
+@panduan Menolak dengan sopan
+Orang Jepang jarang menolak langsung. Cukup katakan **すみません、ちょっと…** atau **また今度** (lain kali saja).
+@kata Janji
+約束[やくそく] | janji
+予定[よてい] | rencana, jadwal
+用事[ようじ] | urusan, keperluan
+都合[つごう] | keadaan jadwal
+一緒[いっしょ] に | bersama-sama
+会[あ]います | bertemu
+遊[あそ]びます | bermain
+待[ま]ち合[あ]わせ | janjian bertemu
+@kata Mengajak
+行[い]きましょう | ayo pergi
+食[た]べましょう | ayo makan
+遊[あそ]びましょう | ayo bermain
+休[やす]みましょう | ayo beristirahat
+行[い]きません か | maukah pergi bersama?
+見[み]ません か | maukah menonton bersama?
+@kata Menanggapi
+いい です ね | wah, boleh juga
+ぜひ | tentu, mau sekali
+残念[ざんねん] | sayang sekali
+また 今度[こんど] | lain kali saja
+楽[たの]しみ | tidak sabar menantikan
+都合[つごう] が 悪[わる]い | jadwalnya tidak cocok
+@kalimat Membuat janji
+一緒[いっしょ]~に~昼[ひる]ご飯[はん] を 食[た]べません か 。 | Mau makan siang bersama?
+公園[こうえん] で 遊[あそ]びましょう 。 | Ayo bermain di taman.
+駅[えき] で 会[あ]いましょう 。 | Ayo bertemu di stasiun.
+土曜日[どようび]~は 都合[つごう] が いい です か 。 | Apakah hari Sabtu waktumu cocok?
+三時[さんじ]~に~駅[えき] で 会[あ]いましょう 。 | Ayo bertemu di stasiun pukul tiga.
+? Ajakan "ayo pergi": | | 行[い]きましょう | 行[い]きました | 行[い]きません
+? Untuk menolak ajakan dengan halus, kita bisa bilang... | | また 今度[こんど] | ぜひ | いい です ね
+@dialog Percakapan: Nonton film | Janjian hari Minggu
+Yumi: アンディ~さん 、 日曜日[にちようび]~に~映画[えいが] を 見[み]ません か 。 | Andi, mau menonton film hari Minggu?
+Andi: いい です ね 。 | Wah, boleh juga.
+Andi: 何時[なんじ] に 会[あ]いましょう か 。 | Bertemu jam berapa, ya?
+Yumi: 一時[いちじ]~に~駅[えき] で 会[あ]いましょう 。 | Ayo bertemu di stasiun pukul satu.
+Andi: はい 、 楽[たの]しみ です 。 | Baik, saya tidak sabar.
+
+@unit ja-b36 | からだ と びょうき | Tubuh dan sakit
+@panduan Sakit di mana: が痛いです
+Sebut bagian tubuhnya, lalu **が痛いです**: **頭が痛いです** (kepala saya sakit).
+**熱があります** berarti demam. **風邪です** berarti sedang flu atau pilek.
+@panduan Di dokter
+Dokter biasanya bertanya **どうしましたか** (Kenapa?). Kepada orang sakit kita mengucapkan **お大事に** (semoga lekas sembuh).
+@kata Anggota tubuh
+頭[あたま] | kepala
+目[め] | mata
+耳[みみ] | telinga
+鼻[はな] | hidung
+口[くち] | mulut
+歯[は] | gigi
+手[て] | tangan
+足[あし] | kaki
+@kata Sedang sakit
+お腹[なか] | perut
+のど | tenggorokan
+熱[ねつ] | demam
+風邪[かぜ] | flu, pilek
+せき | batuk
+痛[いた]い | sakit, nyeri
+薬[くすり] | obat
+@kata Berobat
+病気[びょうき] | penyakit
+歯医者[はいしゃ] | dokter gigi
+保健室[ほけんしつ] | ruang UKS
+少[すこ]し | sedikit
+どうしました | ada apa, kenapa
+お大事[だいじ] に | semoga lekas sembuh
+@kalimat Saat tidak enak badan
+頭[あたま] が 痛[いた]い です 。 | Kepala saya sakit.
+歯[は] が 痛[いた]い です 。 | Gigi saya sakit.
+熱[ねつ] が あります 。 | Saya demam.
+この 薬[くすり] を 飲[の]んで ください 。 | Tolong minum obat ini.
+今日[きょう]~は~学校[がっこう] を 休[やす]みます 。 | Hari ini saya tidak masuk sekolah.
+> **学校を休みます** berarti tidak masuk sekolah (izin atau sakit).
+? Isi yang kosong: "Gigi saya sakit." | 歯[は] が ＿ です 。 | 痛[いた]い | 熱[あつ]い | 甘[あま]い
+? Mana yang berarti perut? | | お腹[なか] | お金[かね] | のど
+@dialog Percakapan: Di dokter | Sakit tenggorokan
+Dokter: どうしました か 。 | Ada keluhan apa?
+Andi: のど が 痛[いた]い です 。 | Tenggorokan saya sakit.
+Dokter: 熱[ねつ] は あります か 。 | Apakah demam?
+Andi: はい 、 少[すこ]し あります 。 | Ya, sedikit.
+Dokter: 風邪[かぜ] です ね 。 | Ini flu, ya.
+Dokter: お大事[だいじ] に 。 | Semoga lekas sembuh.
+
+@unit ja-b37 | かぞえかた | Menghitung benda
+@panduan Kata bantu bilangan
+Orang Jepang menghitung dengan kata bantu menurut bentuk benda: **枚** (tipis), **本** (panjang), **台** (mesin), **個** (benda kecil), **冊** (buku), **匹** (hewan kecil), **杯** (gelas), **回** (kali).
+@panduan Bunyinya bisa berubah
+**一本** dibaca いっぽん, **二本** にほん, **三本** さんぼん. Begitu juga **匹**: いっぴき, にひき, さんびき.
+Untuk menyebut jumlah, letakkan sesudah partikel: **紙を二枚ください**.
+@kata Lembar, batang, unit, jilid
+一枚[いちまい] | selembar
+二枚[にまい] | dua lembar
+一本[いっぽん] | satu batang
+三本[さんぼん] | tiga batang
+一台[いちだい] | satu unit (mesin atau kendaraan)
+二台[にだい] | dua unit (mesin atau kendaraan)
+一冊[いっさつ] | satu jilid buku
+二冊[にさつ] | dua jilid buku
+@kata Biji, ekor, gelas, kali
+一個[いっこ] | satu biji
+三個[さんこ] | tiga biji
+一匹[いっぴき] | satu ekor
+三匹[さんびき] | tiga ekor
+一杯[いっぱい] | segelas
+三杯[さんばい] | tiga gelas
+一回[いっかい] | satu kali
+何回[なんかい] | berapa kali
+@kata Bertanya jumlah
+いくつ | berapa buah
+四[よっ]つ | empat buah | 4つ
+五[いつ]つ | lima buah | 5つ
+たくさん | banyak
+全部[ぜんぶ] で | semuanya, totalnya
+紙[かみ] | kertas
+切手[きって] | perangko
+@kalimat Meminta dan menghitung
+紙[かみ]~を~二枚[にまい] ください 。 | Minta kertas dua lembar.
+猫[ねこ]~が~三匹[さんびき] います 。 | Ada tiga ekor kucing.
+車[くるま]~が~一台[いちだい] あります 。 | Ada satu mobil.
+りんご~は~いくつ あります か 。 | Apelnya ada berapa buah?
+水[みず]~を~一杯[いっぱい] ください 。 | Minta air satu gelas.
+? Bagaimana membaca 三本? | | さんぼん | さんほん | さんぽん
+? Bagaimana membaca 一匹? | | いっぴき | いちひき | いっひき
+? Kata bantu untuk menghitung buku: | | 冊[さつ] | 枚[まい] | 匹[ひき]
+@dialog Percakapan: Di toko alat tulis | Membeli buku tulis
+Penjaga: いらっしゃいませ 。 | Selamat datang.
+Andi: この~ノート~を~二冊[にさつ] ください 。 | Minta buku tulis ini dua.
+Andi: ペン~も~一本[いっぽん] ください 。 | Pena juga satu.
+Penjaga: 全部[ぜんぶ] で 五百円[ごひゃくえん] です 。 | Semuanya 500 yen.
+Andi: はい 、 どうぞ 。 | Ini, silakan.
+Penjaga: ありがとう ございます 。 | Terima kasih.
+
+@unit ja-b38 | くらべる と りゆう | Perbandingan dan alasan
+@panduan より, ほうが, dan 一番
+**象は猫より大きいです**: gajah lebih besar daripada kucing.
+**電車のほうが速いです**: kereta yang lebih cepat.
+**の中で...が一番**: paling ... di antara semuanya.
+Untuk memilih di antara dua: **AとBとどちらが好きですか**.
+@panduan から dan でも
+**から** di akhir alasan berarti "karena": **雨ですから、バスで行きます**.
+**でも** di awal kalimat berarti "tetapi".
+@panduan Selamat, kamu sampai di akhir N5
+Kamu sudah belajar kana, salam, angka, waktu, kata kerja, kata sifat, bentuk て, dan perbandingan. Ulangi pelajaran lama dari waktu ke waktu supaya tidak lupa.
+@kata Membandingkan
+より | daripada
+ほう が | yang lebih
+一番[いちばん] | paling, nomor satu
+どちら | yang mana (dari dua)
+もっと | lebih lagi
+同[おな]じ | sama
+違[ちが]います | berbeda
+@kata Menyambung pikiran
+でも | tetapi
+だから | karena itu
+どうして | mengapa
+そして | lalu, dan
+それに | lagi pula
+理由[りゆう] | alasan
+@kata Sifat untuk dibandingkan
+速[はや]い | cepat
+遅[おそ]い | lambat
+多[おお]い | banyak jumlahnya
+少[すく]ない | sedikit jumlahnya
+高[たか]い | tinggi, mahal
+低[ひく]い | rendah
+重[おも]い | berat
+軽[かる]い | ringan
+@kalimat Membandingkan dan memberi alasan
+象[ぞう]~は~猫[ねこ] より 大[おお]きい です 。 | Gajah lebih besar daripada kucing.
+バス~より~電車[でんしゃ]~の~ほう が 速[はや]い です 。 | Kereta lebih cepat daripada bus.
+果物[くだもの]~の~中[なか]~で~りんご が 一番[いちばん] 好[す]き です 。 | Di antara buah-buahan, saya paling suka apel.
+雨[あめ] です から 、 バス で 行[い]きます 。 | Karena hujan, saya pergi naik bus.
+難[むずか]しい です 。 でも 、 楽[たの]しい です 。 | Sulit. Tetapi menyenangkan.
+? Isi yang kosong: "Gajah lebih besar daripada kucing." | 象[ぞう] は 猫[ねこ] ＿ 大[おお]きい です 。 | より | まで | へ
+? Isi yang kosong: "Kereta yang paling cepat." | 電車[でんしゃ] が ＿ 速[はや]い です 。 | 一番[いちばん] | まで | でも
+@dialog Percakapan: Musim favorit | Obrolan penutup
+Yumi: アンディ~さん~は~夏[なつ]~と~冬[ふゆ]~と~どちら が 好[す]き です か 。 | Andi lebih suka musim panas atau musim dingin?
+Andi: 夏[なつ] の ほう が 好[す]き です 。 | Saya lebih suka musim panas.
+Yumi: どうして です か 。 | Kenapa?
+Andi: 海[うみ] が 好[す]き です から 。 | Karena saya suka laut.
+Yumi: 日本語[にほんご] は 難[むずか]しい です か 。 | Apakah bahasa Jepang sulit?
+Andi: はい 。 でも 、 とても 楽[たの]しい です 。 | Ya. Tetapi sangat menyenangkan.

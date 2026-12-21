@@ -1,0 +1,188 @@
+# Bagian 4 · Lanjutan N5, unit 31-34 (bentuk て, ています, izin, keinginan).
+
+@bagian ja-s4 | Bagian 4 · Lanjutan N5 | N5のしあげ | Bentuk て, izin, keinginan, ajakan, tubuh, jumlah, dan perbandingan. | N5
+
+@unit ja-b31 | てけい | Bentuk て dan てください
+@panduan Membuat bentuk て
+Kata kerja yang di kamus berakhir **る** setelah bunyi i atau e biasanya cukup ganti **ます** dengan **て**: 開けます menjadi **開けて**, 見せます menjadi **見せて**.
+Yang lain berubah menurut bunyi sebelum ます: **待ちます → 待って**, **読みます → 読んで**, **書きます → 書いて**, **話します → 話して**.
+Tiga pengecualian: **します → して**, **来ます → 来て**, **行きます → 行って**.
+@panduan てください
+Bentuk て ditambah **ください** menjadi permintaan sopan: **待ってください** (tolong tunggu).
+@kata Kata kerja di kelas
+待[ま]ちます | menunggu
+開[あ]けます | membuka
+閉[し]めます | menutup
+座[すわ]ります | duduk
+立[た]ちます | berdiri
+見[み]せます | memperlihatkan
+教[おし]えます | mengajar, memberi tahu
+@kata Permintaan sopan
+待[ま]って ください | tolong tunggu
+開[あ]けて ください | tolong buka
+閉[し]めて ください | tolong tutup
+座[すわ]って ください | silakan duduk
+立[た]って ください | tolong berdiri
+見[み]せて ください | tolong perlihatkan
+教[おし]えて ください | tolong beri tahu
+@kata Saat di kelas
+聞[き]いて ください | tolong dengarkan
+書[か]いて ください | tolong tuliskan
+読[よ]んで ください | tolong bacakan
+言[い]って ください | tolong ucapkan
+もう~一度[いちど] | sekali lagi
+ゆっくり | pelan-pelan
+ちょっと | sebentar, sedikit
+@kalimat Meminta tolong
+ちょっと 待[ま]って ください 。 | Tolong tunggu sebentar.
+窓[まど] を 開[あ]けて ください 。 | Tolong buka jendelanya.
+もう~一度[いちど] 言[い]って ください 。 | Tolong ucapkan sekali lagi.
+ゆっくり 話[はな]して ください 。 | Tolong bicara pelan-pelan.
+ここ~に~名前[なまえ] を 書[か]いて ください 。 | Tolong tulis nama di sini.
+駅[えき]~まで~の~道[みち] を 教[おし]えて ください 。 | Tolong beri tahu jalan ke stasiun.
+? Bentuk て dari 待ちます: | | 待[ま]って | 待[ま]ちて | 待[ま]いて
+? Bentuk て dari 読みます: | | 読[よ]んで | 読[よ]みて | 読[よ]って
+@dialog Percakapan: Di kelas | Ikuti guru
+Guru: アンディ さん 、 立[た]って ください 。 | Andi, tolong berdiri.
+Guru: この 言葉[ことば] を 読[よ]んで ください 。 | Tolong bacakan kata ini.
+Andi: 先生[せんせい] 、 もう~一度[いちど] 言[い]って ください 。 | Bu Guru, tolong ucapkan sekali lagi.
+Guru: はい 。 ゆっくり 言[い]います 。 | Baik. Ibu ucapkan pelan-pelan.
+Guru: いい です ね 。 座[すわ]って ください 。 | Bagus. Silakan duduk.
+
+@unit ja-b32 | ています | Sedang dilakukan dan pakaian
+@panduan ています
+Bentuk て ditambah **います** berarti sedang berlangsung: **本を読んでいます** (sedang membaca buku).
+Juga untuk keadaan yang menetap: **ジャカルタに住んでいます** (tinggal di Jakarta).
+@panduan Memakai pakaian
+Kata kerjanya berbeda menurut bagian tubuh: **着ます** (baju), **はきます** (celana, rok, sepatu), **かぶります** (topi), **かけます** (kacamata).
+@kata Pakaian
+服[ふく] | pakaian
+シャツ | kemeja
+ズボン | celana panjang
+スカート | rok
+靴[くつ] | sepatu
+靴下[くつした] | kaus kaki
+帽子[ぼうし] | topi
+制服[せいふく] | seragam
+@kata Memakai dan tinggal
+着[き]ます | memakai (baju)
+はきます | memakai (celana, rok, sepatu)
+かぶります | memakai (topi)
+かけます | memakai (kacamata)
+脱[ぬ]ぎます | melepas (pakaian)
+住[す]みます | tinggal, bermukim
+働[はたら]きます | bekerja
+@kata Sedang dan sudah
+着[き]ています | sedang memakai baju
+はいています | sedang memakai celana atau sepatu
+かぶっています | sedang memakai topi
+かけています | sedang memakai kacamata
+住[す]んでいます | bertempat tinggal
+働[はたら]いています | bekerja (saat ini)
+ジャカルタ | Jakarta
+@kalimat Sedang apa
+私[わたし]~は~ジャカルタ に 住[す]んでいます 。 | Saya tinggal di Jakarta.
+父[ちち]~は~銀行[ぎんこう] で 働[はたら]いています 。 | Ayah saya bekerja di bank.
+ゆみ~さん~は~帽子[ぼうし] を かぶっています 。 | Yumi sedang memakai topi.
+今[いま]~本[ほん] を 読[よ]んでいます 。 | Sekarang sedang membaca buku.
+白[しろ]い シャツ を 着[き]ています 。 | Memakai kemeja putih.
+靴[くつ] を 脱[ぬ]いで ください 。 | Tolong lepas sepatunya.
+? Isi yang kosong: "memakai topi" | 帽子[ぼうし] を ＿ 。 | かぶります | はきます | 着[き]ます
+? Isi yang kosong: "memakai sepatu" | 靴[くつ] を ＿ 。 | はきます | かぶります | 着[き]ます
+@dialog Percakapan: Orang tuamu | Bekerja di mana?
+Andi: ゆみ~さん~の~お母[かあ]さん~は 働[はたら]いています か 。 | Apakah ibu Yumi bekerja?
+Yumi: はい 、 病院[びょういん] で 働[はたら]いています 。 | Ya, bekerja di rumah sakit.
+Andi: お父[とう]さん は ？ | Kalau ayahmu?
+Yumi: 父[ちち] は 先生[せんせい] です 。 | Ayah saya guru.
+Andi: どこ に 住[す]んでいます か 。 | Kamu tinggal di mana?
+Yumi: 公園[こうえん] の 近[ちか]く に 住[す]んでいます 。 | Saya tinggal di dekat taman.
+
+@unit ja-b33 | てもいい と てはいけない | Izin dan larangan
+@panduan Boleh: てもいいです
+Bentuk て ditambah **もいいです** berarti boleh. Tambahkan **か** untuk minta izin: **入ってもいいですか** (Bolehkah saya masuk?).
+@panduan Dilarang: てはいけません
+Bentuk て ditambah **はいけません** berarti dilarang: **走ってはいけません** (Dilarang berlari). **は** di sini dibaca **wa**.
+@kata Kata kerja
+撮[と]ります | memotret
+使[つか]います | menggunakan
+入[はい]ります | masuk
+出[で]ます | keluar
+触[さわ]ります | menyentuh
+走[はし]ります | berlari
+置[お]きます | meletakkan
+@kata Boleh dan dilarang
+撮[と]って も いい です | boleh memotret
+使[つか]って も いい です | boleh menggunakan
+入[はい]って も いい です | boleh masuk
+座[すわ]って も いい です | boleh duduk
+入[はい]って は いけません | dilarang masuk
+走[はし]って は いけません | dilarang berlari
+触[さわ]って は いけません | dilarang menyentuh
+@kata Tempat dan aturan
+美術館[びじゅつかん] | museum seni
+プール | kolam renang
+廊下[ろうか] | koridor
+授業中[じゅぎょうちゅう] | saat pelajaran berlangsung
+危[あぶ]ない | berbahaya
+だめ | tidak boleh
+わかりました | saya mengerti
+@kalimat Aturan
+写真[しゃしん] を 撮[と]って も いい です か 。 | Bolehkah saya memotret?
+ここ に 入[はい]って は いけません 。 | Dilarang masuk ke sini.
+廊下[ろうか] を 走[はし]って は いけません 。 | Dilarang berlari di koridor.
+この ペン を 使[つか]って も いい です か 。 | Bolehkah saya memakai pena ini?
+授業中[じゅぎょうちゅう]~携帯[けいたい] を 使[つか]って は いけません 。 | Saat pelajaran dilarang memakai ponsel.
+? Isi yang kosong: "Bolehkah duduk di sini?" | ここ に ＿ いいです か 。 | 座[すわ]って も | 座[すわ]って は | 座[すわ]りも
+? Mana yang berarti "dilarang menyentuh"? | | 触[さわ]って は いけません | 触[さわ]って も いい です | 触[さわ]って ください
+@dialog Percakapan: Di museum | Minta izin
+Andi: すみません 、 写真[しゃしん] を 撮[と]って も いい です か 。 | Permisi, bolehkah saya memotret?
+Petugas: いいえ 、 撮[と]って は いけません 。 | Tidak, dilarang memotret.
+Andi: ここ に 座[すわ]って も いい です か 。 | Bolehkah saya duduk di sini?
+Petugas: はい 、 どうぞ 。 | Ya, silakan.
+Petugas: 絵[え] に 触[さわ]って は いけません よ 。 | Jangan sentuh lukisannya, ya.
+Andi: はい 、 わかりました 。 | Baik, saya mengerti.
+
+@unit ja-b34 | ほしい と たい | Keinginan
+@panduan Ingin melakukan: たい
+Ganti **ます** dengan **たい**: **行きます → 行きたい**. Tambahkan **です** supaya sopan: **日本へ行きたいです**.
+@panduan Ingin punya: ほしい
+**ほしい** dipakai untuk benda yang diinginkan, ditandai **が**: **靴がほしいです** (ingin sepatu).
+**なりたい** (ingin menjadi) memakai **に**: **歌手になりたいです**.
+@kata Impian dan liburan
+夢[ゆめ] | cita-cita, mimpi
+夏休[なつやす]み | libur musim panas
+海[うみ] | laut
+山[やま] | gunung
+温泉[おんせん] | pemandian air panas
+動物園[どうぶつえん] | kebun binatang
+お土産[みやげ] | oleh-oleh
+@kata Keinginan
+ほしい | ingin punya
+したい | ingin melakukan
+行[い]きたい | ingin pergi
+食[た]べたい | ingin makan
+飲[の]みたい | ingin minum
+見[み]たい | ingin melihat
+買[か]いたい | ingin membeli
+@kata Cita-cita
+パイロット | pilot
+歌手[かしゅ] | penyanyi
+看護師[かんごし] | perawat
+料理人[りょうりにん] | juru masak
+なりたい | ingin menjadi
+いつか | suatu hari nanti
+@kalimat Yang saya inginkan
+日本[にほん] へ 行[い]きたい です 。 | Saya ingin pergi ke Jepang.
+新[あたら]しい 靴[くつ] が ほしい です 。 | Saya ingin sepatu baru.
+冷[つめ]たい ジュース が 飲[の]みたい です 。 | Saya ingin minum jus dingin.
+私[わたし]~は~歌手[かしゅ] に なりたい です 。 | Saya ingin menjadi penyanyi.
+夏休[なつやす]み~に~海[うみ] へ 行[い]きたい です 。 | Saat libur musim panas saya ingin ke laut.
+何[なに] が 食[た]べたい です か 。 | Mau makan apa?
+? Isi yang kosong: "Saya ingin sepatu." | 靴[くつ] が ＿ です 。 | ほしい | 行[い]きたい | なりたい
+? Isi yang kosong: "Saya ingin menjadi pilot." | パイロット ＿ なりたい です 。 | に | を | へ
+@dialog Percakapan: Rencana liburan | Ingin ke mana?
+Yumi: 夏休[なつやす]み~に~何[なに] を したい です か 。 | Saat liburan kamu ingin melakukan apa?
+Andi: 山[やま] へ 行[い]きたい です 。 | Saya ingin pergi ke gunung.
+Andi: ゆみ さん は ？ | Kalau Yumi?
+Yumi: 私[わたし]~は~温泉[おんせん] へ 行[い]きたい です 。 | Saya ingin pergi ke pemandian air panas.
+Andi: いい です ね 。 お土産[みやげ] が ほしい です 。 | Asyik, ya. Saya mau oleh-olehnya.
