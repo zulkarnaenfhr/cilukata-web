@@ -289,6 +289,17 @@ describe('service worker: kamus Jepang disimpan saat dipakai (bukan pra-simpan)'
     expect(await ambil(d, KAMUS_JA)).toBe('baru');
   });
 
+  it('goresan Jepang juga tidak ikut pemasangan dan disimpan di cache kamus saat dipakai', async () => {
+    const d = muat('v1', DAFTAR);
+    await d.kirim('install');
+    expect(d.jaringan.mock.calls.some(([r]) => r.url.includes('goresan_ja'))).toBe(false);
+    d.jaringan.mockImplementation(async () => new Response('goresan'));
+    expect(await ambil(d, 'https://contoh.test/data/goresan_ja.json')).toBe('goresan');
+    putus(d);
+    expect(await ambil(d, 'https://contoh.test/data/goresan_ja.json')).toBe('goresan');
+    expect([...d.cache.get('kamus-cilukata')!.isi.keys()]).toEqual(['https://contoh.test/data/goresan_ja.json']);
+  });
+
   it('versi dari jaringan menggantikan salinan; galat server tidak menggantikannya', async () => {
     const d = muat('v1', DAFTAR);
     d.jaringan.mockImplementation(async () => new Response('lama'));

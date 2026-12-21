@@ -92,6 +92,7 @@ export function berkasUji(url: string): unknown {
   if (url.includes('panggilan')) return panggilanNyata();
   if (url.includes('cerita_vc')) return ceritaNyata();
   if (url.includes('kamus_ja')) return berkasMateri('kamus_ja.json');
+  if (url.includes('goresan_ja')) return berkasMateri('goresan_ja.json');
   // Berkas Jepang diberikan apa adanya (per tingkat); pemuat yang menggabungkannya.
   const jepang = /course_ja\w*\.json/.exec(url)?.[0];
   if (jepang) return berkasMateri(jepang);

@@ -153,6 +153,8 @@ function ProfilIsi({ course }: { course: Course }) {
             <p><a href="./licenses/ARPHICPL.TXT">{pesan('tentang.lisensi.arphic')}</a></p>
             <p><a href="./licenses/LGPL.txt">{pesan('tentang.lisensi.lgpl')}</a></p>
             {bahasa !== 'japanese' ? null : <p><a href="./licenses/LISENSI-KAMUS-JEPANG.txt">{pesan('tentang.lisensi.jepang')}</a></p>}
+            {bahasa !== 'japanese' ? null : <p className="teks-kedua">{pesan('tentang.jepang.goresan')}</p>}
+            {bahasa !== 'japanese' ? null : <p><a href="./licenses/LISENSI-KANJIVG.txt">{pesan('tentang.lisensi.kanjivg')}</a></p>}
           </section>
 
           <div className="profil__reset">

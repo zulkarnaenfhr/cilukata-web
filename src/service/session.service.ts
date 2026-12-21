@@ -9,7 +9,9 @@ import { loadCourse, materiLengkap, type DataFetcher } from '@resolver/course.re
 import { isPersisted, MemoryStorage, requestPersistence, type KeyValueStore, type PersistentStorageApi } from '@base/security/storage.service';
 import { PemuatKamus } from '@resolver/kamus.resolver';
 import { PemuatKamusJepang } from '@resolver/kamus-jepang.resolver';
+import { PemuatGoresanJepang } from '@resolver/goresan-ja.resolver';
 import { HanziDB } from './hanzi-db.service';
+import { GoresanJepang } from './goresan-jepang.service';
 import { LibraryStore } from './library-store.service';
 import { filterForMode, ModeStore } from './mode-store.service';
 import { ProgressStore } from './progress-store.service';
@@ -79,6 +81,8 @@ export class Session {
   private readonly pemuatKamus: PemuatKamus;
   /** Kamus bahasa Jepang (`data/kamus_ja.json`), dimuat saat tab Kamus Jepang dibuka. */
   readonly kamusJepang: PemuatKamusJepang;
+  /** Goresan aksara Jepang (`data/goresan_ja.json`), dimuat saat latihan menulis Jepang dibuka. */
+  private readonly pemuatGoresanJepang: PemuatGoresanJepang;
   private dbKamus: HanziDB | null = null;
   /** Materi siap tampil menurut bahasa, mode, dan nama (diganti bila salah satunya berubah). */
   private prepared: { key: string; course: Course } | null = null;
@@ -96,6 +100,7 @@ export class Session {
     this.fetcher = deps.fetcher;
     this.pemuatKamus = new PemuatKamus(deps.fetcher);
     this.kamusJepang = new PemuatKamusJepang(deps.fetcher);
+    this.pemuatGoresanJepang = new PemuatGoresanJepang(deps.fetcher);
     this.penyimpananBrowser = deps.penyimpananBrowser;
     this.recognizer = deps.recognizer ?? PENGENAL_KOSONG;
     this.pwa = deps.pwa ?? PWA_KOSONG;
@@ -126,6 +131,11 @@ export class Session {
   get kamus(): HanziDB {
     if (this.dbKamus?.restricted !== this.modes.restricted) this.dbKamus = new HanziDB(this.pemuatKamus, this.modes.restricted);
     return this.dbKamus;
+  }
+
+  /** Goresan aksara Jepang menurut mode yang berlaku sekarang (Mode Anak membuang aksara berpemicu daftar saring). */
+  async goresanJepang(): Promise<GoresanJepang> {
+    return new GoresanJepang(await this.pemuatGoresanJepang.muat(), this.modes.restricted);
   }
 
   /** Bahasa yang sedang dipelajari. */

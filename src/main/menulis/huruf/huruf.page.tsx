@@ -24,13 +24,14 @@ export function TulisHurufPage({ ch }: { ch: string }) {
 
 /** Aksara tanpa data goresan (atau disembunyikan di Mode Anak). */
 function TidakBisa() {
+  const session = useSession();
   const router = useRouter();
   const akar = useHalaman<HTMLElement>(pesan('tulis.judul'));
   return (
     <TataLetakBertab aktif="menulis">
       <TataLetakSatuKolom tengah akarRef={akar}>
         <h1 tabIndex={-1}>{pesan('tulis.judul')}</h1>
-        <p>{pesan('tulis.sesi.kosong')}</p>
+        <p>{pesan(session.language === 'japanese' ? 'tulis.tanpaData' : 'tulis.sesi.kosong')}</p>
         <Tombol gaya="kedua" onKlik={() => router.go('/menulis')}>{pesan('umum.tutup')}</Tombol>
       </TataLetakSatuKolom>
     </TataLetakBertab>
@@ -40,6 +41,8 @@ function TidakBisa() {
 /** Latihan satu aksara. */
 function Latih({ bahan }: { bahan: BahanTulis }) {
   const { ch, goresan, info, entri } = bahan;
+  const bacaan = entri?.py ?? info.py;
+  const arti = entri ? artiSingkat(entri) : info.def;
   const session = useSession();
   const router = useRouter();
   const akar = useHalaman<HTMLElement>(pesan('tulis.judul'));
@@ -62,10 +65,10 @@ function Latih({ bahan }: { bahan: BahanTulis }) {
         <div className="latih__bar"><TombolKembali cadangan={() => router.go('/menulis')} /></div>
         <h1 className="sr-saja" tabIndex={-1}>{ch}</h1>
         <div className="latih__info">
-          <TombolSuara speech={session.speech} teks={ch} ukuran={48} bahasa="zh-CN" />
+          <TombolSuara speech={session.speech} teks={ch} ukuran={48} bahasa={session.voiceLanguage} />
           <div>
-            <p className="latih__py">{entri?.py ?? info.py}</p>
-            <p className="teks-kedua latih__arti">{entri ? artiSingkat(entri) : info.def}</p>
+            {bacaan ? <p className="latih__py">{bacaan}</p> : null}
+            {arti ? <p className="teks-kedua latih__arti">{arti}</p> : null}
           </div>
           <span className="latih__jumlah">{pesan('tulis.jumlahGoresan', { n: info.strokeCount })}</span>
         </div>

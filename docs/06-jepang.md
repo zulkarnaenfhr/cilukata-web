@@ -176,9 +176,19 @@ Tab Kamus untuk bahasa Jepang: daftar kata yang bisa dicari lewat kana, romaji, 
 - **Urutan dan hasil**: kata pelajaran dulu menurut urutan materi, lalu JMdict menurut urutan asalnya. Pencarian: persis, lalu diawali, lalu memuat; paling banyak 50 hasil dengan jumlah total.
 - **Unduhan**: `public/data/kamus_ja.json` diambil saat tab Kamus Jepang dibuka (`PemuatKamusJepang`, diingat sesi ini). Tidak ikut pra-simpan offline. Service worker menyimpannya di cache `kamus-cilukata` dengan jaringan dulu: salinan terakhir dipakai saat putus atau galat server.
 - **Mode Anak**: kata disembunyikan bila (1) penanda JMdict menandainya kasar atau vulgar pada semua maknanya (`anak` = 0), (2) teksnya memuat pemicu daftar saring yang sudah ada (`teksTerlarang`, sama dengan saringan materi), atau (3) arti Inggrisnya memuat kata dewasa dari daftar khusus di `src/service/kamus-jepang.service.ts`. Daftar khusus itu ada karena daftar saring yang ada hanya berbahasa Indonesia dan Mandarin. Makna yang kasar dibuang dari arti; jadi kata biasa yang punya satu makna kasar tetap tampil tanpa makna itu.
-- **Kanji detail belum dimuat**: arti dan bacaan kanji (KANJIDIC2) dan goresan (KanjiVG) belum dipakai. Goresan akan diambil dari KanjiVG oleh tugas latihan menulis kanji, dan sumbernya ditambahkan ke `public/licenses/LISENSI-KAMUS-JEPANG.txt` saat itu.
+- **Kanji detail belum dimuat**: arti dan bacaan kanji (KANJIDIC2) belum dipakai. Goresan kana dan kanji sudah dipakai oleh latihan menulis (lihat bagian Latihan menulis); sumbernya KanjiVG, di `public/licenses/LISENSI-KANJIVG.txt`.
 - **Sumber dan lisensi**: JMdict (EDRDG, CC BY-SA 4.0) disebut di halaman Tentang (bahasa Jepang) dan di `public/licenses/LISENSI-KAMUS-JEPANG.txt`.
 - **Perlu ditinjau**: arti Inggris dan daftar khusus Mode Anak belum dicek penutur asli atau orang tua. Kata seperti 性別 (sex, gender) sengaja disembunyikan di Mode Anak, sedangkan 胸 (chest, breast) tetap tampil; keputusan ini bisa diubah pemilik.
 
+## Latihan menulis
+Tab Menulis untuk bahasa Jepang: aksara per unit (kana dan kanji yang muncul di pelajaran, 216 unit dan 1.872 aksara: 152 kana dan 1.720 kanji), tiga tahap (lihat, jiplak, lalu dari ingatan), dan papan tulis yang menilai goresan. Memakai cara dan komponen yang sama dengan Hanzi (`docs/techdoc.md`, bagian Latihan menulis).
+
+- **Data**: `public/data/goresan_ja.json` (sekitar 2 MB) dibangun `tools/bangun-goresan-ja.mjs` (`npm run bangun-goresan-ja -- <folder kanji KanjiVG>`) dari SVG KanjiVG (CC BY-SA 3.0). Berkas SVG-nya tidak disimpan di repo. Tiap goresan disimpan sebagai garis tengah berjarak 32 dalam kotak 1024 (y ke bawah), sama dengan data Hanzi; bentuk goresan dibuat dari garis tengah itu saat aplikasi berjalan. `npm run check` memeriksanya (`--periksa`): cakupan semua aksara pelajaran, bentuk, dan batas 3 MB.
+- **Unduhan**: diambil saat latihan menulis Jepang dibuka (`PemuatGoresanJepang`, diingat sesi ini). Service worker menyimpannya di cache `kamus-cilukata` dengan jaringan dulu, seperti kamus Jepang.
+- **Keterangan**: kana menampilkan bacaan romaji (`kana.util.mjs`); kanji tanpa bacaan. Aksara tanpa data goresan tidak bisa dilatih dan diberi keterangan.
+- **Kemajuan**: catatan latihan per aksara dipakai bersama dengan Hanzi (aksara yang sama, tulisan yang sama).
+- **Mode Anak**: tetap bisa menulis (tidak ada mikrofon di latihan menulis). Aksara yang memuat pemicu daftar saring tidak dipakai; kursus Mode Anak sudah disaring di tingkat pelajaran.
+- **Keputusan**: stroke order dan bentuk dari KanjiVG, bukan dari Make Me a Hanzi; untuk kanji yang sama urutan goresannya bisa berbeda dari buku. Penutur asli perlu mengecek urutan goresan kana dan kanji yang sering dipakai.
+
 ## Ditunda
-Latihan menulis kana/kanji, Video Call Jepang.
+Video Call Jepang.

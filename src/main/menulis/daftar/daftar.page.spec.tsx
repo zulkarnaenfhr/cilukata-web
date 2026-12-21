@@ -49,6 +49,37 @@ describe('tab Menulis', () => {
     const sesi = sesiUji();
     sesi.setLanguage('english');
     const { akar } = await bukaAlamat(sesi, '/menulis');
-    await waitFor(() => expect(akar.textContent).toContain('hanya untuk kursus Mandarin'));
+    await waitFor(() => expect(akar.textContent).toContain('hanya ada untuk kursus Mandarin dan Jepang'));
   });
 });
+
+describe('tab Menulis untuk bahasa Jepang', () => {
+  it('tampil di Jepang: judul kana dan kanji, daftar kana dan kanji per unit, dan tautan latihan', async () => {
+    const sesi = sesiUji();
+    sesi.progress.setLanguage('japanese');
+    const { akar } = await bukaAlamat(sesi, '/menulis');
+    await waitFor(() => expect(akar.querySelector('.tulis__unit')).not.toBeNull(), { timeout: 4000 });
+    expect(screen.getByRole('link', { name: 'Menulis' }).getAttribute('aria-current')).toBe('page');
+    expect(screen.getByRole('heading', { name: 'Latihan menulis kana dan kanji' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'あ, Belum' }).getAttribute('href')).toBe(`#/menulis/huruf/${encodeURIComponent('あ')}`);
+    expect(screen.getByRole('link', { name: '日, Belum' })).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Kana atau kanji yang mau dilatih' })).toBeTruthy();
+    expect(akar.querySelectorAll('.tulis__unit').length).toBeGreaterThan(20);
+  });
+
+  it('latihan bebas menerima kana dan kanji yang punya data; huruf Mandarin atau tanpa data ditolak', async () => {
+    const sesi = sesiUji();
+    sesi.progress.setLanguage('japanese');
+    await bukaAlamat(sesi, '/menulis');
+    await waitFor(() => expect(document.querySelector('.tulis__unit')).not.toBeNull(), { timeout: 4000 });
+    const isian = screen.getByRole('textbox', { name: 'Kana atau kanji yang mau dilatih' });
+    fireEvent.change(isian, { target: { value: '龍' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Latih' }));
+    expect(screen.getByText('Huruf itu belum bisa dilatih. Coba huruf lain.')).toBeTruthy();
+    fireEvent.change(isian, { target: { value: 'あ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Latih' }));
+    await waitFor(() => expect(screen.getByRole('img', { name: 'Urutan goresan あ, 3 goresan' })).toBeTruthy(), { timeout: 4000 });
+    await tunggu();
+  });
+});
+

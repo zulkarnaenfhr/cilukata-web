@@ -11,7 +11,8 @@
 // - Potongan kamus (`data/kamus/`, puluhan MB) TIDAK ikut DAFTAR. Potongan disimpan saat pertama dipakai di cache
 //   terpisah `kamus-cilukata` (tidak dibuang saat aplikasi berganti versi). Alamatnya membawa `?v=<versi data>`;
 //   daftar isinya (`indeks.json`) selalu dicoba dari jaringan dulu, dan potongan versi lain dibuang.
-// - Kamus Jepang (`data/kamus_ja.json`) juga tidak ikut DAFTAR: jaringan dulu, salinan disimpan di `kamus-cilukata` untuk saat putus.
+// - Kamus Jepang (`data/kamus_ja.json`) dan goresan aksara Jepang (`data/goresan_ja.json`) juga tidak ikut DAFTAR: jaringan
+//   dulu, salinan disimpan di `kamus-cilukata` untuk saat putus.
 // - Materi Jepang tingkat lanjut (`data/course_ja_*.json`) juga tidak ikut DAFTAR: disimpan saat pertama dipakai di cache
 //   `materi-cilukata`, beralamat `?v=<versi isi>`. Versi baru menggantikan yang lama; saat putus versi lama tetap dipakai.
 // - Hanya permintaan GET ke alamat yang sama (same-origin) yang dilayani. Halaman (navigasi) selalu dijawab `index.html`
@@ -32,8 +33,9 @@ const INDEKS_KAMUS = FOLDER_KAMUS + 'indeks.json';
 const CACHE_KAMUS = 'kamus-cilukata';
 const AWAL_MATERI = alamat('data/course_ja_');
 const CACHE_MATERI = 'materi-cilukata';
-/** Kamus bahasa Jepang (sekitar 2,5 MB): tidak ikut pra-simpan, tersimpan di cache kamus saat dibuka. */
+/** Kamus bahasa Jepang (sekitar 2,5 MB) dan goresan aksara Jepang (sekitar 2 MB): tidak ikut pra-simpan, tersimpan di cache kamus saat dipakai. */
 const KAMUS_JEPANG = alamat('data/kamus_ja.json');
+const GORESAN_JEPANG = alamat('data/goresan_ja.json');
 
 /** Menyimpan salinan jawaban; ruang penuh tidak menggagalkan permintaannya. */
 const simpan = (cache, permintaan, jawaban) => cache.put(permintaan, jawaban.clone()).catch(() => {});
@@ -68,8 +70,8 @@ async function potonganKamus(permintaan) {
   }
 }
 
-/** Kamus Jepang: jaringan dulu supaya data terbaru yang terambil; salinan disimpan dan dipakai bila putus atau galat server. */
-async function kamusJepang(permintaan) {
+/** Kamus dan goresan Jepang: jaringan dulu supaya data terbaru yang terambil; salinan disimpan dan dipakai bila putus atau galat server. */
+async function jaringanDulu(permintaan) {
   const cache = await caches.open(CACHE_KAMUS);
   try {
     const jawaban = await fetch(permintaan);
@@ -132,8 +134,8 @@ self.addEventListener('fetch', (peristiwa) => {
     peristiwa.respondWith(url.href === INDEKS_KAMUS ? daftarIsiKamus(permintaan) : potonganKamus(permintaan));
     return;
   }
-  if (url.href === KAMUS_JEPANG) {
-    peristiwa.respondWith(kamusJepang(permintaan));
+  if (url.href === KAMUS_JEPANG || url.href === GORESAN_JEPANG) {
+    peristiwa.respondWith(jaringanDulu(permintaan));
     return;
   }
   if (url.href.startsWith(AWAL_MATERI)) {

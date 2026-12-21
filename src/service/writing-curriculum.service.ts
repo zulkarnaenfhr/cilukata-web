@@ -20,14 +20,17 @@ function teksTerurut(nilai: unknown): string {
     v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v);
 }
 
-/** Daftar aksara tiap unit tanpa pengulangan. `anak` melewati aksara pemicu (mis. 酒 tetap ada di kata, tetapi tidak dilatih). */
-export function daftarUnitTulis(course: Course, berdata: ReadonlySet<string>, anak: boolean): UnitTulis[] {
+/**
+ * Daftar aksara tiap unit tanpa pengulangan. `anak` melewati aksara pemicu (mis. 酒 tetap ada di kata, tetapi tidak dilatih).
+ * `ada` menentukan aksara yang dihitung (Hanzi untuk Mandarin, kana dan kanji untuk Jepang).
+ */
+export function daftarUnitTulis(course: Course, berdata: ReadonlySet<string>, anak: boolean, ada: (c: string) => boolean = adaHanzi): UnitTulis[] {
   const sudah = new Set<string>();
   const hasil: UnitTulis[] = [];
   course.sections.flatMap((s) => s.units).forEach((u, indeks) => {
     const chars: string[] = [];
     for (const c of teksTerurut(u)) {
-      if (sudah.has(c) || !adaHanzi(c)) continue;
+      if (sudah.has(c) || !ada(c)) continue;
       sudah.add(c);
       if (anak && ContentFilter.hasTrigger(c)) continue;
       if (berdata.has(c)) chars.push(c);
@@ -37,7 +40,7 @@ export function daftarUnitTulis(course: Course, berdata: ReadonlySet<string>, an
   return hasil;
 }
 
-/** Aksara yang bisa dilatih dari teks bebas. */
-export function bisaDilatih(teks: string, berdata: ReadonlySet<string>): string[] {
-  return [...teks].filter((c) => adaHanzi(c) && berdata.has(c));
+/** Aksara yang bisa dilatih dari teks bebas (`ada` sama dengan di `daftarUnitTulis`). */
+export function bisaDilatih(teks: string, berdata: ReadonlySet<string>, ada: (c: string) => boolean = adaHanzi): string[] {
+  return [...teks].filter((c) => ada(c) && berdata.has(c));
 }

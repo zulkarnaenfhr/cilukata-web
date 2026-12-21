@@ -125,14 +125,14 @@ describe('layar', () => {
     clearCourseCache();
   });
 
-  it('pilih Jepang dari peta: unit tampil, tanpa tab Menulis dan Video Call, peringatan bila tak ada suara', async () => {
+  it('pilih Jepang dari peta: unit tampil, tab Menulis ada, tanpa tab Video Call, peringatan bila tak ada suara', async () => {
     const sesi = sesiUji();
     const { akar } = await bukaAlamat(sesi, '/peta');
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Jepang' })); });
     for (let i = 0; i < 20 && !akar.textContent!.includes('Hiragana'); i++) await act(async () => { await new Promise((r) => setTimeout(r, 5)); });
     expect(sesi.language).toBe('japanese');
     expect(akar.textContent).toContain('Hiragana: あ sampai そ');
-    expect(screen.queryByRole('link', { name: 'Menulis' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'Menulis' })).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Video Call' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Kamus' })).toBeTruthy();
     expect(akar.textContent).toContain('suara bahasa Jepang');
@@ -140,7 +140,7 @@ describe('layar', () => {
   });
 
   it.each([
-    ['/panggilan', 'panggilan.jepang.belum'], ['/panggilan/a/b', 'panggilan.jepang.belum'], ['/menulis', 'tulis.khususMandarin'],
+    ['/panggilan', 'panggilan.jepang.belum'], ['/panggilan/a/b', 'panggilan.jepang.belum'],
   ] as const)('%s menjelaskan bahwa fiturnya belum ada', async (alamat, kunci) => {
     const { akar } = await bukaAlamat(sesiJepang(), alamat);
     expect(akar.textContent).toContain(pesan(kunci));

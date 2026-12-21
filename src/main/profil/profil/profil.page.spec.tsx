@@ -428,6 +428,8 @@ describe('Profil: atur ulang dan tentang', () => {
     const jepang = await bukaAlamat(sesi, '/profil');
     expect(jepang.akar.textContent).toContain('JMdict (EDRDG, lisensi CC BY-SA 4.0)');
     expect(jepang.akar.querySelector('a[href="./licenses/LISENSI-KAMUS-JEPANG.txt"]')).not.toBeNull();
+    expect(jepang.akar.textContent).toContain('KanjiVG (Ulrich Apel, lisensi CC BY-SA 3.0)');
+    expect(jepang.akar.querySelector('a[href="./licenses/LISENSI-KANJIVG.txt"]')).not.toBeNull();
   });
 });
 

@@ -36,7 +36,7 @@ export interface LanguageInfo {
 const INFO: Record<AppLanguage, LanguageInfo> = {
   mandarin: { name: 'Mandarin', courseFile: 'course.json', keyPrefix: 'zh', voiceLanguage: 'zh-CN', speechLocale: 'zh-CN', readingLabel: 'Pinyin', isEnglish: false, simbol: '中', tanpaTab: [] },
   english: { name: 'Inggris', courseFile: 'course_en.json', keyPrefix: 'en', voiceLanguage: 'en-US', speechLocale: 'en-US', readingLabel: 'Cara baca', isEnglish: true, simbol: 'En', tanpaTab: ['menulis'] },
-  japanese: { name: 'Jepang', courseFile: 'course_ja.json', keyPrefix: 'ja', voiceLanguage: 'ja-JP', speechLocale: 'ja-JP', readingLabel: 'Cara baca', isEnglish: false, simbol: 'あ', tanpaTab: ['menulis', 'panggilan'] },
+  japanese: { name: 'Jepang', courseFile: 'course_ja.json', keyPrefix: 'ja', voiceLanguage: 'ja-JP', speechLocale: 'ja-JP', readingLabel: 'Cara baca', isEnglish: false, simbol: 'あ', tanpaTab: ['panggilan'] },
 };
 
 /** Keterangan sebuah bahasa. */

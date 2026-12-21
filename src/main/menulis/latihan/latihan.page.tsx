@@ -36,6 +36,8 @@ function Sesi({ bahan }: { bahan: BahanTulis[] }) {
   const [tamat, setTamat] = useState(false);
   const kini = bahan[nomor];
   const jenis = TAHAP[tahap]!;
+  const bacaan = kini?.entri?.py ?? kini?.info.py;
+  const arti = kini?.entri ? artiSingkat(kini.entri) : kini?.info.def;
 
   // Aksara baru dibacakan sekali.
   useEffect(() => { if (kini) session.speech.speakAuto(kini.ch); }, [kini, session]);
@@ -84,7 +86,7 @@ function Sesi({ bahan }: { bahan: BahanTulis[] }) {
         <div className="latihan__tamat">
           <Panda ukuran={120} suasana="senang" />
           <h1 className="judul judul--besar" tabIndex={-1}>{pesan('tulis.sesi.tamat')}</h1>
-          <p className="latihan__aksara hanzi" lang="zh-CN">{bahan.map((b) => b.ch).join('')}</p>
+          <p className="latihan__aksara hanzi" lang={session.voiceLanguage}>{bahan.map((b) => b.ch).join('')}</p>
           <p className="teks-kedua">{semuaSalah === 0 ? pesan('tulis.sesi.semuaTepat') : pesan('tulis.sesi.meleset', { n: semuaSalah })}</p>
           <Tombol onKlik={tutup}>{pesan('umum.tutup')}</Tombol>
         </div>
@@ -92,10 +94,10 @@ function Sesi({ bahan }: { bahan: BahanTulis[] }) {
         <>
           <h1 className="judul" tabIndex={-1}>{pesan(`tulis.sesi.${jenis}`)}</h1>
           <div className="latih__info">
-            <TombolSuara speech={session.speech} teks={kini.ch} ukuran={44} bahasa="zh-CN" />
+            <TombolSuara speech={session.speech} teks={kini.ch} ukuran={44} bahasa={session.voiceLanguage} />
             <div>
-              <p className="latih__py">{kini.entri?.py ?? kini.info.py}</p>
-              <p className="teks-kedua latih__arti">{kini.entri ? artiSingkat(kini.entri) : kini.info.def}</p>
+              {bacaan ? <p className="latih__py">{bacaan}</p> : null}
+              {arti ? <p className="teks-kedua latih__arti">{arti}</p> : null}
             </div>
             <span className="latih__jumlah">{pesan('tulis.sesi.nomor', { ke: nomor + 1, total: bahan.length })}</span>
           </div>
