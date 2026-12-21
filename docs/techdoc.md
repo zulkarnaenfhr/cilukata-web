@@ -22,14 +22,14 @@ src/
     hooks/          use-*.hook.ts: use-session, use-router, use-langganan, use-pemuat, use-halaman, use-tunda, use-tanya, use-pwa
     components/     atomic design: atoms/ molecules/ organisms/ templates/ (+ arsitektur.spec.ts)
   service/        aturan tanpa tampilan: *.service.ts (progress-store, lesson-run, content-filter, grading, speech, recognition, speech-grader, sound-fx, backup, pwa, petunjuk-pasang, session, ...)
-  resolver/       *.resolver.ts: pemuat data sebelum halaman tampil (course, peta, panduan-unit, pelajaran, pinyin, profil, kamus, kata, huruf, menulis, kartu)
-  main/           halaman, per alur: belajar/{peta, panduan-unit, pelajaran (+ sesi-soal, soal/), hasil}, kamus/{cari, kata, huruf}, menulis/{daftar, huruf, latihan}, kartu-hafalan/kartu, buku-kesalahan/buku, ujian/ujian, tes-penempatan/tes, ulangan-kosakata/ulangan, profil/profil, error/{tidak-ada, galat}
+  resolver/       *.resolver.ts: pemuat data sebelum halaman tampil (course, peta, panduan-unit, pelajaran, pinyin, profil, kamus, kata, huruf, menulis, kartu, panggilan, panggilan-data)
+  main/           halaman, per alur: belajar/{peta, panduan-unit, pelajaran (+ sesi-soal, soal/), hasil}, kamus/{cari, kata, huruf}, menulis/{daftar, huruf, latihan}, kartu-hafalan/kartu, buku-kesalahan/buku, ujian/ujian, tes-penempatan/tes, ulangan-kosakata/ulangan, profil/profil, panggilan/{hub, layar}, error/{tidak-ada, galat}
   environments/   environment.ts (bawaan) dan environment.{local,dev,prod}.ts
   assets/         styles/app.css (hanya aturan global); tempat fonts/ icons/ image/ dibuat bila dipakai
 public/           data/ (materi hasil salinan + ASAL.json + pinyin.json + kamus/ potongan kamus), sounds/ (4 efek wav), icons/ (ikon.svg + PNG), manifest.webmanifest, _headers
 tests/data/       tes isi materi, tabel pinyin, dan acuan hasil Swift asli (*.json)
 tests/pwa/        tes service worker, plugin PWA, manifest dan ikon
-tools/            skrip Node: salin-materi, periksa-materi, kunci-soal, bangun-pinyin, bangun-ikon, pwa-plugin + sw.template.js, uji-offline; bangun-kamus.py (Python)
+tools/            skrip Node: salin-materi, periksa-materi, kunci-soal, bangun-pinyin, bangun-ikon, pwa-plugin + sw.template.js, uji-offline, ekstrak-panggilan (+ panggilan/ekstrak.swift); bangun-kamus.py (Python)
 docs/             dokumen proyek
 ```
 Aturan nama: berkas `kebab-case` dengan akhiran jenis (`x.model.ts`, `x.service.ts`, `x.resolver.ts`, `x.util.ts`, `x.constants.ts`, `x.message.ts`, `use-x.hook.ts`, `x.component.tsx`, `x.page.tsx`). Tes ada di sebelah berkasnya (`x.service.spec.ts`, `x.page.spec.tsx`); hanya tes isi materi yang di `tests/data/`.
@@ -79,6 +79,7 @@ Catatan klasifikasi: `BarisContoh` dan `KartuSoal` organisme (bukan molekul) kar
 | `npm run preview` | menjalankan hasil bangun |
 | `SEMUA_PELAJARAN=1 npx vitest run` | semua tes, memainkan seluruh pelajaran (lebih lama) |
 | `npm run uji:offline` | uji offline dan pembaruan di Chrome sungguhan (setelah `npm run build`) |
+| `npm run ekstrak-panggilan` | membuat ulang data Video Call dari kode Swift repo iOS (macOS dengan `swiftc`) |
 | `npm run bangun-ikon` | membuat ulang ikon PNG dari `public/icons/ikon.svg` |
 | `npm run bangun-pinyin` | membuat ulang `public/data/pinyin.json` dari repo iOS |
 | `npm run bangun-kamus` | membuat ulang `public/data/kamus/` dari `hanzi.sqlite` repo iOS (Python 3 tanpa paket) |
@@ -116,7 +117,7 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 
 ## ProgressStore (T6)
 - `src/service/progress-store.service.ts`: `ProgressStore`, `dayKey`, `dayNumber`, `validateProgress`. Disimpan di `cilukata.progress.v1` lewat `VersionedStore` (isi versi 1; kolom baru nanti harus opsional). Setiap perubahan langsung ditulis; bila penulisan gagal `saveOk` menjadi false dan aplikasi tetap jalan.
-- Isi: pelajaran selesai (id -> kali), dilompati, XP, XP harian, hari beruntun, buku kesalahan (maks 200), nama (Latin dan Hanzi), bahasa, mode bebas, target harian. Kolom fase 2 (nilai ujian, pemanasan, tes penempatan, ulangan kosakata, pengingat) ada di bagian Fase 2; video call (fase 3) belum ada; hati tak terbatas (`hearts` selalu penuh).
+- Isi: pelajaran selesai (id -> kali), dilompati, XP, XP harian, hari beruntun, buku kesalahan (maks 200), nama (Latin dan Hanzi), bahasa, mode bebas, target harian. Kolom fase 2 (nilai ujian, pemanasan, tes penempatan, ulangan kosakata, pengingat) ada di bagian Fase 2; `callsDone` dan `stories` (Video Call, fase 3); hati tak terbatas (`hearts` selalu penuh).
 - Penguncian: `configure(course)` memberi urutan pelajaran yang tampil (sesudah saringan mode). `isUnlocked`, `currentLesson`, `status` ('selesai', 'sekarang', 'terbuka', 'dilewati', 'terkunci'), `lessonsToSkip`, `jump` (hanya pelajaran yang tampil ditandai dilewati, tanpa XP). Pelajaran dikenali lewat `id`, jadi objek pelajaran boleh dibuat ulang.
 - Hari beruntun: memakai tanggal "yyyy-MM-dd" menurut zona waktu perangkat (bukan jam), jadi pindah zona tidak memutus; terbang ke zona yang masih "kemarin" tidak menghitung hari dua kali. `recordStudy()` untuk kegiatan tanpa XP; `displayStreak` bernilai 0 bila kemarin tidak belajar.
 - `clock` dan `timeZone` bisa diganti untuk tes. `subscribe(fn)` memberi tahu layar tiap ada perubahan.
@@ -210,7 +211,7 @@ Materi tidak diedit di sini. Ubah di repo iOS (`/Users/zulkarnaenfhr/Belajar/Man
 ## PWA: offline, pembaruan, dan pemasangan (T17)
 Memilih service worker sendiri (bukan `vite-plugin-pwa`) karena kebutuhannya kecil, tanpa dependensi tambahan, dan seluruh aturannya bisa dites.
 - **Berkas**: `public/manifest.webmanifest` (nama, `display: standalone`, alamat relatif `./`, warna sama dengan tema), `public/icons/` (`ikon.svg` sumber; PNG 512/192/180/32 hasil `npm run bangun-ikon`), `index.html` (manifest, apple-touch-icon, meta iOS, theme-color), `public/_headers` (aturan `no-cache` untuk `sw.js` dan `index.html` di Cloudflare Pages).
-- **Service worker**: `tools/sw.template.js` (kerangka) diisi `tools/pwa-plugin.mjs` saat `vite build` (`closeBundle`), menghasilkan `dist/sw.js`. Plugin memilih berkas yang disimpan (`perluOffline`): `index.html`, manifest, `assets/`, `icons/`, `sounds/`, dan `DATA_OFFLINE` (`course.json`, `course_en.json`, `pinyin.json`). **Berkas materi baru di `public/data/` (fase 3: cerita) harus ditambahkan ke `DATA_OFFLINE`**; potongan kamus sengaja tidak (lihat bagian Kamus); tes `pwa-berkas.spec.ts` gagal bila ada berkas di `public/` yang belum diputuskan. Versi = hash isi semua berkas itu, jadi `sw.js` berubah bila satu berkas saja berubah.
+- **Service worker**: `tools/sw.template.js` (kerangka) diisi `tools/pwa-plugin.mjs` saat `vite build` (`closeBundle`), menghasilkan `dist/sw.js`. Plugin memilih berkas yang disimpan (`perluOffline`): `index.html`, manifest, `assets/`, `icons/`, `sounds/`, dan `DATA_OFFLINE` (`course.json`, `course_en.json`, `pinyin.json`, `panggilan.json`, `cerita_vc.json`). **Berkas materi baru di `public/data/` harus ditambahkan ke `DATA_OFFLINE`**; potongan kamus sengaja tidak (lihat bagian Kamus); tes `pwa-berkas.spec.ts` gagal bila ada berkas di `public/` yang belum diputuskan. Versi = hash isi semua berkas itu, jadi `sw.js` berubah bila satu berkas saja berubah.
 - **Aturan service worker**: pasang = simpan semua berkas ke cache `cilukata-<versi>` (gagal satu = gagal semua, versi lama tetap); versi baru MENUNGGU sampai halaman mengirim `LEWATI_TUNGGU` (pelajaran yang sedang jalan tidak berubah di tengah jalan; pemasangan pertama langsung aktif); saat aktif cache lama dibuang dan halaman diambil alih; GET same-origin dijawab dari cache dulu, navigasi selalu `index.html`.
 - **Sisi halaman**: `PwaService` (`src/service/pwa.service.ts`, mengikuti `PwaPort` di `src/base/entity/pwa-port.model.ts`) mendaftarkan `./sw.js` hanya pada hasil bangun (`import.meta.env.PROD` di `main.tsx`; server pengembangan tidak), memantau status (`tidak-aktif`, `mendaftar`, `siap-offline`, `pembaruan`), memeriksa versi baru tiap halaman kembali terlihat, dan memuat ulang halaman hanya setelah pelajar menekan "Perbarui sekarang" dan versi baru benar-benar mengambil alih. Hook `usePwa()`; organisme `PemberitahuanAplikasi` (molekul `KartuPemberitahuan`) tampil di Peta dan Profil; Profil menyebut status offline.
 - **Petunjuk pasang iOS**: `PetunjukPasang` (`src/service/petunjuk-pasang.service.ts`) tampil di iPhone/iPad yang membuka lewat browser (bukan dari layar utama) sampai ditutup (tersimpan di `cilukata.petunjuk-pasang.v1`).
@@ -264,3 +265,32 @@ Semua aturan di bawah mengikuti berkas Swift di repo iOS dan dicocokkan dengan k
 
 ### Data dan cadangan
 Kolom baru di `ProgressData` semuanya opsional saat dibaca: `examBest`, `warmupDay`, `placementDismissed`, `vocab`, `reminderOn`, `reminderMinutes`; di `LibraryData`: `cards`. Semuanya ikut berkas cadangan; cadangan lama tanpa `cards` tidak menghapus kartu yang ada. "Atur ulang kemajuan" menghapus semuanya termasuk catatan menulis dan kartu (beda dengan iOS, yang mempertahankan pustaka). Tes menyeluruh: `src/app/fase2.spec.tsx`.
+
+## Video Call (T29-T31, fase 3)
+Latihan bicara satu lawan satu dengan tokoh, tanpa kamera, tanpa server, dan tanpa AI. Tab kelima di navigasi bawah.
+
+### Data
+- `npm run ekstrak-panggilan` (`tools/ekstrak-panggilan.mjs` + `tools/panggilan/ekstrak.swift`): meng-compile berkas Swift asli repo iOS (hanya dibaca) dengan `swiftc`, lalu menulis `public/data/panggilan.json` (tokoh, naskah, obrolan bebas, latihan bercerita, daftar kata penilai; 90 KB, sekitar 28 KB gzip) dan `tests/data/acuan-panggilan.json` (keluaran mesin iOS untuk dicocokkan). Isi tidak diketik ulang; commit dan SHA-256 sumber dicatat di `asal`. Jalankan lagi bila naskah di iOS berubah, lalu jalankan tes.
+- `public/data/cerita_vc.json` (lima cerita panjang, 42 KB, sekitar 12 KB gzip) disalin oleh `salin-materi`.
+- Kedua berkas ikut pra-simpan service worker, jadi Video Call bisa dipakai tanpa internet sejak pemasangan.
+- Adegan (`adegan`) ikut terekstrak tetapi belum dipakai: di iOS pun hanya dipakai obrolan AI.
+
+### Mesin (`src/service`, tanpa tampilan)
+- `panggilan.service.ts`: daftar topik (unit yang punya dialog, obrolan bebas, bercerita), XP (3 per jawaban, maks 30), dan `buatMesin` yang memilih mesin.
+- `naskah-percakapan.service.ts` (topik unit dan cerita panjang), `obrolan-bebas.service.ts`, `bercerita.service.ts`, `cerita-panjang.service.ts` (lima babak), `teks-panggilan.service.ts` (aturan teks: jawaban kosong, minta ulang, pinyin ketikan).
+- Semua mesin memenuhi `MesinPercakapan` (`mulai()`, `balas(teks)`). `panggilan-acuan.service.spec.ts` mencocokkan giliran demi giliran dengan keluaran iOS.
+- Kemajuan di `ProgressStore`: `finishCall`, `finishStoryChapter`, `isCallUnlocked` (berurutan, atau sudah lulus 1 pelajaran unit itu), `isStoryUnlocked`.
+
+### Layar
+- `/panggilan` (`main/panggilan/hub`): pilih tokoh dan topik; cerita dengan babak tersimpan menawarkan lanjut atau dari awal.
+- `/panggilan/:tokoh/:topik` dan `.../:babak` (`main/panggilan/layar`): alamat diperiksa sekali saat masuk (tokoh sesuai bahasa, topik ada dan terbuka, babak hanya 1 atau yang tersimpan). Jalannya panggilan ada di `telepon.hook.ts`: berdering, bicara, giliranmu, jeda babak, selesai.
+- Suara tokoh: `SpeechPort.speak(teks, {bahasa, nada, selesai})`. Bila browser tidak memberi tahu selesai, giliran pindah sesudah perkiraan lama bacaan; bila suara dimatikan, teks dan arti selalu tampil.
+- Mikrofon hanya bila `session.speakingOff` false (tidak pernah di Mode Anak). Obrolan bebas hanya di Mode Dewasa.
+- Gambar tokoh: atom `TokohPanggilan` (SVG dan CSS buatan sendiri; diam bila perangkat minta gerakan dikurangi).
+
+### Beda dengan iOS
+- Tidak ada model AI: "Ngobrol dengan AI" tidak dibawa, ngobrol bebas memakai kalimat yang sudah disiapkan (ditulis di layar).
+- Tidak ada panel penerjemah dan arti jawaban pelajar.
+- Bunyi saat menilai ucapan memakai tabel pinyin per aksara (`pinyin.json`), bukan pinyin sistem.
+- Tambahan web: tombol "Pakai" untuk menjawab dengan contoh.
+

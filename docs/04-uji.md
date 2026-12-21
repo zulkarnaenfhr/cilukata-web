@@ -244,3 +244,22 @@ Aturan jadwal kartu, buku kesalahan, pemanasan, ujian, tes penempatan, dan ulang
 1. Pengingat: di Profil nyalakan, izinkan notifikasi, pilih jam 2 menit lagi, biarkan tab terbuka di belakang; notifikasi harus muncul (Chrome desktop dan Android; di iPhone hanya bila dipasang di layar utama).
 2. Kartu hafalan dan ulangan kosakata: tombol suara berbunyi.
 3. Ekspor cadangan, "Atur ulang kemajuan", lalu pulihkan: buku kesalahan, nilai ujian, dan kartu kembali.
+
+## T29-T31 Fase 3: Video Call (21 Des 2026)
+- T29: data diekstrak dari kode Swift (`npm run ekstrak-panggilan`); mesin web cocok dengan keluaran iOS pada 564 jalannya naskah (dibandingkan lewat hash), baris cerita panjang, penilaian jawaban, obrolan bebas, pinyin ketikan, dan latihan bercerita.
+- T30: tab Video Call dan layar telepon. T31: offline, fokus, dokumentasi.
+- `npm run check`: typecheck bersih, 137 berkas, 817 tes lulus, 0 gagal; `periksa-materi: semua baik`.
+- `SEMUA_PELAJARAN=1 npx vitest run`: 137 berkas, 817 tes lulus, 0 gagal.
+- `npm run build` sukses (js 446 kB, css 48 kB, 20 berkas pra-simpan). `npm run uji:offline`: 16 dari 16 lulus, termasuk membuka Video Call dan memulai panggilan tanpa server.
+- Data tambahan yang pra-simpan: `panggilan.json` 90 kB (28 kB gzip) dan `cerita_vc.json` 42 kB (12 kB gzip).
+- Chrome headless pada hasil bangun, 320 dan 360 x 740: hub, dering, dan giliran bicara tanpa gulir samping, tanpa sasaran sentuh di bawah 44 px, tanpa galat.
+- Ditemukan dan diperbaiki saat uji: contoh jawaban giliran lama tetap terbuka bila suara selesai seketika; fokus hilang saat panggilan tersambung.
+
+Belum diuji: perangkat nyata, suara tokoh yang benar-benar terdengar, mikrofon nyata, VoiceOver/TalkBack, dan Safari.
+
+### Daftar periksa browser nyata (fase 3)
+1. iPhone Safari: buka Video Call, telepon satu topik; suara tokoh harus terdengar sejak kalimat pertama, mulut bergerak, lalu giliran pindah sesudah suara selesai.
+2. Mode Dewasa di Chrome Android dan Safari: jawab lewat mikrofon; tolak izin mikrofon dan pastikan bisa mengetik.
+3. Mode Anak: tidak ada tombol mikrofon dan tidak ada "Obrolan bebas".
+4. Cerita panjang: selesaikan satu babak, "Berhenti dulu", lalu buka lagi dan pilih "Lanjut babak 2".
+5. Mode pesawat sesudah aplikasi terpasang: telepon satu cerita.

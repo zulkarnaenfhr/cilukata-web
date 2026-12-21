@@ -4,7 +4,7 @@
 
 Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata. Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
 
-Status: fase 2 (T19-T28) selesai dibangun: kamus, latihan menulis Hanzi, kartu hafalan, buku kesalahan dan ujian, tes penempatan, ulangan kosakata, dan pengingat; T23-T28 belum diterbitkan. Fase 1 (belajar inti) selesai dibangun dan lulus semua tes otomatis; tinggal diuji di perangkat nyata (lihat panduan di docs/04-uji.md). Isinya: materi dua bahasa, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, soal bicara, Profil, cadangan, dan PWA offline; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
+Status: fase 3 (T29-T31, Video Call) selesai dibangun dan belum diterbitkan: tab Video Call dengan cerita panjang, topik unit, ngobrol bebas berpola (lebih sederhana daripada di iPhone, tanpa AI), dan latihan bercerita bahasa Inggris. Fase 2 (T19-T28) selesai dibangun: kamus, latihan menulis Hanzi, kartu hafalan, buku kesalahan dan ujian, tes penempatan, ulangan kosakata, dan pengingat; T23-T28 belum diterbitkan. Fase 1 (belajar inti) selesai dibangun dan lulus semua tes otomatis; tinggal diuji di perangkat nyata (lihat panduan di docs/04-uji.md). Isinya: materi dua bahasa, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, soal bicara, Profil, cadangan, dan PWA offline; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
 
 ## Script
 Butuh Node 20.19 atau lebih baru.
@@ -23,6 +23,7 @@ npm run bangun-ikon   # buat ulang ikon PNG dari public/icons/ikon.svg (Chrome d
 npm run bangun-pinyin # buat ulang tabel pinyin dari repo iOS
 npm run bangun-kamus  # buat ulang potongan kamus di public/data/kamus dari repo iOS (Python 3)
 npm run salin-materi  # salin ulang materi dari repo iOS (hanya bila materi di iOS berubah)
+npm run ekstrak-panggilan # buat ulang data Video Call dari kode Swift repo iOS (macOS, swiftc)
 SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih lama)
 ```
 
@@ -32,7 +33,7 @@ src/app/          titik masuk, rute, router, sesi
 src/base/         entity, security, helper (constants, message, util), hooks, components (atomic design)
 src/service/      aturan tanpa tampilan (*.service.ts)
 src/resolver/     pemuat data sebelum halaman tampil (*.resolver.ts)
-src/main/         halaman per alur: belajar/{peta, panduan-unit, pelajaran, hasil}, kamus/{cari, kata, huruf}, menulis/{daftar, huruf, latihan}, kartu-hafalan/, buku-kesalahan/, ujian/, tes-penempatan/, ulangan-kosakata/, profil/profil, error/
+src/main/         halaman per alur: belajar/{peta, panduan-unit, pelajaran, hasil}, kamus/{cari, kata, huruf}, menulis/{daftar, huruf, latihan}, kartu-hafalan/, buku-kesalahan/, ujian/, tes-penempatan/, ulangan-kosakata/, profil/profil, panggilan/{hub, layar}, error/
 src/environments/ pengaturan per lingkungan (local, dev, prod)
 src/assets/       gaya global (styles/)
 public/           materi (data/) dan efek suara (sounds/)
@@ -66,9 +67,9 @@ Penjelasan lengkap, arti tiap tingkat komponen, dan langkah membuat komponen ata
 | `/ujian/:unit` | Ujian akhir unit | `src/main/ujian/ujian/ujian.page.tsx` |
 | `/tes-penempatan` | Tes penempatan | `src/main/tes-penempatan/tes/tes.page.tsx` |
 | `/ulangan` | Ulangan kosakata | `src/main/ulangan-kosakata/ulangan/ulangan.page.tsx` |
+| `/panggilan` | Video Call: pilih teman bicara dan topik | `src/main/panggilan/hub/hub.page.tsx` |
+| `/panggilan/:tokoh/:topik` dan `/:babak` | Layar telepon (tanpa kamera) | `src/main/panggilan/layar/layar.page.tsx` |
 | alamat lain | Tidak ketemu / galat | `src/main/error/` |
-
-Yang belum ada: cerita dan video call (fase 3).
 
 ## Dokumen
 - [docs/00-ide.md](docs/00-ide.md) ide dan kesepakatan
