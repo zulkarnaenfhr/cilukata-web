@@ -1,0 +1,162 @@
+# Bagian 23 · Kemungkinan (N2), unit 155-157: おそれがある, かねない, かねます.
+
+@bagian ja-s23 | Bagian 23 · Kemungkinan | 可能性 | Mengatakan "dikhawatirkan", "bisa-bisa", "tidak dapat", dan "mustahil" | N2
+
+@unit ja-b155 | おそれがある | Dikhawatirkan
+@panduan おそれがある
+Bentuk kamus atau kata benda + の ditambah **おそれがある** berarti **dikhawatirkan akan**: **大雨で川があふれるおそれがあります** (dikhawatirkan sungai meluap karena hujan deras).
+@panduan Ragam berita
+Dipakai dalam berita dan pengumuman untuk hal buruk yang mungkin terjadi.
+@kata Bahaya alam
+落雷[らくらい] | sambaran petir
+高潮[たかしお] | air laut pasang naik tinggi
+氾濫[はんらん] | luapan sungai
+液状化[えきじょうか] | tanah berubah seperti cairan
+豪雨[ごうう] | hujan sangat lebat
+堤防[ていぼう] | tanggul
+土[ど]のう | karung berisi tanah
+耐震[たいしん] | tahan gempa
+勧告[かんこく] | imbauan resmi
+乾電池[かんでんち] | baterai kering
+@kata Kerusakan
+倒壊[とうかい] | bangunan roboh
+孤立[こりつ] | terputus dari dunia luar
+寸断[すんだん] | jalur terpotong-potong
+断線[だんせん] | kabel putus
+冠水[かんすい] | tergenang banjir
+流失[りゅうしつ] | hanyut terbawa air
+崩落[ほうらく] | ambrol ke bawah
+転倒[てんとう] | jatuh terguling
+脱水[だっすい] | kekurangan cairan tubuh
+凍結[とうけつ] | membeku
+@kata Waspada
+警戒[けいかい] | siaga
+身構[みがま]えます | bersiap menghadapi
+蓄[たくわ]えます | menimbun persediaan
+見回[みまわ]ります | berkeliling memeriksa
+呼[よ]び寄[よ]せます | memanggil mendekat
+身[み]を~守[まも]ります | melindungi diri
+垂直避難[すいちょくひなん] | mengungsi ke lantai atas
+目安[めやす] | patokan perkiraan
+@kalimat Dikhawatirkan
+大雨[おおあめ]で、~川[かわ]~が 氾濫[はんらん]する おそれ が あります 。 | Karena hujan deras, dikhawatirkan sungai meluap.
+山[やま]~の~近[ちか]く~では、~土砂崩[どしゃくず]れ~の おそれ が あります 。 | Di dekat gunung, dikhawatirkan terjadi longsor.
+海[うみ]~の~そば~では、~津波[つなみ]~の おそれ が あります 。 | Di tepi laut, dikhawatirkan terjadi tsunami.
+道路[どうろ]~が 凍結[とうけつ]する おそれ が あります 。 | Jalan dikhawatirkan membeku.
+明日[あした]~の~朝[あさ]~は 落雷[らくらい]~の おそれ が あります 。 | Besok pagi dikhawatirkan ada sambaran petir.
+早[はや]めに 高台[たかだい]~へ 避難[ひなん]して ください 。 | Segeralah mengungsi ke tempat tinggi.
+? Isi yang kosong: "Karena hujan deras, dikhawatirkan sungai meluap." | 大雨[おおあめ] で 、 川[かわ] が 氾濫[はんらん]する ＿ が あります 。 | おそれ | つもり | ついで
+@dialog Percakapan: Berita cuaca | Menonton televisi
+Yumi: 今夜[こんや]~は 大雨[おおあめ]~に なる そうです よ 。 | Katanya malam ini hujan deras.
+Andi: 川[かわ]~の~水[みず]~が あふれる おそれ が ある と 言[い]って いました 。 | Tadi dibilang air sungai dikhawatirkan meluap.
+Yumi: うち は 大丈夫[だいじょうぶ] でしょう か 。 | Apakah rumah kita aman?
+Andi: 念[ねん]のため 、 荷物[にもつ] を 二階[にかい] に 運[はこ]びましょう 。 | Untuk jaga-jaga, ayo bawa barang ke lantai dua.
+Yumi: 懐中電灯[かいちゅうでんとう] も 用意[ようい]して おきます 。 | Senternya juga saya siapkan.
+Andi: それ が いい です ね 。 | Itu bagus.
+
+@unit ja-b156 | かねない | Bisa-bisa
+@panduan かねない
+Batang bentuk ます ditambah **かねない** berarti **bisa-bisa**: **そんな言い方は誤解を招きかねません** (cara bicara begitu bisa-bisa menimbulkan salah paham).
+@panduan Selalu hal buruk
+Hanya dipakai untuk akibat yang tidak diinginkan, sebagai peringatan.
+@kata Dunia maya
+炎上[えんじょう] | banjir kecaman di internet
+中傷[ちゅうしょう] | fitnah yang menjatuhkan
+投稿[とうこう] | unggahan
+拡散[かくさん] | menyebar luas
+匿名[とくめい] | tanpa nama
+個人情報[こじんじょうほう] | data pribadi
+暗証番号[あんしょうばんごう] | nomor sandi rahasia
+詐欺[さぎ] | penipuan
+漏洩[ろうえい] | kebocoran rahasia
+依存[いぞん] | ketergantungan
+@kata Retaknya hubungan
+陰口[かげぐち] | gunjingan di belakang
+すれ違[ちが]い | selisih paham tanpa sengaja
+仲違[なかたが]い | hubungan menjadi renggang
+亀裂[きれつ] | keretakan
+不信感[ふしんかん] | rasa tidak percaya
+失望[しつぼう] | kekecewaan
+こじれます | menjadi makin rumit
+傷[きず]つけます | melukai
+損[そこ]ないます | merusak sesuatu yang baik
+陥[おちい]ります | terjerumus
+@kata Sikap gegabah
+鵜呑[うの]み | percaya mentah-mentah
+早[はや]とちり | terburu salah menyimpulkan
+言[い]い過[す]ぎ | bicara kelewatan
+八[や]つ当[あ]たり | melampiaskan marah ke yang tidak bersalah
+軽[かる]はずみ | gegabah
+不用意[ふようい] | kurang berhati-hati
+安易[あんい] | terlalu menggampangkan
+無神経[むしんけい] | tidak peka
+盗[ぬす]み見[み] | mengintip diam-diam
+だまします | menipu
+@kalimat Bisa-bisa
+そんな~言[い]い方[かた]~は~誤解[ごかい]~を 招[まね]き かねません 。 | Cara bicara seperti itu bisa-bisa menimbulkan salah paham.
+寝不足[ねぶそく]~の まま~では、~事故[じこ]~を 起[お]こし かねません 。 | Kalau tetap kurang tidur, bisa-bisa mengalami kecelakaan.
+その~投稿[とうこう]~は~友達[ともだち]~を 傷[きず]つけ かねません 。 | Unggahan itu bisa-bisa melukai teman.
+個人情報[こじんじょうほう]~を 載[の]せる と、~悪用[あくよう]され かねません 。 | Kalau memajang data pribadi, bisa-bisa disalahgunakan.
+放[ほう]って おく と、~病気[びょうき]~が 悪化[あっか]し かねません 。 | Kalau dibiarkan, penyakitnya bisa-bisa memburuk.
+送[おく]る 前[まえ]に、~内容[ないよう]~を 読[よ]み返[かえ]しましょう 。 | Sebelum mengirim, ayo baca ulang isinya.
+? Isi yang kosong: "Cara bicara itu bisa-bisa menimbulkan salah paham." | その 言[い]い方[かた] は 誤解[ごかい] を 招[まね]き ＿ 。 | かねません | はじめます | おわります
+@dialog Percakapan: Mau mengunggah foto | Ingatkan teman
+Andi: この~写真[しゃしん]~を インターネット~に 載[の]せよう と 思[おも]います 。 | Saya mau mengunggah foto ini ke internet.
+Yumi: ちょっと 待[ま]って 。 名札[なふだ]~が 写[うつ]って います よ 。 | Tunggu dulu. Papan namanya kelihatan, lho.
+Andi: 本当[ほんとう] だ 。 気[き]が つきません でした 。 | Benar juga. Saya tidak sadar.
+Yumi: そのまま では 、~知[し]らない~人[ひと]~に 名前[なまえ]~を 知[し]られ かねません 。 | Kalau begitu saja, namamu bisa diketahui orang asing.
+Andi: じゃあ 、 名札[なふだ] を 隠[かく]します 。 | Kalau begitu, papan namanya saya tutupi.
+Yumi: 友達[ともだち] の 許可[きょか] も もらいましょう ね 。 | Minta izin teman juga, ya.
+
+@unit ja-b157 | かねます | Tidak dapat
+@panduan かねます
+Batang bentuk ます ditambah **かねます** berarti **tidak dapat**: **分かりかねます** (kami tidak dapat mengetahuinya).
+@panduan Penolakan halus petugas
+Dipakai petugas atau pegawai toko untuk menolak dengan sopan. Bentuknya positif, tetapi artinya menolak.
+@kata Urusan layanan
+当社[とうしゃ] | perusahaan kami
+規約[きやく] | syarat dan ketentuan
+対象外[たいしょうがい] | tidak termasuk cakupan
+再発行[さいはっこう] | penerbitan ulang
+承[うけたまわ]ります | menerima permintaan dengan hormat
+あいにく | sayang sekali kebetulan
+ご了承[りょうしょう] | mohon dimaklumi
+ご遠慮[えんりょ] | mohon tidak melakukan
+ご容赦[ようしゃ] | mohon dimaafkan
+差[さ]し支[つか]え | halangan atau keberatan
+@kata Ungkapan sopan
+お詫[わ]び | permintaan maaf resmi
+お問[と]い合[あ]わせ | pertanyaan dari pelanggan
+お手数[てすう] | kerepotan Anda
+ご足労[そくろう] | kesediaan Anda datang
+お引[ひ]き取[と]り | silakan pulang atau dibawa kembali
+お断[ことわ]り | penolakan sopan
+申[もう]し訳[わけ]ございません | kami sungguh mohon maaf
+応[おう]じます | menanggapi permintaan
+取[と]り次[つ]ぎます | menyambungkan ke orang lain
+@kata Menginap dan memesan
+宿泊[しゅくはく] | menginap
+客室[きゃくしつ] | kamar tamu
+代金[だいきん] | uang pembayaran
+前払[まえばら]い | bayar di muka
+分割払[ぶんかつばら]い | cicilan
+当日券[とうじつけん] | karcis yang dijual hari itu
+前売[まえう]り | penjualan karcis lebih awal
+預[あず]かり | penitipan
+内金[うちきん] | uang muka sebagian
+空室[くうしつ] | kamar kosong
+@kalimat Maaf, tidak bisa
+申[もう]し訳[わけ]~ありません が、~その~ご質問[しつもん]~には お答[こた]え しかねます 。 | Mohon maaf, pertanyaan itu tidak dapat kami jawab.
+当日[とうじつ]~の~返金[へんきん]~は いたしかねます 。 | Pengembalian uang di hari yang sama tidak dapat kami lakukan.
+お客様[きゃくさま]~の~個人情報[こじんじょうほう]~は お教[おし]え できかねます 。 | Data pribadi tamu tidak dapat kami beritahukan.
+理由[りゆう]~が わからない と、~賛成[さんせい]し かねます 。 | Kalau alasannya tidak jelas, saya tidak dapat menyetujuinya.
+恐[おそ]れ入[い]ります が、~こちら~で~少々[しょうしょう] お待[ま]ち ください 。 | Mohon maaf, silakan tunggu sebentar di sini.
+ご予約[よやく]~は~電話[でんわ]~で 承[うけたまわ]って おります 。 | Pemesanan kami terima lewat telepon.
+? Isi yang kosong: "Pertanyaan itu tidak dapat kami jawab." | その ご質問[しつもん] に は お答[こた]え し ＿ 。 | かねます | ています | たいです
+@dialog Percakapan: Barang tertinggal | Menelepon penginapan
+Andi: 忘[わす]れ物[もの]~を した かもしれない ん です が 。 | Sepertinya ada barang saya yang tertinggal.
+Tenin: お部屋[へや]~の~番号[ばんごう]~が わからない と 、~お調[しら]べ いたしかねます 。 | Kalau nomor kamarnya tidak diketahui, kami tidak dapat memeriksanya.
+Andi: 三階[さんがい] の 五番[ごばん] の 部屋[へや] でした 。 | Kamar nomor lima di lantai tiga.
+Tenin: かしこまりました 。 どのような 物[もの] でしょう か 。 | Baik. Barangnya seperti apa?
+Andi: 青[あお]い 帽子[ぼうし] です 。 | Topi biru.
+Tenin: ございました 。 こちら で お預[あず]かり して おきます 。 | Ada. Kami simpankan di sini.
