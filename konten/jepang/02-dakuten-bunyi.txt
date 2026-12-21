@@ -1,0 +1,93 @@
+# Bagian 1 · Kana, unit 4-5 (dakuten, bunyi gabung, っ kecil, bunyi panjang).
+
+@unit ja-b4 | ひらがな 4 | Hiragana: dakuten dan ぱ
+@panduan Dua titik mengubah bunyi
+Tanda **゛** (dakuten) membuat bunyi k menjadi g, s menjadi z, t menjadi d, dan h menjadi b.
+Contoh: か ka menjadi **が ga**, は ha menjadi **ば ba**.
+@panduan Lingkaran kecil
+Tanda **゜** hanya dipakai pada baris h dan membuatnya menjadi p: **ぱ ぴ ぷ ぺ ぽ**.
+じ dan ぢ sama-sama dibaca **ji**; ず dan づ sama-sama dibaca **zu**. Yang lebih sering dipakai adalah じ dan ず.
+@huruf Baris G
+が ぎ ぐ げ ご
+@huruf Baris Z
+ざ じ ず ぜ ぞ
+> じ dibaca **ji**, bukan zi.
+@kata Kata dengan baris G dan Z
+かぎ | kunci | 鍵
+かぜ | angin | 風
+みず | air | 水
+ちず | peta | 地図
+にじ | pelangi | 虹
+りんご | apel | 林檎
+うさぎ | kelinci | 兎
+かがみ | cermin | 鏡
+@huruf Baris D
+だ ぢ づ で ど
+> ぢ dibaca **ji** dan づ dibaca **zu**. Keduanya jarang dipakai.
+@kata Kata dengan baris D
+でんわ | telepon | 電話
+まど | jendela | 窓
+ともだち | teman | 友達,友だち
+からだ | tubuh | 体
+みどり | warna hijau | 緑
+ふで | kuas | 筆
+@huruf Baris B
+ば び ぶ べ ぼ
+@huruf Baris P
+ぱ ぴ ぷ ぺ ぽ
+@kata Kata dengan baris B dan P
+えんぴつ | pensil | 鉛筆
+さんぽ | jalan santai | 散歩
+なべ | panci | 鍋
+かべ | dinding | 壁
+へび | ular | 蛇
+かば | kuda nil | 河馬
+ゆび | jari | 指
+たんぽぽ | bunga dandelion
+
+@unit ja-b5 | ひらがな 5 | Bunyi gabung, っ kecil, dan bunyi panjang
+@panduan Huruf や ゆ よ kecil
+Huruf berbunyi i (き し ち に ひ み り ぎ じ び ぴ) bisa diikuti **ゃ ゅ ょ** kecil menjadi satu suku kata.
+き + ゃ = **きゃ kya** (satu ketukan). Bandingkan dengan きや kiya (dua ketukan).
+@panduan っ kecil
+**っ** kecil tidak dibaca "tsu". Ia menahan sebentar lalu menggandakan konsonan berikutnya: **きって kitte** (perangko).
+Bandingkan きて kite (datanglah).
+@panduan Bunyi panjang
+Vokal panjang ditahan dua ketukan dan bisa mengubah arti: **おばさん** (bibi) dan **おばあさん** (nenek).
+Biasanya ditulis dengan menambah あ, い, atau う. Bunyi **ou** terdengar "oo" panjang, dan **ei** sering terdengar "ee".
+@huruf Gabungan き dan し
+きゃ きゅ きょ しゃ しゅ しょ
+@huruf Gabungan ち dan じ
+ちゃ ちゅ ちょ じゃ じゅ じょ
+@huruf Gabungan に dan り
+にゃ にゅ にょ りゃ りゅ りょ
+> Pola yang sama berlaku untuk ぎゃ gya, ひゃ hya, びゃ bya, ぴゃ pya, dan みゃ mya.
+@kata Kata dengan bunyi gabung
+しゃしん | foto | 写真
+いしゃ | dokter | 医者
+でんしゃ | kereta listrik | 電車
+おちゃ | teh | お茶
+おもちゃ | mainan
+きんぎょ | ikan mas koki | 金魚
+じしょ | kamus | 辞書
+しゅくだい | pekerjaan rumah (PR) | 宿題
+@kata Kata dengan っ kecil
+きって | perangko | 切手
+きっぷ | tiket, karcis | 切符
+ざっし | majalah | 雑誌
+がっき | alat musik | 楽器
+しっぽ | ekor | 尻尾
+せっけん | sabun | 石鹸
+にっき | buku harian | 日記
+まっすぐ | lurus
+@kata Kata dengan bunyi panjang
+おかあさん | ibu | お母さん
+おとうさん | ayah | お父さん
+おばあさん | nenek | お婆さん
+おじいさん | kakek | お爺さん
+がっこう | sekolah | 学校
+せんせい | guru | 先生
+きょう | hari ini | 今日
+ぞう | gajah | 象
+? Mana yang artinya "nenek"? | | おばあさん | おばさん | おかあさん
+? Mana yang artinya "perangko"? | | きって | きて | きいて

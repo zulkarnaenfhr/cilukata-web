@@ -1,0 +1,154 @@
+# Bagian 1 · Kana, unit 6-9 (katakana). Kata contoh hanya memakai katakana yang sudah diajarkan.
+
+@unit ja-b6 | カタカナ 1 | Katakana: ア sampai ソ
+@panduan Apa itu katakana
+**Katakana** berbunyi sama dengan hiragana, tetapi bentuknya lebih bersudut. Dipakai untuk kata serapan, nama asing, dan sering juga untuk nama hewan atau buah.
+@panduan Hati-hati huruf mirip
+**シ shi** dan nanti **ツ tsu** mirip sekali, begitu juga **ソ so** dan nanti **ン n**. Perhatikan arah goresannya.
+@huruf Vokal
+ア イ ウ エ オ
+@huruf Baris K
+カ キ ク ケ コ
+@kata Kata pertama dalam katakana
+ココア | cokelat panas
+キウイ | buah kiwi
+カカオ | kakao
+イカ | cumi-cumi
+コイ | ikan koi | 鯉
+ケア | perawatan
+@huruf Baris S
+サ シ ス セ ソ
+@kata Kata dengan baris S
+アイス | es krim
+スイカ | semangka | 西瓜
+サイ | badak | 犀
+シカ | rusa | 鹿
+オアシス | oasis
+アクセス | akses
+
+@unit ja-b7 | カタカナ 2 | Katakana: タ sampai ホ
+@panduan Bunyi yang sama dengan hiragana
+**チ chi**, **ツ tsu**, dan **フ fu** dibaca sama seperti ち, つ, ふ.
+Bandingkan **ツ** (goresan dari atas) dengan **シ** (goresan dari samping).
+@huruf Baris T
+タ チ ツ テ ト
+@kata Kata dengan baris T
+テスト | tes, ujian
+テキスト | buku teks
+タイ | Thailand
+コスト | biaya
+タコ | gurita | 蛸
+イタチ | cerpelai
+@huruf Baris N
+ナ ニ ヌ ネ ノ
+@kata Kata dengan baris N
+テニス | tenis
+ネクタイ | dasi
+ナス | terung | 茄子
+ツナ | ikan tuna olahan
+キツネ | rubah | 狐
+タヌキ | anjing rakun | 狸
+@huruf Baris H
+ハ ヒ フ ヘ ホ
+@kata Kata dengan baris H
+ナイフ | pisau
+ホチキス | stapler
+ハチ | lebah | 蜂
+ヒヒ | babun
+ホタテ | kerang simping | 帆立
+ソフト | perangkat lunak
+
+@unit ja-b8 | カタカナ 3 | Katakana: マ sampai ン
+@panduan Melengkapi katakana dasar
+**ヲ o** hampir tidak pernah dipakai. **ン n** tidak punya vokal, sama seperti ん.
+Bandingkan **ン** (n) dengan **ソ** (so), dan **ル** (ru) dengan **レ** (re).
+@huruf Baris M
+マ ミ ム メ モ
+@huruf Baris Y
+ヤ ユ ヨ
+@kata Kata dengan baris M dan Y
+メモ | catatan kecil
+トマト | tomat
+マイク | mikrofon
+クマ | beruang | 熊
+サメ | ikan hiu | 鮫
+タイヤ | ban
+キムチ | kimchi
+ヤシ | pohon palem
+@huruf Baris R
+ラ リ ル レ ロ
+@kata Kata dengan baris R
+ミルク | susu
+ホテル | hotel
+カメラ | kamera
+アメリカ | Amerika
+クリスマス | Natal
+タオル | handuk
+イタリア | Italia
+クラス | kelas
+@huruf ワ, ヲ, dan ン
+ワ ヲ ン
+@kata Kata dengan ワ dan ン
+ワニ | buaya | 鰐
+レモン | lemon
+メロン | melon
+ライオン | singa
+レストラン | restoran
+アニメ | anime, film animasi
+ハンカチ | saputangan
+ロシア | Rusia
+
+@unit ja-b9 | カタカナ 4 | Katakana: dakuten, gabungan, ー, ファ ティ
+@panduan Sama dengan hiragana
+Dakuten dan huruf kecil ャ ュ ョ ッ bekerja sama seperti di hiragana: **パン pan**, **シャツ shatsu**, **ベッド beddo**.
+@panduan Garis panjang ー
+Di katakana, bunyi panjang ditulis dengan garis **ー**: **コーヒー** (kopi), **ノート** (buku tulis).
+@panduan Bunyi serapan
+Untuk bunyi asing dipakai huruf kecil ァ ィ ェ ォ: **ファ fa**, **フォ fo**, **ティ ti**, **ディ di**.
+@huruf Baris ガ
+ガ ギ グ ゲ ゴ
+@huruf Baris ザ
+ザ ジ ズ ゼ ゾ
+@huruf Baris ダ dan バ
+ダ デ ド バ ブ
+@huruf Baris パ
+パ ピ プ ペ ポ
+@kata Kata dengan dakuten
+パン | roti
+テレビ | televisi
+バス | bus
+ドア | pintu
+ピアノ | piano
+バナナ | pisang
+ペン | pena
+ギター | gitar
+@kata Bunyi panjang ー
+コーヒー | kopi
+ケーキ | kue tart
+ノート | buku tulis
+ニュース | berita
+ジュース | jus
+ゲーム | permainan, gim
+スーパー | pasar swalayan
+ボール | bola
+@huruf Gabungan
+キャ シュ チョ ジャ ジュ
+@kata Huruf kecil ャ ュ ョ ッ
+シャツ | kemeja
+チョコレート | cokelat batangan
+ジャム | selai
+サッカー | sepak bola
+ベッド | tempat tidur
+コップ | gelas
+キャンプ | berkemah
+ティッシュ | tisu
+@huruf Bunyi serapan
+ファ フィ フェ フォ ティ ディ
+@kata Kata dengan ファ dan ティ
+ファイル | berkas, map
+ソファ | sofa
+フォーク | garpu
+カフェ | kafe
+パーティー | pesta
+キャンディー | permen
+? Mana yang dibaca "kōhī" (kopi)? | | コーヒー | コヒ | コーヒ
