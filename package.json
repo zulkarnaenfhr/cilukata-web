@@ -17,6 +17,7 @@
     "check:data": "node tools/periksa-materi.mjs",
     "check": "npm run typecheck && npm test && npm run check:data",
     "salin-materi": "node tools/salin-materi.mjs",
+    "ekstrak-panggilan": "node tools/ekstrak-panggilan.mjs",
     "bangun-pinyin": "node tools/bangun-pinyin.mjs",
     "bangun-kamus": "python3 tools/bangun-kamus.py",
     "bangun-ikon": "node tools/bangun-ikon.mjs",
