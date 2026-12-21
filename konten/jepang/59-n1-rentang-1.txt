@@ -1,0 +1,109 @@
+# Bagian 28 · Mulai, batas, dan rentang (N1), unit 185-186: を限りに, をもって.
+
+@unit ja-b185 | をかぎりに | Terakhir kali
+@panduan を限りに
+Kata benda waktu ditambah **を限りに** berarti **sampai ... saja, sesudah itu tidak lagi**: **今年を限りに、店を閉めます** (sampai tahun ini saja, sesudah itu toko ditutup).
+@panduan Perpisahan
+Dipakai untuk mengumumkan akhir sesuatu yang sudah lama berjalan. Sering terdengar dalam pidato dan pemberitahuan.
+@kata Tempat yang ditutup
+廃校[はいこう] | sekolah yang ditutup selamanya
+廃線[はいせん] | jalur kereta yang dihentikan
+休刊[きゅうかん] | majalah berhenti terbit sementara
+閉鎖[へいさ] | ditutup sehingga tidak bisa dipakai
+統合[とうごう] | penggabungan menjadi satu
+老朽化[ろうきゅうか] | menjadi tua dan rapuh
+跡地[あとち] | tanah bekas bangunan
+駅舎[えきしゃ] | gedung stasiun
+車両[しゃりょう] | gerbong atau kendaraan
+運行[うんこう] | jalannya kendaraan menurut jadwal
+@kata Berpamitan
+解散[かいさん] | pembubaran
+脱退[だったい] | keluar dari keanggotaan
+勇退[ゆうたい] | mundur dengan lapang hati
+送別会[そうべつかい] | acara perpisahan
+花道[はなみち] | jalan terhormat saat mundur
+有終[ゆうしゅう]の美[び] | penutup yang indah
+惜別[せきべつ] | rasa berat berpisah
+名残惜[なごりお]しい | enggan berpisah
+去[さ]り際[ぎわ] | saat hendak pergi
+幕引[まくび]き | cara mengakhiri suatu urusan
+@kata Kenang-kenangan
+寄[よ]せ書[が]き | tulisan bersama di satu lembar
+色紙[しきし] | karton persegi untuk menulis pesan
+労[ねぎら]い | ucapan penghargaan atas jerih payah
+愛用[あいよう] | dipakai terus dengan senang hati
+常連[じょうれん] | pelanggan tetap
+暖簾[のれん] | tirai kain di pintu toko Jepang
+店[みせ]じまい | berhenti berdagang
+思[おも]い出話[でばなし] | obrolan mengenang masa lalu
+節目[ふしめ] | titik penting pergantian tahap
+区切[くぎ]り | batas untuk mengakhiri
+@kalimat Sampai di sini
+今年[ことし]~を 限[かぎ]り に、~この 駅舎[えきしゃ]~は~使[つか]われなく なります 。 | Sesudah tahun ini, gedung stasiun ini tidak dipakai lagi.
+今日[きょう]~を 限[かぎ]り に、~夜[よ]ふかし~は やめます 。 | Mulai hari ini saya berhenti begadang.
+来月[らいげつ]~を 限[かぎ]り に、~監督[かんとく]~は~勇退[ゆうたい]します 。 | Bulan depan menjadi akhir masa tugas pelatih.
+常連[じょうれん]~の~客[きゃく]~が~労[ねぎら]い~の~言葉[ことば]~を かけました 。 | Para pelanggan tetap menyampaikan ucapan terima kasih.
+みんな~で~寄[よ]せ書[が]き~を 作[つく]りました 。 | Kami bersama-sama membuat lembar pesan.
+名残惜[なごりお]しい です が、~お別[わか]れ の 時間[じかん] です 。 | Berat rasanya, tetapi sudah waktunya berpisah.
+? Isi yang kosong: "Mulai hari ini saya berhenti begadang." | 今日[きょう] ＿ 、 夜[よ]ふかし は やめます 。 | を 限[かぎ]り に | を はじめ | に よると
+@dialog Percakapan: Toko roti langganan | Sepulang sekolah
+Yumi: あの パン屋[や]さん が 閉[し]まる の を 知[し]って います か 。 | Tahu tidak toko roti itu akan tutup?
+Andi: えっ 、~本当[ほんとう] です か 。 | Hah, sungguh?
+Yumi: 今月[こんげつ]~を 限[かぎ]り に 、~店[みせ]じまい する そうです 。 | Katanya akhir bulan ini berhenti berjualan.
+Andi: 名残惜[なごりお]しい です ね 。 | Berat juga rasanya, ya.
+Yumi: 一緒[いっしょ] に 寄[よ]せ書[が]き を 渡[わた]しません か 。 | Mau menyerahkan lembar pesan bersama?
+Andi: いい です ね 。~色紙[しきし]~を 買[か]って きます 。 | Boleh. Saya belikan karton pesannya.
+
+@unit ja-b186 | をもって | Resmi berlaku
+@panduan をもって
+Kata benda ditambah **をもって** berarti **pada saat itu (resmi)** atau **dengan**: **本日をもって終了します** (berakhir per hari ini).
+@panduan Bahasa pengumuman
+Sangat resmi, dipakai di pengumuman, upacara, dan surat. Dalam obrolan biasa cukup pakai **で**.
+@kata Pemberitahuan
+各位[かくい] | hadirin sekalian (sapaan resmi)
+当館[とうかん] | gedung kami ini
+来館者[らいかんしゃ] | pengunjung gedung
+告知[こくち] | pengumuman kepada umum
+周知[しゅうち] | memberi tahu agar semua paham
+敬具[けいぐ] | salam penutup surat
+拝啓[はいけい] | salam pembuka surat
+挨拶状[あいさつじょう] | surat salam resmi
+御礼[おんれい] | ucapan terima kasih yang santun
+謹[つつし]んで | dengan penuh hormat
+@kata Aturan baru
+改定[かいてい] | penetapan ulang aturan atau harga
+改訂[かいてい]版[ばん] | buku edisi perbaikan
+施行[しこう] | mulai diberlakukannya aturan
+適用[てきよう] | penerapan pada kasus tertentu
+移行[いこう] | peralihan ke cara baru
+約款[やっかん] | syarat tertulis suatu layanan
+会則[かいそく] | peraturan perkumpulan
+無効[むこう] | tidak berlaku lagi
+失効[しっこう] | kehilangan masa berlaku
+満了[まんりょう] | habisnya masa yang ditentukan
+@kata Urusan layanan
+期日[きじつ] | tanggal yang sudah ditetapkan
+督促[とくそく] | tagihan agar segera dipenuhi
+無償[むしょう] | tanpa dipungut bayaran
+有償[ゆうしょう] | dipungut bayaran
+全額[ぜんがく] | seluruh jumlah uang
+返納[へんのう] | penyerahan kembali barang resmi
+更新手続[こうしんてつづ]き | pengurusan perpanjangan
+新規[しんき] | yang baru pertama kali
+貸与[たいよ] | peminjaman barang oleh lembaga
+利用案内[りようあんない] | petunjuk pemakaian layanan
+@kalimat Pengumuman
+本日[ほんじつ]~を もって、~受付[うけつけ]~を 終了[しゅうりょう]します 。 | Per hari ini, pendaftaran ditutup.
+三月[さんがつ]末[まつ]~を もって、~古[ふる]い~会員証[かいいんしょう]~は~無効[むこう]に なります 。 | Per akhir Maret, kartu anggota lama tidak berlaku.
+これ を もって、~発表会[はっぴょうかい]~を 終[お]わります 。 | Dengan ini, acara pentas kami akhiri.
+当館[とうかん]~の~利用[りよう]~は~無償[むしょう] です 。 | Pemakaian gedung kami tidak dipungut bayaran.
+新[あたら]しい~会則[かいそく]~が~四月[しがつ]から~施行[しこう]されます 。 | Peraturan baru berlaku mulai April.
+皆様[みなさま]~に 謹[つつし]んで~御礼[おんれい]~申[もう]し上[あ]げます 。 | Kami haturkan terima kasih kepada hadirin sekalian.
+? Isi yang kosong: "Per hari ini, pendaftaran ditutup." | 本日[ほんじつ] ＿ 、 受付[うけつけ] を 終了[しゅうりょう]します 。 | を もって | に 対[たい]して | に つれて
+@dialog Percakapan: Di perpustakaan | Meja layanan
+Andi: すみません 。~この カード は まだ 使[つか]えます か 。 | Permisi. Apakah kartu ini masih bisa dipakai?
+Sensei: 古[ふる]い カード は 先月[せんげつ]~を もって 終了[しゅうりょう]しました 。 | Kartu lama sudah berakhir per bulan lalu.
+Andi: では 、~どう すれば いい です か 。 | Lalu, saya harus bagaimana?
+Sensei: 新[あたら]しい カード に 移行[いこう]して ください 。 | Silakan beralih ke kartu baru.
+Andi: お金[かね] は かかります か 。 | Apakah perlu membayar?
+Sensei: いいえ 、~無償[むしょう] です よ 。 | Tidak, gratis.
