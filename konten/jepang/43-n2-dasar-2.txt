@@ -1,0 +1,164 @@
+# Bagian 20 · Dasar dan patokan (N2), unit 140-142: に応じて, 次第で, を中心に.
+
+@unit ja-b140 | におうじて | Sesuai dengan
+@panduan に応じて
+**に応じて** berarti **sesuai dengan**, berubah mengikuti keadaan: **年齢に応じて、値段が変わります**.
+@panduan に応じた
+Di depan kata benda dipakai **に応じた**: **距離に応じた送料** (ongkos kirim menurut jarak).
+@kata Layanan toko
+サービス | layanan
+接客[せっきゃく] | melayani tamu toko
+要望[ようぼう] | permintaan pelanggan
+問[と]い合[あ]わせ | pertanyaan kepada layanan
+保証[ほしょう] | jaminan atau garansi
+保証書[ほしょうしょ] | kartu garansi
+修理[しゅうり] | perbaikan barang
+返金[へんきん] | pengembalian dana
+配送[はいそう] | pengantaran barang
+送料[そうりょう] | ongkos kirim
+@kata Barang dagangan
+品物[しなもの] | barang
+商品[しょうひん] | produk yang dijual
+新商品[しんしょうひん] | produk baru
+陳列[ちんれつ] | penataan barang pajangan
+棚[たな] | rak
+試着[しちゃく] | mencoba pakaian di toko
+試食[ししょく] | mencicipi makanan
+値上[ねあ]げ | kenaikan harga
+値下[ねさ]げ | penurunan harga
+営業時間[えいぎょうじかん] | jam buka toko
+@kata Menurut kebutuhan
+用途[ようと] | kegunaan
+好[この]み | selera
+年代[ねんだい] | rentang usia
+サイズ | ukuran pakaian atau barang
+種類[しゅるい] | jenis
+機能[きのう] | fungsi
+性能[せいのう] | kemampuan kerja alat
+品質[ひんしつ] | mutu barang
+価格[かかく] | harga (istilah resmi)
+選択[せんたく] | pemilihan
+@kalimat Menyesuaikan
+年齢[ねんれい]~に 応[おう]じて、~値段[ねだん]~が 変[か]わります 。 | Harganya berubah sesuai usia.
+用途[ようと]~に 応[おう]じて、~道具[どうぐ]~を 選[えら]びます 。 | Saya memilih alat sesuai kegunaannya.
+予算[よさん]~に 応[おう]じて、~品物[しなもの]~を 決[き]めます 。 | Saya menentukan barang sesuai anggaran.
+距離[きょり]~に 応[おう]じた~送料[そうりょう] です 。 | Ini ongkos kirim menurut jarak.
+保証書[ほしょうしょ]~は~大切[たいせつ]に しまって ください 。 | Simpanlah kartu garansi baik-baik.
+この~服[ふく]~は~試着[しちゃく]できます か 。 | Apakah baju ini boleh dicoba?
+? Isi yang kosong: "Harganya berubah sesuai usia." | 年齢[ねんれい] に ＿ 、 値段[ねだん] が 変[か]わります 。 | 応[おう]じて | とって | ついて
+@dialog Percakapan: Membeli kemeja | Ukuran lain
+Andi: この~シャツ~の~ほか~の~サイズ~は あります か 。 | Apakah kemeja ini ada ukuran lain?
+Tenin: はい 。 試着[しちゃく]して みます か 。 | Ada. Mau dicoba?
+Andi: お願[ねが]いします 。 色[いろ] の 種類[しゅるい] も 多[おお]い です か 。 | Boleh. Pilihan warnanya juga banyak?
+Tenin: はい 。 好[この]み に 応[おう]じて 選[えら]べます 。 | Banyak. Bisa dipilih sesuai selera.
+Andi: サイズ が 合[あ]わなければ 、 返金[へんきん]できます か 。 | Kalau ukurannya tidak pas, uangnya bisa kembali?
+Tenin: レシート が あれば 、 交換[こうかん]できます 。 | Kalau ada struknya, bisa ditukar.
+
+@unit ja-b141 | しだいで | Tergantung pada
+@panduan 次第で
+**次第で** berarti **tergantung pada**: **努力次第で、成績は上がります**. Di akhir kalimat: **努力次第です**.
+@panduan Bedakan dengan 次第
+Batang ます + **次第** berarti **begitu selesai**. Kata benda + **次第で** berarti **tergantung**.
+@kata Cara berusaha
+心掛[こころが]け | sikap hati sehari-hari
+考[かんが]え方[かた] | cara berpikir
+集中[しゅうちゅう] | konsentrasi
+継続[けいぞく] | keberlanjutan
+反復[はんぷく] | pengulangan
+意識[いしき] | kesadaran
+努力家[どりょくか] | pekerja keras
+伸[の]びしろ | ruang untuk berkembang
+向上[こうじょう] | peningkatan mutu
+低下[ていか] | penurunan mutu
+@kata Menuju ujian
+学力[がくりょく] | kemampuan akademik
+学習[がくしゅう] | pembelajaran
+受験[じゅけん] | mengikuti ujian masuk
+受験生[じゅけんせい] | peserta ujian masuk
+志望校[しぼうこう] | sekolah impian
+模擬試験[もぎしけん] | ujian simulasi
+講義[こうぎ] | kuliah
+家庭教師[かていきょうし] | guru les di rumah
+独学[どくがく] | belajar sendiri
+満点[まんてん] | nilai sempurna
+@kata Peluang
+可能性[かのうせい] | kemungkinan
+将来性[しょうらいせい] | harapan di masa depan
+向[む]き不向[ふむ]き | cocok atau tidaknya seseorang
+天候[てんこう] | keadaan cuaca
+運[うん] | nasib baik
+赤点[あかてん] | nilai di bawah batas lulus
+暗算[あんざん] | berhitung di luar kepala
+左右[さゆう]します | sangat menentukan
+見込[みこ]み | prospek
+合否[ごうひ] | lulus atau tidaknya
+@kalimat Semua tergantung
+努力[どりょく] 次第[しだい]~で、~成績[せいせき]~は~上[あ]がります 。 | Tergantung usaha, nilai bisa naik.
+考[かんが]え方[かた] 次第[しだい]~で、~気分[きぶん]~が 変[か]わります 。 | Suasana hati berubah tergantung cara berpikir.
+天候[てんこう] 次第[しだい]~で、~遠足[えんそく]~は~中止[ちゅうし]~に なります 。 | Tergantung cuaca, darmawisata bisa batal.
+合否[ごうひ]~は~試験[しけん]~の~点数[てんすう] 次第[しだい] です 。 | Lulus tidaknya tergantung nilai ujian.
+毎日[まいにち]~の~復習[ふくしゅう]~が~学力[がくりょく]~を 向上[こうじょう]させます 。 | Mengulang tiap hari meningkatkan kemampuan.
+可能性[かのうせい]~は~まだ 残[のこ]って います 。 | Kemungkinannya masih ada.
+? Isi yang kosong: "Tergantung usaha, nilai bisa naik." | 努力[どりょく] ＿ 、 成績[せいせき] は 上[あ]がります 。 | 次第[しだい]で | ばかりか | 最中[さいちゅう]に
+@dialog Percakapan: Sekolah impian | Masih ada waktu
+Andi: 志望校[しぼうこう]~に~合格[ごうかく]できる でしょうか 。 | Apakah saya bisa lulus ke sekolah impian saya?
+Sensei: これから~の~努力[どりょく] 次第[しだい] です 。 | Tergantung usahamu mulai sekarang.
+Andi: 模擬試験[もぎしけん] の 点数[てんすう] は 低[ひく]かった です 。 | Nilai ujian simulasi saya rendah.
+Sensei: まだ 伸[の]びしろ が あります よ 。 | Masih banyak ruang untuk berkembang.
+Andi: 何[なに] を すれば いい です か 。 | Apa yang sebaiknya saya lakukan?
+Sensei: 苦手[にがて] な ところ を 毎日[まいにち] 復習[ふくしゅう]して ください 。 | Ulangi bagian yang lemah setiap hari.
+
+@unit ja-b142 | をちゅうしんに | Berpusat pada
+@panduan を中心に
+**を中心に** berarti **berpusat pada** atau **terutama di**: **駅を中心に、店が増えています**.
+@panduan Tempat atau kelompok
+Bisa untuk tempat (**南部を中心に**) atau kelompok orang (**若者を中心に**, terutama anak muda).
+@kata Kawasan
+中心[ちゅうしん] | pusat
+周辺[しゅうへん] | daerah sekitar
+地区[ちく] | distrik
+区域[くいき] | zona berbatas
+市街地[しがいち] | kawasan kota yang padat
+住宅地[じゅうたくち] | kawasan perumahan
+住宅[じゅうたく] | rumah hunian
+観光地[かんこうち] | daerah wisata
+拠点[きょてん] | markas kegiatan
+特色[とくしょく] | warna khas suatu daerah
+@kata Peta negeri
+中部[ちゅうぶ] | bagian tengah
+東部[とうぶ] | bagian timur
+西部[せいぶ] | bagian barat
+南部[なんぶ] | bagian selatan
+北部[ほくぶ] | bagian utara
+県[けん] | prefektur
+村[むら] | desa
+国内[こくない] | dalam negeri
+海外[かいがい] | luar negeri
+国境[こっきょう] | perbatasan negara
+@kata Menghidupkan daerah
+若者[わかもの] | anak muda
+中高年[ちゅうこうねん] | orang usia paruh baya ke atas
+町[まち]おこし | usaha menghidupkan kota
+活性化[かっせいか] | penggairahan kembali
+再開発[さいかいはつ] | pembangunan ulang kawasan
+催[もよお]し | acara keramaian
+朝市[あさいち] | pasar pagi
+列島[れっとう] | gugusan pulau yang memanjang
+盛[も]り上[あ]がります | menjadi meriah
+訪問客[ほうもんきゃく] | orang yang berkunjung
+@kalimat Di sekitar pusatnya
+駅[えき]~を 中心[ちゅうしん]~に、~店[みせ]~が 増[ふ]えて います 。 | Toko bertambah, terutama di sekitar stasiun.
+この~歌[うた]~は~若者[わかもの]~を 中心[ちゅうしん]~に 人気[にんき] です 。 | Lagu ini populer terutama di kalangan anak muda.
+南部[なんぶ]~を 中心[ちゅうしん]~に、~大雨[おおあめ]~が 降[ふ]りました 。 | Hujan deras turun, terutama di bagian selatan.
+この~地区[ちく]~は~静[しず]か~な~住宅地[じゅうたくち] です 。 | Distrik ini kawasan perumahan yang tenang.
+町[まち]おこし~の~催[もよお]し~に 参加[さんか]しました 。 | Saya ikut acara untuk menghidupkan kota.
+お祭[まつ]り~で~町[まち]~が 盛[も]り上[あ]がりました 。 | Kota jadi meriah karena festival.
+? Isi yang kosong: "Toko bertambah, berpusat di sekitar stasiun." | 駅[えき] を ＿ 、 店[みせ] が 増[ふ]えて います 。 | 中心[ちゅうしん]に | ために | とおりに
+@dialog Percakapan: Kota asal | Pasar pagi
+Yumi: アンディ~さん~の~町[まち]~は どんな ところ です か 。 | Kotamu tempat yang seperti apa, Andi?
+Andi: 市場[いちば]~を 中心[ちゅうしん]に 発展[はってん]した~町[まち] です 。 | Kota yang berkembang di sekitar pasar.
+Yumi: 有名[ゆうめい] な 催[もよお]し は あります か 。 | Ada acara yang terkenal?
+Andi: 日曜日[にちようび] に 朝市[あさいち] が あります 。 | Hari Minggu ada pasar pagi.
+Yumi: 観光客[かんこうきゃく] も 来[き]ます か 。 | Wisatawan juga datang?
+Andi: はい 。 最近[さいきん] は 海外[かいがい] から も 来[き]ます 。 | Ya. Belakangan ini dari luar negeri juga.
+
