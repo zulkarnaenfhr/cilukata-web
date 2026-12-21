@@ -1,0 +1,162 @@
+# Bagian 14 · Menekankan dan membatasi (N3), unit 100-102: だけでなく, しか〜ない, こそ.
+
+@bagian ja-s14 | Bagian 14 · Menekankan dan membatasi | きょうちょう と げんてい | Bukan hanya, hanya, justru, bahkan, semacamnya, dan melulu. | N3
+
+@unit ja-b100 | だけでなく | Bukan hanya
+@panduan だけでなく
+**だけでなく** berarti **bukan hanya**, lalu disambung **も** (juga): **英語だけでなく日本語も話せます**.
+@panduan ばかりでなく
+**ばかりでなく** artinya sama, sedikit lebih resmi.
+@kata Pelajaran sekolah
+科目[かもく] | mata pelajaran
+国語[こくご] | pelajaran bahasa nasional
+社会科[しゃかいか] | ilmu pengetahuan sosial
+体育[たいいく] | pelajaran olahraga
+図工[ずこう] | prakarya
+版画[はんが] | seni cukil cetak
+指揮[しき] | memimpin orkes
+落語[らくご] | lawak cerita Jepang
+吹奏楽[すいそうがく] | orkes tiup
+陸上[りくじょう] | atletik
+@kata Keterampilan
+茶道[さどう] | upacara minum teh
+華道[かどう] | seni merangkai bunga
+空手[からて] | karate
+囲碁[いご] | permainan go
+手品[てじな] | sulap
+編[あ]み物[もの] | rajutan
+卓球[たっきゅう] | tenis meja
+一輪車[いちりんしゃ] | sepeda roda satu
+作曲[さっきょく] | mengarang lagu
+笛[ふえ] | suling
+@kata Kemampuan
+特技[とくぎ] | keahlian khusus
+腕前[うでまえ] | tingkat kemahiran
+素質[そしつ] | bawaan sejak lahir
+器用[きよう] | terampil tangan
+不器用[ぶきよう] | canggung tangannya
+万能[ばんのう] | serba bisa
+得意[とくい]技[わざ] | jurus andalan
+演奏[えんそう]します | memainkan musik
+披露[ひろう]します | mempertunjukkan
+@kalimat Bukan hanya
+兄[あに]~は~英語[えいご] だけでなく 日本語[にほんご]~も 話[はな]せます 。 | Kakak laki-laki saya bukan hanya bisa bahasa Inggris, bahasa Jepang pun bisa.
+彼女[かのじょ]~は~歌[うた] だけでなく ダンス~も 上手[じょうず] です 。 | Dia bukan hanya pandai menyanyi, menari pun pandai.
+この~店[みせ]~は~安[やす]い だけでなく おいしい です 。 | Warung ini bukan hanya murah, tetapi juga enak.
+日本[にほん]~の~漫画[まんが]~は~子[こ]ども だけでなく 大人[おとな]~も 読[よ]みます 。 | Komik Jepang bukan hanya dibaca anak-anak, orang dewasa pun membacanya.
+勉強[べんきょう] だけでなく 運動[うんどう]~も 大切[たいせつ] です 。 | Bukan hanya belajar, berolahraga pun penting.
+土曜日[どようび] ばかりでなく 日曜日[にちようび]~も 練習[れんしゅう]が あります 。 | Bukan hanya Sabtu, hari Minggu pun ada latihan.
+? Isi yang kosong: "Bukan hanya belajar, berolahraga pun penting." | 勉強[べんきょう] ＿ 運動[うんどう] も 大切[たいせつ] です 。 | だけでなく | にとって | について
+@dialog Percakapan: Keahlian | Serba bisa
+Yumi: アンディ さん の 特技[とくぎ] は 何[なん] です か 。 | Apa keahlian khususmu, Andi?
+Andi: 料理[りょうり] です 。 ご飯[はん] だけでなく 、 お菓子[かし] も 作[つく]れます 。 | Memasak. Bukan hanya nasi, kue pun bisa saya buat.
+Yumi: すごい です ね 。 | Hebat, ya.
+Andi: ゆみ さん は どう です か 。 | Kalau kamu, Yumi?
+Yumi: 私[わたし] は 書道[しょどう] を 習[なら]って います 。 | Saya sedang belajar kaligrafi.
+Andi: いつか 腕前[うでまえ] を 見[み]せて ください 。 | Kapan-kapan perlihatkan kemahiranmu, ya.
+
+@unit ja-b101 | しか〜ない | Hanya ada
+@panduan しか〜ありません
+**しか** selalu diikuti bentuk **tidak**, dan artinya **hanya**: **百円しかありません** (hanya punya seratus yen).
+@panduan しか dan だけ
+**だけ** dipakai dengan bentuk biasa, **しか** dengan bentuk tidak. **しか** terasa "cuma segitu".
+@kata Uang
+小銭[こぜに] | uang receh
+お札[さつ] | uang kertas
+硬貨[こうか] | uang logam
+小遣[こづか]い | uang jajan
+貯金[ちょきん]箱[ばこ] | celengan
+費用[ひよう] | biaya
+予算[よさん] | anggaran
+収入[しゅうにゅう] | pemasukan
+出費[しゅっぴ] | pengeluaran
+合計[ごうけい] | jumlah seluruhnya
+@kata Belanja hemat
+半額[はんがく] | separuh harga
+無料[むりょう] | gratis
+有料[ゆうりょう] | berbayar
+定価[ていか] | harga resmi
+限定[げんてい] | dibatasi jumlahnya
+在庫[ざいこ] | persediaan barang
+売[う]り切[き]れ | habis terjual
+レシート | struk belanja
+税金[ぜいきん] | pajak
+無駄遣[むだづか]い | pemborosan
+@kata Sedikit dan kurang
+わずか | sedikit sekali
+たった | cuma
+一口[ひとくち] | sesuap
+定員[ていいん] | batas jumlah peserta
+先着[せんちゃく] | yang datang duluan
+不足[ふそく] | kekurangan
+足[た]りません | tidak cukup
+支払[しはら]います | melunasi pembayaran
+貯[た]めます | mengumpulkan uang
+@kalimat Hanya
+財布[さいふ]~に~百円[ひゃくえん] しか ありません 。 | Di dompet hanya ada seratus yen.
+教室[きょうしつ]~に~学生[がくせい]~が 三人[さんにん] しか いません 。 | Di kelas hanya ada tiga pelajar.
+今朝[けさ]~は~水[みず] しか 飲[の]みませんでした 。 | Tadi pagi saya hanya minum air.
+夏休[なつやす]み~は~あと 二日[ふつか] しか ありません 。 | Liburan musim panas tinggal dua hari saja.
+ひらがな しか 読[よ]めません 。 | Saya hanya bisa membaca hiragana.
+昨日[きのう]~は~四時間[よじかん] しか 寝[ね]ませんでした 。 | Kemarin saya hanya tidur empat jam.
+? Isi yang kosong: "Di dompet hanya ada seratus yen." | 財布[さいふ] に 百円[ひゃくえん] ＿ ありません 。 | しか | について | として
+@dialog Percakapan: Uang jajan | Tidak cukup
+Andi: この 本[ほん] を 買[か]いたい です が 、 三百円[さんびゃくえん] しか ありません 。 | Saya ingin membeli buku ini, tetapi hanya punya tiga ratus yen.
+Yumi: いくら です か 。 | Berapa harganya?
+Andi: 五百円[ごひゃくえん] です 。 | Lima ratus yen.
+Yumi: 図書館[としょかん] で 借[か]りられます よ 。 | Bisa dipinjam di perpustakaan, lho.
+Andi: いい 考[かんが]え です ね 。 | Ide bagus.
+Yumi: 図書館[としょかん] の 本[ほん] は 無料[むりょう] です 。 | Buku perpustakaan gratis.
+
+@unit ja-b102 | こそ | Justru, pasti
+@panduan こそ
+**こそ** menekankan kata di depannya: **今年こそ頑張ります** (tahun inilah saya akan berusaha).
+@panduan こちらこそ
+Saat orang berterima kasih, jawab **こちらこそ**: justru saya yang harus berterima kasih.
+@kata Tekad
+今度[こんど]こそ | kali ini pasti
+抱負[ほうふ] | cita-cita tahun ini
+決心[けっしん] | tekad bulat
+覚悟[かくご] | kesiapan batin
+実力[じつりょく] | kemampuan sebenarnya
+全力[ぜんりょく] | segenap tenaga
+心構[こころがま]え | sikap mental
+練習量[れんしゅうりょう] | banyaknya latihan
+粘[ねば]ります | gigih bertahan
+勝[か]ち取[と]ります | merebut kemenangan
+@kata Hasil lomba
+本番[ほんばん] | saat yang sesungguhnya
+決勝[けっしょう] | babak final
+勝利[しょうり] | kemenangan
+敗北[はいぼく] | kekalahan
+逆転[ぎゃくてん] | keadaan berbalik
+引[ひ]き分[わ]け | seri
+完走[かんそう] | menuntaskan lomba lari
+賞状[しょうじょう] | piagam penghargaan
+表彰[ひょうしょう] | penganugerahan
+不合格[ふごうかく] | tidak lulus
+@kata Awal yang baru
+今年度[こんねんど] | tahun ajaran ini
+新学期[しんがっき] | semester baru
+始業式[しぎょうしき] | upacara awal semester
+終業式[しゅうぎょうしき] | upacara akhir semester
+初日[はつひ]の出[で] | matahari terbit pertama tahun baru
+書[か]き初[ぞ]め | kaligrafi pertama tahun baru
+身体測定[しんたいそくてい] | pengukuran badan
+家庭訪問[かていほうもん] | kunjungan guru ke rumah
+学芸会[がくげいかい] | pentas siswa
+@kalimat Justru
+今年[ことし] こそ 水泳[すいえい] を 習[なら]いたい です 。 | Tahun inilah saya ingin belajar berenang.
+今度[こんど] こそ 絶対[ぜったい]に 勝[か]ちます 。 | Kali ini saya pasti menang.
+健康[けんこう] こそ 一番[いちばん] 大切[たいせつ] です 。 | Kesehatanlah yang paling penting.
+こちら こそ 、 よろしく お願[ねが]いします 。 | Justru saya yang mohon bantuannya.
+失敗[しっぱい]した~とき こそ~、~落[お]ち着[つ]いて ください 。 | Justru saat gagal, tetaplah tenang.
+明日[あした] こそ 早[はや]く 起[お]きよう と 思[おも]います 。 | Besok saya benar-benar berniat bangun pagi.
+? Isi yang kosong: "Kesehatanlah yang paling penting." | 健康[けんこう] ＿ 一番[いちばん] 大切[たいせつ] です 。 | こそ | しか | を
+@dialog Percakapan: Babak final | Kali ini pasti
+Yumi: 明日[あした] は 決勝[けっしょう] です ね 。 | Besok babak final, ya.
+Andi: はい 。 去年[きょねん] は 負[ま]けました 。 | Ya. Tahun lalu kalah.
+Yumi: 今年[ことし] こそ 勝[か]てます よ 。 | Tahun inilah pasti bisa menang.
+Andi: 全力[ぜんりょく] で 頑張[がんば]ります 。 | Saya akan berusaha sekuat tenaga.
+Yumi: 応援[おうえん]に 行[い]きます ね 。 | Saya akan datang menyemangati, ya.
+Andi: ありがとう 。 心強[こころづよ]い です 。 | Terima kasih. Hati jadi mantap.
