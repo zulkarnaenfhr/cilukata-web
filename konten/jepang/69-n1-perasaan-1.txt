@@ -1,0 +1,109 @@
+# Bagian 32 · Penegasan perasaan (N1), unit 205-206: の至り, といったらない.
+
+@unit ja-b205 | のいたり | Puncak perasaan
+@panduan の至り
+Kata benda perasaan ditambah **の至り** berarti **sungguh ... sekali**: **光栄の至りです** (sungguh suatu kehormatan). Bentuk yang tetap, dipakai dalam pidato dan salam resmi.
+@panduan Kata yang cocok
+Hanya untuk kata tertentu: **光栄, 感激, 恐縮, 汗顔, 赤面, 若気**. Bisa untuk rasa senang maupun malu.
+@kata Sapaan santun
+光栄[こうえい] | kehormatan
+恐縮[きょうしゅく] | merasa sungkan
+恐悦[きょうえつ] | rasa gembira yang sangat hormat
+幸甚[こうじん] | sungguh berterima kasih
+痛[いた]み入[い]ります | sangat sungkan menerima kebaikan
+身[み]に余[あま]ります | melebihi yang pantas diterima
+過分[かぶん] | terlalu besar bagi diri
+恥[は]じ入[い]ります | merasa sangat malu
+汗顔[かんがん] | malu sampai berkeringat
+感涙[かんるい] | air mata haru
+@kata Sangat bahagia
+欣喜雀躍[きんきじゃくやく] | melonjak kegirangan
+狂喜[きょうき] | gembira luar biasa
+有頂天[うちょうてん] | melambung senang
+夢心地[ゆめごこち] | seperti dalam mimpi
+晴[は]れがましい | membanggakan dan terhormat
+至福[しふく] | kebahagiaan tertinggi
+幸福[こうふく] | kebahagiaan
+感慨[かんがい] | perasaan yang menyentuh hati
+感慨深[かんがいぶか]い | sangat mengharukan
+感[かん]極[きわ]まります | haru sampai tak sanggup bicara
+@kata Pujian
+称賛[しょうさん] | pujian
+賛辞[さんじ] | kata-kata pujian
+褒[ほ]めたたえます | memuji setinggi-tingginya
+感嘆[かんたん] | kagum
+感服[かんぷく] | tunduk kagum
+敬服[けいふく] | menghormati dan kagum
+頭[あたま]が下[さ]がります | merasa segan karena hormat
+万感[ばんかん] | beragam perasaan sekaligus
+歓[よろこ]び | kegembiraan
+胸[むね]いっぱい | dada terasa penuh
+@kalimat Sungguh
+この ような 賞[しょう]~を いただき、~光栄[こうえい]~の 至[いた]り です 。 | Menerima penghargaan seperti ini, sungguh suatu kehormatan.
+お褒[ほ]め~の~言葉[ことば]~を いただき、~恐縮[きょうしゅく]~の 至[いた]り です 。 | Menerima pujian ini, saya merasa sungguh sungkan.
+皆様[みなさま]~に~ご心配[しんぱい]~を おかけし、~汗顔[かんがん]~の 至[いた]り です 。 | Telah membuat Anda semua khawatir, saya sungguh malu.
+若気[わかげ]~の 至[いた]り で、~とんでもない~こと~を しました 。 | Karena masih muda dan khilaf, saya berbuat hal yang keterlaluan.
+優勝[ゆうしょう]して~感激[かんげき]~の 至[いた]り です 。 | Menjadi juara, saya sungguh terharu.
+祖母[そぼ]~の~手紙[てがみ]~を~読[よ]んで~感極[かんきわ]まりました 。 | Membaca surat nenek, saya haru sampai tak sanggup bicara.
+? Isi yang kosong: "Menerima penghargaan seperti ini, sungguh suatu kehormatan." | この ような 賞[しょう] を いただき、 光栄[こうえい] の ＿ です 。 | 至[いた]り | べく | きらい
+@dialog Percakapan: Upacara penghargaan | Di atas panggung
+Sensei: 優勝[ゆうしょう] おめでとう ございます 。 | Selamat atas kemenangan Anda.
+Andi: ありがとう ございます 。~光栄[こうえい]~の 至[いた]り です 。 | Terima kasih. Sungguh suatu kehormatan.
+Sensei: 今[いま] の 気持[きも]ち を 教[おし]えて ください 。 | Ceritakan perasaanmu sekarang.
+Andi: 夢心地[ゆめごこち] です 。~応援[おうえん]して くれた みんな に 感謝[かんしゃ] して います 。 | Rasanya seperti mimpi. Saya berterima kasih kepada yang mendukung.
+Sensei: 万感[ばんかん]~の~思[おも]い でしょう ね 。 | Pasti banyak perasaan berkecamuk.
+Andi: はい 、~胸[むね]いっぱい です 。 | Iya, dada saya penuh.
+
+@unit ja-b206 | といったらない | Luar biasa
+@panduan といったらない
+Kata sifat atau kata benda ditambah **といったらない** berarti **luar biasa sekali**, tak bisa diungkapkan: **嬉しいといったらありません** (senangnya bukan main).
+@panduan Perasaan kuat
+Bisa untuk hal baik maupun buruk, dipakai untuk hal yang dialami sendiri. **ありません** lebih santun daripada **ない**.
+@kata Perasaan sedih
+悲[かな]しみ | duka
+悔[くや]しさ | rasa kesal karena kalah
+憤[いきどお]り | amarah karena ketidakadilan
+憤慨[ふんがい] | marah dan geram
+無念[むねん] | penyesalan yang dalam
+遺憾[いかん] | penyesalan resmi
+痛恨[つうこん] | sesal yang menyakitkan
+寂[さび]しさ | kesepian
+虚[むな]しさ | rasa hampa
+恥[は]ずかしさ | rasa malu
+@kata Perasaan tidak enak
+情[なさ]けなさ | rasa miris pada diri sendiri
+後[うし]ろめたさ | perasaan bersalah
+心苦[こころぐる]しさ | rasa tidak enak hati
+懐[なつ]かしさ | rasa rindu masa lalu
+愛[いと]おしさ | rasa sayang yang mendalam
+悔恨[かいこん] | penyesalan mendalam
+哀[あわ]れ | memelas
+胸[むね]が痛[いた]みます | dada terasa sakit
+胸[むね]が詰[つ]まります | dada terasa sesak
+気[き]まずさ | rasa canggung
+@kata Keadaan yang mencolok
+騒々[そうぞう]しい | gaduh dan ribut
+やかましい | berisik
+肌寒[はだざむ]い | dingin menusuk kulit
+薄暗[うすぐら]い | agak gelap
+不気味[ぶきみ] | menyeramkan
+億劫[おっくう] | malas dan berat dikerjakan
+憂鬱[ゆううつ] | murung
+うきうき | riang gembira
+びくびく | gemetar ketakutan
+おどおど | gelisah dan ragu
+@kalimat Bukan main
+合格[ごうかく]~の~知[し]らせ~を~聞[き]いた~とき~は、~嬉[うれ]しい と いったら ありません でした 。 | Waktu mendengar kabar kelulusan, senangnya bukan main.
+試合[しあい]~に~負[ま]けた~とき~は、~悔[くや]しい と いったら ありません でした 。 | Waktu kalah bertanding, kesalnya bukan main.
+夜[よる]~の~学校[がっこう]~は~不気味[ぶきみ]~と いったら ありません 。 | Sekolah pada malam hari menyeramkan sekali.
+駅前[えきまえ]~は~うるさい と いったら ない 。 | Di depan stasiun ramainya bukan main.
+朝[あさ]~の~電車[でんしゃ]~は~混[こ]んで いる と いったら ない 。 | Kereta pagi hari penuh sesak luar biasa.
+別[わか]れる~とき~は、~寂[さび]しい と いったら ありません でした 。 | Waktu berpisah, sepinya bukan main.
+? Isi yang kosong: "Waktu mendengar kabar kelulusan, senangnya bukan main." | 合格[ごうかく] の 知[し]らせ を 聞[き]いた とき は、 嬉[うれ]しい ＿ ありません でした 。 | と いったら | べく | の 至[いた]り
+@dialog Percakapan: Ujian terakhir | Di kelas
+Yumi: 昨日[きのう] の 結果[けっか] は どう でした か 。 | Bagaimana hasil ujian kemarin?
+Andi: 悔[くや]しい と いったら ありません でした 。~あと 一点[いってん] でした 。 | Kesalnya bukan main. Kurang satu angka saja.
+Yumi: それ は 残念[ざんねん] でした ね 。 | Sayang sekali, ya.
+Andi: 勉強[べんきょう] が 足[た]りなかった と 思[おも]います 。 | Saya rasa belajarnya kurang.
+Yumi: 次[つぎ] は きっと 大丈夫[だいじょうぶ] です よ 。 | Lain kali pasti bisa.
+Andi: ありがとう 。~もっと 頑張[がんば]ります 。 | Terima kasih. Saya akan lebih berusaha.
