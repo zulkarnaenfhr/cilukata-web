@@ -202,11 +202,29 @@ export class Session {
     return loadCourse(bahasa, { learner, filter: filterForMode(this.modes.mode) }, this.fetcher);
   }
 
-  /** Tab lain menulis penyimpanan (peristiwa `storage`): baca ulang data yang berubah. */
+  /** Naik bila halaman yang sedang tampil harus dibuat ulang (lihat `segarkan`). */
+  nomorHalaman = 0;
+  private readonly pendengarHalaman = new Set<() => void>();
+
+  /** Mendaftar pendengar `nomorHalaman`. Mengembalikan fungsi berhenti. */
+  subscribe(listener: () => void): () => void {
+    this.pendengarHalaman.add(listener);
+    return () => this.pendengarHalaman.delete(listener);
+  }
+
+  /**
+   * Tab lain menulis penyimpanan (peristiwa `storage`): baca ulang data yang berubah. Bila isi menjadi dibatasi
+   * (Mode Anak) atau bahasanya berganti, halaman dibuat ulang supaya yang tidak boleh tampil ikut tertutup.
+   */
   segarkan(): void {
+    const bahasa = this.language;
+    const dibatasi = this.modes.restricted;
     this.progress.segarkan();
     this.library.segarkan();
     this.modes.segarkan();
+    if (this.language === bahasa && (dibatasi || !this.modes.restricted)) return;
+    this.nomorHalaman += 1;
+    for (const l of [...this.pendengarHalaman]) l();
   }
 
   /** "Atur ulang kemajuan": menghapus semua data belajar. Nama, bahasa, mode, dan pengaturan tetap. */

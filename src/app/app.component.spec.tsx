@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { App } from './app.component';
+import { bukaAlamat, tutupSemua } from '@base/helper/testing/main-soal.testing';
+import { MemoryStorage } from '@base/security/storage.service';
 
 const css = cssSemua();
 const html = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
@@ -50,5 +52,49 @@ describe('pemasangan aplikasi', () => {
     await tunggu(20);
     expect(hasil.container.querySelector('h1')).not.toBeNull();
     expect(window.location.hash).toBe('#/peta');
+  });
+});
+
+describe('tab lain mengganti mode atau bahasa', () => {
+  afterEach(async () => { await tutupSemua(); });
+
+  /** Tab yang tampil (`a`) dan tab lain (`b`) di atas satu penyimpanan, keduanya Mode Dewasa. */
+  const duaTab = () => {
+    const storage = new MemoryStorage();
+    const a = sesiUji({ storage });
+    a.modes.chooseAdult();
+    return { a, b: sesiUji({ storage }) };
+  };
+  /** Perubahan dari tab lain sampai ke tab ini (di browser lewat peristiwa `storage`). */
+  const sampai = async (sesi: ReturnType<typeof sesiUji>): Promise<void> => {
+    await act(async () => { sesi.segarkan(); });
+    await tunggu(30);
+  };
+
+  it('Mode Anak langsung berlaku: Obrolan bebas hilang tanpa muat ulang', async () => {
+    const { a, b } = duaTab();
+    const { akar } = await bukaAlamat(a, '/panggilan');
+    expect(akar.textContent).toContain('Obrolan bebas');
+    b.modes.chooseKids();
+    await sampai(a);
+    expect(akar.textContent).not.toContain('Obrolan bebas');
+  });
+
+  it('layar yang tidak boleh di Mode Anak ditutup', async () => {
+    const { a, b } = duaTab();
+    const { akar } = await bukaAlamat(a, '/panggilan/panda/free');
+    expect(akar.querySelector('.telepon__dering')).not.toBeNull();
+    b.modes.chooseKids();
+    await sampai(a);
+    expect(akar.querySelector('.telepon__dering')).toBeNull();
+    expect(akar.querySelector('h1')!.textContent).toBe('Panggilan tidak ketemu');
+  });
+
+  it('bahasa yang diganti di tab lain memuat ulang isi halaman', async () => {
+    const { a, b } = duaTab();
+    const { akar } = await bukaAlamat(a, '/profil');
+    b.progress.setLanguage('english');
+    await sampai(a);
+    expect(akar.querySelector('.profil__tingkat')?.textContent).toContain('Pelajar Inggris');
   });
 });
