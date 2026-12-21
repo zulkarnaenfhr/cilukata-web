@@ -1,0 +1,17 @@
+{
+  "name": "Cilukata",
+  "short_name": "Cilukata",
+  "description": "Belajar bahasa Mandarin dan Inggris dengan pelajaran singkat, suara, dan peta belajar.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF9F0",
+  "theme_color": "#6B3FE0",
+  "icons": [
+    { "src": "icons/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

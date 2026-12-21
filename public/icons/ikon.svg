@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cilukata">
+  <!-- Ikon aplikasi: panda Xiongxiong dengan headphone di atas latar ungu tema. Gambar penuh sampai tepi supaya aman dipotong
+       bulat atau persegi membulat oleh sistem; isinya tetap di dalam 80% bagian tengah. Dibuat ulang jadi PNG oleh tools/bangun-ikon.mjs. -->
+  <rect width="512" height="512" fill="#6B3FE0"/>
+  <g transform="translate(76 65) scale(3.6)">
+    <circle cx="20" cy="27.5" r="14" fill="#2F2F35"/>
+    <circle cx="80" cy="27.5" r="14" fill="#2F2F35"/>
+    <ellipse cx="50" cy="57.5" rx="41" ry="35" fill="#FFFFFF"/>
+    <path d="M7.5 57.5 A42.5 41 0 0 1 92.5 57.5" fill="none" stroke="#FF8A1F" stroke-width="6.5" stroke-linecap="round"/>
+    <rect x="0.5" y="46.5" width="13" height="28" rx="6" fill="#FF8A1F"/>
+    <rect x="86.5" y="46.5" width="13" height="28" rx="6" fill="#FF8A1F"/>
+    <ellipse cx="35" cy="55.5" rx="10" ry="12.5" fill="#2F2F35" transform="rotate(25 35 55.5)"/>
+    <ellipse cx="65" cy="55.5" rx="10" ry="12.5" fill="#2F2F35" transform="rotate(-25 65 55.5)"/>
+    <circle cx="36" cy="54.5" r="4.75" fill="#FFFFFF"/><circle cx="37.8" cy="54.9" r="2.75" fill="#000000"/>
+    <circle cx="64" cy="54.5" r="4.75" fill="#FFFFFF"/><circle cx="65.8" cy="54.9" r="2.75" fill="#000000"/>
+    <circle cx="26" cy="70.5" r="5" fill="#FF9EB5" opacity="0.7"/>
+    <circle cx="74" cy="70.5" r="5" fill="#FF9EB5" opacity="0.7"/>
+    <ellipse cx="50" cy="67.5" rx="5" ry="3.3" fill="#2F2F35"/>
+    <path d="M45 74 Q 52 79 59 73" fill="none" stroke="#2F2F35" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+</svg>

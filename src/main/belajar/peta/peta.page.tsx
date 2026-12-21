@@ -4,14 +4,14 @@
 // kesalahan, dan ulangan kosakata: itu fitur fase 2). Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
 import { Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
 import { KotakTanya } from '@base/components/molecules';
-import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, PanelMulai, type ButirPelajaran } from '@base/components/organisms';
+import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, PanelMulai, PemberitahuanAplikasi, type ButirPelajaran } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templates';
 import { isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
 import { kataIntip } from '@base/helper/util/unit.util';
-import { useHalaman, usePemuat, useRouter, useSession, useTanya, useLangganan } from '@base/hooks';
+import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, useTanya } from '@base/hooks';
 import { resolvePeta } from '@resolver/peta.resolver';
 import { Fragment, useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
 import { PilihBahasa } from './pilih-bahasa.component';
@@ -40,6 +40,7 @@ function PetaIsi({ course }: { course: Course }) {
   const akar = useHalaman<HTMLElement>(pesan('peta.judul'));
   const [dipilih, setDipilih] = useState<Pilihan | null>(null);
   const { tanya, dialog } = useTanya();
+  const pwa = usePwa();
   // Daftar suara baru siap beberapa saat setelah halaman dibuka; peringatan digambar ulang setelah itu.
   const [, segarkanSuara] = useReducer((n: number) => n + 1, 0);
   useEffect(() => {
@@ -150,6 +151,7 @@ function PetaIsi({ course }: { course: Course }) {
         kepala={(
           <>
             <BilahStatistik language={progress.language} todayXP={progress.todayXP} dailyGoal={progress.dailyGoal} streak={progress.displayStreak} xp={progress.xp} />
+            <PemberitahuanAplikasi {...pwa} />
             {session.voiceMissing ? <Peringatan>{teksPeringatanSuara(session.language, session.speech.supported)}</Peringatan> : null}
           </>
         )}

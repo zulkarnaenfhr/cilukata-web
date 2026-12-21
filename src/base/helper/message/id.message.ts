@@ -277,6 +277,19 @@ export const PESAN = {
   'cadangan.simpanan.belum': 'Browser belum berjanji menjaga data. Bila ruang perangkat sempit atau riwayat dibersihkan, kemajuan bisa hilang, jadi simpan berkas cadangan secara berkala.',
   'cadangan.simpanan.minta': 'Minta browser menjaga data',
   'cadangan.simpanan.ditolak': 'Browser belum mau menjaga data. Itu wajar di awal; belajar saja dulu, dan simpan berkas cadangan.',
+
+  // ---- aplikasi offline dan pemasangan (PWA) ----
+  'pwa.pembaruan.judul': 'Versi baru tersedia',
+  'pwa.pembaruan.isi': 'Perbarui sekarang supaya memakai versi terbaru. Kemajuanmu tetap aman.',
+  'pwa.pembaruan.tombol': 'Perbarui sekarang',
+  'pwa.pasang.judul': 'Pasang di layar utama',
+  'pwa.pasang.isi': 'Supaya mudah dibuka dan bisa dipakai tanpa internet: ketuk tombol Bagikan (kotak dengan panah ke atas) di browser, lalu pilih "Tambah ke Layar Utama".',
+  'pwa.pasang.tutup': 'Tutup petunjuk pasang',
+  'pwa.offline.judul': 'Pemakaian tanpa internet',
+  'pwa.offline.siap': 'Sudah bisa dipakai tanpa internet: kerangka aplikasi, materi, dan suara efek sudah tersimpan di perangkat ini.',
+  'pwa.offline.mendaftar': 'Sedang menyimpan aplikasi supaya bisa dipakai tanpa internet. Biarkan tetap terbuka sebentar.',
+  'pwa.offline.pembaruan': 'Sudah bisa dipakai tanpa internet. Versi baru menunggu diperbarui.',
+  'pwa.offline.tidakAktif': 'Belum bisa dipakai tanpa internet di sini: browser ini tidak mendukungnya, atau halaman ini belum dibuka lewat alamat aman (https).',
 } as const;
 
 /** Kunci teks yang tersedia (salah ketik ditolak saat typecheck). */

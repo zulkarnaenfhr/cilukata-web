@@ -1,0 +1,7 @@
+/* Gaya komponen kartu-pemberitahuan. Warna hanya lewat variabel tema. */
+.pemberitahuan { display: flex; flex-direction: column; gap: 8px; margin: 10px 16px; padding: 12px 14px; background: var(--pilihan-muda); border-color: var(--pilihan); }
+.pemberitahuan__kepala { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pemberitahuan__judul { font-family: var(--huruf-judul); font-size: 17px; font-weight: 800; color: var(--pilihan); }
+.pemberitahuan__isi { font-size: 14px; }
+.pemberitahuan__tutup { display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px 0; padding: 0; border: 0; background: transparent; color: var(--teks-kedua); }
+.pemberitahuan .btn--kecil { align-self: flex-start; }

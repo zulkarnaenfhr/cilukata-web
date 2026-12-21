@@ -4,7 +4,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { allLessons } from '@base/entity/course.model';
 import { bukaAlamat, ketuk, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { materiNyata } from '@base/helper/testing/materi.testing';
-import { sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
+import { PwaPalsu, sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
+import { MemoryStorage } from '@base/security/storage.service';
+import { PetunjukPasang } from '@service/petunjuk-pasang.service';
 import { kataIntip } from '@base/helper/util/unit.util';
 import { act, fireEvent, screen, within } from '@testing-library/react';
 
@@ -223,5 +225,33 @@ describe('kataIntip', () => {
   it('di materi nyata sebagian besar pelajaran punya kata intip', () => {
     const semua = allLessons(materiNyata('mandarin'));
     expect(semua.filter((l) => kataIntip(l) !== null).length).toBeGreaterThan(semua.length / 3);
+  });
+});
+
+describe('Peta: pemberitahuan aplikasi (PWA)', () => {
+  it('tanpa keperluan tidak ada kartu pembaruan maupun petunjuk pasang', async () => {
+    const { akar } = await buka();
+    expect(within(akar).queryByRole('region', { name: 'Versi baru tersedia' })).toBeNull();
+    expect(within(akar).queryByRole('region', { name: 'Pasang di layar utama' })).toBeNull();
+  });
+
+  it('versi baru: kartu muncul saat status berubah, tombol Perbarui sekarang memanggil pwa.perbarui', async () => {
+    const pwa = new PwaPalsu();
+    const { akar } = await buka(sesiUji({ pwa }));
+    pwa.atur('pembaruan');
+    const kartu = within(akar).getByRole('region', { name: 'Versi baru tersedia' });
+    ketuk(within(kartu).getByRole('button', { name: 'Perbarui sekarang' }));
+    expect(pwa.diperbarui).toBe(1);
+  });
+
+  it('iPhone di browser: petunjuk Tambah ke Layar Utama tampil sekali, bisa ditutup, dan tetap tertutup', async () => {
+    const simpan = new MemoryStorage();
+    const iphone = () => ({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1', maxTouchPoints: 5, standalone: false });
+    const { akar } = await buka(sesiUji({ storage: simpan, petunjukPasang: new PetunjukPasang(simpan, iphone) }));
+    expect(akar.textContent).toContain('Tambah ke Layar Utama');
+    ketuk(within(akar).getByRole('button', { name: 'Tutup petunjuk pasang' }));
+    expect(within(akar).queryByRole('region', { name: 'Pasang di layar utama' })).toBeNull();
+    const lagi = await bukaAlamat(sesiUji({ storage: simpan, petunjukPasang: new PetunjukPasang(simpan, iphone) }), '/peta');
+    expect(lagi.akar.textContent).not.toContain('Tambah ke Layar Utama');
   });
 });

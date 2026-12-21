@@ -11,6 +11,8 @@ import { speakingOff } from './speech-policy.service';
 import { SpeechGrader } from './speech-grader.service';
 import { PinyinTable } from '@base/entity/pinyin-table.model';
 import { loadPinyin } from '@resolver/pinyin.resolver';
+import { PetunjukPasang } from './petunjuk-pasang.service';
+import { PWA_KOSONG, type PwaPort } from '@base/entity/pwa-port.model';
 import { EFEK_KOSONG, PENGENAL_KOSONG, SUARA_KOSONG, type RecognitionPort, type SoundPort, type SpeechPort } from '@base/entity/speech-port.model';
 import type { SpeechJudge } from './grading.service';
 
@@ -31,6 +33,10 @@ export interface SessionDeps {
   recognizer?: RecognitionPort;
   /** `navigator.storage` (tes memberi tiruan); bawaan: milik browser. */
   penyimpananBrowser?: PersistentStorageApi;
+  /** PWA (pendaftaran service worker dan pembaruan); bawaan: tidak aktif. */
+  pwa?: PwaPort;
+  /** Petunjuk "Tambah ke Layar Utama"; bawaan: dibuat dari penyimpanan sesi dan perangkat browser. */
+  petunjukPasang?: PetunjukPasang;
 }
 
 /** Pemilik data aplikasi. */
@@ -40,6 +46,8 @@ export class Session {
   readonly speech: SpeechPort;
   readonly sound: SoundPort;
   readonly recognizer: RecognitionPort;
+  readonly pwa: PwaPort;
+  readonly petunjukPasang: PetunjukPasang;
   readonly random: () => number;
   readonly now: () => number;
   /** Batas waktu soal dengar/bicara dimatikan pelajar (md), atau null bila menyala. Lamanya sama dengan iOS: 1 jam. */
@@ -65,6 +73,8 @@ export class Session {
     this.fetcher = deps.fetcher;
     this.penyimpananBrowser = deps.penyimpananBrowser;
     this.recognizer = deps.recognizer ?? PENGENAL_KOSONG;
+    this.pwa = deps.pwa ?? PWA_KOSONG;
+    this.petunjukPasang = deps.petunjukPasang ?? new PetunjukPasang(storage);
   }
 
   /** Tampilkan pinyin (atau cara baca) di bawah teks. Tersimpan bersama kemajuan; diatur di Profil. */

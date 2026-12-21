@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+import { pwaPlugin } from './tools/pwa-plugin.mjs';
 
 /** Folder proyek. */
 const akar = process.cwd();
@@ -27,8 +28,8 @@ export default defineConfig(({ mode }) => {
   const nama = BERKAS_LINGKUNGAN[mode] ?? mode;
   const berkasLingkungan = fs.existsSync(path.join(akar, `src/environments/environment.${nama}.ts`)) ? `environment.${nama}.ts` : 'environment.ts';
   return {
-    // Plugin React: mengubah JSX (berkas .tsx) saat bangun, server dev, dan tes.
-    plugins: [react()],
+    // Plugin React: mengubah JSX (berkas .tsx) saat bangun, server dev, dan tes. Plugin PWA menulis sw.js setelah bangun.
+    plugins: [react(), pwaPlugin()],
     resolve: {
       alias: [
         { find: /^@env\/environment$/, replacement: path.join(akar, 'src/environments', berkasLingkungan) },

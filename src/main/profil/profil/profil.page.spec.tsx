@@ -3,7 +3,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { MemoryStorage } from '@base/security/storage.service';
 import { bukaAlamat, ketuk, tutupSemua } from '@base/helper/testing/main-soal.testing';
-import { PengenalPalsu, sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
+import { PengenalPalsu, PwaPalsu, sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { bacaBerkasTeks } from '@base/helper/util/berkas.util';
 import { buatCadangan, teksCadangan } from '@service/backup.service';
 import { act, fireEvent, screen, within } from '@testing-library/react';
@@ -425,6 +425,29 @@ describe('Profil: atur ulang dan tentang', () => {
     const lagi = await bukaAlamat(sesi, '/profil');
     expect(lagi.akar.textContent).not.toContain('CC-CEDICT');
     expect(lagi.akar.textContent).toContain('Bahasa Inggris dari Nol');
+  });
+});
+
+describe('Profil: pemakaian tanpa internet dan pembaruan', () => {
+  it.each([
+    ['tidak-aktif', 'Belum bisa dipakai tanpa internet di sini'],
+    ['mendaftar', 'Sedang menyimpan aplikasi'],
+    ['siap-offline', 'Sudah bisa dipakai tanpa internet: kerangka aplikasi'],
+    ['pembaruan', 'Versi baru menunggu diperbarui'],
+  ] as const)('status %s menampilkan keterangan yang sesuai', async (status, kalimat) => {
+    const pwa = new PwaPalsu();
+    pwa.status = status;
+    const { akar } = await buka(sesiUji({ pwa }));
+    expect(akar.textContent).toContain(kalimat);
+  });
+
+  it('versi baru: kartu pembaruan tampil di Profil dan tombolnya bekerja', async () => {
+    const pwa = new PwaPalsu();
+    const { akar } = await buka(sesiUji({ pwa }));
+    expect(within(akar).queryByRole('region', { name: 'Versi baru tersedia' })).toBeNull();
+    pwa.atur('pembaruan');
+    ketuk(within(akar).getByRole('button', { name: 'Perbarui sekarang' }));
+    expect(pwa.diperbarui).toBe(1);
   });
 });
 

@@ -2,6 +2,7 @@
 import { act } from '@testing-library/react';
 import { Session, type SessionDeps } from '@service/session.service';
 import { MemoryStorage } from '@base/security/storage.service';
+import type { PwaPort, StatusPwa } from '@base/entity/pwa-port.model';
 import type { HasilDengar, NamaEfek, RecognitionPort, SesiDengar, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
 import { materiNyata, pinyinNyataMentah } from './materi.testing';
 
@@ -57,6 +58,17 @@ export class PengenalPalsu implements RecognitionPort {
   teksSementara(teks: string): void { this.sementara?.(teks); }
   /** Menyelesaikan sesi mendengarkan yang sedang berjalan. */
   selesaikan(hasil: HasilDengar): void { if (hasil.status === 'ditolak') this.available = false; this.selesai?.(hasil); }
+}
+
+/** PWA palsu: tes mengganti status dengan `atur` dan memeriksa berapa kali "Perbarui sekarang" ditekan. */
+export class PwaPalsu implements PwaPort {
+  status: StatusPwa = 'tidak-aktif';
+  diperbarui = 0;
+  private readonly pendengar = new Set<() => void>();
+  subscribe(f: () => void): () => void { this.pendengar.add(f); return () => this.pendengar.delete(f); }
+  perbarui(): void { this.diperbarui++; }
+  /** Mengganti status di dalam `act` supaya layar yang berlangganan digambar ulang. */
+  atur(status: StatusPwa): void { act(() => { this.status = status; for (const f of [...this.pendengar]) f(); }); }
 }
 
 /** Sesi uji: materi nyata dari public/data (zh dan en), penyimpanan baru, suara dan efek palsu. */

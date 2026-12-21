@@ -4,6 +4,7 @@ export * from './chip-statistik';
 export * from './gelembung-percakapan';
 export * from './grup-pilihan';
 export * from './kartu-pelajaran';
+export * from './kartu-pemberitahuan';
 export * from './kepala-pelajaran';
 export * from './kotak-angka';
 export * from './kotak-tanya';

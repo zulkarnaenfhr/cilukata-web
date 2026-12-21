@@ -3,6 +3,7 @@
 // Padanan `ProfileView` di iOS, tanpa PIN orang tua, akun online, pengingat, dan buku PDF (di luar lingkup web fase 1).
 import { Kartu, BatangKemajuan, PenandaMemuat, SaklarGeser, Tombol } from '@base/components/atoms';
 import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya } from '@base/components/molecules';
+import { PemberitahuanAplikasi } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { ALL_LANGUAGES, languageInfo, type AppLanguage } from '@base/entity/app-language.model';
 import type { Course } from '@base/entity/course.model';
@@ -10,7 +11,7 @@ import { allLessons } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
 import { angka } from '@base/helper/util/teks.util';
 import { kunciTingkat } from '@base/helper/util/tingkat.util';
-import { useHalaman, useLangganan, usePemuat, useSession, useTanya } from '@base/hooks';
+import { useHalaman, useLangganan, usePemuat, usePwa, useSession, useTanya } from '@base/hooks';
 import { resolveProfil } from '@resolver/profil.resolver';
 import { useRef, useState } from 'react';
 import { BagianCadangan } from './bagian-cadangan.component';
@@ -39,6 +40,7 @@ function ProfilIsi({ course }: { course: Course }) {
   const progress = session.progress;
   const akar = useHalaman<HTMLElement>(pesan('profil.judul'));
   const { tanya, dialog } = useTanya();
+  const pwa = usePwa();
   const [kabarReset, setKabarReset] = useState('');
   const semua = allLessons(course);
   const selesai = semua.filter((l) => progress.isCompleted(l)).length;
@@ -77,6 +79,7 @@ function ProfilIsi({ course }: { course: Course }) {
       <TataLetakSatuKolom akarRef={akar} kelas="profil">
         <h1 className="sr-saja" tabIndex={-1}>{pesan('profil.judul')}</h1>
         <div className="profil__kolom">
+          <PemberitahuanAplikasi {...pwa} />
           <KepalaProfil
             nama={progress.userName}
             tingkat={pesan('profil.pelajar', { bahasa: languageInfo(bahasa).name, tingkat: pesan(kunciTingkat(bahasa, progress.completedInLanguage)) })}
@@ -135,6 +138,7 @@ function ProfilIsi({ course }: { course: Course }) {
           <section className="profil__bagian" aria-labelledby="profil-tentang">
             <h2 id="profil-tentang" className="judul">{pesan('tentang.judul')}</h2>
             <p className="teks-kedua">{pesan('tentang.web')}</p>
+            <p className="teks-kedua" aria-label={pesan('pwa.offline.judul')}>{pesan(pwa.status === 'siap-offline' ? 'pwa.offline.siap' : pwa.status === 'pembaruan' ? 'pwa.offline.pembaruan' : pwa.status === 'mendaftar' ? 'pwa.offline.mendaftar' : 'pwa.offline.tidakAktif')}</p>
             <p className="teks-kedua">{pesan(inggris ? 'tentang.english' : 'tentang.mandarin')}</p>
             {inggris ? null : <p className="teks-kedua">{pesan('tentang.atribusi')}</p>}
           </section>

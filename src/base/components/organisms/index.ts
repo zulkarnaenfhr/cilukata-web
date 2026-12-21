@@ -8,3 +8,4 @@ export * from './kartu-soal';
 export * from './navigasi-bawah';
 export * from './panel-mulai';
 export * from './panel-umpan';
+export * from './pemberitahuan-aplikasi';
