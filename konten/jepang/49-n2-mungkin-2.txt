@@ -1,0 +1,162 @@
+# Bagian 23 · Kemungkinan (N2), unit 158-160: 得る/得ない, っこない, がたい.
+
+@unit ja-b158 | 得る・得ない | Bisa jadi atau mustahil
+@panduan 得る
+Batang bentuk ます ditambah **得る** berarti **bisa terjadi**: **それはあり得る話です** (itu hal yang bisa terjadi).
+@panduan 得ない
+**得ない** berarti **tidak mungkin**: **それはあり得ません**. Banyak dipakai dalam penjelasan ilmiah dan tulisan resmi.
+@kata Sains kehidupan
+微生物[びせいぶつ] | mikroorganisme
+細胞[さいぼう] | sel
+遺伝[いでん] | pewarisan sifat
+進化[しんか] | evolusi
+隕石[いんせき] | batu meteor
+引力[いんりょく] | gaya tarik
+真空[しんくう] | hampa udara
+説[せつ] | pendapat ilmiah
+酸素[さんそ] | oksigen
+二酸化炭素[にさんかたんそ] | karbon dioksida
+@kata Penyelidikan
+探査[たんさ] | penjelajahan untuk meneliti
+発掘[はっくつ] | penggalian benda purbakala
+解明[かいめい] | pengungkapan hal yang belum jelas
+推測[すいそく] | dugaan berdasarkan petunjuk
+検証[けんしょう] | pembuktian ulang
+宇宙船[うちゅうせん] | pesawat antariksa
+人工衛星[じんこうえいせい] | satelit buatan
+無重力[むじゅうりょく] | keadaan tanpa bobot
+深海[しんかい] | laut dalam
+地層[ちそう] | lapisan tanah
+@kata Perubahan zat
+膨張[ぼうちょう] | pemuaian
+収縮[しゅうしゅく] | penyusutan
+凝固[ぎょうこ] | pembekuan cairan
+溶解[ようかい] | pelarutan
+燃焼[ねんしょう] | pembakaran
+反射[はんしゃ] | pemantulan
+屈折[くっせつ] | pembiasan
+摩擦[まさつ] | gesekan
+光合成[こうごうせい] | fotosintesis
+水蒸気[すいじょうき] | uap air
+@kalimat Bisa atau tidak
+それは~十分[じゅうぶん]に あり 得[え]る こと です 。 | Itu hal yang sangat mungkin terjadi.
+この~説明[せつめい]~が 間違[まちが]い~だ という こと は あり 得[え]ません 。 | Tidak mungkin penjelasan ini salah.
+火星[かせい]~にも~水[みず]~が あった こと は、~十分[じゅうぶん]に 考[かんが]え 得[え]ます 。 | Sangat bisa dipikirkan bahwa di Mars pun dulu ada air.
+人[ひと]~は~だれ~でも~失敗[しっぱい]し 得[え]ます 。 | Siapa pun bisa saja gagal.
+氷[こおり]~は~熱[ねつ]~で 水[みず]~に なります 。 | Es menjadi air karena panas.
+植物[しょくぶつ]~は~光合成[こうごうせい]~で 酸素[さんそ]~を 作[つく]ります 。 | Tumbuhan membuat oksigen lewat fotosintesis.
+? Isi yang kosong: "Tidak mungkin penjelasan ini salah." | この 説明[せつめい] が 間違[まちが]い だ と いう こと は あり ＿ 。 | 得[え]ません | たいです | はじめます
+@dialog Percakapan: Kehidupan di planet lain | Di museum sains
+Yumi: 宇宙人[うちゅうじん]~は 本当[ほんとう]に いる と 思[おも]います か 。 | Menurutmu alien benar-benar ada?
+Andi: 宇宙[うちゅう]~は 広[ひろ]い から 、~あり 得[え]る と 思[おも]います 。 | Alam semesta luas, jadi menurut saya bisa saja.
+Yumi: でも 、 まだ だれ も 見[み]た こと が ありません よ 。 | Tetapi belum ada yang pernah melihatnya, lho.
+Andi: 見[み]つかって いない だけ かもしれません 。 | Mungkin hanya belum ditemukan.
+Yumi: いつか 分[わ]かる と いい です ね 。 | Semoga suatu hari bisa diketahui.
+Andi: 僕[ぼく] が 調[しら]べる 研究者[けんきゅうしゃ] に なります 。 | Saya akan jadi peneliti yang menyelidikinya.
+
+@unit ja-b159 | っこない | Mana mungkin
+@panduan っこない
+Batang bentuk ます ditambah **っこない** berarti **mana mungkin**: **そんなにたくさん食べられっこない** (mana mungkin bisa makan sebanyak itu).
+@panduan Bahasa santai
+Dipakai dalam obrolan dengan teman. Bentuk sopannya **っこありません**, tetapi tetap tidak dipakai dalam tulisan resmi.
+@kata Hal khayal
+夢物語[ゆめものがたり] | angan-angan yang mustahil
+空想[くうそう] | khayalan
+妄想[もうそう] | bayangan yang tidak berdasar
+作[つく]り話[ばなし] | cerita karangan
+でたらめ | asal bicara
+大[おお]げさ | dibesar-besarkan
+迷信[めいしん] | takhayul
+幽霊[ゆうれい] | hantu
+河童[かっぱ] | makhluk air dalam dongeng Jepang
+天狗[てんぐ] | makhluk gunung berhidung panjang
+@kata Keajaiban
+超能力[ちょうのうりょく] | kekuatan gaib
+魔法使[まほうつか]い | penyihir
+透明人間[とうめいにんげん] | manusia tembus pandang
+瞬間移動[しゅんかんいどう] | berpindah tempat sekejap
+不老不死[ふろうふし] | tidak tua dan tidak mati
+正夢[まさゆめ] | mimpi yang jadi kenyataan
+宝[たから]くじ | undian berhadiah
+大金持[おおがねも]ち | orang kaya raya
+全勝[ぜんしょう] | menang di semua pertandingan
+世界一[せかいいち] | nomor satu di dunia
+@kata Terlalu jauh
+追[お]いつきます | menyusul sampai sejajar
+かないます | menjadi kenyataan
+勝[か]ち目[め] | peluang menang
+到底[とうてい] | sama sekali tidak mungkin
+とんでもない | sungguh di luar dugaan
+桁違[けたちが]い | bedanya jauh berlipat
+段違[だんちが]い | beda tingkat
+無理難題[むりなんだい] | permintaan yang tidak masuk akal
+机上[きじょう]の~空論[くうろん] | teori yang tidak bisa dipakai
+真[ま]に~受[う]けます | menganggapnya sungguh-sungguh
+@kalimat Mana mungkin
+一日[いちにち]~で~全部[ぜんぶ] 覚[おぼ]えられっこ ありません 。 | Mana mungkin hafal semuanya dalam sehari.
+そんな~話[はなし]~は~だれ~も 信[しん]じっこ ありません 。 | Mana mungkin ada yang percaya cerita begitu.
+大人[おとな]~に~すもう~で 勝[か]てっこ ありません 。 | Mana mungkin menang sumo melawan orang dewasa.
+あんな~高[たか]い~木[き]~には 登[のぼ]れっこ ありません 。 | Mana mungkin bisa memanjat pohon setinggi itu.
+練習[れんしゅう]しない と、~上手[じょうず]に なりっこ ありません 。 | Tanpa latihan, mana mungkin jadi mahir.
+彼[かれ]~の~話[はなし]~は~少[すこ]し 大[おお]げさ です 。 | Ceritanya agak dibesar-besarkan.
+? Isi yang kosong: "Mana mungkin hafal semuanya dalam sehari." | 一日[いちにち] で 全部[ぜんぶ] 覚[おぼ]えられ ＿ 。 | っこ ありません | た ばかり です | ても いい です
+@dialog Percakapan: Lari melawan juara | Sebelum lomba
+Andi: 一組[いちくみ]~の~田中[たなか]さん~には 勝[か]てっこ ない よ 。 | Mana mungkin menang melawan Tanaka dari kelas satu.
+Yumi: どうして そう 思[おも]う んです か 。 | Kenapa kamu pikir begitu?
+Andi: 足[あし]の 速[はや]さ が 段違[だんちが]い なん だ 。 | Kecepatan larinya beda tingkat.
+Yumi: 走[はし]る 前[まえ] から 諦[あきら]めない で ください 。 | Jangan menyerah sebelum berlari.
+Andi: そう だ ね 。 最後[さいご] まで がんばる よ 。 | Benar juga. Saya akan berusaha sampai akhir.
+Yumi: その 調子[ちょうし] です 。 | Nah, begitu semangatnya.
+
+@unit ja-b160 | がたい | Sulit untuk
+@panduan がたい
+Batang bentuk ます ditambah **がたい** berarti **sulit untuk**: **信じがたい話です** (cerita yang sulit dipercaya).
+@panduan Sulit di hati
+Berbeda dengan **にくい** yang soal cara, **がたい** menyatakan hati sulit menerima: percaya, memaafkan, melupakan.
+@kata Karya hebat
+偉業[いぎょう] | prestasi agung
+功績[こうせき] | jasa besar
+逸材[いつざい] | orang berbakat luar biasa
+巨匠[きょしょう] | maestro
+職人技[しょくにんわざ] | keterampilan pengrajin ahli
+国宝[こくほう] | harta nasional
+世界遺産[せかいいさん] | warisan dunia
+傑作[けっさく] | karya terbaik
+偉人[いじん] | tokoh besar
+先人[せんじん] | orang terdahulu
+@kata Sulit diterima
+寛容[かんよう] | lapang hati memaafkan
+冷酷[れいこく] | dingin tanpa belas kasihan
+卑怯[ひきょう] | curang dan pengecut
+理不尽[りふじん] | tidak adil dan tidak masuk akal
+不公平[ふこうへい] | berat sebelah
+差別[さべつ] | pembedaan perlakuan
+侮辱[ぶじょく] | penghinaan
+身勝手[みがって] | seenaknya sendiri
+非常識[ひじょうしき] | tidak tahu aturan umum
+厚[あつ]かましい | tidak tahu malu
+@kata Rasa yang membekas
+風情[ふぜい] | suasana yang berkesan halus
+趣[おもむき] | cita rasa keindahan
+情緒[じょうちょ] | suasana yang menyentuh rasa
+余韻[よいん] | kesan yang masih tertinggal
+面影[おもかげ] | bayangan rupa masa lalu
+郷土[きょうど] | kampung halaman
+名残[なごり] | sisa jejak masa lalu
+古都[こと] | ibu kota lama
+誇[ほこ]らしい | merasa bangga
+@kalimat Sulit
+それは~信[しん]じ がたい~話[はなし] です 。 | Itu cerita yang sulit dipercaya.
+卑怯[ひきょう]な~やり方[かた]~は 許[ゆる]し がたい です 。 | Cara yang curang sulit dimaafkan.
+あの~日[ひ]~の~景色[けしき]~は 忘[わす]れ がたい です 。 | Pemandangan hari itu sulit dilupakan.
+この~古[ふる]い~町[まち]~は~離[はな]れ がたい 魅力[みりょく]~が あります 。 | Kota tua ini punya daya tarik yang membuat sulit beranjak.
+どちら~の~作品[さくひん]~も~すばらしくて、~選[えら]び がたい です 。 | Kedua karya sama bagusnya, sulit memilih.
+京都[きょうと]~には~古都[こと]~の~面影[おもかげ]~が 残[のこ]って います 。 | Di Kyoto masih tersisa wajah ibu kota lama.
+? Isi yang kosong: "Itu cerita yang sulit dipercaya." | それ は 信[しん]じ ＿ 話[はなし] です 。 | がたい | たての | たがる
+@dialog Percakapan: Kenangan karyawisata | Melihat foto lama
+Yumi: この~写真[しゃしん]~を 覚[おぼ]えて います か 。 | Masih ingat foto ini?
+Andi: 修学旅行[しゅうがくりょこう]~の 写真[しゃしん] です ね 。 忘[わす]れ がたい です 。 | Foto karyawisata, ya. Sulit dilupakan.
+Yumi: お寺[てら] の 庭[にわ] が きれい でした ね 。 | Taman kuilnya indah, ya.
+Andi: はい 。 静[しず]か で 、 趣[おもむき] が ありました 。 | Iya. Tenang dan punya cita rasa.
+Yumi: この 写真[しゃしん] は だれ に も あげがたい です 。 | Foto ini sulit saya berikan kepada siapa pun.
+Andi: じゃあ 、 コピー を 一枚[いちまい] ください 。 | Kalau begitu, beri saya salinannya satu.
