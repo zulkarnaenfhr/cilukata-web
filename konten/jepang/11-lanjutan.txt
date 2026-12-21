@@ -8,13 +8,13 @@
 Orang Jepang jarang menolak langsung. Cukup katakan **すみません、ちょっと…** atau **また今度** (lain kali saja).
 @kata Janji
 約束[やくそく] | janji
-予定[よてい] | rencana, jadwal
+予定[よてい] | rencana
 用事[ようじ] | urusan, keperluan
-都合[つごう] | keadaan jadwal
+都合[つごう] | cocok tidaknya waktu
 一緒[いっしょ] に | bersama-sama
 会[あ]います | bertemu
 遊[あそ]びます | bermain
-待[ま]ち合[あ]わせ | janjian bertemu
+招待[しょうたい] | undangan
 @kata Mengajak
 行[い]きましょう | ayo pergi
 食[た]べましょう | ayo makan
@@ -28,7 +28,7 @@ Orang Jepang jarang menolak langsung. Cukup katakan **すみません、ちょ�
 残念[ざんねん] | sayang sekali
 また 今度[こんど] | lain kali saja
 楽[たの]しみ | tidak sabar menantikan
-都合[つごう] が 悪[わる]い | jadwalnya tidak cocok
+都合[つごう] が 悪[わる]い | waktunya tidak pas
 @kalimat Membuat janji
 一緒[いっしょ]~に~昼[ひる]ご飯[はん] を 食[た]べません か 。 | Mau makan siang bersama?
 公園[こうえん] で 遊[あそ]びましょう 。 | Ayo bermain di taman.

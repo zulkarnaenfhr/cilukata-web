@@ -1,5 +1,7 @@
 # Bahasa Jepang: Tahap 1 (Dasar + N5)
 
+Status: ja-b1 sampai ja-b38 sudah ditulis. Belum diperiksa penutur asli.
+
 Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bangun-jepang` membuat `public/data/course_ja.json` (jangan diedit tangan); `npm run check` memeriksanya. Target sekitar 800 kata (`@kata`), 6 sampai 8 kata per pelajaran, 3 sampai 5 pelajaran per unit.
 
 ## Susunan (ja-b1 sampai ja-b38)
@@ -36,7 +38,7 @@ Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bang
 **Bagian 4 · Lanjutan N5 (ja-s4, N5)**
 31. Bentuk て dan `てください`: 待つ 開ける 閉める 座る 立つ 見せる 教える
 32. `ています` dan pakaian: 着る はく かぶる 服 靴 帽子 シャツ; 住む 働く
-33. Izin dan larangan: `てもいいです` `てはいけません`, 吸う 撮る 使う 入る 出る
+33. Izin dan larangan: `てもいいです` `てはいけません`, 撮る 使う 入る 出る 走る (吸う sengaja tidak diajarkan)
 34. Keinginan: `たい` `ほしい`, 夢 休み 旅行 海 山 お土産
 35. Ajakan dan janji: `ませんか` `ましょう`, 約束 一緒に 都合 会う 遊ぶ
 36. Tubuh dan sakit: 頭 目 耳 口 歯 手 足 お腹 熱 風邪 痛い 薬 医者
