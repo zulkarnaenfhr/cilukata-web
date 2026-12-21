@@ -101,7 +101,7 @@ Lebih kaku daripada **とたん**, sering muncul di cerita dan berita. Kalimat s
 幕[まく]~が~上[あ]がる や 否[いな]や、~会場[かいじょう]~は~静[しず]かに なりました 。 | Begitu tirai naik, aula langsung hening.
 みんな~は~朗報[ろうほう]~に 胸[むね]を撫[な]で下[お]ろしました 。 | Semua lega sekali mendengar kabar baik itu.
 母[はは]~は~驚[おどろ]いて~目[め]を丸[まる]く しました 。 | Ibu membelalakkan mata karena kaget.
-? Isi yang kosong: "Begitu mendengar hasilnya, dia langsung melonjak." | 結果[けっか] を 聞[き]く ＿ 、 飛[と]び上[あ]がりました 。 | や 否[いな]や | にかけて | をもとに
+? Isi yang kosong: "Begitu mendengar hasilnya, dia langsung melonjak." | 結果[けっか] を 聞[き]く ＿ 、 飛[と]び上[あ]がりました 。 | や 否[いな]や | に 基[もと]づいて | を 通[つう]じて
 @dialog Percakapan: Pengumuman lomba | Di rumah
 Andi: ただいま 。~コンクール~の~知[し]らせ~は 来[き]ました か 。 | Aku pulang. Kabar lombanya sudah datang?
 Sensei: ええ 、~さっき 届[とど]きました よ 。 | Sudah, baru saja tiba.

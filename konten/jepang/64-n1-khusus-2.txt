@@ -45,7 +45,7 @@ Lebih kaku daripada **ので** dan **ため**. Dipakai dalam cerita, pidato, dan
 彼[かれ]~は~照[て]れ隠[かく]し~ゆえに、~冷[つめ]たい~態度[たいど]~を とりました 。 | Karena menutupi rasa malu, dia bersikap dingin.
 二人[ふたり]~は~腹[はら]を割[わ]って 話[はな]し合[あ]いました 。 | Mereka berdua berbicara terus terang.
 過[あやま]ち~は~水[みず]に流[なが]しましょう 。 | Mari kita lupakan kesalahan itu.
-? Isi yang kosong: "Karena masih belum matang, saya berkali-kali gagal." | 未熟[みじゅく] ＿ 、 何度[なんど] も 失敗[しっぱい]しました 。 | ゆえに | を めぐって | を はじめ
+? Isi yang kosong: "Karena masih belum matang, saya berkali-kali gagal." | 未熟[みじゅく] ＿ 、 何度[なんど] も 失敗[しっぱい]しました 。 | ゆえに | を 通[つう]じて | を はじめ
 @dialog Percakapan: Berbaikan | Sesudah latihan
 Yumi: この 前[まえ] は ごめんなさい 。~言[い]い過[す]ぎました 。 | Maaf soal kemarin. Aku terlalu keras bicara.
 Andi: いいえ 。~私[わたし]~の~経験不足[けいけんぶそく]~ゆえに 、~迷惑[めいわく]~を かけました 。 | Tidak. Karena kurang pengalaman, saya merepotkan kamu.

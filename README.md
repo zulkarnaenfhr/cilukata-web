@@ -2,7 +2,7 @@
 
 **Situs:** https://cilukata-web.vercel.app (Vercel). Terbit ulang: `npx vercel pull --yes --environment=production`, `npx vercel build --prod`, lalu `npx vercel deploy --prebuilt --prod --yes`.
 
-Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata, ditambah bahasa Jepang Dasar sampai N3, ditambah N2 beta (hanya di web). Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
+Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata, ditambah bahasa Jepang Dasar sampai N3, ditambah N2 dan N1 beta (hanya di web). Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
 
 Status: fase 3 (T29-T31, Video Call) selesai dibangun dan belum diterbitkan: tab Video Call dengan cerita panjang, topik unit, ngobrol bebas berpola (lebih sederhana daripada di iPhone, tanpa AI), dan latihan bercerita bahasa Inggris. Fase 2 (T19-T28) selesai dibangun: kamus, latihan menulis Hanzi, kartu hafalan, buku kesalahan dan ujian, tes penempatan, ulangan kosakata, dan pengingat; T23-T28 belum diterbitkan. Fase 1 (belajar inti) selesai dibangun dan lulus semua tes otomatis; tinggal diuji di perangkat nyata (lihat panduan di docs/04-uji.md). Isinya: materi dua bahasa, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, soal bicara, Profil, cadangan, dan PWA offline; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
 
