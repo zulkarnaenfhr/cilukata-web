@@ -169,7 +169,8 @@ const dengarKalimat = (b, kolam, benih, audio = b.hz) => ({
 });
 const susun = (b, kolam, benih) => {
   // Kata yang sudah ada di jawaban (termasuk di dalam ubin gabungan) dan partikel rancu tidak ditawarkan.
-  const dilarang = new Set([...b.ubin, ...b.lepas]);
+  // ね dan よ juga tidak: menambahkannya di akhir tetap menghasilkan kalimat yang benar.
+  const dilarang = new Set([...b.ubin, ...b.lepas, 'ね', 'よ']);
   for (const [x, y] of b.hz.includes('たい') ? [...RANCU, ['を', 'が']] : RANCU) {
     if (b.lepas.includes(x)) dilarang.add(y);
     if (b.lepas.includes(y)) dilarang.add(x);

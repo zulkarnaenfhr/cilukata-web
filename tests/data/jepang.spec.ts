@@ -109,9 +109,12 @@ describe('bangunKursus', () => {
 これ は 本[ほん] です 。 | Ini buku.
 学校[がっこう] へ 行[い]きます 。 | Pergi ke sekolah.
 うち に います 。 | Ada di rumah.
+そうです ね 。 | Betul, ya.
+そうです よ 。 | Betul, lho.
 `;
     const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
     for (const s of soal) {
+      for (const p of ['ね', 'よ']) if (!s.answer!.includes(p)) expect(s.distractors, s.question).not.toContain(p);
       for (const [a, b] of [['は', 'が'], ['が', 'は'], ['へ', 'に'], ['に', 'へ']]) {
         if (s.answer!.includes(a!)) expect(s.distractors, s.question).not.toContain(b);
       }

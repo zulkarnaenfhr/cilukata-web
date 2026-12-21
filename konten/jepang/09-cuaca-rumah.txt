@@ -1,0 +1,96 @@
+# Bagian 3 · Sehari-hari, unit 29-30 (cuaca, musim, dan rumah).
+
+@unit ja-b29 | てんき と きせつ | Cuaca dan musim
+@panduan Hujan turun, angin bertiup
+**雨が降ります** (hujan turun), **雪が降ります** (salju turun), **風が吹きます** (angin bertiup).
+**降ります** di sini dibaca **ふります**, lain dengan **おります** (turun dari kendaraan).
+@panduan でしょう dan と
+**でしょう** dipakai untuk perkiraan: **明日は雨でしょう** (Besok mungkin hujan).
+**と** menggabungkan dua kata benda: **雨季と乾季** (musim hujan dan musim kemarau).
+@kata Cuaca
+天気[てんき] | cuaca
+晴[は]れ | cerah
+曇[くも]り | berawan
+雨[あめ] | hujan
+雪[ゆき] | salju
+風[かぜ] | angin
+気温[きおん] | suhu udara
+@kata Musim
+季節[きせつ] | musim
+春[はる] | musim semi
+夏[なつ] | musim panas
+秋[あき] | musim gugur
+冬[ふゆ] | musim dingin
+雨季[うき] | musim hujan
+乾季[かんき] | musim kemarau
+@kata Rasa udara
+降[ふ]ります | turun (hujan atau salju)
+吹[ふ]きます | bertiup
+暖[あたた]かい | hangat
+涼[すず]しい | sejuk
+蒸[む]し暑[あつ]い | gerah, panas lembap
+度[ど] | derajat
+でしょう | mungkin (perkiraan)
+@kalimat Membicarakan cuaca
+今日[きょう] は いい 天気[てんき] です ね 。 | Cuaca hari ini bagus, ya.
+雨[あめ] が 降[ふ]ります 。 | Hujan turun.
+明日[あした]~は~雨[あめ] でしょう 。 | Besok mungkin hujan.
+夏[なつ] は 暑[あつ]い です 。 | Musim panas itu panas.
+秋[あき] は 涼[すず]しい です 。 | Musim gugur itu sejuk.
+今日[きょう]~の~気温[きおん]~は 三十度[さんじゅうど] です 。 | Suhu hari ini tiga puluh derajat.
+? Mana yang berarti musim gugur? | | 秋[あき] | 春[はる] | 冬[ふゆ]
+? Isi yang kosong: "Angin bertiup." | 風[かぜ] が ＿ 。 | 吹[ふ]きます | 降[ふ]ります | 歩[ある]きます
+@dialog Percakapan: Dingin, ya | Salju di Jepang
+Yumi: 今日[きょう] は 寒[さむ]い です ね 。 | Hari ini dingin, ya.
+Andi: そうです ね 。 | Iya, betul.
+Andi: 日本[にほん]~の~冬[ふゆ]~は~雪[ゆき] が 降[ふ]ります か 。 | Apakah musim dingin di Jepang turun salju?
+Yumi: はい 、 降[ふ]ります 。 | Ya, turun salju.
+Yumi: インドネシア~は~雪[ゆき] が 降[ふ]りません ね 。 | Di Indonesia tidak turun salju, ya.
+Andi: はい 。 雨季[うき] と 乾季[かんき] が あります 。 | Ya. Ada musim hujan dan musim kemarau.
+
+@unit ja-b30 | いえ の なか | Rumah
+@panduan Ada apa di mana
+**台所に冷蔵庫があります** (Di dapur ada kulkas). Tempat ditandai **に**, benda yang ada ditandai **が**.
+Ingat: **あります** untuk benda, **います** untuk orang dan hewan.
+@panduan Lantai
+Lantai dihitung dengan **階**: 一階 (いっかい), 二階 (にかい), 三階 (さんがい). Di Jepang, **一階** adalah lantai dasar.
+@kata Ruangan
+部屋[へや] | kamar
+居間[いま] | ruang keluarga
+台所[だいどころ] | dapur
+お風呂[ふろ] | bak mandi, mandi
+玄関[げんかん] | pintu masuk rumah
+庭[にわ] | halaman
+階段[かいだん] | tangga
+@kata Perabot
+窓[まど] | jendela
+ドア | pintu
+ベッド | tempat tidur
+布団[ふとん] | kasur lipat Jepang
+本棚[ほんだな] | rak buku
+冷蔵庫[れいぞうこ] | kulkas
+電気[でんき] | lampu, listrik
+鏡[かがみ] | cermin
+@kata Lantai dan luas
+一階[いっかい] | lantai satu | 1階
+二階[にかい] | lantai dua | 2階
+三階[さんがい] | lantai tiga | 3階
+何階[なんがい] | lantai berapa
+アパート | rumah susun kecil
+広[ひろ]い | luas
+狭[せま]い | sempit
+@kalimat Di dalam rumah
+台所[だいどころ]~に~冷蔵庫[れいぞうこ] が あります 。 | Di dapur ada kulkas.
+庭[にわ]~に~犬[いぬ] が います 。 | Di halaman ada anjing.
+私[わたし]~の~部屋[へや]~は 二階[にかい] です 。 | Kamar saya di lantai dua.
+この 部屋[へや] は 広[ひろ]い です 。 | Kamar ini luas.
+トイレ は 何階[なんがい] です か 。 | Toilet di lantai berapa?
+? Isi yang kosong: "Di dapur ada kulkas." | 台所[だいどころ] に 冷蔵庫[れいぞうこ] が ＿ 。 | あります | います | です
+? Isi yang kosong: "Di halaman ada anjing." | 庭[にわ] に 犬[いぬ] が ＿ 。 | います | あります | ありません
+@dialog Percakapan: Rumahmu | Kamar di lantai dua
+Yumi: アンディ さん の 家[いえ] は 広[ひろ]い です か 。 | Apakah rumah Andi luas?
+Andi: いいえ 、 あまり 広[ひろ]くない です 。 | Tidak, tidak begitu luas.
+Yumi: アンディ さん の 部屋[へや] は 何階[なんがい] です か 。 | Kamar Andi di lantai berapa?
+Andi: 二階[にかい] です 。 | Di lantai dua.
+Yumi: 部屋[へや]~に~何[なに] が あります か 。 | Di kamarmu ada apa?
+Andi: ベッド と 本棚[ほんだな] が あります 。 | Ada tempat tidur dan rak buku.

@@ -1,0 +1,138 @@
+# Bagian 3 · Sehari-hari, unit 26-28 (kata sifat dan hobi).
+
+@unit ja-b26 | いけいようし | Kata sifat い
+@panduan Kata sifat berakhiran い
+Kata sifat ini berakhir **い** dan bisa langsung diikuti **です**: **大きいです** (besar). Di depan kata benda, tanpa tambahan apa pun: **大きい犬** (anjing besar).
+@panduan Menyangkal
+Ganti **い** dengan **くない**: **暑いです** menjadi **暑くないです** (tidak panas).
+Pengecualian: **いい** menjadi **よくないです**.
+@kata Ukuran dan umur benda
+大[おお]きい | besar
+小[ちい]さい | kecil
+新[あたら]しい | baru
+古[ふる]い | lama, usang
+長[なが]い | panjang
+短[みじか]い | pendek
+@kata Penilaian
+いい | baik, bagus
+悪[わる]い | buruk
+難[むずか]しい | sulit
+易[やさ]しい | mudah
+楽[たの]しい | menyenangkan
+おもしろい | menarik, lucu
+忙[いそが]しい | sibuk
+@kata Cuaca, warna, dan takaran
+暑[あつ]い | panas (cuaca)
+寒[さむ]い | dingin (cuaca)
+赤[あか]い | merah
+青[あお]い | biru
+白[しろ]い | putih
+黒[くろ]い | hitam
+とても | sangat
+あまり | tidak begitu
+> **あまり** selalu dipakai bersama bentuk menyangkal: **あまり暑くないです** (tidak begitu panas).
+@kalimat Menggambarkan
+この かばん は 大[おお]きい です 。 | Tas ini besar.
+日本語[にほんご] は 難[むずか]しい です 。 | Bahasa Jepang sulit.
+今日[きょう] は とても 暑[あつ]い です 。 | Hari ini sangat panas.
+この 本[ほん] は あまり おもしろくない です 。 | Buku ini tidak begitu menarik.
+あの 赤[あか]い 傘[かさ] は 私[わたし] の です 。 | Payung merah di sana itu punya saya.
+? Bentuk menyangkal dari 大きいです (tidak besar): | | 大[おお]きくないです | 大[おお]きいじゃありません | 大[おお]きくです
+? Lawan kata 新しい (baru): | | 古[ふる]い | 小[ちい]さい | 悪[わる]い
+@dialog Percakapan: Sekolahmu | Sulit atau tidak?
+Yumi: 学校[がっこう] は 楽[たの]しい です か 。 | Apakah sekolah menyenangkan?
+Andi: はい 、 とても 楽[たの]しい です 。 | Ya, sangat menyenangkan.
+Yumi: 勉強[べんきょう] は 難[むずか]しい です か 。 | Apakah pelajarannya sulit?
+Andi: いいえ 、 あまり 難[むずか]しくない です 。 | Tidak, tidak begitu sulit.
+Yumi: いい です ね 。 | Bagus, ya.
+
+@unit ja-b27 | なけいようし | Kata sifat な
+@panduan Kata sifat な
+Kata sifat ini butuh **な** di depan kata benda: **静かな町** (kota yang tenang). Di akhir kalimat cukup **です**: **町は静かです**.
+Menyangkal: **静かじゃありません** (tidak tenang).
+@panduan Suka dan pandai: が
+Hal yang disukai atau dikuasai ditandai **が**: **猫が好きです** (suka kucing), **歌が上手です** (pandai menyanyi).
+**きれい** dan **有名** juga kata sifat な, walaupun bunyinya berakhir i.
+@kata Sifat tempat dan benda
+静[しず]か | tenang, sunyi
+にぎやか | ramai
+便利[べんり] | praktis
+不便[ふべん] | tidak praktis
+有名[ゆうめい] | terkenal
+きれい | cantik, bersih
+大切[たいせつ] | penting, berharga
+@kata Tentang orang
+元気[げんき] | sehat, bersemangat
+親切[しんせつ] | baik hati, ramah
+まじめ | rajin, sungguh-sungguh
+丁寧[ていねい] | sopan dan teliti
+暇[ひま] | senggang
+大丈夫[だいじょうぶ] | tidak apa-apa
+@kata Suka dan pandai
+好[す]き | suka
+嫌[きら]い | tidak suka
+大好[だいす]き | sangat suka
+上手[じょうず] | pandai
+下手[へた] | kurang pandai
+町[まち] | kota
+> Menyebut orang lain **下手** bisa terdengar kasar. Pakai untuk diri sendiri saja.
+@kalimat Pendapatku
+この 町[まち] は 静[しず]か です 。 | Kota ini tenang.
+先生[せんせい] は 親切[しんせつ] な 人[ひと] です 。 | Guru saya orang yang baik hati.
+私[わたし]~は~猫[ねこ] が 好[す]き です 。 | Saya suka kucing.
+あまり 便利[べんり] じゃ ありません 。 | Tidak begitu praktis.
+ゆみ~さん~は~インドネシア語[ご] が 上手[じょうず] です 。 | Yumi pandai berbahasa Indonesia.
+? Isi yang kosong: "kota yang tenang" | 静[しず]か ＿ 町[まち] | な | の | い
+? Isi yang kosong: "Saya suka kucing." | 猫[ねこ] ＿ 好[す]き です 。 | が | で | へ
+@dialog Percakapan: Makanan kesukaan | Suka ikan?
+Yumi: アンディ~さん~は~魚[さかな] が 好[す]き です か 。 | Apakah Andi suka ikan?
+Andi: いいえ 、 あまり 好[す]き じゃ ありません 。 | Tidak, tidak begitu suka.
+Yumi: 果物[くだもの] は ？ | Kalau buah?
+Andi: 果物[くだもの] は 大好[だいす]き です 。 | Kalau buah, saya sangat suka.
+Yumi: 私[わたし] も 大好[だいす]き です 。 | Saya juga sangat suka.
+
+@unit ja-b28 | しゅみ | Hobi dan suka
+@panduan Menanyakan hobi
+**趣味は何ですか** (Apa hobimu?). Jawab dengan kata benda: **趣味は読書です** (Hobi saya membaca).
+@panduan どんな
+**どんな** artinya "yang seperti apa" dan diikuti kata benda: **どんな歌が好きですか** (Suka lagu yang seperti apa?).
+@kata Hobi
+趣味[しゅみ] | hobi
+音楽[おんがく] | musik
+映画[えいが] | film
+読書[どくしょ] | kegiatan membaca buku
+旅行[りょこう] | wisata, bepergian
+料理[りょうり] | masakan, memasak
+写真[しゃしん] | foto
+歌[うた] | lagu
+@kata Seni dan olahraga
+絵[え] | gambar, lukisan
+ダンス | tari
+スポーツ | olahraga
+水泳[すいえい] | renang
+野球[やきゅう] | bisbol
+バドミントン | bulu tangkis
+@kata Kegiatan hobi
+歌[うた]います | bernyanyi
+踊[おど]ります | menari
+描[か]きます | menggambar, melukis
+弾[ひ]きます | memainkan (piano, gitar)
+泳[およ]ぎます | berenang
+集[あつ]めます | mengumpulkan
+どんな | yang seperti apa
+@kalimat Bercerita tentang hobi
+趣味[しゅみ] は 何[なん] です か 。 | Apa hobimu?
+私[わたし]~の~趣味[しゅみ]~は 読書[どくしょ] です 。 | Hobi saya membaca buku.
+私[わたし]~は~音楽[おんがく] が 好[す]き です 。 | Saya suka musik.
+日曜日[にちようび]~は~映画[えいが] を 見[み]ます 。 | Hari Minggu saya menonton film.
+弟[おとうと]~は~絵[え] を 描[か]きます 。 | Adik laki-laki saya menggambar.
+ピアノ を 弾[ひ]きます 。 | Bermain piano.
+? Isi yang kosong: "Bermain piano." | ピアノ を ＿ 。 | 弾[ひ]きます | 泳[およ]ぎます | 歌[うた]います
+? Mana yang berarti renang? | | 水泳[すいえい] | 水曜日[すいようび] | 野球[やきゅう]
+@dialog Percakapan: Hobimu apa? | Obrolan sore
+Yumi: アンディ さん の 趣味[しゅみ] は 何[なん] です か 。 | Hobi Andi apa?
+Andi: 私[わたし]~の~趣味[しゅみ]~は サッカー です 。 | Hobi saya sepak bola.
+Yumi: 音楽[おんがく] も 好[す]き です か 。 | Apakah kamu juga suka musik?
+Andi: はい 、 大好[だいす]き です 。 | Ya, sangat suka.
+Yumi: どんな 歌[うた] が 好[す]き です か 。 | Suka lagu yang seperti apa?
+Andi: 日本[にほん] の 歌[うた] が 好[す]き です 。 | Saya suka lagu Jepang.

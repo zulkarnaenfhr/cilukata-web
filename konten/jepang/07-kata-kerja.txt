@@ -1,0 +1,192 @@
+# Bagian 3 · Sehari-hari, unit 22-25 (kata kerja, rutinitas, lampau, transportasi).
+
+@unit ja-b22 | どうし | Kata kerja ます
+@panduan Bentuk ます
+Kata kerja yang berakhir **ます** terdengar sopan. Artinya bisa "sedang jadi kebiasaan" atau "akan": **食べます** (makan, akan makan).
+Di kamus bentuknya lain, misalnya **食べる**. Di sini kita pakai bentuk ます dulu.
+@panduan Partikel を
+**を** (dibaca **o**) menandai benda yang dikenai kegiatan: **パンを食べます** (makan roti).
+Susunannya: benda **を** kata kerja. Kata kerja selalu di akhir kalimat.
+@kata Kegiatan setiap hari
+起[お]きます | bangun tidur
+寝[ね]ます | tidur
+食[た]べます | makan
+飲[の]みます | minum
+行[い]きます | pergi
+来[き]ます | datang
+帰[かえ]ります | pulang
+@kata Mata, telinga, dan mulut
+見[み]ます | melihat, menonton
+聞[き]きます | mendengar
+読[よ]みます | membaca
+書[か]きます | menulis
+話[はな]します | berbicara
+言[い]います | mengatakan
+@kata Yang dibaca dan didengar
+新聞[しんぶん] | koran
+手紙[てがみ] | surat
+漫画[まんが] | komik
+ラジオ | radio
+日本語[にほんご] | bahasa Jepang
+英語[えいご] | bahasa Inggris
+インドネシア語[ご] | bahasa Indonesia
+@kalimat Kalimat dengan を
+パン を 食[た]べます 。 | Makan roti.
+私[わたし]~は~お茶[ちゃ] を 飲[の]みます 。 | Saya minum teh.
+母[はは]~は~新聞[しんぶん] を 読[よ]みます 。 | Ibu saya membaca koran.
+日本語[にほんご] を 話[はな]します か 。 | Apakah kamu berbicara bahasa Jepang?
+手紙[てがみ] を 書[か]きます 。 | Menulis surat.
+? Isi yang kosong: "Saya minum teh." | 私[わたし] は お茶[ちゃ] ＿ 飲[の]みます 。 | を | の | か
+? Mana yang berarti "pulang"? | | 帰[かえ]ります | 行[い]きます | 来[き]ます
+@dialog Percakapan: Pagi dan malam | Kebiasaanmu
+Yumi: アンディ~さん~は~朝[あさ]~パン を 食[た]べます か 。 | Apakah Andi makan roti di pagi hari?
+Andi: いいえ 、 ご飯[はん] を 食[た]べます 。 | Tidak, saya makan nasi.
+Yumi: 牛乳[ぎゅうにゅう] を 飲[の]みます か 。 | Apakah kamu minum susu?
+Andi: はい 、 飲[の]みます 。 | Ya, saya minum.
+Yumi: 夜[よる]~は~テレビ を 見[み]ます か 。 | Kalau malam, apakah kamu menonton televisi?
+Andi: いいえ 、 漫画[まんが] を 読[よ]みます 。 | Tidak, saya membaca komik.
+
+@unit ja-b23 | まいにち | Rutinitas dan waktu
+@panduan Partikel に, で, dan へ
+**に** menandai waktu yang pasti: **六時に起きます** (bangun pukul enam).
+**で** menandai tempat kegiatan: **図書館で勉強します**.
+**へ** (dibaca **e**) menandai arah: **学校へ行きます**.
+@panduan Kata kerja します
+**します** artinya "melakukan". Banyak kata benda menjadi kata kerja dengannya: **勉強** + **します** = **勉強します** (belajar).
+@kata Kapan dan seberapa sering
+毎日[まいにち] | setiap hari
+毎朝[まいあさ] | setiap pagi
+毎晩[まいばん] | setiap malam
+週末[しゅうまつ] | akhir pekan
+今週[こんしゅう] | minggu ini
+来週[らいしゅう] | minggu depan
+いつも | selalu
+時々[ときどき] | kadang-kadang
+@kata Kegiatan rutin
+します | melakukan
+勉強[べんきょう]します | belajar
+掃除[そうじ]します | bersih-bersih
+洗濯[せんたく]します | mencuci pakaian
+散歩[さんぽ]します | jalan-jalan santai
+運動[うんどう]します | berolahraga
+仕事[しごと] | pekerjaan
+@kata Sekolah dan rumah
+宿題[しゅくだい] | pekerjaan rumah (PR)
+会社[かいしゃ] | perusahaan, kantor
+クラブ | klub, ekskul
+塾[じゅく] | tempat les
+顔[かお] | wajah
+洗[あら]います | mencuci, membasuh
+@kalimat Rutinitasku
+毎朝[まいあさ]~六時[ろくじ] に 起[お]きます 。 | Setiap pagi bangun pukul enam.
+図書館[としょかん] で 勉強[べんきょう]します 。 | Belajar di perpustakaan.
+学校[がっこう] へ 行[い]きます 。 | Pergi ke sekolah.
+週末[しゅうまつ]~は~公園[こうえん] で 散歩[さんぽ]します 。 | Di akhir pekan saya jalan-jalan di taman.
+毎日[まいにち]~宿題[しゅくだい] を します 。 | Setiap hari mengerjakan PR.
+顔[かお] を 洗[あら]います 。 | Membasuh muka.
+? Isi yang kosong: "Belajar di perpustakaan." | 図書館[としょかん] ＿ 勉強[べんきょう]します 。 | で | へ | の
+? Isi yang kosong: "Pergi ke sekolah." | 学校[がっこう] ＿ 行[い]きます 。 | へ | を | で
+@dialog Percakapan: Akhir pekan | Apa kegiatanmu?
+Andi: ゆみ~さん~は~週末[しゅうまつ]~何[なに] を します か 。 | Yumi melakukan apa di akhir pekan?
+Yumi: 土曜日[どようび]~は~クラブ へ 行[い]きます 。 | Hari Sabtu saya pergi ke klub.
+Yumi: 日曜日[にちようび] は 掃除[そうじ]します 。 | Hari Minggu saya bersih-bersih.
+Andi: 洗濯[せんたく] も します か 。 | Apakah kamu juga mencuci pakaian?
+Yumi: はい 、 時々[ときどき] します 。 | Ya, kadang-kadang.
+Andi: そうです か 。 | Oh, begitu.
+
+@unit ja-b24 | かこ と ひてい | Lampau dan negatif
+@panduan Empat bentuk ます
+**食べます** (makan), **食べません** (tidak makan), **食べました** (sudah makan), **食べませんでした** (tadinya tidak makan).
+Yang berubah hanya bagian ます, jadi pola ini berlaku untuk semua kata kerja.
+@panduan もう dan まだ
+**もう** artinya "sudah": **もう食べました**. **まだ** artinya "belum".
+Jawaban singkat "belum" adalah **いいえ、まだです**.
+@kata Waktu
+先週[せんしゅう] | minggu lalu
+先月[せんげつ] | bulan lalu
+去年[きょねん] | tahun lalu
+今年[ことし] | tahun ini
+来年[らいねん] | tahun depan
+さっき | tadi
+もう | sudah
+まだ | belum
+@kata Kegiatan belajar
+作[つく]ります | membuat
+借[か]ります | meminjam
+貸[か]します | meminjamkan
+忘[わす]れます | lupa
+覚[おぼ]えます | menghafal
+始[はじ]めます | memulai
+休[やす]みます | beristirahat
+@kata Di pelajaran
+試験[しけん] | ujian
+質問[しつもん] | pertanyaan
+答[こた]え | jawaban
+漢字[かんじ] | huruf kanji
+言葉[ことば] | kata, ucapan
+意味[いみ] | arti, makna
+@kalimat Sudah atau tidak
+昨日[きのう] 勉強[べんきょう]しました 。 | Kemarin saya belajar.
+もう 食[た]べました 。 | Sudah makan.
+私[わたし]~は~朝[あさ]ご飯[はん] を 食[た]べません 。 | Saya tidak sarapan.
+昨日[きのう]~テレビ を 見[み]ません でした 。 | Kemarin saya tidak menonton televisi.
+先週[せんしゅう]~漢字[かんじ] を 覚[おぼ]えました 。 | Minggu lalu saya menghafal kanji.
+宿題[しゅくだい] を 忘[わす]れました 。 | Saya lupa PR.
+? Mana yang artinya "sudah makan"? | | 食[た]べました | 食[た]べません | 食[た]べます
+? Mana yang artinya "kemarin tidak minum"? | | 飲[の]みませんでした | 飲[の]みました | 飲[の]みます
+@dialog Percakapan: Lupa | Besok ada ujian
+Yumi: もう~宿題[しゅくだい] を しました か 。 | Apakah kamu sudah mengerjakan PR?
+Andi: いいえ 、 まだ です 。 | Tidak, belum.
+Andi: 昨日[きのう]~は~サッカー を しました 。 | Kemarin saya main sepak bola.
+Yumi: 明日[あした] は 試験[しけん] です よ 。 | Besok ujian, lho.
+Andi: ほんとう です か 。 忘[わす]れました 。 | Benarkah? Saya lupa.
+Yumi: 今[いま] 勉強[べんきょう]します か 。 | Mau belajar sekarang?
+Andi: はい 、 勉強[べんきょう]します 。 | Ya, saya belajar.
+> **よ** di akhir kalimat memberi tahu sesuatu kepada lawan bicara, mirip "lho".
+
+@unit ja-b25 | のりもの | Transportasi
+@panduan Naik apa: で
+Kendaraan yang dipakai ditandai **で**: **バスで行きます** (pergi naik bus). Jalan kaki memakai **歩いて**.
+**乗ります** (naik) memakai **に**: **電車に乗ります**. **降ります** (turun) memakai **を**: **バスを降ります**.
+@panduan Dari mana sampai mana
+**家から学校まで** berarti dari rumah sampai sekolah. Tanyakan lamanya dengan **どのくらいかかりますか**.
+@kata Kendaraan
+電車[でんしゃ] | kereta listrik
+地下鉄[ちかてつ] | kereta bawah tanah
+バス | bus
+タクシー | taksi
+車[くるま] | mobil
+自転車[じてんしゃ] | sepeda
+飛行機[ひこうき] | pesawat terbang
+船[ふね] | kapal
+@kata Di perjalanan
+歩[ある]きます | berjalan kaki
+乗[の]ります | naik (kendaraan)
+降[お]ります | turun (dari kendaraan)
+着[つ]きます | tiba, sampai
+出[で]かけます | pergi keluar rumah
+かかります | memakan (waktu atau biaya)
+切符[きっぷ] | tiket, karcis
+@kata Lama perjalanan
+一時間[いちじかん] | satu jam
+二十分[にじゅっぷん] | dua puluh menit | 20分
+どのくらい | berapa lama
+ぐらい | kira-kira
+次[つぎ] | berikutnya
+歩[ある]いて | dengan jalan kaki
+急[いそ]ぎます | bergegas
+@kalimat Bepergian
+バス で 行[い]きます 。 | Pergi naik bus.
+電車[でんしゃ] に 乗[の]ります 。 | Naik kereta.
+駅[えき]~で~バス を 降[お]ります 。 | Turun dari bus di stasiun.
+家[いえ]~から~学校[がっこう] まで 歩[ある]きます 。 | Berjalan kaki dari rumah sampai sekolah.
+どのくらい かかります か 。 | Berapa lama waktunya?
+二十分[にじゅっぷん] ぐらい かかります 。 | Kira-kira dua puluh menit.
+? Isi yang kosong: "Pergi naik sepeda." | 自転車[じてんしゃ] ＿ 行[い]きます 。 | で | を | の
+? Isi yang kosong: "Naik bus." | バス ＿ 乗[の]ります 。 | に | で | の
+@dialog Percakapan: Ke bandara | Bertanya kereta
+Andi: すみません 、 この~電車[でんしゃ]~は~空港[くうこう] へ 行[い]きます か 。 | Permisi, apakah kereta ini pergi ke bandara?
+Petugas: いいえ 、 行[い]きません 。 次[つぎ] の 電車[でんしゃ] です 。 | Tidak. Kereta berikutnya.
+Andi: 空港[くうこう]~まで~どのくらい です か 。 | Sampai bandara berapa lama?
+Petugas: 一時間[いちじかん] ぐらい です 。 | Kira-kira satu jam.
+Andi: ありがとう ございます 。 | Terima kasih.
