@@ -1,4 +1,5 @@
 // Pencarian unit dan pelajaran di materi, beserta nomor urutnya (untuk warna unit).
+import { adaKana } from './kana.util.mjs';
 import type { Course, CourseSection, CourseUnit, Lesson } from '@base/entity/course.model';
 
 /** Hasil pencarian unit. */
@@ -44,8 +45,8 @@ export function kataIntip(lesson: Lesson): string | null {
   const layak = (s: string): boolean => {
     const t = s.trim();
     if (t === '') return false;
-    const hanzi = /[\u4e00-\u9fff]/.test(t);
-    return [...s].length <= (hanzi ? 4 : 14) && /^[\p{L} ']+$/u.test(s);
+    const batas = adaKana(t) ? 6 : /[\u4e00-\u9fff]/.test(t) ? 4 : 14;
+    return [...s].length <= batas && /^[\p{L} ']+$/u.test(s);
   };
   for (const e of lesson.exercises) {
     for (const x of e.examples ?? []) if (layak(x.hz)) return x.hz;

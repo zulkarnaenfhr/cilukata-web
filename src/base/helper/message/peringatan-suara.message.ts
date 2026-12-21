@@ -5,5 +5,5 @@ import { pesan } from './id.message';
 /** Peringatan bila perangkat tidak punya suara bahasa yang dipelajari. */
 export function teksPeringatanSuara(bahasa: AppLanguage, didukung = true): string {
   if (!didukung) return pesan('suara.tidakDidukung');
-  return pesan('suara.tidakAda', { bahasa: pesan(bahasa === 'english' ? 'suara.bahasa.english' : 'suara.bahasa.mandarin') });
+  return pesan('suara.tidakAda', { bahasa: pesan(`suara.bahasa.${bahasa}`) });
 }

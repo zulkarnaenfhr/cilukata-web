@@ -18,6 +18,7 @@ body {
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--pilihan); outline-offset: 2px; }
 .hanzi { font-family: var(--huruf-hanzi); }
+:root[data-bahasa='japanese'] .hanzi { font-family: var(--huruf-jepang); }
 .teks-kedua { color: var(--teks-kedua); }
 #app { min-height: 100dvh; }
 .judul { font-family: var(--huruf-judul); font-weight: 800; font-size: 22px; line-height: 1.25; }

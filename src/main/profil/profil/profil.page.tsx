@@ -49,7 +49,6 @@ function ProfilIsi({ course }: { course: Course }) {
   const semua = allLessons(course);
   const selesai = semua.filter((l) => progress.isCompleted(l)).length;
   const bahasa = progress.language;
-  const inggris = bahasa === 'english';
   const mode = session.modes.mode;
   const tabel = session.pinyinTable;
 
@@ -70,7 +69,7 @@ function ProfilIsi({ course }: { course: Course }) {
   };
 
   const pilihanBahasa = ALL_LANGUAGES.map((b) => ({
-    id: b, judul: languageInfo(b).name, hiasan: b === 'english' ? 'En' : '中', label: pesan('profil.bahasa.pilih', { bahasa: languageInfo(b).name }),
+    id: b, judul: languageInfo(b).name, hiasan: languageInfo(b).simbol, label: pesan('profil.bahasa.pilih', { bahasa: languageInfo(b).name }),
   }));
   const pilihanMode = [
     { id: 'anak', judul: pesan('profil.mode.anak'), keterangan: pesan('profil.mode.anak.ket') },
@@ -79,7 +78,7 @@ function ProfilIsi({ course }: { course: Course }) {
   const ketMode = pesan(mode === 'dewasa' ? 'profil.mode.dewasa.isi' : 'profil.mode.anak.isi');
 
   return (
-    <TataLetakBertab aktif="profil" tanpaMenulis={inggris}>
+    <TataLetakBertab aktif="profil" bahasa={bahasa}>
       <TataLetakSatuKolom akarRef={akar} kelas="profil">
         <h1 className="sr-saja" tabIndex={-1}>{pesan('profil.judul')}</h1>
         <div className="profil__kolom">
@@ -134,7 +133,7 @@ function ProfilIsi({ course }: { course: Course }) {
             <BarisPengaturan judul={pesan('profil.efek.judul')} keterangan={pesan('profil.efek.ket')}>
               <SaklarGeser aktif={session.soundEffectsOn} label={pesan('profil.efek.judul')} onUbah={(nyala) => { session.soundEffectsOn = nyala; if (nyala) session.sound.play('correct'); }} />
             </BarisPengaturan>
-            <BarisPengaturan judul={pesan('profil.pinyin.judul', { label: languageInfo(bahasa).readingLabel })} keterangan={pesan(inggris ? 'profil.pinyin.ket.english' : 'profil.pinyin.ket.mandarin')}>
+            <BarisPengaturan judul={pesan('profil.pinyin.judul', { label: languageInfo(bahasa).readingLabel })} keterangan={pesan(`profil.pinyin.ket.${bahasa}`)}>
               <SaklarGeser aktif={session.showPinyin} label={pesan('profil.pinyin.judul', { label: languageInfo(bahasa).readingLabel })} onUbah={(nyala) => { session.showPinyin = nyala; }} />
             </BarisPengaturan>
           </section>
@@ -147,8 +146,8 @@ function ProfilIsi({ course }: { course: Course }) {
             <h2 id="profil-tentang" className="judul">{pesan('tentang.judul')}</h2>
             <p className="teks-kedua">{pesan('tentang.web')}</p>
             <p className="teks-kedua" aria-label={pesan('pwa.offline.judul')}>{pesan(pwa.status === 'siap-offline' ? 'pwa.offline.siap' : pwa.status === 'pembaruan' ? 'pwa.offline.pembaruan' : pwa.status === 'mendaftar' ? 'pwa.offline.mendaftar' : 'pwa.offline.tidakAktif')}</p>
-            <p className="teks-kedua">{pesan(inggris ? 'tentang.english' : 'tentang.mandarin')}</p>
-            {inggris ? null : <p className="teks-kedua">{pesan('tentang.atribusi')}</p>}
+            <p className="teks-kedua">{pesan(`tentang.${bahasa}`)}</p>
+            {bahasa !== 'mandarin' ? null : <p className="teks-kedua">{pesan('tentang.atribusi')}</p>}
             {/* Salinan teks lisensi wajib ikut disertakan bersama data Make Me a Hanzi. */}
             <p><a href="./licenses/ARPHICPL.TXT">{pesan('tentang.lisensi.arphic')}</a></p>
             <p><a href="./licenses/LGPL.txt">{pesan('tentang.lisensi.lgpl')}</a></p>

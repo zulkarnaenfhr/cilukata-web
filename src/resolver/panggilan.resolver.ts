@@ -1,5 +1,5 @@
 // Data layar Video Call: naskah, materi sesuai mode, nama pelajar, dan daftar topik beserta status terbukanya.
-import type { AppLanguage } from '@base/entity/app-language.model';
+import type { BahasaIos } from '@base/entity/app-language.model';
 import type { LearnerName } from '@base/entity/learner-name.model';
 import type { DaftarCerita, DataPanggilan, Tokoh, Topik } from '@base/entity/panggilan.model';
 import { topikBebas, topikBercerita, topikDariKursus } from '@service/panggilan.service';
@@ -12,7 +12,7 @@ export interface TopikTampil extends Topik {
 
 /** Semua yang dibutuhkan hub dan layar telepon. */
 export interface MuatanPanggilan {
-  bahasa: AppLanguage;
+  bahasa: BahasaIos;
   data: DataPanggilan;
   /** Cerita panjang (hanya kursus Mandarin). */
   cerita: DaftarCerita;
@@ -28,7 +28,8 @@ export interface MuatanPanggilan {
 
 /** Memuat data dan menyusun daftar topik menurut bahasa, mode, dan kemajuan. */
 export async function resolvePanggilan(session: Session): Promise<MuatanPanggilan> {
-  const bahasa = session.language;
+  // Kursus Jepang tidak sampai ke sini (halamannya hanya menampilkan "belum ada").
+  const bahasa: BahasaIos = session.language === 'english' ? 'english' : 'mandarin';
   const course = await session.course();
   const { data, cerita } = await session.dataPanggilan();
   const pelajar = await session.pelajar();

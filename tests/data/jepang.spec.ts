@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import type { Course } from '@base/entity/course.model';
 import { parseCourse } from '@resolver/course.resolver';
 import { bacaNaskah, bangunKursus, periksaJepang } from '../../tools/bangun-jepang.mjs';
 import { salinMateri, DAFTAR_BERKAS } from '../../tools/salin-materi.mjs';
@@ -30,7 +31,7 @@ Yumi: こんにちは 。 アンディ さん 。 | Selamat siang, Andi.
 Andi: こんにちは 。 ゆみ さん 。 | Selamat siang, Yumi.
 `;
 
-const kursus = () => bangunKursus([{ nama: '01.txt', teks: CONTOH }]);
+const kursus = (): Course => bangunKursus([{ nama: '01.txt', teks: CONTOH }]) as Course;
 const pelajaran = () => kursus().sections[0]!.units[0]!.lessons;
 
 describe('bangunKursus', () => {

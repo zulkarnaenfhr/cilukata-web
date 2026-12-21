@@ -23,11 +23,11 @@ export function KartuNama({ bahasa, nama, namaMandarin, pinyinDari, onSimpanMand
   const [isian, setIsian] = useState(namaMandarin);
   const asli = isOriginalName(nama);
 
-  if (bahasa === 'english') {
+  if (bahasa !== 'mandarin') {
     return (
       <Kartu kelas="kartu-nama">
         <p className="kartu-nama__judul">{pesan('profil.nama.judul')}</p>
-        <p className="teks-kedua">{pesan(asli ? 'profil.nama.inggris.asli' : 'profil.nama.inggris.diganti', { nama: nama.id })}</p>
+        <p className="teks-kedua">{pesan(`profil.nama.${bahasa === 'japanese' ? 'jepang' : 'inggris'}.${asli ? 'asli' : 'diganti'}`, { nama: nama.id })}</p>
       </Kartu>
     );
   }

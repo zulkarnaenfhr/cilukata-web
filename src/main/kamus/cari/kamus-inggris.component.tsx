@@ -13,7 +13,7 @@ import { TautanKartu } from '../../kartu-hafalan/tautan-kartu.component';
 export function KamusInggris() {
   const session = useSession();
   const course = usePemuat(() => session.course(), [session, session.language, session.modes.mode]);
-  if (!course) return <TataLetakBertab aktif="kamus" tanpaMenulis><PenandaMemuat /></TataLetakBertab>;
+  if (!course) return <TataLetakBertab aktif="kamus" bahasa="english"><PenandaMemuat /></TataLetakBertab>;
   return <KamusInggrisIsi course={course} />;
 }
 
@@ -27,7 +27,7 @@ function KamusInggrisIsi({ course }: { course: Course }) {
   const ubah = (v: string): void => { session.pencarian = v; setQ(v); };
 
   return (
-    <TataLetakBertab aktif="kamus" tanpaMenulis>
+    <TataLetakBertab aktif="kamus" bahasa="english">
       <TataLetakSatuKolom akarRef={akar} kelas="kamus">
         <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kamus.inggris.judul')}</h1>
         <KolomCari nilai={q} contoh={pesan('kamus.cari.contohInggris')} onUbah={ubah} />

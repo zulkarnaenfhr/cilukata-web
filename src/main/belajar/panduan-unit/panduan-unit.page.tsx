@@ -7,7 +7,7 @@ import type { CourseUnit, GuideEntry } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
 import { gayaVar } from '@base/helper/util/css.util';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaAksara } from '@base/helper/util/teks.util';
 import { useHalaman, usePemuat, useRouter, useSession, useSimpanKata } from '@base/hooks';
 import { resolvePanduanUnit } from '@resolver/panduan-unit.resolver';
 import { useEffect } from 'react';
@@ -60,7 +60,7 @@ function PanduanIsi({ unit, indeks }: { unit: CourseUnit; indeks: number }) {
   const akar = useHalaman<HTMLElement>(pesan('panduan.judulTab', { unit: unit.title }));
   // Bacaan yang masih jalan dihentikan saat halaman ditinggalkan.
   useEffect(() => () => session.speech.stop(), [session]);
-  const hanzi = unit.zh && adaHanzi(unit.zh) ? unit.zh : null;
+  const hanzi = unit.zh && adaAksara(unit.zh) ? unit.zh : null;
   // Judul Inggris terlalu panjang untuk hiasan besar, jadi ikut di baris label.
   const label = pesan('panduan.label', { unit: unit.title }) + (!hanzi && unit.zh ? ` · ${unit.zh}` : '');
   return (

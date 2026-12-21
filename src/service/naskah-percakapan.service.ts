@@ -1,6 +1,6 @@
 // Lawan bicara tanpa AI yang mengikuti naskah: percakapan unit materi, obrolan bebas sederhana,
 // atau satu babak cerita panjang. Padanan `ScriptedConversationEngine` di iOS. Semuanya di perangkat.
-import type { AppLanguage } from '@base/entity/app-language.model';
+import type { BahasaIos } from '@base/entity/app-language.model';
 import type { DialogLine } from '@base/entity/course.model';
 import { applyLearnerName, speakerName, type LearnerName } from '@base/entity/learner-name.model';
 import { PEMBICARA_PELAJAR, type CeritaPanjang, type DataPanggilan, type Giliran, type Kalimat, type MesinPercakapan, type Tokoh, type Topik } from '@base/entity/panggilan.model';
@@ -48,7 +48,7 @@ export function gantiTokoh(dialog: readonly DialogLine[], tokoh: Tokoh, saya: st
 /** Bahan bersama semua naskah. */
 export interface BahanNaskah {
   tokoh: Tokoh;
-  bahasa: AppLanguage;
+  bahasa: BahasaIos;
   pelajar: LearnerName;
   data: DataPanggilan;
   tabel: PinyinTable;

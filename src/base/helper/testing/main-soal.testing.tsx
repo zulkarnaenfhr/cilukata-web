@@ -142,6 +142,11 @@ export function jawab(akar: HTMLElement, soal: Exercise, benar: boolean): void {
       klik(akar, 'Lanjut');
       return;
     }
+    case 'write':
+      fireEvent.change(akar.querySelector('.ketik__isian')!, { target: { value: benar ? soal.answer![0]! : 'zzz' } });
+      klik(akar, 'Periksa');
+      klik(akar, 'Lanjut');
+      return;
     case 'speak':
       // Tanpa pengenalan ucapan soal bicara hanya bacaan: Periksa langsung aktif.
       klik(akar, 'Periksa');

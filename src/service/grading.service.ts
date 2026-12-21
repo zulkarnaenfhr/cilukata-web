@@ -2,6 +2,7 @@
 // `isCorrect(choice:)`, `isCorrect(tiles:)`, `isMatch`, `correctAnswerText`, `canBecomeReading`, dan `adapted`.
 // Semua fungsi murni (tanpa tampilan dan tanpa penyimpanan) supaya mudah dites.
 import type { Exercise } from '@base/entity/course.model';
+import { adaKana } from '@base/helper/util/kana.util.mjs';
 
 /** True bila teks memuat huruf Hanzi umum (U+4E00 sampai U+9FFF). Sama dengan pemeriksaan di `Course.swift`. */
 export function hasCommonHanzi(text: string): boolean {
@@ -10,6 +11,11 @@ export function hasCommonHanzi(text: string): boolean {
     if (code >= 0x4e00 && code <= 0x9fff) return true;
   }
   return false;
+}
+
+/** True bila teks bertulisan Mandarin atau Jepang (disambung tanpa spasi). */
+export function hasAsianScript(text: string): boolean {
+  return hasCommonHanzi(text) || adaKana(text);
 }
 
 /** Jawaban benar untuk pilihan ganda dan soal dengar: selalu opsi pertama di data (opsi diacak saat tampil). */
@@ -63,10 +69,12 @@ export function correctAnswerText(e: Exercise): string {
     case 'speak':
       return [e.question, e.questionSub].filter((x): x is string => x !== undefined).join(' · ');
     case 'build': {
-      // Kalimat Hanzi disambung rapat; kalimat berhuruf Latin diberi spasi antarkata.
+      // Kalimat Hanzi dan Jepang disambung rapat; kalimat berhuruf Latin diberi spasi antarkata.
       const a = e.answer ?? [];
-      return a.join(a.every(hasCommonHanzi) ? '' : ' ');
+      return a.join(a.every(hasAsianScript) ? '' : ' ');
     }
+    case 'write':
+      return (e.answer ?? []).join(' · ');
     default:
       return '';
   }
@@ -74,13 +82,13 @@ export function correctAnswerText(e: Exercise): string {
 
 /**
  * Soal "dengar lalu pilih arti" bisa diubah menjadi soal membaca saat suara tidak ada:
- * hanya bila tanpa keterangan opsi, tidak ada opsi berhuruf Hanzi, dan instruksinya memuat kata "artinya".
+ * hanya bila tanpa keterangan opsi, tidak ada opsi berhuruf Hanzi atau kana, dan instruksinya memuat kata "artinya".
  */
 export function canBecomeReading(e: Exercise): boolean {
   return (
     e.type === 'listen' &&
     e.optionsSub === undefined &&
-    !(e.options ?? []).some(hasCommonHanzi) &&
+    !(e.options ?? []).some(hasAsianScript) &&
     (e.prompt ?? '').includes('artinya')
   );
 }

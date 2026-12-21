@@ -1,7 +1,7 @@
 // Kartu putih berisi teks pertanyaan, pinyin (bila diaktifkan), dan tombol suara di sisi kiri.
 import { TombolSuara } from '@base/components/molecules';
 import type { SpeechPort } from '@base/entity/speech-port.model';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaAksara } from '@base/helper/util/teks.util';
 import './kartu-soal.component.css';
 
 /** Pilihan kartu pertanyaan. */
@@ -21,7 +21,7 @@ export interface PropsKartuSoal {
 
 /** Kartu pertanyaan. */
 export function KartuSoal({ speech, teks, sub, showPinyin, audio, besar }: PropsKartuSoal) {
-  const hanzi = adaHanzi(teks);
+  const hanzi = adaAksara(teks);
   const jadiBesar = besar && hanzi && [...teks].length <= 6;
   return (
     <div className="kartu-soal">

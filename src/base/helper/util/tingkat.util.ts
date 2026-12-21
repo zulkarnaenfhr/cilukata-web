@@ -2,7 +2,7 @@
 import type { AppLanguage } from '@base/entity/app-language.model';
 import type { KunciPesan } from '@base/helper/message/id.message';
 
-/** Kunci teks tingkat ("Pemula 入门", "Dasar · Elementary", ...) untuk bahasa dan jumlah pelajaran selesai. */
+/** Kunci teks tingkat ("Pemula 入门", "Dasar · Elementary", ...). Jepang memakai batas yang sama dengan Mandarin. untuk bahasa dan jumlah pelajaran selesai. */
 export function kunciTingkat(bahasa: AppLanguage, selesai: number): KunciPesan {
   const [pemula, dasar, menengah] = bahasa === 'english' ? [11, 100, 220] : [13, 120, 260];
   const nama = selesai < pemula ? 'pemula' : selesai < dasar ? 'dasar' : selesai < menengah ? 'menengah' : 'mahir';

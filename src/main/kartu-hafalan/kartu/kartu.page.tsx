@@ -58,7 +58,7 @@ function KartuIsi({ muatan }: { muatan: Kartu[] }) {
 
   const depan = sesi?.antre[0];
   return (
-    <TataLetakBertab aktif="kamus" tanpaMenulis={session.language === 'english'}>
+    <TataLetakBertab aktif="kamus" bahasa={session.language}>
       <TataLetakSatuKolom akarRef={akar} kelas="hafalan">
         {/* Selama mengulang, tombol atas menutup sesi; layar "Selesai." punya tombol kembalinya sendiri. */}
         {!sesi ? <div><TombolKembali cadangan={() => router.go('/kamus')} /></div>

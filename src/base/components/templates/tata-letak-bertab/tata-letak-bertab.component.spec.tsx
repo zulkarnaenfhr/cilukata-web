@@ -8,8 +8,10 @@ describe('TataLetakBertab', () => {
     const { rerender } = render(<TataLetakBertab aktif="kamus"><p>x</p></TataLetakBertab>);
     expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/peta', '#/panggilan', '#/kamus', '#/menulis', '#/profil']);
     expect(screen.getByRole('link', { name: 'Kamus' }).getAttribute('aria-current')).toBe('page');
-    rerender(<TataLetakBertab aktif="kamus" tanpaMenulis><p>x</p></TataLetakBertab>);
+    rerender(<TataLetakBertab aktif="kamus" bahasa="english"><p>x</p></TataLetakBertab>);
     expect(screen.queryByRole('link', { name: 'Menulis' })).toBeNull();
+    rerender(<TataLetakBertab aktif="kamus" bahasa="japanese"><p>x</p></TataLetakBertab>);
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/peta', '#/kamus', '#/profil']);
   });
 
   it('menampilkan isi dan navigasi Belajar dan Profil', () => {

@@ -88,7 +88,7 @@ export function berkasUji(url: string): unknown {
   if (url.includes('pinyin')) return pinyinNyataMentah();
   if (url.includes('panggilan')) return panggilanNyata();
   if (url.includes('cerita_vc')) return ceritaNyata();
-  return materiNyata(url.includes('course_en') ? 'english' : 'mandarin');
+  return materiNyata(url.includes('course_en') ? 'english' : url.includes('course_ja') ? 'japanese' : 'mandarin');
 }
 
 /**

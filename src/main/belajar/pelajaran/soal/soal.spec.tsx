@@ -493,7 +493,8 @@ describe('semua jenis soal di materi punya tampilan', () => {
     const jenis = new Set<ExerciseType>();
     for (const b of ['mandarin', 'english'] as const) for (const e of semuaSoal(materiNyata(b))) jenis.add(e.type);
     expect([...jenis].sort()).toEqual(['build', 'choice', 'dialog', 'info', 'listen', 'match', 'speak']);
-    expect(jenisBertampilan().sort()).toEqual([...jenis].sort());
+    expect(jenisBertampilan().sort()).toEqual([...jenis, 'write'].sort()); // 'write' hanya ada di materi Jepang
+    for (const e of semuaSoal(materiNyata('japanese'))) expect(jenisBertampilan()).toContain(e.type);
   });
 
   /** Menggambar satu soal langsung (tanpa halaman) dan mencatat draf terakhir yang dilaporkannya. */

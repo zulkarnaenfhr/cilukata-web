@@ -1,7 +1,7 @@
 {
   "name": "Cilukata",
   "short_name": "Cilukata",
-  "description": "Belajar bahasa Mandarin dan Inggris dengan pelajaran singkat, suara, dan peta belajar.",
+  "description": "Belajar bahasa Mandarin, Inggris, dan Jepang dengan pelajaran singkat, suara, dan peta belajar.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",

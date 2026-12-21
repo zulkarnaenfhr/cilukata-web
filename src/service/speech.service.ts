@@ -4,8 +4,9 @@
 //  - iOS Safari hanya mengizinkan suara yang dimulai dari ketukan pengguna: `unlock()` dipanggil pada
 //    ketukan pertama dan membunyikan ucapan senyap sekali, sesudah itu pembacaan otomatis diizinkan.
 //  - Suara Mandarin Hong Kong (Kanton) tidak dipakai untuk Mandarin.
+//  - Kana selalu dibaca suara Jepang; kanji saja mengikuti bahasa yang dipelajari (Jepang atau Mandarin).
 import type { SpeechPort } from '@base/entity/speech-port.model';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaHanzi, adaKana } from '@base/helper/util/teks.util';
 
 /** Satu suara (subset `SpeechSynthesisVoice`). */
 export interface SuaraBrowser {
@@ -139,9 +140,12 @@ export class SpeechService implements SpeechPort {
     return pilihSuara(this.daftar, bahasa) !== null;
   }
 
-  /** Bahasa suara untuk sebuah teks: Hanzi selalu Mandarin, selain itu bahasa yang sedang dipelajari. */
+  /** Bahasa suara untuk sebuah teks: kana Jepang; Hanzi Mandarin kecuali sedang belajar Jepang; selain itu bahasa belajar. */
   private bahasaUntuk(teks: string, bahasa?: string): string {
-    return bahasa ?? (adaHanzi(teks) ? 'zh-CN' : this.bahasaBawaan());
+    if (bahasa !== undefined) return bahasa;
+    if (adaKana(teks)) return 'ja-JP';
+    const bawaan = this.bahasaBawaan();
+    return adaHanzi(teks) && bawaan !== 'ja-JP' ? 'zh-CN' : bawaan;
   }
 
   /** Membuat ucapan siap bunyi. */

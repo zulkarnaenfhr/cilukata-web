@@ -2,7 +2,7 @@
 // yang menjalankan salinan kode Swift pada materi yang sama (lihat tests/data/acuan-swift.json).
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { ALL_LANGUAGES } from '@base/entity/app-language.model';
+import { BAHASA_IOS } from '@base/entity/app-language.model';
 import { isGraded } from '@base/entity/course.model';
 import {
   adapted,
@@ -122,7 +122,7 @@ describe('adapted dan canBecomeReading (aturan)', () => {
 });
 
 describe('semua soal materi nyata', () => {
-  for (const bahasa of ALL_LANGUAGES) {
+  for (const bahasa of BAHASA_IOS) {
     it(`${bahasa}: setiap soal bisa dijawab dan dinilai benar/salah dengan tepat`, () => {
       let diperiksa = 0;
       for (const e of semuaSoal(materiNyata(bahasa))) {
@@ -165,7 +165,7 @@ describe('semua soal materi nyata', () => {
   }
 
   it('setiap pelajaran tetap bisa dimainkan saat dengar atau bicara mati', () => {
-    for (const bahasa of ALL_LANGUAGES) {
+    for (const bahasa of BAHASA_IOS) {
       for (const [lo, so] of [[true, false], [false, true], [true, true]] as const) {
         for (const pelajaran of materiNyata(bahasa).sections.flatMap((s) => s.units.flatMap((u) => u.lessons))) {
           const hasil = pelajaran.exercises.map((e) => adapted(e, lo, so)).filter((e) => e !== null);
@@ -197,7 +197,7 @@ describe('cocok dengan program Swift (angka acuan)', () => {
     return { sha: createHash('sha256').update(garis.join('\n')).digest('hex'), soal: garis.length, diubah, dilewati, bicaraDilewati };
   }
 
-  for (const bahasa of ALL_LANGUAGES) {
+  for (const bahasa of BAHASA_IOS) {
     it(`${bahasa}: hasil TypeScript identik dengan Swift untuk semua soal`, () => {
       expect(barisAcuan(bahasa)).toEqual(acuan.penilaian[bahasa]);
     });

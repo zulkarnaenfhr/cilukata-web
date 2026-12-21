@@ -4,7 +4,7 @@ import { Tombol } from '@base/components/atoms';
 import { TombolSuara } from '@base/components/molecules';
 import type { SpeechPort } from '@base/entity/speech-port.model';
 import { pesan } from '@base/helper/message/id.message';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaAksara, adaKana } from '@base/helper/util/teks.util';
 import type { Penilaian } from '@service/jadwal.service';
 import { useEffect, useRef, useState } from 'react';
 import './kartu-ulang.component.css';
@@ -27,8 +27,8 @@ export function KartuUlang({ sisa, kata, py, arti, speech, suaraDepan, onNilai }
   const [terbuka, setTerbuka] = useState(false);
   const depan = useRef<HTMLParagraphElement>(null);
   const jawaban = useRef<HTMLDivElement>(null);
-  const hanzi = adaHanzi(kata);
-  const bahasa = hanzi ? 'zh-CN' : 'en-US';
+  const hanzi = adaAksara(kata);
+  const bahasa = adaKana(kata) || adaKana(py) ? 'ja-JP' : hanzi ? 'zh-CN' : 'en-US';
   const suara = <TombolSuara speech={speech} teks={kata} ukuran={56} bahasa={bahasa} />;
 
   // Kartu baru: fokus ke katanya; sesudah dibuka: ke jawabannya.

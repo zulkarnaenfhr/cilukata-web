@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { makeLearnerName, ORIGINAL_NAME, type LearnerName } from '@base/entity/learner-name.model';
-import type { AppLanguage } from '@base/entity/app-language.model';
+import type { BahasaIos } from '@base/entity/app-language.model';
 import { TOPIK_BEBAS } from '@base/entity/panggilan.model';
 import { acuanPanggilan, ceritaNyata, garisGiliran, panggilanNyata, pinyinNyata } from '@base/helper/testing/panggilan.testing';
 import { materiNyata } from '@base/helper/testing/materi.testing';
@@ -22,7 +22,7 @@ const tabel = pinyinNyata();
 const penilai = new SpeechGrader(tabel);
 
 /** Materi satu mode, persis seperti yang dipakai layar. */
-const materi = (bahasa: AppLanguage, anak: boolean) => (anak ? ContentFilter.kids(materiNyata(bahasa)).course : materiNyata(bahasa));
+const materi = (bahasa: BahasaIos, anak: boolean) => (anak ? ContentFilter.kids(materiNyata(bahasa)).course : materiNyata(bahasa));
 /** Sidik transkrip seperti di skrip ekstrak. */
 const sidik = (giliran: string[]) => createHash('sha256').update(giliran.join('\n')).digest('hex').slice(0, 16);
 
@@ -38,7 +38,7 @@ describe('cocok dengan iOS', () => {
 
   it('daftar topik per bahasa dan mode (Mode Anak memakai materi tersaring)', () => {
     for (const [mode, ids] of Object.entries(acuan.topik)) {
-      const [bahasa, batas] = mode.split('-') as [AppLanguage, string];
+      const [bahasa, batas] = mode.split('-') as [BahasaIos, string];
       expect(topikDariKursus(materi(bahasa, batas === 'anak')).map((t) => t.id), mode).toEqual(ids);
     }
   });
@@ -47,7 +47,7 @@ describe('cocok dengan iOS', () => {
     const topikPer = new Map<string, ReturnType<typeof topikDariKursus>>();
     const beda: string[] = [];
     for (const a of acuan.skenario) {
-      const [bahasa, batas] = a.mode.split('-') as [AppLanguage, string];
+      const [bahasa, batas] = a.mode.split('-') as [BahasaIos, string];
       let topik = topikPer.get(a.mode);
       if (!topik) topikPer.set(a.mode, (topik = [topikBebas(), ...topikDariKursus(materi(bahasa, batas === 'anak'))]));
       const t = topik.find((x) => x.id === a.topik)!;

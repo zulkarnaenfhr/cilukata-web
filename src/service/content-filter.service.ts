@@ -53,8 +53,11 @@ const LATIN_TRIGGERS = [
 /** Hanzi pemicu: dicocokkan di mana saja (烟 bukan di 烟花, 酒 bukan di 酒店). */
 const HANZI_TRIGGERS = '烟(?!花)|酒(?!店)|[男女]朋友|对象|约会|恋|分手|工资|薪';
 
+/** Kata Jepang pemicu yang tidak tertangkap Hanzi di atas (materi Jepang). */
+const KANA_TRIGGERS = 'たばこ|タバコ|ビール|ワイン|おさけ|こいびと|かれし|デート';
+
 /** Pola pemicu. Flag `u` agar `\p{L}` dan huruf Hanzi dibaca benar; `i` mengabaikan besar-kecil huruf. */
-const TRIGGERS = new RegExp(`(?<!\\p{L})(${LATIN_TRIGGERS})(ku|mu|nya)?(?!\\p{L})|${HANZI_TRIGGERS}`, 'iu');
+const TRIGGERS = new RegExp(`(?<!\\p{L})(${LATIN_TRIGGERS})(ku|mu|nya)?(?!\\p{L})|${HANZI_TRIGGERS}|${KANA_TRIGGERS}`, 'iu');
 
 /** Apakah teks memuat kata yang tidak pantas untuk anak. */
 function hasTrigger(text: string): boolean {
@@ -173,6 +176,8 @@ function filterExercise(e: Exercise, place: string, r: Reporter): Exercise | nul
       for (const p of pairs) if (anyTrigger(p)) r.add('pasangan', place, p.join(' = '));
       return withFields(e, { pairs: keep });
     }
+    case 'write':
+      return anyTrigger([e.prompt, e.question, e.questionSub, e.audio, e.explanation, ...(e.answer ?? [])]) ? hide() : e;
     case 'speak':
       return anyTrigger([e.prompt, e.question, e.questionSub, e.audio, e.explanation]) ? hide() : e;
   }

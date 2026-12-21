@@ -2,7 +2,7 @@
 import { OpsiJawaban, TombolSuara, type KeadaanOpsi } from '@base/components/molecules';
 import { KartuSoal } from '@base/components/organisms';
 import { pesan } from '@base/helper/message/id.message';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaAksara } from '@base/helper/util/teks.util';
 import { correctAnswerText, isCorrectChoice } from '@service/grading.service';
 import { useEffect, useMemo, useState } from 'react';
 import { useLaporDraf } from './lapor-draf.hook';
@@ -43,7 +43,7 @@ export function PilihanSoal({ soal, session, ubahDraf, diperiksa }: PropsSoal) {
     // Ketuk opsi membacakannya (audio khusus, atau Hanzi) agar pelajar terbiasa dengan bunyinya.
     const o = opsi[i]!;
     if (o.audio) session.speech.speakAuto(o.audio);
-    else if (adaHanzi(o.teks)) session.speech.speakAuto(o.teks);
+    else if (adaAksara(o.teks)) session.speech.speakAuto(o.teks);
   };
 
   /** Keadaan tampilan satu opsi menurut pilihan dan hasil pemeriksaan. */
@@ -71,7 +71,7 @@ export function PilihanSoal({ soal, session, ubahDraf, diperiksa }: PropsSoal) {
       <ul className={`opsi-daftar${rapat ? ' opsi-daftar--dua' : ''}`} aria-label={pesan('pilihan.daftar')}>
         {opsi.map((o, i) => {
           const k = keadaan(o, i);
-          const hz = adaHanzi(o.teks);
+          const hz = adaAksara(o.teks);
           return (
             <li key={i}>
               <OpsiJawaban

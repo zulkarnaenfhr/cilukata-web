@@ -3,7 +3,7 @@ import { Ikon, Kartu, Lencana, Panda, type GayaLencana } from '@base/components/
 import type { Lesson } from '@base/entity/course.model';
 import { ikonDariMateri } from '@base/helper/constants/ikon.constants';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaAksara } from '@base/helper/util/teks.util';
 import type { LessonStatus } from '@service/progress-store.service';
 import './kartu-pelajaran.component.css';
 
@@ -44,7 +44,7 @@ export function KartuPelajaran({ lesson, status, kata, pelajarBaru, onPilih }: P
       </span>
       <span className="kartu-pelajaran__kanan">
         {kata ? (
-          <span className={`kata-intip${adaHanzi(kata) ? ' kata-intip--hanzi' : ''}${status !== 'selesai' ? ' kata-intip--tutup' : ''}`} aria-hidden="true">{kata}</span>
+          <span className={`kata-intip${adaAksara(kata) ? ' kata-intip--hanzi' : ''}${status !== 'selesai' ? ' kata-intip--tutup' : ''}`} aria-hidden="true">{kata}</span>
         ) : (
           <Ikon nama={ikonDariMateri(lesson.icon)} ukuran={26} />
         )}

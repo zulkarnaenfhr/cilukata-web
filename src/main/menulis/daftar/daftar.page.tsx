@@ -44,7 +44,7 @@ function DaftarIsi({ data }: { data: DataMenulis }) {
 
   if (session.language !== 'mandarin') {
     return (
-      <TataLetakBertab aktif="menulis" tanpaMenulis>
+      <TataLetakBertab aktif="menulis" bahasa={session.language}>
         <TataLetakSatuKolom tengah akarRef={akar}>
           <h1 tabIndex={-1}>{pesan('tulis.judul')}</h1>
           <p>{pesan('tulis.khususMandarin')}</p>

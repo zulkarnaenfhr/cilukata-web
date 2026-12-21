@@ -10,6 +10,7 @@ import { useHalaman, useLangganan, usePemuat, useRouter, useSession } from '@bas
 import { resolvePanggilan, type MuatanPanggilan, type TopikTampil } from '@resolver/panggilan.resolver';
 import { pilihanBabak } from '@service/panggilan.service';
 import { useState } from 'react';
+import { PanggilanBelumAda } from '../belum-ada.component';
 import { PilihCerita } from './pilih-cerita.component';
 import './hub.page.css';
 
@@ -17,6 +18,12 @@ import './hub.page.css';
 export function HubPanggilanPage() {
   const session = useSession();
   useLangganan(session.progress);
+  return session.language === 'japanese' ? <PanggilanBelumAda /> : <HubSiap />;
+}
+
+/** Hub untuk bahasa yang sudah punya Video Call. */
+function HubSiap() {
+  const session = useSession();
   const muatan = usePemuat(() => resolvePanggilan(session), [session, session.language, session.modes.mode]);
   if (!muatan) return <TataLetakBertab aktif="panggilan"><PenandaMemuat /></TataLetakBertab>;
   return <Hub muatan={muatan} />;
@@ -77,7 +84,7 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
   );
 
   return (
-    <TataLetakBertab aktif="panggilan" tanpaMenulis={inggris}>
+    <TataLetakBertab aktif="panggilan" bahasa={muatan.bahasa}>
       <TataLetakSatuKolom akarRef={akar} kelas="hub">
         <h1 className="judul judul--besar" tabIndex={-1}>{pesan('panggilan.judul')}</h1>
         <div className="hub__kepala">

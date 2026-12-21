@@ -2,7 +2,7 @@
 // percakapan tertutup) dan keluaran ContentFilter.swift asli (tests/data/acuan-swift.json).
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { ALL_LANGUAGES, type AppLanguage } from '@base/entity/app-language.model';
+import { BAHASA_IOS, type BahasaIos } from '@base/entity/app-language.model';
 import { allLessons, isGraded, type Course } from '@base/entity/course.model';
 import { ContentFilter, FILTER_KINDS } from './content-filter.service';
 import { isCorrectChoice, isCorrectTiles } from './grading.service';
@@ -58,8 +58,8 @@ function kanonik(v: unknown): string {
 }
 
 const sha = (s: string): string => createHash('sha256').update(s).digest('hex');
-const dewasa = (b: AppLanguage): Course => materiNyata(b);
-const anak = (b: AppLanguage): Course => ContentFilter.kids(materiNyata(b)).course;
+const dewasa = (b: BahasaIos): Course => materiNyata(b);
+const anak = (b: BahasaIos): Course => ContentFilter.kids(materiNyata(b)).course;
 const unitDari = (c: Course) => c.sections.flatMap((s) => s.units);
 
 describe('kata pemicu', () => {
@@ -80,7 +80,7 @@ describe('kata pemicu', () => {
 });
 
 describe('seluruh isi kursus', () => {
-  for (const b of ALL_LANGUAGES) {
+  for (const b of BAHASA_IOS) {
     it(`${b}: materi anak tidak memuat teks terlarang (pemeriksa terpisah), dewasa memuatnya`, () => {
       const semua = teks(dewasa(b));
       const sisa = teks(anak(b));
@@ -128,7 +128,7 @@ describe('seluruh isi kursus', () => {
   });
 
   it('soal yang tersisa tetap bisa dijawab dan hanya opsi, ubin, pasangan, atau baris yang berkurang', () => {
-    for (const b of ALL_LANGUAGES) {
+    for (const b of BAHASA_IOS) {
       const asli = new Map(allLessons(dewasa(b)).map((l) => [l.id, l]));
       for (const l of allLessons(anak(b))) {
         expect(l.exercises.some(isGraded), l.id).toBe(true);
@@ -168,7 +168,7 @@ describe('seluruh isi kursus', () => {
   });
 
   it('cadangan saat suara dan mikrofon mati tetap versi tersaring', () => {
-    for (const b of ALL_LANGUAGES) {
+    for (const b of BAHASA_IOS) {
       for (const l of allLessons(anak(b))) {
         const sesi = new LessonRun(l.exercises, false, true, true);
         expect(sesi.queue.length, l.id).toBeGreaterThan(0);
@@ -178,7 +178,7 @@ describe('seluruh isi kursus', () => {
   });
 
   it('saringan cepat (di bawah 500 md per bahasa)', () => {
-    for (const b of ALL_LANGUAGES) {
+    for (const b of BAHASA_IOS) {
       const mulai = performance.now();
       ContentFilter.kids(dewasa(b));
       expect(performance.now() - mulai).toBeLessThan(500);
@@ -244,7 +244,7 @@ describe('urutan dan hitungan antar mode', () => {
   });
 
   it('hitungan selesai: nama tingkat tidak turun saat pindah ke Anak, bahasa lain dihitung sendiri', () => {
-    for (const b of ALL_LANGUAGES) {
+    for (const b of BAHASA_IOS) {
       const p = toko();
       p.setLanguage(b);
       const d = dewasa(b), k = anak(b);
@@ -263,7 +263,7 @@ describe('urutan dan hitungan antar mode', () => {
 });
 
 describe('dibandingkan dengan ContentFilter.swift asli', () => {
-  for (const b of ALL_LANGUAGES) {
+  for (const b of BAHASA_IOS) {
     it(`${b}: jumlah, isi kursus tersaring, dan laporan identik dengan Swift`, () => {
       const { course, report } = ContentFilter.kids(dewasa(b));
       const laporan = report.items.map((i) => `${i.kind} | ${i.place} | ${i.text.replaceAll('\n', ' / ')}`).join('\n');
@@ -278,7 +278,7 @@ describe('dibandingkan dengan ContentFilter.swift asli', () => {
   }
 
   it('semua jenis laporan terdaftar dan dipakai', () => {
-    const dipakai = new Set(ALL_LANGUAGES.flatMap((b) => ContentFilter.kids(dewasa(b)).report.items.map((i) => i.kind)));
+    const dipakai = new Set(BAHASA_IOS.flatMap((b) => ContentFilter.kids(dewasa(b)).report.items.map((i) => i.kind)));
     for (const i of dipakai) expect(FILTER_KINDS.includes(i), i).toBe(true);
     expect(dipakai.size).toBeGreaterThanOrEqual(9);
   });

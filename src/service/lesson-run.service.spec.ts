@@ -2,7 +2,7 @@
 // yang dibandingkan dengan salinan LessonRun.swift (ringkasan SHA-256 di tests/data/acuan-swift.json).
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { ALL_LANGUAGES } from '@base/entity/app-language.model';
+import { BAHASA_IOS } from '@base/entity/app-language.model';
 import { allLessons, isGraded, type Exercise } from '@base/entity/course.model';
 import { LessonRun, type SessionKind } from './lesson-run.service';
 import { MemoryStorage } from '@base/security/storage.service';
@@ -281,7 +281,7 @@ function simulasi(ex: readonly Exercise[], cadangan: readonly Exercise[], kind: 
 }
 
 describe('semua pelajaran nyata dibandingkan dengan Swift', () => {
-  for (const bahasa of ALL_LANGUAGES) {
+  for (const bahasa of BAHASA_IOS) {
     it(`${bahasa}: tiap sesi simulasi selesai, dan ringkasan identik dengan LessonRun.swift`, () => {
       const pelajaran = allLessons(materiNyata(bahasa));
       const kelompok = new Map<string, string[]>();

@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const folderTools = path.dirname(fileURLToPath(import.meta.url));
 
 /** Materi yang dipakai aplikasi saat jalan dan karena itu disimpan offline (berkas lain di data/ hanya dokumen atau milik fase berikutnya). */
-export const DATA_OFFLINE = ['data/course.json', 'data/course_en.json', 'data/pinyin.json', 'data/panggilan.json', 'data/cerita_vc.json'];
+export const DATA_OFFLINE = ['data/course.json', 'data/course_en.json', 'data/course_ja.json', 'data/pinyin.json', 'data/panggilan.json', 'data/cerita_vc.json'];
 
 /**
  * Apakah sebuah berkas hasil build harus disimpan offline. `jalur` memakai garis miring dan relatif terhadap dist.

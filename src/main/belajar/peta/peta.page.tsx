@@ -138,7 +138,7 @@ function PetaIsi({ course }: { course: Course }) {
               <KartuBagian
                 judul={bagian.title} tingkat={bagian.level} subjudul={bagian.subtitle}
                 selesai={semua.filter((l) => progress.isCompleted(l)).length} total={semua.length}
-                hiasan={bagian.zh && session.language === 'mandarin' ? bagian.zh : undefined}
+                hiasan={bagian.zh && session.language !== 'english' ? bagian.zh : undefined}
                 onMulaiDariSini={terkunci && bagian.level && pertama ? () => { void mulaiDariBagian(bagian.title, bagian.level!, pertama); } : undefined}
               />
               {bagian.units.map((unit) => {
@@ -171,7 +171,7 @@ function PetaIsi({ course }: { course: Course }) {
   const lembarTerbuka = dipilih !== null;
 
   return (
-    <TataLetakBertab aktif="belajar" tanpaMenulis={session.language === 'english'}>
+    <TataLetakBertab aktif="belajar" bahasa={session.language}>
       <TataLetakIndukRincian
         akarRef={akar}
         judul={<h1 className="sr-saja" tabIndex={-1}>{pesan('peta.judul')}</h1>}

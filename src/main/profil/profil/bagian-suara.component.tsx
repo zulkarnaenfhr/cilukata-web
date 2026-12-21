@@ -10,7 +10,7 @@ import { useReducer } from 'react';
 /** Dua saklar latihan suara. Sesi tidak memberi tahu perubahan, jadi bagian ini menggambar ulang dirinya sendiri. */
 export function BagianSuara({ session }: { session: Session }) {
   const [, segarkan] = useReducer((n: number) => n + 1, 0);
-  const bahasa = pesan(session.language === 'english' ? 'suara.bahasa.english' : 'suara.bahasa.mandarin');
+  const bahasa = pesan(`suara.bahasa.${session.language}`);
 
   const berakhirDengar = session.listeningOffEnds;
   const berakhirBicara = session.speakingOffEnds;

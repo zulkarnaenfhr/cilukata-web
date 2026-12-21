@@ -10,6 +10,7 @@ import { languageInfo } from '@base/entity/app-language.model';
 import type { SesiDengar } from '@base/entity/speech-port.model';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { correctAnswerText } from '@service/grading.service';
+import { nilaiJepang } from '@service/japanese-grader.service';
 import { SpeechGrader } from '@service/speech-grader.service';
 import { useEffect, useRef, useState } from 'react';
 import { useLaporDraf } from './lapor-draf.hook';
@@ -80,7 +81,12 @@ function BicaraDinilai({ soal, session, ubahDraf, diperiksa, lewatiBicara }: Pro
       if (!hidup.current || sesi.current !== s) return;
       sesi.current = null;
       setFase('selesai');
-      if (h.status === 'ok') {
+      if (h.status === 'ok' && session.language === 'japanese') {
+        // Jepang: dibandingkan per bunyi dengan tulisan, bacaan kana, romaji, dan cara tulis lain.
+        const nilai = nilaiJepang(h.heard, [target, ...(soal.questionSub?.split(' · ') ?? []), ...(soal.accept ?? [])]);
+        setTerdengar(nilai.terbaik);
+        setLulus(nilai.lulus);
+      } else if (h.status === 'ok') {
         const penilai = new SpeechGrader(session.pinyinTable);
         setTerdengar(penilai.best(h.heard, [target]) ?? h.heard[0] ?? '');
         setLulus(session.judge(h.heard, target));

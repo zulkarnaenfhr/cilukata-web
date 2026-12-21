@@ -48,6 +48,8 @@ export const HURUF = {
   isi: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   /** Hanzi. */
   hanzi: '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif',
+  /** Kana dan kanji: huruf Jepang didahulukan supaya bentuk kanjinya bentuk Jepang. */
+  jepang: '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif',
 } as const;
 
 /** Pasangan teks/latar yang dipakai di layar beserta batas kontras minimal (WCAG AA: 4,5 untuk teks biasa). */

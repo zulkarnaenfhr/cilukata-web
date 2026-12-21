@@ -1,5 +1,6 @@
 // Halaman Kamus (tab Kamus). Kursus Mandarin: cari dengan Hanzi, pinyin, bahasa Indonesia, atau bahasa Inggris
 // (padanan `DictionaryView` di iOS). Kursus Inggris: kosakata dari materi (`kamus-inggris.component.tsx`).
+// Kursus Jepang: kamus belum ada, hanya keterangan dan tautan kartu hafalan.
 // Riwayat, tulisan tangan, dan pembaca teks belum ada di web; kartu hafalan punya halaman sendiri (`/kartu`).
 import { PenandaMemuat, Tombol } from '@base/components/atoms';
 import { BarisKata, KolomCari } from '@base/components/molecules';
@@ -10,6 +11,7 @@ import { useHalaman, useLangganan, useSession } from '@base/hooks';
 import { useEffect, useState } from 'react';
 import { TautanKartu } from '../../kartu-hafalan/tautan-kartu.component';
 import { KamusInggris } from './kamus-inggris.component';
+import { KamusJepang } from './kamus-jepang.component';
 import './cari.page.css';
 
 /** Jeda sesudah ketikan terakhir sebelum mencari (md), supaya tidak mengambil data di setiap huruf. */
@@ -19,6 +21,7 @@ export const JEDA_CARI = 250;
 export function CariPage() {
   const session = useSession();
   useLangganan(session.progress);
+  if (session.language === 'japanese') return <KamusJepang />;
   return session.language === 'english' ? <KamusInggris /> : <CariMandarin />;
 }
 

@@ -1,7 +1,7 @@
 // Panel benar/salah di bawah layar pelajaran. Padanan `FeedbackPanel` di iOS.
 import { Ikon, Panda, SrSaja, TeksMarkdown, Tombol } from '@base/components/atoms';
 import { PUJIAN, judulUmpan, pesan } from '@base/helper/message/id.message';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaAksara } from '@base/helper/util/teks.util';
 import { useState } from 'react';
 import './panel-umpan.component.css';
 
@@ -32,7 +32,7 @@ export function PanelUmpan({ benar, akanUlang, jawaban, penjelasan, acak, onLanj
         <Panda ukuran={52} suasana={benar ? 'senang' : 'berpikir'} />
       </div>
       {!benar && jawaban ? (
-        <div className="umpan__jawaban"><strong>{pesan('umpan.jawabanBenar')}</strong>{' '}<span className={adaHanzi(jawaban) ? 'hanzi' : ''}>{jawaban}</span></div>
+        <div className="umpan__jawaban"><strong>{pesan('umpan.jawabanBenar')}</strong>{' '}<span className={adaAksara(jawaban) ? 'hanzi' : ''}>{jawaban}</span></div>
       ) : null}
       {penjelasan ? <p className="teks-isi"><TeksMarkdown teks={penjelasan} /></p> : null}
       <Tombol onKlik={onLanjut}>{pesan('pelajaran.lanjut')}</Tombol>

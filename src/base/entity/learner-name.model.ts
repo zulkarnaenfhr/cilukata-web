@@ -48,8 +48,8 @@ export function makeLearnerName(name: string, chinese?: string | null, pinyinOf?
 /** Awalan dan akhiran yang menandai batas kata: bukan huruf, angka, atau garis bawah (setara \b Unicode). */
 const BATAS_KIRI = '(?<![\\p{L}\\p{N}_])';
 const BATAS_KANAN = '(?![\\p{L}\\p{N}_])';
-/** Satu pola untuk ketiga tulisan nama asli: Hanzi, pinyin, atau "Andi" sebagai kata utuh. */
-const POLA_NAMA = new RegExp(`(${ORIGINAL_NAME.hz})|(${ORIGINAL_NAME.py})|${BATAS_KIRI}(${ORIGINAL_NAME.id})${BATAS_KANAN}`, 'gu');
+/** Satu pola untuk semua tulisan nama asli: Hanzi, pinyin, "Andi" sebagai kata utuh, atau アンディ (materi Jepang). */
+const POLA_NAMA = new RegExp(`(${ORIGINAL_NAME.hz})|(${ORIGINAL_NAME.py})|${BATAS_KIRI}(${ORIGINAL_NAME.id})${BATAS_KANAN}|アンディ`, 'gu');
 
 /**
  * Mengganti nama Andi di satu teks: Hanzi, pinyin, dan "Andi" sebagai kata utuh.
@@ -63,10 +63,10 @@ export function applyLearnerName(name: LearnerName, text: string): string {
 
 /**
  * Nama tokoh utama seperti tertulis di kolom `speaker` dialog:
- * Hanzi di kursus Mandarin, nama Latin di kursus Inggris.
+ * Hanzi di kursus Mandarin, nama Latin di kursus Inggris dan Jepang.
  */
 export function speakerName(name: LearnerName, language: AppLanguage): string {
-  return language === 'english' ? name.id : name.hz;
+  return language === 'mandarin' ? name.hz : name.id;
 }
 
 /** Paling banyak aksara pada nama Mandarin pelajar. */

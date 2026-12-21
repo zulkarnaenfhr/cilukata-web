@@ -5,7 +5,7 @@ import { OpsiJawaban } from '@base/components/molecules';
 import { KartuSoal } from '@base/components/organisms';
 import { pesan } from '@base/helper/message/id.message';
 import { bisaDiucapkan } from '@base/helper/util/teks.util';
-import { correctAnswerText, hasCommonHanzi, isCorrectTiles } from '@service/grading.service';
+import { correctAnswerText, hasAsianScript, isCorrectTiles } from '@service/grading.service';
 import { useEffect, useMemo, useState } from 'react';
 import { useLaporDraf } from './lapor-draf.hook';
 import { Petunjuk } from './soal-umum.component';
@@ -27,7 +27,7 @@ export function SusunSoal({ soal, session, ubahDraf, diperiksa }: PropsSoal) {
   useEffect(() => {
     if (!diperiksa) return;
     const jawaban = soal.answer ?? [];
-    const gabung = jawaban.join(jawaban.join('').length > 0 && hasCommonHanzi(jawaban.join('')) ? '' : ' ');
+    const gabung = jawaban.join(hasAsianScript(jawaban.join('')) ? '' : ' ');
     if (!bisaDiucapkan(gabung, inggris)) return;
     const id = window.setTimeout(() => session.speech.speakAuto(gabung), 550);
     return () => window.clearTimeout(id);

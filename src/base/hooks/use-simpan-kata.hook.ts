@@ -8,7 +8,7 @@ import { useLangganan } from './use-langganan.hook';
 export function useSimpanKata(session: Session): (contoh: Example) => { tersimpan: boolean; onUbah: () => void } | undefined {
   useLangganan(session.library);
   return (contoh) => {
-    const kata = kataDariContoh(contoh, session.language === 'english');
+    const kata = kataDariContoh(contoh, session.language);
     if (!kata) return undefined;
     return {
       tersimpan: session.library.tersimpan(idKata(kata.word, kata.py)),

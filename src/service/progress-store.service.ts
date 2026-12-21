@@ -3,7 +3,7 @@
 // Perbedaan sengaja: hati tidak dipakai (tak terbatas) dan tanpa akun online.
 // Kolom baru selalu opsional saat dibaca, supaya data lama tetap terbaca.
 import type { AppLanguage } from '@base/entity/app-language.model';
-import { isAppLanguage } from '@base/entity/app-language.model';
+import { bahasaPelajaran, isAppLanguage } from '@base/entity/app-language.model';
 import type { Course, CourseUnit, Lesson } from '@base/entity/course.model';
 import { allLessons } from '@base/entity/course.model';
 import { JUMLAH_BABAK } from '@base/entity/panggilan.model';
@@ -347,8 +347,7 @@ export class ProgressStore {
 
   /** Semua pelajaran selesai di bahasa yang sedang dipelajari, termasuk yang sedang tidak tampil di Mode Anak. */
   get completedInLanguage(): number {
-    const english = this.data.language === 'english';
-    return Object.entries(this.data.completed).filter(([id, n]) => n > 0 && id.startsWith('en-') === english).length;
+    return Object.entries(this.data.completed).filter(([id, n]) => n > 0 && bahasaPelajaran(id) === this.data.language).length;
   }
 
   /** Dilompati dan belum pernah diselesaikan. */

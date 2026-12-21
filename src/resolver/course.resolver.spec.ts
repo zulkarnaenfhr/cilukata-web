@@ -31,12 +31,14 @@ describe('AppLanguage', () => {
   it('keterangan tiap bahasa sesuai iOS', () => {
     expect(languageInfo('mandarin')).toMatchObject({ courseFile: 'course.json', voiceLanguage: 'zh-CN', readingLabel: 'Pinyin', keyPrefix: 'zh', isEnglish: false });
     expect(languageInfo('english')).toMatchObject({ courseFile: 'course_en.json', voiceLanguage: 'en-US', readingLabel: 'Cara baca', keyPrefix: 'en', isEnglish: true });
-    expect(ALL_LANGUAGES).toEqual(['mandarin', 'english']);
+    expect(languageInfo('japanese')).toMatchObject({ courseFile: 'course_ja.json', voiceLanguage: 'ja-JP', keyPrefix: 'ja', isEnglish: false });
+    expect(ALL_LANGUAGES).toEqual(['mandarin', 'english', 'japanese']);
   });
 
-  it('isAppLanguage hanya menerima dua nilai sah', () => {
+  it('isAppLanguage hanya menerima tiga nilai sah', () => {
     expect(isAppLanguage('mandarin')).toBe(true);
     expect(isAppLanguage('english')).toBe(true);
+    expect(isAppLanguage('japanese')).toBe(true);
     for (const x of ['Mandarin', '', null, undefined, 3, {}]) expect(isAppLanguage(x)).toBe(false);
   });
 

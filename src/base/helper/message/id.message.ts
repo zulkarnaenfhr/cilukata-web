@@ -32,6 +32,7 @@ export const PESAN = {
   'suara.tidakAda': 'Perangkat ini belum punya suara bahasa {bahasa}, jadi soal dengar diganti soal baca. Pasang suara {bahasa} di pengaturan perangkat kalau mau mendengar.',
   'suara.bahasa.mandarin': 'Mandarin',
   'suara.bahasa.english': 'Inggris',
+  'suara.bahasa.japanese': 'Jepang',
 
   // ---- peta belajar ----
   'peta.judul': 'Peta belajar',
@@ -72,6 +73,7 @@ export const PESAN = {
   'statistik.target': 'Belajar {bahasa}, target harian {xp} dari {target} XP',
   'statistik.bahasa.mandarin': 'bahasa Mandarin',
   'statistik.bahasa.english': 'bahasa Inggris',
+  'statistik.bahasa.japanese': 'bahasa Jepang',
   'statistik.beruntun': 'Hari beruntun {n} hari',
   'statistik.xp': '{xp} XP',
 
@@ -195,6 +197,10 @@ export const PESAN = {
   'tingkat.mandarin.dasar': 'Dasar 初级',
   'tingkat.mandarin.menengah': 'Menengah 中级',
   'tingkat.mandarin.mahir': 'Mahir 高级',
+  'tingkat.japanese.pemula': 'Pemula 入門',
+  'tingkat.japanese.dasar': 'Dasar 初級',
+  'tingkat.japanese.menengah': 'Menengah 中級',
+  'tingkat.japanese.mahir': 'Mahir 上級',
   'tingkat.english.pemula': 'Pemula · Beginner',
   'tingkat.english.dasar': 'Dasar · Elementary',
   'tingkat.english.menengah': 'Menengah · Intermediate',
@@ -230,6 +236,8 @@ export const PESAN = {
   'profil.nama.mandarin.sapa': '我叫{hanzi}。',
   'profil.nama.mandarin.sapaPinyin': 'Wǒ jiào {pinyin}.',
   'profil.nama.mandarin.catatan': 'Tanpa nama Mandarin, namamu ditulis apa adanya di kalimat Mandarin. Hanya aksara Hanzi, paling banyak 6.',
+  'profil.nama.jepang.asli': 'Masih memakai Andi (アンディ). Ganti namamu di atas agar dialog memakai namamu.',
+  'profil.nama.jepang.diganti': 'アンディ di semua pelajaran dan dialog diganti menjadi {nama}.',
   'profil.nama.inggris.asli': 'Masih memakai Andi. Ganti namamu di atas agar dialog memakai namamu.',
   'profil.nama.inggris.diganti': 'Andi di semua pelajaran dan dialog diganti menjadi namamu: "Hi, I\'m {nama}."',
 
@@ -239,6 +247,7 @@ export const PESAN = {
   'profil.efek.ket': 'Bunyi saat jawaban benar, salah, dan pelajaran selesai',
   'profil.pinyin.judul': 'Tampilkan {label}',
   'profil.pinyin.ket.mandarin': 'Tampilkan romanisasi pinyin di bawah aksara Hanzi',
+  'profil.pinyin.ket.japanese': 'Tampilkan bacaan kana dan romaji di bawah tulisan Jepang',
   'profil.pinyin.ket.english': 'Tampilkan cara baca (pelafalan) di bawah kata bahasa Inggris',
   'profil.latihan.judul': 'Latihan suara',
   'profil.latihan.dengar': 'Soal mendengar',
@@ -262,6 +271,7 @@ export const PESAN = {
   'tentang.atribusi': 'Kamus memakai CC-CEDICT (MDBG, lisensi CC BY-SA 4.0). Urutan goresan dan asal-usul karakter dari Make Me a Hanzi (Arphic Public License).',
   'tentang.lisensi.arphic': 'Baca teks Arphic Public License (data goresan)',
   'tentang.lisensi.lgpl': 'Baca teks LGPL (data asal-usul karakter)',
+  'tentang.japanese': 'Materi bahasa Jepang (Dasar dan N5) disusun untuk Cilukata. Suara memakai pengucapan bawaan perangkat (bahasa Jepang, ja-JP).',
   'tentang.english': 'Materi kursus bahasa Inggris diambil dari buku modul "Bahasa Inggris dari Nol" (setara CEFR A1 sampai B2). Suara memakai pengucapan bawaan perangkat (bahasa Inggris Amerika, en-US).',
 
   // ---- cadangan dan penyimpanan ----
@@ -452,6 +462,10 @@ export const PESAN = {
   'kamus.asal.bunyi': 'bunyi dari {huruf}',
   'kamus.tidakAda.judul': 'Kata ini tidak ada',
   'kamus.tidakAda.isi': 'Kata atau aksara ini tidak tersedia di kamus. Coba cari yang lain.',
+  'kamus.jepang.belum': 'Kamus bahasa Jepang belum ada. Kata yang kamu simpan dari pelajaran tetap bisa diulang di Kartu hafalan.',
+  'panggilan.jepang.belum': 'Video Call bahasa Jepang belum ada.',
+  'ketik.label': 'Jawabanmu',
+  'ketik.contoh': 'Ketik kana atau romaji',
   'kamus.inggris.judul': 'Kamus Inggris',
   'kamus.inggris.jumlah': '{n} kata dari semua pelajaran. Ketuk ikon suara untuk mendengarkan.',
   'kamus.putarKalimat': 'Putar kalimat {kalimat}',

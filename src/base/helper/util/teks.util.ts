@@ -1,4 +1,7 @@
-// Pembantu teks untuk tampilan: mengenali Hanzi dan teks yang layak dibacakan suara.
+// Pembantu teks untuk tampilan: mengenali Hanzi, kana, dan teks yang layak dibacakan suara.
+import { adaKana } from './kana.util.mjs';
+
+export { adaKana };
 
 /** True bila teks memuat aksara Han (termasuk blok perluasan A), sama dengan `hasHanzi` di iOS. */
 export function adaHanzi(teks: string): boolean {
@@ -9,9 +12,14 @@ export function adaHanzi(teks: string): boolean {
   return false;
 }
 
-/** Teks bahasa yang dipelajari yang layak dibacakan: Hanzi, atau kalimat berhuruf di kursus Inggris. */
+/** True bila teks memuat aksara Han atau kana (tulisan Mandarin atau Jepang). */
+export function adaAksara(teks: string): boolean {
+  return adaHanzi(teks) || adaKana(teks);
+}
+
+/** Teks bahasa yang dipelajari yang layak dibacakan: Hanzi, kana, atau kalimat berhuruf di kursus Inggris. */
 export function bisaDiucapkan(teks: string, kursusInggris: boolean): boolean {
-  return adaHanzi(teks) || (kursusInggris && /\p{L}/u.test(teks));
+  return adaAksara(teks) || (kursusInggris && /\p{L}/u.test(teks));
 }
 
 /** Angka dengan pemisah ribuan Indonesia (titik). */

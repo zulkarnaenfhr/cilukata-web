@@ -4,6 +4,7 @@ import type { ExerciseType } from '@base/entity/course.model';
 import type { ComponentType } from 'react';
 import { BicaraSoal } from './bicara-soal.component';
 import { InfoSoal } from './info-soal.component';
+import { KetikSoal } from './ketik-soal.component';
 import { PasangkanSoal } from './pasangkan-soal.component';
 import { PercakapanSoal } from './percakapan-soal.component';
 import { PilihanSoal } from './pilihan-soal.component';
@@ -19,6 +20,7 @@ export const PEMBUAT: Record<ExerciseType, ComponentType<PropsSoal>> = {
   match: PasangkanSoal,
   dialog: PercakapanSoal,
   speak: BicaraSoal,
+  write: KetikSoal,
 };
 
 /** Jenis soal yang punya tampilan. */

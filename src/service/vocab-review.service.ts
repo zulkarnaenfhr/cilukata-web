@@ -1,6 +1,7 @@
 // Ulangan kosakata: kata dari pelajaran yang sudah diselesaikan, diulang dengan jadwal berjarak. Jadwalnya disimpan di
 // `ProgressStore`, terpisah dari kartu hafalan. Padanan `VocabReview.swift` iOS.
 import { allLessons, type Course } from '@base/entity/course.model';
+import { bahasaPelajaran } from '@base/entity/app-language.model';
 import { idKata, kataDariContoh } from '@base/helper/util/kata.util';
 import type { ProgressStore } from './progress-store.service';
 
@@ -20,12 +21,12 @@ export interface KataUlangan {
  */
 export function kataUlangan(course: Course, progress: ProgressStore): KataUlangan[] {
   const pelajaran = allLessons(course);
-  const english = pelajaran[0]?.id.startsWith('en-') ?? false;
+  const bahasa = bahasaPelajaran(pelajaran[0]?.id ?? '');
   const temu = new Map<string, KataUlangan>();
   for (const lesson of pelajaran) {
     if (!progress.isCompleted(lesson)) continue;
     for (const contoh of lesson.exercises.flatMap((e) => e.examples ?? [])) {
-      const kata = kataDariContoh(contoh, english);
+      const kata = kataDariContoh(contoh, bahasa);
       if (kata && !temu.has(idKata(kata.word, kata.py))) temu.set(idKata(kata.word, kata.py), kata);
     }
   }

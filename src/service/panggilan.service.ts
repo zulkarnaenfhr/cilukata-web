@@ -1,6 +1,6 @@
 // Topik Video Call dan pemilihan mesin percakapan. Padanan `CallTopic`, `CallPlan`, dan `makeEngine` di iOS,
 // tanpa cabang AI: semuanya berjalan di perangkat.
-import type { AppLanguage } from '@base/entity/app-language.model';
+import type { BahasaIos } from '@base/entity/app-language.model';
 import type { Course } from '@base/entity/course.model';
 import type { LearnerName } from '@base/entity/learner-name.model';
 import { TOPIK_BEBAS, type CeritaInggris, type CeritaPanjang, type DataPanggilan, type MesinPercakapan, type Tokoh, type Topik } from '@base/entity/panggilan.model';
@@ -52,7 +52,7 @@ export function pilihanBabak(tersimpan: number | null): number[] {
 export interface BahanMesin {
   tokoh: Tokoh;
   topik: Topik;
-  bahasa: AppLanguage;
+  bahasa: BahasaIos;
   pelajar: LearnerName;
   data: DataPanggilan;
   tabel: PinyinTable;

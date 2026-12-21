@@ -23,7 +23,7 @@ function buat(c: Course, selesai: number, storage = new MemoryStorage()) {
 describe('kata ulangan', () => {
   it('membedakan kata dari kalimat sama dengan Swift', () => {
     for (const [teks, zh, en] of acuan.kata as [string, boolean, boolean][]) {
-      expect([isWord(teks, false), isWord(teks, true)], teks).toEqual([zh, en]);
+      expect([isWord(teks, 'mandarin'), isWord(teks, 'english')], teks).toEqual([zh, en]);
     }
   });
 

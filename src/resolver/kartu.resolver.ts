@@ -5,7 +5,7 @@ import type { AppLanguage } from '@base/entity/app-language.model';
 import { allLessons } from '@base/entity/course.model';
 import { artiSingkat } from '@base/entity/kamus.model';
 import { idKata, kataDariContoh } from '@base/helper/util/kata.util';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaHanzi, adaKana } from '@base/helper/util/teks.util';
 import type { Kartu } from '@service/library-store.service';
 import type { Session } from '@service/session.service';
 
@@ -15,7 +15,7 @@ async function kataMateri(session: Session, bahasa: AppLanguage): Promise<Map<st
   const hasil = new Map<string, string>();
   const guides = course.sections.flatMap((s) => s.units.flatMap((u) => u.guide ?? []));
   for (const x of [...allLessons(course).flatMap((l) => l.exercises), ...guides].flatMap((e) => e.examples ?? [])) {
-    const kata = kataDariContoh(x, bahasa === 'english');
+    const kata = kataDariContoh(x, bahasa);
     if (kata && !hasil.has(idKata(kata.word, kata.py))) hasil.set(idKata(kata.word, kata.py), kata.meaning);
   }
   return hasil;
@@ -29,7 +29,8 @@ export async function resolveKartu(session: Session): Promise<Kartu[]> {
   const hasil = await Promise.all(semua.map(async (k): Promise<Kartu | null> => {
     let arti: string | undefined;
     if (k.asal === 'materi') {
-      const bahasa: AppLanguage = adaHanzi(k.word) ? 'mandarin' : 'english';
+      // Kata Jepang selalu punya kana, di tulisannya atau di bacaannya (kata berkanji).
+      const bahasa: AppLanguage = adaKana(k.word) || adaKana(k.py) ? 'japanese' : adaHanzi(k.word) ? 'mandarin' : 'english';
       if (!materi.has(bahasa)) materi.set(bahasa, kataMateri(session, bahasa));
       arti = (await materi.get(bahasa)!).get(idKata(k.word, k.py));
     } else {

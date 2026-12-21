@@ -2,7 +2,7 @@
 // yang tidak cocok berkedip merah. Setelah semuanya terpasang, tombol Lanjut aktif (dihitung benar, seperti iOS).
 import { OpsiJawaban, type KeadaanOpsi } from '@base/components/molecules';
 import { pesan } from '@base/helper/message/id.message';
-import { adaHanzi } from '@base/helper/util/teks.util';
+import { adaAksara } from '@base/helper/util/teks.util';
 import { useTunda } from '@base/hooks';
 import { useState } from 'react';
 import { useLaporDraf } from './lapor-draf.hook';
@@ -69,7 +69,7 @@ export function PasangkanSoal({ soal, session, ubahDraf }: PropsSoal) {
   const ketuk = (k: Kotak): void => {
     if (s.terpasang.includes(k.pasang)) return;
     // Hanzi dan kata di kolom kiri kursus Inggris dibacakan; kolom arti (Indonesia) tidak.
-    if (adaHanzi(k.teks) || (k.kiri && inggris)) session.speech.speakAuto(k.teks);
+    if (adaAksara(k.teks) || (k.kiri && inggris)) session.speech.speakAuto(k.teks);
     const lama = k.kiri ? s.pilihKiri : s.pilihKanan;
     const tampilan = { ...s.tampilan };
     if (lama && lama !== k.id) tampilan[lama] = 'normal';
@@ -88,7 +88,7 @@ export function PasangkanSoal({ soal, session, ubahDraf }: PropsSoal) {
         return (
           <li key={k.id}>
             <OpsiJawaban
-              teks={k.teks} keadaan={tampilan} kelas={adaHanzi(k.teks) ? 'opsi--hanzi hanzi' : undefined}
+              teks={k.teks} keadaan={tampilan} kelas={adaAksara(k.teks) ? 'opsi--hanzi hanzi' : undefined}
               // Benar dan salah tidak hanya dibedakan oleh warna: ada tanda centang atau silang di sudut kotak.
               tanda={tampilan === 'benar' ? 'periksa' : tampilan === 'salah' ? 'silang' : undefined}
               ditekan={tampilan === 'terpilih'} disabled={s.terpasang.includes(k.pasang)} onKlik={() => ketuk(k)}
