@@ -1,0 +1,214 @@
+# Bagian 15 · Syarat, harapan, dan permintaan (N3), unit 106-109: ても, ば〜のに, といいです, てほしいです.
+
+@bagian ja-s15 | Bagian 15 · Syarat dan harapan | じょうけん と ねがい | Walaupun, seandainya, semoga, ingin orang lain berbuat, minta izin, seharusnya, dan menyampaikan pesan. | N3
+
+@unit ja-b106 | ても | Walaupun
+@panduan ても
+Bentuk て ditambah **も** berarti **walaupun** atau **sekalipun**: **雨が降っても行きます** (walau hujan, saya tetap pergi).
+@panduan としても
+**としても** berarti **kalaupun**, untuk hal yang dibayangkan saja: **走ったとしても間に合いません**.
+@kata Cuaca ganas
+吹雪[ふぶき] | badai salju
+嵐[あらし] | angin ribut
+突風[とっぷう] | angin kencang mendadak
+竜巻[たつまき] | angin puting beliung
+稲妻[いなずま] | kilat
+雪崩[なだれ] | longsoran salju
+増水[ぞうすい] | air sungai meluap naik
+猛暑[もうしょ] | panas menyengat
+霜[しも] | embun beku
+悪天候[あくてんこう] | cuaca buruk
+@kata Di perjalanan
+長靴[ながぐつ] | sepatu bot
+上着[うわぎ] | jaket luar
+雨宿[あまやど]り | berteduh dari hujan
+水[みず]たまり | genangan air
+泥[どろ] | lumpur
+坂道[さかみち] | jalan menanjak
+峠[とうげ] | puncak jalan pegunungan
+崖[がけ] | tebing curam
+泉[いずみ] | mata air
+林[はやし] | hutan kecil
+@kata Akibat cuaca
+凍[こお]ります | membeku
+暖[あたた]まります | menjadi hangat
+降水量[こうすいりょう] | curah hujan
+酷暑[こくしょ] | panas yang luar biasa
+日陰[ひかげ] | tempat teduh
+冷[ひ]え込[こ]みます | udara menjadi sangat dingin
+真夏[まなつ] | puncak musim panas
+真冬[まふゆ] | puncak musim dingin
+耐[た]えます | tahan menderita
+@kalimat Walaupun
+雨[あめ]~が 降[ふ]って~も 、 試合[しあい]~は あります 。 | Walaupun hujan, pertandingan tetap ada.
+いくら 練習[れんしゅう]して~も 、 なかなか 上手[じょうず]~に なりません 。 | Sebanyak apa pun berlatih, saya tak kunjung pandai.
+寒[さむ]くて も 、 毎朝[まいあさ] 走[はし]ります 。 | Walaupun dingin, saya lari tiap pagi.
+高[たか]くて も 、 この~靴[くつ] を 買[か]いたい です 。 | Walaupun mahal, saya ingin membeli sepatu ini.
+下手[へた] で も 、 大丈夫[だいじょうぶ] です 。 | Walaupun belum pandai, tidak apa-apa.
+今[いま]~から 走[はし]った~と しても 、 間[ま]に~合[あ]いません 。 | Kalaupun lari sekarang, tidak akan keburu.
+? Isi yang kosong: "Walaupun hujan, pertandingan tetap ada." | 雨[あめ] が 降[ふ]って ＿ 、 試合[しあい] は あります 。 | も | を | へ
+@dialog Percakapan: Cuaca buruk | Tetap berangkat?
+Yumi: 明日[あした] は 嵐[あらし] に なる そうです よ 。 | Katanya besok akan ada angin ribut, lho.
+Andi: 雨[あめ] でも 遠足[えんそく] に 行[い]きますか 。 | Walaupun hujan, apakah darmawisata tetap berangkat?
+Yumi: いいえ 、 中止[ちゅうし] に なる と 思[おも]います 。 | Tidak, saya rasa akan dibatalkan.
+Andi: 晴[は]れて も 、 道[みち] は 危[あぶ]ない かもしれません ね 。 | Walaupun cerah, jalannya mungkin berbahaya, ya.
+Yumi: ええ 。 泥[どろ] が 多[おお]い でしょう 。 | Ya. Mungkin banyak lumpur.
+Andi: 長靴[ながぐつ] を 用意[ようい]して おきます 。 | Saya akan menyiapkan sepatu bot.
+
+@unit ja-b107 | ば〜のに | Seandainya saja
+@panduan ば〜のに
+Bentuk **ば** lalu **のに** di akhir menyatakan penyesalan: **もっと早く起きればよかったのに** (seandainya saja bangun lebih pagi).
+@panduan ばよかった
+**ばよかった** berarti **seharusnya waktu itu**: **傘を持ってくればよかった** (seharusnya saya bawa payung).
+@kata Rasa sesal
+後悔[こうかい] | penyesalan
+悔[くや]しい | kesal karena kalah
+惜[お]しい | nyaris sekali
+羨[うらや]ましい | iri ingin seperti itu
+情[なさ]けない | menyedihkan hati
+申[もう]し訳[わけ]ない | merasa sangat bersalah
+せっかく | padahal sudah susah payah
+あと少[すこ]し | tinggal sedikit lagi
+早[はや]めに | lebih awal dari biasanya
+前[まえ]もって | dari jauh hari
+@kata Kesempatan
+整理券[せいりけん] | nomor antrean
+満員[まんいん] | penuh sesak
+空席[くうせき] | kursi kosong
+当[あ]たり | menang undian
+外[はず]れ | tidak dapat undian
+取[と]り消[け]し | pembatalan
+準備不足[じゅんびぶそく] | kurang persiapan
+寝不足[ねぶそく] | kurang tidur
+見直[みなお]します | memeriksa ulang
+逃[のが]します | melewatkan kesempatan
+@kata Sebelum terlambat
+事前[じぜん] | sebelum hari-H
+寝[ね]る前[まえ] | menjelang tidur
+気[き]の緩[ゆる]み | kewaspadaan yang kendur
+油断[ゆだん] | meremehkan keadaan
+嘆[なげ]きます | mengeluh sedih
+ためらいます | ragu bertindak
+悔[く]やみます | menyesali
+次回[じかい] | lain kali
+やり直[なお]します | mengulang dari awal
+@kalimat Seandainya
+もっと 早[はや]く 起[お]きれば よかった のに 。 | Seandainya saja bangun lebih pagi.
+傘[かさ] を 持[も]って くれば よかった です 。 | Seharusnya saya membawa payung.
+時間[じかん]~が あれば、~行[い]ける のに 。 | Seandainya ada waktu, saya bisa pergi.
+あと少[すこ]し 背[せ]~が 高[たか]ければ、~届[とど]く のに 。 | Seandainya saya sedikit lebih tinggi, pasti sampai.
+前[まえ]もって 予約[よやく]すれば よかった です 。 | Seharusnya saya memesan dari jauh hari.
+一緒[いっしょ]に 来[く]れば よかった のに 。 | Sayang, seandainya kamu ikut.
+? Isi yang kosong: "Seharusnya saya membawa payung." | 傘[かさ] を 持[も]って ＿ よかった です 。 | くれば | きて | くる
+@dialog Percakapan: Tiket habis | Sayang sekali
+Andi: 映画[えいが] の 切符[きっぷ] は もう ありません 。 | Tiket filmnya sudah habis.
+Yumi: えっ 、 満員[まんいん] です か 。 | Eh, penuh?
+Andi: はい 。 早[はや]く 来[く]れば よかった です ね 。 | Ya. Seharusnya kita datang lebih awal.
+Yumi: 前[まえ]もって 予約[よやく]すれば よかった のに 。 | Seandainya kita memesan dari jauh hari.
+Andi: 次回[じかい] は そう しましょう 。 | Lain kali kita begitu saja.
+Yumi: 今日[きょう] は 本屋[ほんや] に 行[い]きません か 。 | Hari ini mau ke toko buku?
+
+@unit ja-b108 | といいです | Semoga
+@panduan といいです
+Bentuk biasa ditambah **といいです** berarti **semoga**: **明日晴れるといいですね** (semoga besok cerah).
+@panduan といいなあ
+**といいなあ** dipakai saat bergumam berharap untuk diri sendiri.
+@kata Harapan
+願[ねが]い | permohonan
+祈[いの]ります | berdoa
+お守[まも]り | jimat keberuntungan dari kuil
+絵馬[えま] | papan kayu berisi permohonan
+おみくじ | kertas ramalan kuil
+流[なが]れ星[ぼし] | bintang jatuh
+世[よ]の中[なか] | dunia masyarakat
+無事[ぶじ] | selamat tanpa masalah
+長生[ながい]き | panjang umur
+天才[てんさい] | orang jenius
+@kata Keluhan badan
+花粉症[かふんしょう] | alergi serbuk sari
+腹痛[ふくつう] | sakit perut
+くしゃみ | bersin
+咳[せき] | batuk
+鼻水[はなみず]が出[で]ます | ingusan
+全快[ぜんかい] | sembuh total
+熱[ねつ]が下[さ]がります | demamnya turun
+体[からだ]を休[やす]めます | mengistirahatkan badan
+安静[あんせい] | istirahat total
+@kata Berobat
+診察[しんさつ] | pemeriksaan dokter
+検査[けんさ] | tes pemeriksaan
+湿布[しっぷ] | koyo kompres
+錠剤[じょうざい] | obat tablet
+粉薬[こなぐすり] | obat bubuk
+処方箋[しょほうせん] | resep dokter
+歯科[しか] | klinik gigi
+眼科[がんか] | klinik mata
+小児科[しょうにか] | klinik anak
+内科[ないか] | klinik penyakit dalam
+@kalimat Semoga
+明日[あした]~、~晴[は]れる と いい です ね 。 | Semoga besok cerah, ya.
+早[はや]く 風邪[かぜ]~が 治[なお]る と いい です ね 。 | Semoga pileknya cepat sembuh.
+試験[しけん]~に 合格[ごうかく]できる と いい なあ 。 | Semoga saja saya bisa lulus ujian.
+新[あたら]しい クラス~でも~、~友[とも]だち が できる と いい です 。 | Semoga di kelas baru pun saya mendapat teman.
+来年[らいねん]~も みんな~が 元気[げんき]だ と いい です 。 | Semoga tahun depan pun semua sehat.
+冬休[ふゆやす]み~に 雪[ゆき]~が 降[ふ]る と いい な 。 | Semoga turun salju saat liburan musim dingin.
+? Isi yang kosong: "Semoga besok cerah, ya." | 明日[あした] 、 晴[は]れる ＿ いい です ね 。 | と | を | へ
+@dialog Percakapan: Di kuil | Apa harapanmu?
+Yumi: 絵馬[えま] に 何[なに] を 書[か]きましたか 。 | Apa yang kamu tulis di papan permohonan?
+Andi: 日本語[にほんご] が 上手[じょうず] に なる と いい な と 書[か]きました 。 | Saya menulis semoga bahasa Jepang saya menjadi pandai.
+Yumi: すてき な 願[ねが]い です ね 。 | Harapan yang bagus, ya.
+Andi: ゆみ さん の 願[ねが]い は 何[なん] です か 。 | Apa harapanmu, Yumi?
+Yumi: 家族[かぞく] が 健康[けんこう] だ と いい です 。 | Semoga keluarga saya sehat.
+Andi: きっと かないます よ 。 | Pasti terkabul.
+
+@unit ja-b109 | てほしいです | Ingin kamu
+@panduan てほしいです
+Bentuk て ditambah **ほしいです** berarti **saya ingin (orang lain) melakukan**: **手伝ってほしいです**. Orangnya ditandai **に**.
+@panduan ないでほしい
+**ないでほしいです** berarti **saya harap jangan**.
+@kata Tugas kebun dan hewan
+草取[くさと]り | mencabut rumput
+雑草[ざっそう] | rumput liar
+肥料[ひりょう] | pupuk
+植木鉢[うえきばち] | pot tanaman
+犬[いぬ]の散歩[さんぽ] | mengajak anjing jalan
+餌[えさ] | pakan hewan
+小屋[こや] | kandang atau pondok
+皿洗[さらあら]い | cuci piring
+子守[こも]り | menjaga anak kecil
+味見[あじみ] | mencicipi masakan
+@kata Sampah dan daur ulang
+生[なま]ごみ | sampah dapur
+資源[しげん]ごみ | sampah yang bisa didaur ulang
+空[あ]き缶[かん] | kaleng kosong
+空[あ]き瓶[びん] | botol kaca kosong
+段[だん]ボール | kardus
+古新聞[ふるしんぶん] | koran bekas
+分別[ぶんべつ] | pemilahan sampah
+分[わ]けます | memisah-misahkan
+燃[も]えるごみ | sampah yang bisa dibakar
+@kata Berbagi tugas
+分担[ぶんたん] | pembagian tugas
+手間[てま] | kerepotan yang makan waktu
+頼[たの]み事[ごと] | hal yang dimintakan tolong
+家事[かじ] | pekerjaan rumah tangga
+役[やく]に立[た]ちます | berguna
+手分[てわ]けします | berbagi kerja
+任[まか]せます | memercayakan
+言[い]いつけます | menyuruh atau mengadukan
+忘[わす]れずに | jangan sampai lupa
+@kalimat Ingin kamu
+母[はは]~は~私[わたし]~に 皿洗[さらあら]い を して ほしい そうです 。 | Katanya ibu ingin saya mencuci piring.
+ちょっと 手伝[てつだ]って ほしい です 。 | Saya ingin kamu membantu sebentar.
+部屋[へや] を きれい~に して ほしい です 。 | Saya ingin kamar itu dibuat bersih.
+授業中[じゅぎょうちゅう]~は 静[しず]か~に して ほしい です 。 | Saya ingin kalian tenang saat pelajaran.
+ここ~に ごみ を 捨[す]てないで ほしい です 。 | Saya harap jangan membuang sampah di sini.
+もっと ゆっくり 話[はな]して ほしい です 。 | Saya ingin kamu berbicara lebih pelan.
+? Isi yang kosong: "Saya ingin kamu membantu sebentar." | ちょっと 手伝[てつだ]って ＿ です 。 | ほしい | ほしくて | ほしく
+@dialog Percakapan: Bagi tugas rumah | Minta tolong
+Ibu: アンディ 、 ごみ を 出[だ]して ほしい の 。 | Andi, Ibu ingin kamu membuang sampah ke luar.
+Andi: 今日[きょう] は 燃[も]える ごみ の 日[ひ] です か 。 | Apakah hari ini hari sampah yang bisa dibakar?
+Ibu: ええ 。 それから 、 犬[いぬ] の 散歩[さんぽ] も お願[ねが]いね 。 | Ya. Lalu tolong ajak anjing jalan juga, ya.
+Andi: いい です よ 。 お母[かあ]さん は 休[やす]んで ください 。 | Boleh. Ibu istirahat saja.
+Ibu: ありがとう 。 本当[ほんとう]に 助[たす]かる わ 。 | Terima kasih. Sungguh terbantu.
+Andi: 帰[かえ]ったら 、 皿洗[さらあら]い も します 。 | Sepulang nanti, saya juga akan cuci piring.
