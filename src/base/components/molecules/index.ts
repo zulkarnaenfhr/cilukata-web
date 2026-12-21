@@ -23,3 +23,4 @@ export * from './tombol-lewati';
 export * from './tombol-mik';
 export * from './tombol-suara';
 export * from './layar-pesan';
+export * from './kartu-ujian';

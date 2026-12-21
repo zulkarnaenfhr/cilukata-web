@@ -19,4 +19,13 @@ describe('BilahMain', () => {
     expect(container.querySelector('.main-bar__main')).toBeNull();
     expect(container.querySelector('.main-bar__selesai')?.textContent).toContain('Semua kata sudah ketahuan');
   });
+
+  it('tombol Buku kesalahan: angka hanya bila ada isinya; tetap ada saat semua selesai', () => {
+    const buka = vi.fn();
+    const { rerender } = render(<BilahMain judulSekarang="Salam" onMain={() => {}} onKeSekarang={() => {}} buku={{ jumlah: 0, onBuka: buka }} />);
+    expect(screen.getByRole('button', { name: 'Buku kesalahan' }).textContent).toBe('Kesalahan');
+    rerender(<BilahMain judulSekarang={null} onMain={() => {}} onKeSekarang={() => {}} buku={{ jumlah: 3, onBuka: buka }} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Buku kesalahan, 3 soal' }));
+    expect(buka).toHaveBeenCalled();
+  });
 });

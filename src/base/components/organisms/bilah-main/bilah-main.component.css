@@ -4,4 +4,7 @@
 .main-bar__main { flex: 1; flex-direction: column; gap: 1px; padding: 8px 12px; }
 .main-bar__main small { font-size: 13px; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .main-bar__lokasi { width: 56px; flex: none; padding: 0; }
-.main-bar__selesai { display: flex; align-items: center; gap: 12px; padding: 14px; font-weight: 600; }
+.main-bar__selesai { flex: 1; display: flex; align-items: center; gap: 12px; padding: 14px; font-weight: 600; }
+.main-bar__buku { width: 84px; flex: none; flex-direction: column; gap: 1px; padding: 6px; }
+.main-bar__buku small { font-size: 12px; font-weight: 700; }
+.main-bar__angka { display: inline-flex; align-items: center; gap: 4px; }

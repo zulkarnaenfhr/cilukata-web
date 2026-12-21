@@ -1,7 +1,7 @@
 // Kemajuan belajar: pelajaran selesai, XP, hari beruntun, penguncian, lompat, dan buku kesalahan.
 // Padanan `ProgressStore` di iOS (aturannya sama persis, termasuk perbaikan hari beruntun lintas zona waktu).
-// Perbedaan sengaja: hati tidak dipakai (tak terbatas), tanpa akun online, dan tanpa fitur fase 2/3
-// (ujian, ulangan kosakata, video call); kolom baru nanti ditambahkan sebagai kolom opsional.
+// Perbedaan sengaja: hati tidak dipakai (tak terbatas), tanpa akun online, dan tanpa video call (fase 3).
+// Kolom baru selalu opsional saat dibaca, supaya data lama tetap terbaca.
 import type { AppLanguage } from '@base/entity/app-language.model';
 import { isAppLanguage } from '@base/entity/app-language.model';
 import type { Course, CourseUnit, Lesson } from '@base/entity/course.model';
@@ -48,6 +48,10 @@ export interface ProgressData {
   soundEffects: boolean;
   /** Tampilkan pinyin atau cara baca di bawah teks (kolom ditambah di T16; bawaan menyala). */
   showPinyin: boolean;
+  /** Persen terbaik ujian akhir per id unit (T24). */
+  examBest: Record<string, number>;
+  /** Hari terakhir pemanasan tampil, "yyyy-MM-dd", untuk kedua bahasa bersama (T24). */
+  warmupDay: string | null;
 }
 
 /** Nilai awal untuk pelajar baru. */
@@ -55,7 +59,7 @@ export function defaultProgress(): ProgressData {
   return {
     completed: {}, skipped: [], xp: 0, streak: 0, lastStudyKey: null, dailyXP: {}, dailyGoal: 30,
     freeMode: false, userName: DEFAULT_NAME, chineseName: '', language: 'mandarin', mistakes: {},
-    soundEffects: true, showPinyin: true,
+    soundEffects: true, showPinyin: true, examBest: {}, warmupDay: null,
   };
 }
 
@@ -86,7 +90,8 @@ export function validateProgress(raw: unknown): ProgressData | null {
   const d = defaultProgress();
   const completed = countMap(raw.completed ?? {});
   const dailyXP = countMap(raw.dailyXP ?? {});
-  if (!completed || !dailyXP) return null;
+  const examBest = countMap(raw.examBest ?? {});
+  if (!completed || !dailyXP || !examBest) return null;
   const skipped = raw.skipped ?? [];
   if (!Array.isArray(skipped) || !skipped.every((s) => typeof s === 'string')) return null;
   if (!isCount(raw.xp ?? 0) || !isCount(raw.streak ?? 0)) return null;
@@ -111,6 +116,8 @@ export function validateProgress(raw: unknown): ProgressData | null {
     language: isAppLanguage(raw.language) ? raw.language : d.language,
     soundEffects: raw.soundEffects !== false,
     showPinyin: raw.showPinyin !== false,
+    examBest,
+    warmupDay: typeof raw.warmupDay === 'string' ? raw.warmupDay : null,
   };
 }
 
@@ -345,6 +352,26 @@ export class ProgressStore {
         delete book[oldest[0]];
       }
     }
+    this.save();
+  }
+
+  // MARK: Ujian akhir unit dan pemanasan
+
+  /** Persen terbaik ujian per id unit. */
+  get examBest(): Readonly<Record<string, number>> { return this.data.examBest; }
+
+  /** Nilai yang lebih rendah tidak menimpa. Ujian selesai terhitung untuk hari beruntun. */
+  finishExam(unitId: string, percent: number): void {
+    this.data.examBest[unitId] = Math.max(this.data.examBest[unitId] ?? 0, percent);
+    this.recordStudy();
+  }
+
+  /** Pemanasan hanya sekali sehari (tanggal perangkat). */
+  get warmupShownToday(): boolean { return this.data.warmupDay === this.todayKey; }
+
+  /** Pemanasan dianggap sudah muncul hari ini. */
+  markWarmupShown(): void {
+    this.data.warmupDay = this.todayKey;
     this.save();
   }
 

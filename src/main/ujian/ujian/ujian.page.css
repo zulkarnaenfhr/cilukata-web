@@ -1,0 +1,7 @@
+/* Gaya halaman Ujian akhir unit. Warna hanya lewat variabel tema. */
+.ujian { padding: 16px; }
+.ujian__unit { font-weight: 700; color: var(--teks-kedua); }
+.ujian__nilai { font-family: var(--huruf-judul); font-size: 44px; font-weight: 800; }
+.ujian__lemah { display: flex; flex-direction: column; gap: 8px; padding: 16px; text-align: left; }
+.ujian__lemah h2 { font-size: 14px; font-weight: 800; color: var(--teks-kedua); }
+.ujian__lemah ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-weight: 600; }

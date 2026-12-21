@@ -11,4 +11,13 @@ describe('KepalaPelajaran', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tutup pelajaran' }));
     expect(tutup).toHaveBeenCalled();
   });
+
+  it('pemanasan: judul kecil dan tombol "Lewati" bernama, tanpa tombol tutup', () => {
+    const lewati = vi.fn();
+    const { container } = render(<KepalaPelajaran nilai={0} onTutup={() => {}} onLewati={lewati} />);
+    expect(container.textContent).toContain('Pemanasan');
+    expect(screen.queryByRole('button', { name: 'Tutup pelajaran' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Lewati pemanasan' }));
+    expect(lewati).toHaveBeenCalled();
+  });
 });

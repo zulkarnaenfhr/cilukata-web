@@ -294,6 +294,46 @@ export const PESAN = {
   'pwa.offline.pembaruan': 'Sudah bisa dipakai tanpa internet. Versi baru menunggu diperbarui.',
   'pwa.offline.tidakAktif': 'Belum bisa dipakai tanpa internet di sini: browser ini tidak mendukungnya, atau halaman ini belum dibuka lewat alamat aman (https).',
 
+  // ---- sesi di luar pelajaran ----
+  'sesi.keluar.review': 'Latihan belum selesai. Jawaban yang sudah diperiksa tetap masuk hitungan.',
+  'sesi.keluar.exam': 'Nilai ujian tidak disimpan.',
+  'sesi.keluar.placement': 'Tes belum selesai. Tidak ada yang berubah.',
+  'pemanasan.judul': 'Pemanasan',
+  'pemanasan.lewati': 'Lewati',
+  'pemanasan.lewati.aria': 'Lewati pemanasan',
+
+  // ---- buku kesalahan ----
+  'buku.judul': 'Buku kesalahan',
+  'buku.tombol': 'Kesalahan',
+  'buku.tombol.aria': 'Buku kesalahan, {n} soal',
+  'buku.kosong': 'Belum ada kesalahan.',
+  'buku.daftar': 'Soal yang pernah salah',
+  'buku.jawaban': 'Jawaban: {jawaban}',
+  'buku.salah': 'salah {n} kali',
+  'buku.latihan': 'Latihan',
+  'buku.tidakBisa': 'Belum ada soal yang bisa dilatih sekarang',
+
+  // ---- ujian akhir unit ----
+  'ujian.judul': 'Ujian akhir unit',
+  'ujian.kartu': 'Ujian akhir unit, {nilai}',
+  'ujian.belumDicoba': 'Belum dicoba',
+  'ujian.nilaiLulus': 'Lulus {n}%',
+  'ujian.nilaiGagal': 'Belum lulus {n}%',
+  'ujian.ket': '{n} soal, tiap soal dijawab satu kali. Lulus kalau benar {persen}%.',
+  'ujian.kosong': 'Belum ada soal yang bisa diujikan sekarang.',
+  'ujian.mulai': 'Mulai ujian',
+  'ujian.nanti': 'Nanti dulu',
+  'ujian.lulus': 'Lulus',
+  'ujian.gagal': 'Belum lulus',
+  'ujian.lemah': 'Bagian yang masih lemah',
+  'ujian.lemah.butir': '{judul} ({n} salah)',
+  'ujian.takDijawab': 'Tidak ada soal yang dijawab, jadi tidak ada nilai.',
+  'ujian.takDijawab.judul': 'Belum ada nilai',
+  'ujian.selesai': 'Selesai',
+  'ujian.ulangi': 'Ulangi ujian',
+  'ujian.tidakAda.judul': 'Ujian belum terbuka',
+  'ujian.tidakAda.isi': 'Selesaikan semua pelajaran di unit ini dulu.',
+
   // ---- kartu hafalan ----
   'kartu.judul': 'Kartu hafalan',
   'kartu.simpan': 'Simpan ke kartu hafalan',

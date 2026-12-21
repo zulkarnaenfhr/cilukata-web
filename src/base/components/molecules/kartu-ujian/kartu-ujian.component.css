@@ -1,0 +1,3 @@
+/* Gaya komponen kartu-ujian. Warna hanya lewat variabel tema. */
+.kartu-ujian { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; min-height: 64px; padding: 12px 14px; text-align: left; }
+.kartu-ujian__judul { flex: 1; font-family: var(--huruf-judul); font-size: 17px; font-weight: 800; }

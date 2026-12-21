@@ -1,0 +1,9 @@
+/* Gaya halaman Buku kesalahan. Warna hanya lewat variabel tema. */
+.buku { display: flex; flex-direction: column; gap: 14px; padding: 16px 16px 0; }
+.buku__kosong { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 48px 0; font-weight: 600; }
+.buku__daftar { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.buku__baris { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; }
+.buku__petunjuk { font-size: 13px; color: var(--teks-kedua); }
+.buku__soal { font-size: 20px; font-weight: 700; }
+.buku__jawaban { font-weight: 600; color: var(--benar-tua); }
+.buku__bawah { position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 8px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); border-top: 2px solid var(--nonaktif); background: var(--latar); text-align: center; }

@@ -411,3 +411,28 @@ describe('pengaturan tampilan dan suara (T16)', () => {
     expect(lagi.soundEffects).toBe(false);
   });
 });
+
+describe('ProgressStore: data fase 2', () => {
+  it('data lama tanpa kolom ujian dan pemanasan tetap terbaca utuh', () => {
+    const storage = new MemoryStorage();
+    storage.setItem('cilukata.progress.v1', JSON.stringify({ v: 1, data: { completed: { 'b1-1': 2 }, xp: 30, mistakes: {} } }));
+    const p = new ProgressStore({ storage });
+    expect(p.loadStatus).toBe('ok');
+    expect(p.xp).toBe(30);
+    expect(p.examBest).toEqual({});
+    expect(p.warmupShownToday).toBe(false);
+  });
+
+  it('nilai ujian dan tanda pemanasan tersimpan, lalu terhapus oleh atur ulang', () => {
+    const storage = new MemoryStorage();
+    const p = new ProgressStore({ storage });
+    p.finishExam('u1', 70);
+    p.markWarmupShown();
+    const lagi = new ProgressStore({ storage });
+    expect(lagi.examBest).toEqual({ u1: 70 });
+    expect(lagi.warmupShownToday).toBe(true);
+    lagi.resetAll();
+    expect(new ProgressStore({ storage }).examBest).toEqual({});
+    expect(lagi.warmupShownToday).toBe(false);
+  });
+});

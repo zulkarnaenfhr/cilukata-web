@@ -1,3 +1,5 @@
 /* Gaya komponen kepala-pelajaran. Warna hanya lewat variabel tema. */
 .pel__atas { display: flex; align-items: center; gap: 6px; padding: 4px 20px 0 6px; }
 .pel__tutup { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--teks-kedua); border-radius: 50%; }
+.pel__judul { padding: 8px 20px 0; font-size: 14px; font-weight: 800; color: var(--teks-kedua); }
+.pel__lewati { flex: none; min-width: 64px; min-height: 44px; padding: 0; border: 0; background: transparent; font-weight: 700; color: var(--teks-kedua); }

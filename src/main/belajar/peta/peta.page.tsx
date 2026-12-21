@@ -1,7 +1,7 @@
 // Halaman Peta belajar: kartu tiap Bagian, spanduk unit yang menempel di atas saat digulir, kartu pelajaran,
 // dan satu tombol "Main" di bawah. Di layar lebar (>= 900 px) daftar di kiri dan panel mulai di kanan,
-// di layar sempit panel menjadi lembar bawah. Padanan `HomeView` di iOS (tanpa tes penempatan, ujian, buku
-// kesalahan, dan ulangan kosakata: itu fitur fase 2). Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
+// di layar sempit panel menjadi lembar bawah. Padanan `HomeView` di iOS, termasuk
+// kartu ujian akhir unit dan tombol Buku kesalahan. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
 import { Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
 import { KotakTanya } from '@base/components/molecules';
 import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, PanelMulai, PemberitahuanAplikasi, type ButirPelajaran } from '@base/components/organisms';
@@ -13,6 +13,8 @@ import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.messa
 import { kataIntip } from '@base/helper/util/unit.util';
 import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, useTanya } from '@base/hooks';
 import { resolvePeta } from '@resolver/peta.resolver';
+import { lulusUjian, ujianTersedia } from '@service/exam.service';
+import { entriBuku } from '@service/review.service';
 import { Fragment, useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
 import { PilihBahasa } from './pilih-bahasa.component';
 import './peta.page.css';
@@ -22,6 +24,12 @@ interface Pilihan {
   lesson: Lesson;
   unit: CourseUnit;
   warna: string;
+}
+
+/** Teks nilai terbaik di kartu ujian. */
+function nilaiUjian(terbaik: number | undefined): string {
+  if (terbaik === undefined) return pesan('ujian.belumDicoba');
+  return pesan(lulusUjian(terbaik) ? 'ujian.nilaiLulus' : 'ujian.nilaiGagal', { n: terbaik });
 }
 
 /** Halaman peta: memuat materi dulu (lewat resolver), lalu menggambar isinya. */
@@ -97,6 +105,8 @@ function PetaIsi({ course }: { course: Course }) {
   }, [tanya, progress, keKartu]);
 
   const pilih = useCallback((p: Pilihan) => setDipilih(p), []);
+  // Jumlah soal buku yang bisa ditampilkan (bahasa dan mode ini).
+  const jumlahSalah = useMemo(() => entriBuku(progress.mistakes, course).length, [course, versi, progress]);
   const pelajarBaru = progress.isNewLearner;
 
   // Daftar bagian dan unit: dibuat ulang hanya bila kemajuan atau materi berubah, bukan tiap kali panel dibuka.
@@ -126,6 +136,10 @@ function PetaIsi({ course }: { course: Course }) {
                     key={unit.id} nama={unit.title} zh={unit.zh} judul={unit.subtitle} warna={warna}
                     selesai={progress.completedCount(unit)} butir={butir} pelajarBaru={pelajarBaru}
                     onPilih={(lesson) => pilih({ lesson, unit, warna })}
+                    ujian={ujianTersedia(unit, progress) ? {
+                      nilai: nilaiUjian(progress.examBest[unit.id]), lulus: lulusUjian(progress.examBest[unit.id] ?? 0),
+                      onBuka: () => router.go(`/ujian/${encodeURIComponent(unit.id)}`),
+                    } : undefined}
                     onPanduan={unit.guide && unit.guide.length > 0 ? () => router.go(`/panduan/${encodeURIComponent(unit.id)}`) : undefined}
                   />
                 );
@@ -156,7 +170,7 @@ function PetaIsi({ course }: { course: Course }) {
           </>
         )}
         daftar={daftar}
-        bawah={<BilahMain judulSekarang={sekarang?.title ?? null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
+        bawah={<BilahMain buku={{ jumlah: jumlahSalah, onBuka: () => router.go('/buku') }} judulSekarang={sekarang?.title ?? null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
         rincian={dipilih ? (
           <PanelMulai
             judul={dipilih.lesson.title} subjudul={dipilih.lesson.subtitle} ikon={dipilih.lesson.icon}

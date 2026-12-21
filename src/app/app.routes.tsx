@@ -1,5 +1,7 @@
 // Daftar rute aplikasi. Rute yang tidak ada menampilkan halaman "tidak ketemu" (lihat `router.tsx`).
 import { KartuPage } from '@main/kartu-hafalan/kartu/kartu.page';
+import { BukuPage } from '@main/buku-kesalahan/buku/buku.page';
+import { UjianPage } from '@main/ujian/ujian/ujian.page';
 import { CariPage } from '@main/kamus/cari/cari.page';
 import { HurufPage } from '@main/kamus/huruf/huruf.page';
 import { KataPage } from '@main/kamus/kata/kata.page';
@@ -21,6 +23,8 @@ export const RUTE_APLIKASI: readonly Rute[] = [
   { pola: '/kamus', tampil: () => <CariPage /> },
   { pola: '/kamus/kata/:kata/:id', tampil: (param) => <KataPage kata={param.kata ?? ''} id={param.id ?? ''} /> },
   { pola: '/kamus/huruf/:ch', tampil: (param) => <HurufPage ch={param.ch ?? ''} /> },
+  { pola: '/buku', tampil: () => <BukuPage /> },
+  { pola: '/ujian/:unit', tampil: (param) => <UjianPage unitId={param.unit ?? ''} /> },
   { pola: '/kartu', tampil: () => <KartuPage /> },
   { pola: '/menulis', tampil: () => <DaftarTulisPage /> },
   { pola: '/menulis/huruf/:ch', tampil: (param) => <TulisHurufPage ch={param.ch ?? ''} /> },
