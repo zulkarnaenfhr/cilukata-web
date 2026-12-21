@@ -132,9 +132,11 @@ describe('bangunKursus', () => {
 雨[あめ] の ようです 。 | Seperti hujan.
 本[ほん] が 読[よ]めます 。 | Bisa membaca buku.
 字[じ] を 書[か]きます 。 | Menulis huruf.
+食[た]べた ばかり です 。 | Baru makan.
+帰[かえ]った ところ です 。 | Baru pulang.
 `;
     const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
-    const rancu = [['ほど', 'くらい'], ['くらい', 'ほど'], ['ために', 'ように'], ['ように', 'ために'], ['らしい', 'みたい'], ['みたい', 'らしい'], ['みたい', 'ようです'], ['ようです', 'みたい'], ['が', 'を']];
+    const rancu = [['ほど', 'くらい'], ['くらい', 'ほど'], ['ために', 'ように'], ['ように', 'ために'], ['らしい', 'みたい'], ['みたい', 'らしい'], ['みたい', 'ようです'], ['ようです', 'みたい'], ['が', 'を'], ['ばかり', 'ところ'], ['ところ', 'ばかり']];
     for (const s of soal) {
       for (const [a, b] of rancu) if (s.answer!.includes(a!)) expect(s.distractors, s.question).not.toContain(b);
     }

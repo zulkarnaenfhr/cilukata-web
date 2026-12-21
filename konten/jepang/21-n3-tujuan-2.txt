@@ -1,0 +1,161 @@
+# Bagian 9 · Tujuan dan keputusan (N3), unit 71-73: ようとする, ところ dan ばかり, まま dan っぱなし.
+
+@unit ja-b71 | ようとする | Berusaha dan hendak
+@panduan ようとします
+Bentuk ajakan ditambah **とします** berarti **berusaha** atau **hendak**: **赤ちゃんが立とうとしています** (bayi berusaha berdiri).
+@panduan としたとき dan としません
+**出かけようとしたとき** berarti saat hendak berangkat. **起きようとしません** berarti tidak mau berusaha bangun.
+@kata Gerak badan
+立[た]ち上[あ]がります | bangkit berdiri
+起[お]き上[あ]がります | bangun dari berbaring
+飛[と]び出[だ]します | melompat keluar
+振[ふ]り向[む]きます | menoleh ke belakang
+伸[の]ばします | menjulurkan, memanjangkan
+つかみます | mencengkeram
+抱[だ]きます | menggendong
+しゃがみます | berjongkok
+転[ころ]びます | jatuh tersandung
+踏[ふ]み出[だ]します | melangkah maju
+@kata Sekitar rumah
+物音[ものおと] | bunyi mencurigakan
+郵便屋[ゆうびんや]さん | pak pos
+宅配便[たくはいびん] | paket antaran
+留守[るす] | rumah sedang kosong
+隣人[りんじん] | tetangga
+塀[へい] | tembok pagar
+屋根[やね] | atap
+物置[ものおき] | gudang kecil
+植木[うえき] | tanaman hias
+網戸[あみど] | pintu kasa
+@kata Tiba-tiba
+突然[とつぜん] | tiba-tiba
+結局[けっきょく] | ujung-ujungnya
+やっと | akhirnya berhasil juga
+ちょうど | pas sekali
+なかなか | tak kunjung
+必死[ひっし] | mati-matian
+こっそり | diam-diam
+わざと | dengan sengaja
+思[おも]わず | secara refleks
+@kalimat Berusaha
+出[で]かけよう と した とき 、 雨[あめ]~が~降[ふ]りました 。 | Saat saya hendak berangkat, turun hujan.
+犬[いぬ]~が~外[そと]~へ 飛[と]び出[だ]そう と しました 。 | Anjing itu berusaha melompat keluar.
+弟[おとうと]~は~一人[ひとり]~で~服[ふく] を 着[き]よう と しています 。 | Adik laki-laki saya sedang berusaha memakai baju sendiri.
+赤[あか]ちゃん~が 立[た]ち上[あ]がろう と しています 。 | Bayi itu sedang berusaha berdiri.
+兄[あに]~は~なかなか 起[お]きよう と しません 。 | Kakak laki-laki saya tak kunjung mau bangun.
+猫[ねこ]~が~魚[さかな] を つかもう と しています 。 | Kucing itu sedang berusaha mencengkeram ikan.
+? Isi yang kosong: "Saya berusaha bangun lebih pagi." | 早[はや]く 起[お]きよう ＿ しています 。 | と | に | を
+@dialog Percakapan: Bunyi di gudang | Apa itu?
+Yumi: 昨日[きのう]~の~夜[よる] 、 何[なに]~か ありました か 。 | Tadi malam ada kejadian apa?
+Andi: 寝[ね]よう と した とき 、 物置[ものおき]~で~物音[ものおと] が 聞[き]こえました 。 | Saat hendak tidur, terdengar bunyi dari gudang.
+Yumi: 何[なん]~でした か 。 | Apa itu?
+Andi: そっと 見[み]ようと しました 。 すると 、 猫[ねこ] が 飛[と]び出[だ]しました 。 | Saya mencoba mengintip pelan-pelan. Lalu seekor kucing melompat keluar.
+Yumi: びっくりしました ね 。 | Kaget, ya.
+Andi: はい 。 思[おも]わず 笑[わら]いました 。 | Ya. Tanpa sadar saya tertawa.
+
+@unit ja-b72 | ところ ばかり | Baru akan dan baru saja
+@panduan ところです
+**るところです** berarti **baru akan**, **ているところです** berarti **sedang**, dan **たところです** berarti **baru saja**.
+@panduan たばかりです
+Bentuk た ditambah **ばかりです** berarti **baru saja** menurut perasaan pembicara, walaupun sudah beberapa waktu: **小学生になったばかりです**.
+@kata Cara memasak
+炊[た]きます | menanak nasi
+炒[いた]めます | menumis
+蒸[む]します | mengukus
+茹[ゆ]でます | merebus
+むきます | mengupas
+刻[きざ]みます | mencincang
+盛[も]り付[つ]けます | menata makanan di piring
+沸[わ]かします | mendidihkan air
+こぼします | menumpahkan
+焦[こ]がします | menghanguskan
+@kata Alat dapur
+フライパン | wajan datar
+まな板[いた] | talenan
+炊飯器[すいはんき] | penanak nasi
+電子[でんし]レンジ | pemanas gelombang mikro
+やかん | ceret
+しゃもじ | centong nasi
+エプロン | celemek
+布巾[ふきん] | lap dapur
+流[なが]し | bak cuci piring
+献立[こんだて] | susunan menu
+@kata Bumbu dan bahan
+醤油[しょうゆ] | kecap asin
+酢[す] | cuka
+味噌[みそ] | pasta kedelai Jepang
+油[あぶら] | minyak goreng
+こしょう | merica
+出汁[だし] | kaldu
+小麦粉[こむぎこ] | tepung terigu
+バター | mentega
+出来立[できた]て | baru matang
+@kalimat Sudah sampai mana?
+今[いま]~から~ご飯[はん] を 炊[た]く ところ です 。 | Sekarang saya baru akan menanak nasi.
+母[はは]~は~魚[さかな] を 焼[や]いている ところ です 。 | Ibu sedang memanggang ikan.
+ちょうど 帰[かえ]った ところ です 。 | Saya pas baru saja pulang.
+朝[あさ]ご飯[はん] を 食[た]べた ばかり です 。 | Saya baru saja sarapan.
+この パン は 焼[や]いた ばかり なので 、 熱[あつ]い です 。 | Roti ini baru saja dipanggang, jadi panas.
+弟[おとうと]~は~小学生[しょうがくせい]~に なった ばかり です 。 | Adik laki-laki saya baru saja menjadi murid SD.
+? Isi yang kosong: "Saya baru akan mandi." | 今[いま] から お風呂[ふろ] に 入[はい]る ＿ です 。 | ところ | とき | まま
+? Isi yang kosong: "Saya baru saja makan." | さっき 食[た]べた ＿ です 。 | ばかり | まえ | ながら
+@dialog Percakapan: Membuat kue | Lewat telepon
+Yumi: アンディ~さん 、 今[いま]~何[なに] を して います か 。 | Andi, sekarang sedang apa?
+Andi: 宿題[しゅくだい] を して いる ところ です 。 | Saya sedang mengerjakan PR.
+Yumi: 私[わたし]~は~今[いま]~から クッキー を 作[つく]る ところ です 。 | Saya baru akan membuat kue kering.
+Andi: いい です ね 。 宿題[しゅくだい] が 終[お]わったら 行[い]きます 。 | Asyik. Kalau PR selesai, saya ke sana.
+Yumi: バター~と~小麦粉[こむぎこ] は もう 買[か]いました 。 | Mentega dan terigu sudah saya beli.
+Andi: じゃあ 、 卵[たまご] を 持[も]って 行[い]きます 。 | Kalau begitu, saya bawa telur.
+
+@unit ja-b73 | まま っぱなし | Dibiarkan begitu saja
+@panduan まま
+Bentuk た atau kata benda + の ditambah **まま** berarti keadaan itu **dibiarkan tetap**: **窓を開けたまま寝ました**.
+@panduan っぱなし
+Kata kerja tanpa ます ditambah **っぱなし** berarti dibiarkan tanpa dibereskan, biasanya bernada keluhan: **つけっぱなし**.
+@kata Dibiarkan
+出[だ]しっぱなし | dibiarkan keluar terus
+つけっぱなし | dibiarkan menyala
+開[あ]けっぱなし | dibiarkan terbuka
+脱[ぬ]ぎっぱなし | dilepas lalu digeletakkan
+置[お]きっぱなし | ditinggal tergeletak
+そのまま | apa adanya, tanpa diubah
+裸足[はだし] | tanpa alas kaki
+手[て]ぶら | tidak membawa apa-apa
+横[よこ]になります | merebahkan diri
+くつろぎます | bersantai
+@kata Beres-beres
+整理[せいり] | memilah barang
+整頓[せいとん] | menata rapi
+散[ち]らかします | membuat berantakan
+散[ち]らかります | menjadi berantakan
+しまいます | menyimpan di tempatnya
+ほったらかし | terbengkalai
+収納[しゅうのう] | tempat penyimpanan
+押[お]し入[い]れ | lemari dinding
+たんす | lemari pakaian
+ハンガー | gantungan baju
+@kata Jangan boros
+もったいない | sayang kalau terbuang
+無駄[むだ] | sia-sia
+節約[せつやく] | berhemat
+電気代[でんきだい] | biaya listrik
+水道代[すいどうだい] | biaya air
+資源[しげん] | sumber daya alam
+環境[かんきょう] | lingkungan hidup
+だらしない | jorok, serampangan
+きちんと | dengan rapi dan benar
+@kalimat Jangan dibiarkan
+窓[まど] を 開[あ]けた まま 寝[ね]ました 。 | Saya tidur dengan jendela dibiarkan terbuka.
+靴[くつ] を はいた まま 部屋[へや]~に~入[はい]っては いけません 。 | Tidak boleh masuk kamar dengan sepatu masih dipakai.
+弟[おとうと]~は~テレビ を つけっぱなし~に しています 。 | Adik laki-laki saya membiarkan TV menyala terus.
+服[ふく] を 脱[ぬ]ぎっぱなし~に しないで ください 。 | Tolong jangan biarkan pakaian tergeletak.
+水[みず]~の~出[だ]しっぱなし~は もったいない です 。 | Sayang kalau air dibiarkan mengalir terus.
+使[つか]った~物[もの] を そのまま~に しては いけません 。 | Tidak boleh membiarkan barang bekas pakai begitu saja.
+? Isi yang kosong: "Saya tidur dengan lampu masih menyala." | 電気[でんき] を つけた ＿ 寝[ね]ました 。 | まま | ながら | ところ
+@dialog Percakapan: Kamar berantakan | Ditegur ibu
+Okasan: アンディ 、 部屋[へや] が 散[ち]らかって います よ 。 | Andi, kamarmu berantakan, lho.
+Andi: すみません 。 今[いま] 片付[かたづ]けます 。 | Maaf. Saya bereskan sekarang.
+Okasan: 電気[でんき] も つけっぱなし です よ 。 | Lampunya juga dibiarkan menyala, lho.
+Andi: うっかり して いました 。 | Saya lengah.
+Okasan: 使[つか]った~物[もの] は 押[お]し入[い]れ~に しまって ください 。 | Barang yang sudah dipakai simpan di lemari dinding, ya.
+Andi: はい 。 きちんと 整理[せいり]します 。 | Baik. Akan saya pilah dengan rapi.
