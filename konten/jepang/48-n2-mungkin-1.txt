@@ -44,7 +44,7 @@ Dipakai dalam berita dan pengumuman untuk hal buruk yang mungkin terjadi.
 海[うみ]~の~そば~では、~津波[つなみ]~の おそれ が あります 。 | Di tepi laut, dikhawatirkan terjadi tsunami.
 道路[どうろ]~が 凍結[とうけつ]する おそれ が あります 。 | Jalan dikhawatirkan membeku.
 明日[あした]~の~朝[あさ]~は 落雷[らくらい]~の おそれ が あります 。 | Besok pagi dikhawatirkan ada sambaran petir.
-早[はや]めに 高台[たかだい]~へ 避難[ひなん]して ください 。 | Segeralah mengungsi ke tempat tinggi.
+早[はや]めに~高台[たかだい]~へ 避難[ひなん]して ください 。 | Segeralah mengungsi ke tempat tinggi.
 ? Isi yang kosong: "Karena hujan deras, dikhawatirkan sungai meluap." | 大雨[おおあめ] で 、 川[かわ] が 氾濫[はんらん]する ＿ が あります 。 | おそれ | つもり | ついで
 @dialog Percakapan: Berita cuaca | Menonton televisi
 Yumi: 今夜[こんや]~は 大雨[おおあめ]~に なる そうです よ 。 | Katanya malam ini hujan deras.
@@ -99,9 +99,9 @@ Hanya dipakai untuk akibat yang tidak diinginkan, sebagai peringatan.
 個人情報[こじんじょうほう]~を 載[の]せる と、~悪用[あくよう]され かねません 。 | Kalau memajang data pribadi, bisa-bisa disalahgunakan.
 放[ほう]って おく と、~病気[びょうき]~が 悪化[あっか]し かねません 。 | Kalau dibiarkan, penyakitnya bisa-bisa memburuk.
 送[おく]る 前[まえ]に、~内容[ないよう]~を 読[よ]み返[かえ]しましょう 。 | Sebelum mengirim, ayo baca ulang isinya.
-? Isi yang kosong: "Cara bicara itu bisa-bisa menimbulkan salah paham." | その 言[い]い方[かた] は 誤解[ごかい] を 招[まね]き ＿ 。 | かねません | はじめます | おわります
+? Isi yang kosong: "Cara bicara itu bisa-bisa menimbulkan salah paham." | その 言[い]い方[かた] は 誤解[ごかい] を 招[まね]き ＿ 。 | かねません | ことが あります | わけです
 @dialog Percakapan: Mau mengunggah foto | Ingatkan teman
-Andi: この~写真[しゃしん]~を インターネット~に 載[の]せよう と 思[おも]います 。 | Saya mau mengunggah foto ini ke internet.
+Andi: この~写真[しゃしん]~を~インターネット~に 載[の]せよう と 思[おも]います 。 | Saya mau mengunggah foto ini ke internet.
 Yumi: ちょっと 待[ま]って 。 名札[なふだ]~が 写[うつ]って います よ 。 | Tunggu dulu. Papan namanya kelihatan, lho.
 Andi: 本当[ほんとう] だ 。 気[き]が つきません でした 。 | Benar juga. Saya tidak sadar.
 Yumi: そのまま では 、~知[し]らない~人[ひと]~に 名前[なまえ]~を 知[し]られ かねません 。 | Kalau begitu saja, namamu bisa diketahui orang asing.
@@ -152,7 +152,7 @@ Dipakai petugas atau pegawai toko untuk menolak dengan sopan. Bentuknya positif,
 理由[りゆう]~が わからない と、~賛成[さんせい]し かねます 。 | Kalau alasannya tidak jelas, saya tidak dapat menyetujuinya.
 恐[おそ]れ入[い]ります が、~こちら~で~少々[しょうしょう] お待[ま]ち ください 。 | Mohon maaf, silakan tunggu sebentar di sini.
 ご予約[よやく]~は~電話[でんわ]~で 承[うけたまわ]って おります 。 | Pemesanan kami terima lewat telepon.
-? Isi yang kosong: "Pertanyaan itu tidak dapat kami jawab." | その ご質問[しつもん] に は お答[こた]え し ＿ 。 | かねます | ています | たいです
+? Isi yang kosong: "Pertanyaan itu tidak dapat kami jawab." | その ご質問[しつもん] に は お答[こた]え し ＿ 。 | かねます | ことです | わけです
 @dialog Percakapan: Barang tertinggal | Menelepon penginapan
 Andi: 忘[わす]れ物[もの]~を した かもしれない ん です が 。 | Sepertinya ada barang saya yang tertinggal.
 Tenin: お部屋[へや]~の~番号[ばんごう]~が わからない と 、~お調[しら]べ いたしかねます 。 | Kalau nomor kamarnya tidak diketahui, kami tidak dapat memeriksanya.

@@ -46,7 +46,7 @@ Dipakai saat pembicara sangat yakin karena melihat tanda-tandanya, walaupun belu
 これほど~上手[じょうず]~なのは、~毎日[まいにち] 練習[れんしゅう]した に 違[ちが]いありません 。 | Sebagus ini, pasti dia berlatih tiap hari.
 母[はは]~は~この~贈[おく]り物[もの]~を 喜[よろこ]ぶ に 違[ちが]いありません 。 | Ibu pasti senang dengan hadiah ini.
 その~説明[せつめい]~には 矛盾[むじゅん]~が あります 。 | Dalam penjelasan itu ada pertentangan.
-名探偵[めいたんてい]~は 小[ちい]さな~手[て]がかり~も 見落[みお]としません 。 | Detektif ulung tidak melewatkan petunjuk sekecil apa pun.
+名探偵[めいたんてい]~は~小[ちい]さな~手[て]がかり~も 見落[みお]としません 。 | Detektif ulung tidak melewatkan petunjuk sekecil apa pun.
 ? Isi yang kosong: "Jejak itu pasti jejak kucing." | あの 足跡[あしあと] は 猫[ねこ] の もの に ＿ 。 | 違[ちが]いありません | すぎません | ほか ありません
 @dialog Percakapan: Kue yang hilang | Teka-teki di dapur
 Yumi: 机[つくえ]~の 上[うえ] の クッキー~が なくなって います 。 | Kue kering di atas meja hilang.
@@ -99,11 +99,11 @@ Lebih kuat dan lebih santai daripada **に違いない**. Banyak dipakai dalam o
 夜中[よなか]~に~食[た]べたら、~太[ふと]る に 決[き]まって います 。 | Kalau makan tengah malam, sudah pasti gemuk.
 練習[れんしゅう]~を 休[やす]んだら、~下手[へた]に なる に 決[き]まって います 。 | Kalau absen latihan, sudah pasti jadi kurang mahir.
 みんな~と~一緒[いっしょ]~の ほう が 楽[たの]しい に 決[き]まって います 。 | Sudah jelas lebih seru bersama semuanya.
-案[あん]の定[じょう]、~弟[おとうと]~は 宿題[しゅくだい]~を 忘[わす]れました 。 | Benar saja, adik lupa PR-nya.
-正月[しょうがつ]~には~家族[かぞく]~で かるた~を します 。 | Saat tahun baru, kami sekeluarga bermain karuta.
+案[あん]の定[じょう]、~弟[おとうと]~は~宿題[しゅくだい]~を 忘[わす]れました 。 | Benar saja, adik lupa PR-nya.
+正月[しょうがつ]~には~家族[かぞく]~で~かるた~を します 。 | Saat tahun baru, kami sekeluarga bermain karuta.
 ? Isi yang kosong: "Hal begitu sudah jelas mustahil." | そんな こと は 無理[むり] に ＿ 。 | 決[き]まって います | 比[くら]べて います | 対[たい]して います
 @dialog Percakapan: Tebak pemenang | Sebelum lomba estafet
-Andi: 今年[ことし]も 三組[さんくみ]~が 勝[か]つ に 決[き]まって います 。 | Tahun ini juga sudah pasti kelas tiga yang menang.
+Andi: 今年[ことし]も~三組[さんくみ]~が 勝[か]つ に 決[き]まって います 。 | Tahun ini juga sudah pasti kelas tiga yang menang.
 Yumi: それ は 分[わ]かりません よ 。 | Itu belum tentu, lho.
 Andi: 三組[さんくみ] に は 速[はや]い 人[ひと] が 多[おお]い です から 。 | Soalnya di kelas tiga banyak yang larinya cepat.
 Yumi: でも 、 うち の 組[くみ] は 毎朝[まいあさ] 練習[れんしゅう]して います 。 | Tetapi kelas kita berlatih tiap pagi.
@@ -153,7 +153,7 @@ Dipakai untuk mengatakan sesuatu tidak sebanyak atau sepenting yang mungkin diki
 反対[はんたい]した~人[ひと]~は 全体[ぜんたい]~の~一割[いちわり] に すぎません 。 | Yang tidak setuju hanya sepuluh persen dari semuanya.
 それ~は~うわさ に すぎません 。 | Itu hanya kabar burung.
 小遣[こづか]い~の~半分[はんぶん]~を 貯金[ちょきん]して います 。 | Saya menabung setengah dari uang saku.
-? Isi yang kosong: "Ini hanya satu contoh." | これ は 一[ひと]つ の 例[れい] に ＿ 。 | すぎません | なります | 違[ちが]いありません
+? Isi yang kosong: "Ini hanya satu contoh." | これ は 一[ひと]つ の 例[れい] に ＿ 。 | すぎません | よって | ついて
 @dialog Percakapan: Menabung untuk sepeda | Buku catatan uang
 Yumi: お小遣[こづか]い~を ためて、~自転車[じてんしゃ]~を 買[か]う そうです ね 。 | Katanya kamu menabung uang saku untuk beli sepeda.
 Andi: はい 。 でも 、~まだ~三千円[さんぜんえん] に すぎません 。 | Iya. Tetapi baru tiga ribu yen saja.

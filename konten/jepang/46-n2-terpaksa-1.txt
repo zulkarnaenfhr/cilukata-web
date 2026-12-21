@@ -156,7 +156,7 @@ Bukan soal tidak sanggup, melainkan ada alasan kepantasan atau tanggung jawab. *
 後輩[こうはい]~の~手本[てほん]~に ならなければ なりません 。 | Saya harus menjadi contoh bagi adik kelas.
 ? Isi yang kosong: "Ini rahasia, jadi tidak boleh saya ceritakan." | 秘密[ひみつ] なので 、 話[はな]す ＿ 。 | わけ に は いきません | こと が できます | ように して います
 @dialog Percakapan: Diajak pergi | Ada latihan
-Yumi: 明日[あした] 、~一緒[いっしょ]に 買[か]い物[もの]~に 行[い]きません か 。 | Besok mau belanja bersama?
+Yumi: 明日[あした] 、~一緒[いっしょ]に~買[か]い物[もの]~に 行[い]きません か 。 | Besok mau belanja bersama?
 Andi: すみません 。 練習[れんしゅう]~を 休[やす]む わけ に は いかない んです 。 | Maaf. Saya tidak bisa absen latihan.
 Yumi: 大会[たいかい] が 近[ちか]い んです か 。 | Lombanya sudah dekat?
 Andi: はい 。 それに 私[わたし] は リーダー です 。 | Iya. Lagi pula saya ketua regu.

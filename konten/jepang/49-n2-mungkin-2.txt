@@ -44,8 +44,8 @@ Batang bentuk ます ditambah **得る** berarti **bisa terjadi**: **それは�
 火星[かせい]~にも~水[みず]~が あった こと は、~十分[じゅうぶん]に 考[かんが]え 得[え]ます 。 | Sangat bisa dipikirkan bahwa di Mars pun dulu ada air.
 人[ひと]~は~だれ~でも~失敗[しっぱい]し 得[え]ます 。 | Siapa pun bisa saja gagal.
 氷[こおり]~は~熱[ねつ]~で 水[みず]~に なります 。 | Es menjadi air karena panas.
-植物[しょくぶつ]~は~光合成[こうごうせい]~で 酸素[さんそ]~を 作[つく]ります 。 | Tumbuhan membuat oksigen lewat fotosintesis.
-? Isi yang kosong: "Tidak mungkin penjelasan ini salah." | この 説明[せつめい] が 間違[まちが]い だ と いう こと は あり ＿ 。 | 得[え]ません | たいです | はじめます
+植物[しょくぶつ]~は~光合成[こうごうせい]~で~酸素[さんそ]~を 作[つく]ります 。 | Tumbuhan membuat oksigen lewat fotosintesis.
+? Isi yang kosong: "Tidak mungkin penjelasan ini salah." | この 説明[せつめい] が 間違[まちが]い だ と いう こと は あり ＿ 。 | 得[え]ません | ことです | わけです
 @dialog Percakapan: Kehidupan di planet lain | Di museum sains
 Yumi: 宇宙人[うちゅうじん]~は 本当[ほんとう]に いる と 思[おも]います か 。 | Menurutmu alien benar-benar ada?
 Andi: 宇宙[うちゅう]~は 広[ひろ]い から 、~あり 得[え]る と 思[おも]います 。 | Alam semesta luas, jadi menurut saya bisa saja.
@@ -99,7 +99,7 @@ Dipakai dalam obrolan dengan teman. Bentuk sopannya **っこありません**, t
 あんな~高[たか]い~木[き]~には 登[のぼ]れっこ ありません 。 | Mana mungkin bisa memanjat pohon setinggi itu.
 練習[れんしゅう]しない と、~上手[じょうず]に なりっこ ありません 。 | Tanpa latihan, mana mungkin jadi mahir.
 彼[かれ]~の~話[はなし]~は~少[すこ]し 大[おお]げさ です 。 | Ceritanya agak dibesar-besarkan.
-? Isi yang kosong: "Mana mungkin hafal semuanya dalam sehari." | 一日[いちにち] で 全部[ぜんぶ] 覚[おぼ]えられ ＿ 。 | っこ ありません | た ばかり です | ても いい です
+? Isi yang kosong: "Mana mungkin hafal semuanya dalam sehari." | 一日[いちにち] で 全部[ぜんぶ] 覚[おぼ]えられ ＿ 。 | っこ ありません | ことです | わけです
 @dialog Percakapan: Lari melawan juara | Sebelum lomba
 Andi: 一組[いちくみ]~の~田中[たなか]さん~には 勝[か]てっこ ない よ 。 | Mana mungkin menang melawan Tanaka dari kelas satu.
 Yumi: どうして そう 思[おも]う んです か 。 | Kenapa kamu pikir begitu?
@@ -152,11 +152,11 @@ Berbeda dengan **にくい** yang soal cara, **がたい** menyatakan hati sulit
 この~古[ふる]い~町[まち]~は~離[はな]れ がたい 魅力[みりょく]~が あります 。 | Kota tua ini punya daya tarik yang membuat sulit beranjak.
 どちら~の~作品[さくひん]~も~すばらしくて、~選[えら]び がたい です 。 | Kedua karya sama bagusnya, sulit memilih.
 京都[きょうと]~には~古都[こと]~の~面影[おもかげ]~が 残[のこ]って います 。 | Di Kyoto masih tersisa wajah ibu kota lama.
-? Isi yang kosong: "Itu cerita yang sulit dipercaya." | それ は 信[しん]じ ＿ 話[はなし] です 。 | がたい | たての | たがる
+? Isi yang kosong: "Itu cerita yang sulit dipercaya." | それ は 信[しん]じ ＿ 話[はなし] です 。 | がたい | ことの | ばかりの
 @dialog Percakapan: Kenangan karyawisata | Melihat foto lama
 Yumi: この~写真[しゃしん]~を 覚[おぼ]えて います か 。 | Masih ingat foto ini?
 Andi: 修学旅行[しゅうがくりょこう]~の 写真[しゃしん] です ね 。 忘[わす]れ がたい です 。 | Foto karyawisata, ya. Sulit dilupakan.
 Yumi: お寺[てら] の 庭[にわ] が きれい でした ね 。 | Taman kuilnya indah, ya.
 Andi: はい 。 静[しず]か で 、 趣[おもむき] が ありました 。 | Iya. Tenang dan punya cita rasa.
-Yumi: この 写真[しゃしん] は だれ に も あげがたい です 。 | Foto ini sulit saya berikan kepada siapa pun.
-Andi: じゃあ 、 コピー を 一枚[いちまい] ください 。 | Kalau begitu, beri saya salinannya satu.
+Yumi: この 写真[しゃしん] は 本当[ほんとう]に 捨[す]てがたい です 。 | Foto ini sungguh sayang untuk dibuang.
+Andi: じゃあ 、 アルバム に はって おきましょう 。 | Kalau begitu, ayo kita tempel di album.

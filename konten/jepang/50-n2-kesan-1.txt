@@ -29,7 +29,7 @@ Dipakai untuk keadaan yang baru terasa sedikit, biasanya keadaan yang kurang bai
 あせも | biang keringat
 夏[なつ]バテ | lesu karena hawa panas
 時差[じさ]ぼけ | lelah karena beda waktu
-@kata Perawatan
+@kata Perawatan dan rasa lelah
 消毒液[しょうどくえき] | cairan antiseptik
 うがい薬[ぐすり] | obat kumur
 氷枕[こおりまくら] | bantal es
@@ -41,13 +41,13 @@ Dipakai untuk keadaan yang baru terasa sedikit, biasanya keadaan yang kurang bai
 疲[つか]れ目[め] | mata lelah
 太[ふと]り気味[ぎみ] | agak kegemukan
 @kalimat Agak
-今日[きょう]~は 少[すこ]し 風邪[かぜ] 気味[ぎみ] です 。 | Hari ini saya agak masuk angin.
+今日[きょう]~は~少[すこ]し 風邪[かぜ] 気味[ぎみ] です 。 | Hari ini saya agak masuk angin.
 最近[さいきん]、~父[ちち]~は 疲[つか]れ 気味[ぎみ] です 。 | Belakangan ini ayah agak kelelahan.
-この~時計[とけい]~は 少[すこ]し 遅[おく]れ 気味[ぎみ] です 。 | Jam ini agak lambat.
+この~時計[とけい]~は~少[すこ]し 遅[おく]れ 気味[ぎみ] です 。 | Jam ini agak lambat.
 寝不足[ねぶそく] 気味[ぎみ]なので、~早[はや]く 寝[ね]ます 。 | Karena agak kurang tidur, saya akan cepat tidur.
 熱[ねつ]~が ある とき は、~無理[むり]しないで ください 。 | Kalau demam, jangan memaksakan diri.
 転[ころ]んで、~足[あし]~に~擦[す]り傷[きず]~が できました 。 | Saya jatuh dan kaki saya lecet.
-? Isi yang kosong: "Hari ini saya agak masuk angin." | 今日[きょう] は 少[すこ]し 風邪[かぜ] ＿ です 。 | 気味[ぎみ] | ばかり | 向[む]け
+? Isi yang kosong: "Hari ini saya agak masuk angin." | 今日[きょう] は 少[すこ]し 風邪[かぜ] ＿ です 。 | 気味[ぎみ] | あいだ | ついで
 @dialog Percakapan: Di ruang kesehatan | Kepala terasa berat
 Dokter: どう しました か 。 | Ada keluhan apa?
 Andi: 朝[あさ]~から 風邪[かぜ] 気味[ぎみ] な ん です 。 | Dari pagi saya agak masuk angin.
@@ -92,15 +92,15 @@ Dipakai untuk kecenderungan yang biasanya tidak diharapkan, misalnya **忘れが
 停滞[ていたい] | tertahan tidak bergerak
 先送[さきおく]り | menunda ke lain waktu
 @kalimat Cenderung
-冬[ふゆ]~は 運動[うんどう]~が 不足[ふそく]し がち です 。 | Di musim dingin, orang cenderung kurang gerak.
+冬[ふゆ]~は~運動[うんどう]~が 不足[ふそく]し がち です 。 | Di musim dingin, orang cenderung kurang gerak.
 忙[いそが]しい~と、~朝[あさ]ご飯[はん]~を 抜[ぬ]き がち です 。 | Kalau sibuk, orang cenderung melewatkan sarapan.
 弟[おとうと]~は 子[こ]どもの 時[とき]、~病気[びょうき] がち でした 。 | Waktu kecil, adik saya sering sakit.
 漢字[かんじ]~の~書[か]き順[じゅん]~は 忘[わす]れ がち です 。 | Urutan goresan kanji cenderung mudah terlupa.
-六月[ろくがつ]~は 雨[あめ]~の~日[ひ]~が 多[おお]く なり がち です 。 | Pada bulan Juni, hari hujan cenderung banyak.
+六月[ろくがつ]~は~雨[あめ]~の~日[ひ]~が 多[おお]く なり がち です 。 | Pada bulan Juni, hari hujan cenderung banyak.
 出[で]かける 前[まえ]に、~持[も]ち物[もの]~を 確[たし]かめましょう 。 | Sebelum berangkat, ayo periksa barang bawaan.
-? Isi yang kosong: "Kalau sibuk, orang cenderung melewatkan sarapan." | 忙[いそが]しい と 、 朝[あさ]ご飯[はん] を 抜[ぬ]き ＿ です 。 | がち | たて | っこない
+? Isi yang kosong: "Kalau sibuk, orang cenderung melewatkan sarapan." | 忙[いそが]しい と 、 朝[あさ]ご飯[はん] を 抜[ぬ]き ＿ です 。 | がち | こと | わけ
 @dialog Percakapan: Sering lupa | Barang ketinggalan
-Andi: また 体操服[たいそうふく]~を 忘[わす]れて しまいました 。 | Saya lupa membawa baju olahraga lagi.
+Andi: また~体操服[たいそうふく]~を 忘[わす]れて しまいました 。 | Saya lupa membawa baju olahraga lagi.
 Yumi: 月曜日[げつようび]~は 忘[わす]れ がち です よ ね 。 | Hari Senin memang cenderung lupa, ya.
 Andi: どう すれば いい でしょう か 。 | Sebaiknya bagaimana?
 Yumi: 寝[ね]る 前[まえ] に かばん を 確[たし]かめたら どう です か 。 | Bagaimana kalau tas diperiksa sebelum tidur?
@@ -147,12 +147,12 @@ Banyak dipakai dalam obrolan. Bentuknya berubah seperti kata sifat い: **子供
 斬新[ざんしん] | baru dan berani
 @kalimat Terkesan
 弟[おとうと]~は 飽[あ]きっぽい 性格[せいかく] です 。 | Adik saya bersifat cepat bosan.
-この~服[ふく]~は 少[すこ]し 子供[こども]っぽい です 。 | Baju ini agak kekanak-kanakan.
+この~服[ふく]~は~少[すこ]し 子供[こども]っぽい です 。 | Baju ini agak kekanak-kanakan.
 今日[きょう]~の~スープ~は 水[みず]っぽい です 。 | Sup hari ini terlalu encer.
 祖父[そふ]~は 忘[わす]れっぽく なりました 。 | Kakek menjadi mudah lupa.
-遠[とお]く~に 白[しろ]っぽい~建物[たてもの]~が 見[み]えます 。 | Di kejauhan terlihat gedung keputih-putihan.
+遠[とお]く~に~白[しろ]っぽい~建物[たてもの]~が 見[み]えます 。 | Di kejauhan terlihat gedung keputih-putihan.
 長[なが]い~雨[あめ]~で、~部屋[へや]~が 湿[しめ]っぽい です 。 | Karena hujan lama, kamar terasa lembap.
-? Isi yang kosong: "Adik saya bersifat cepat bosan." | 弟[おとうと] は 飽[あ]き ＿ 性格[せいかく] です 。 | っぽい | がたい | かねない
+? Isi yang kosong: "Adik saya bersifat cepat bosan." | 弟[おとうと] は 飽[あ]き ＿ 性格[せいかく] です 。 | っぽい | ことの | わけの
 @dialog Percakapan: Memilih baju | Di toko pakaian
 Yumi: この~水玉[みずたま]の~シャツ~は どう です か 。 | Bagaimana kemeja corak bulat-bulat ini?
 Andi: かわいい です が 、 僕[ぼく] に は 子供[こども]っぽい と 思[おも]います 。 | Lucu, tetapi menurut saya kekanak-kanakan untuk saya.

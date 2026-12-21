@@ -42,8 +42,8 @@ Dipakai untuk hal yang terlalu banyak dan biasanya tidak menyenangkan: **間違�
 公園[こうえん]~から 帰[かえ]った~弟[おとうと]~は 泥[どろ] だらけ でした 。 | Adik yang pulang dari taman penuh lumpur.
 この~作文[さくぶん]~は~間違[まちが]い~だらけ です 。 | Karangan ini penuh kesalahan.
 古[ふる]い~本棚[ほんだな]~は~ほこり~だらけ に なって いました 。 | Rak buku lama menjadi penuh debu.
-傷[きず] だらけ~の~机[つくえ]~を 大切[たいせつ]に 使[つか]って います 。 | Saya merawat baik meja yang penuh goresan.
-週末[しゅうまつ]~に、~家族[かぞく]~で 大掃除[おおそうじ]~を しました 。 | Akhir pekan, sekeluarga bersih-bersih besar.
+傷[きず] だらけ~の~机[つくえ]~を~大切[たいせつ]に 使[つか]って います 。 | Saya merawat baik meja yang penuh goresan.
+週末[しゅうまつ]~に、~家族[かぞく]~で~大掃除[おおそうじ]~を しました 。 | Akhir pekan, sekeluarga bersih-bersih besar.
 使[つか]った~道具[どうぐ]~は 元[もと]~の~場所[ばしょ]~に 戻[もど]して ください 。 | Tolong kembalikan alat yang sudah dipakai ke tempatnya.
 ? Isi yang kosong: "Karangan ini penuh kesalahan." | この 作文[さくぶん] は 間違[まちが]い ＿ です 。 | だらけ | がてら | おき
 @dialog Percakapan: Pulang main bola | Di depan pintu
@@ -93,10 +93,10 @@ Artinya dekat dengan **そう**, tetapi lebih sering muncul dalam cerita. Dipaka
 見上[みあ]げます | mendongak melihat
 見回[みまわ]します | melihat ke sekeliling
 @kalimat Tampak
-弟[おとうと]~は 寂[さび]しげ~な~顔[かお]~で 窓[まど]~の~外[そと]~を 見[み]て いました 。 | Adik memandang ke luar jendela dengan wajah kesepian.
-犬[いぬ]~が 不安[ふあん]げ~に こちら~を 見[み]て います 。 | Anjing itu melihat ke sini dengan tampak khawatir.
-妹[いもうと]~は 得意[とくい]げ~に 絵[え]~を 見[み]せました 。 | Adik perempuan memperlihatkan gambarnya dengan bangga.
-祖母[そぼ]~は 懐[なつ]かしげ~に 写真[しゃしん]~を 眺[なが]めて います 。 | Nenek memandangi foto dengan penuh kenangan.
+弟[おとうと]~は 寂[さび]しげ~な~顔[かお]~で~窓[まど]~の~外[そと]~を 見[み]て いました 。 | Adik memandang ke luar jendela dengan wajah kesepian.
+犬[いぬ]~が 不安[ふあん]げ~に~こちら~を 見[み]て います 。 | Anjing itu melihat ke sini dengan tampak khawatir.
+妹[いもうと]~は 得意[とくい]げ~に~絵[え]~を 見[み]せました 。 | Adik perempuan memperlihatkan gambarnya dengan bangga.
+祖母[そぼ]~は 懐[なつ]かしげ~に~写真[しゃしん]~を 眺[なが]めて います 。 | Nenek memandangi foto dengan penuh kenangan.
 猫[ねこ]~は 眠[ねむ]たげ~な~目[め]~を して います 。 | Mata kucing itu tampak mengantuk.
 褒[ほ]められて、~彼女[かのじょ]~は 恥[は]ずかしげ~に 笑[わら]いました 。 | Saat dipuji, dia tertawa malu-malu.
 ? Isi yang kosong: "Adik memandang ke luar dengan wajah kesepian." | 弟[おとうと] は 寂[さび]し ＿ な 顔[かお] で 外[そと] を 見[み]て いました 。 | げ | がち | ぶり
@@ -153,7 +153,7 @@ Dipakai untuk mengumpamakan hal yang sebenarnya tidak begitu. Sering berpasangan
 彼[かれ]~は~何[なに]も なかった かのように 笑[わら]って います 。 | Dia tertawa seakan-akan tidak terjadi apa-apa.
 花[はな]びら~が~雪[ゆき]~の よう に 舞[ま]って います 。 | Kelopak bunga melayang seperti salju.
 山[やま]~の~上[うえ]~から~の~景色[けしき]~は 別世界[べっせかい]~の よう でした 。 | Pemandangan dari puncak gunung seperti dunia lain.
-? Isi yang kosong: "Seakan-akan sedang bermimpi." | まるで 夢[ゆめ] を 見[み]て いる ＿ です 。 | かのよう | おそれ | 一方[いっぽう]
+? Isi yang kosong: "Seakan-akan sedang bermimpi." | まるで 夢[ゆめ] を 見[み]て いる ＿ です 。 | かのよう | おそれ | ついで
 @dialog Percakapan: Foto liburan | Menunjukkan gambar
 Andi: これ は 旅行[りょこう]~で 撮[と]った~写真[しゃしん]~です 。 | Ini foto yang saya ambil saat berwisata.
 Yumi: わあ 、~まるで 絵[え]~の よう です ね 。 | Wah, seperti lukisan.
