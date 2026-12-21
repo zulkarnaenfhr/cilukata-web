@@ -1,0 +1,111 @@
+# Bagian 31 (penutup) dan Bagian 32 (awal), N1 unit 203-204: ともなく, 極まりない.
+
+@unit ja-b203 | ともなく | Tanpa maksud tertentu
+@panduan ともなく
+Kata kerja kamus ditambah **ともなく** berarti **tanpa sengaja** atau **tanpa jelas**: **見るともなく見ていました** (menonton tanpa benar-benar memperhatikan).
+@panduan Dengan kata tanya
+Bersama kata tanya berarti **entah**: **どこからともなく** (entah dari mana), **誰ともなく** (entah siapa dulu), **何ともなく** (tanpa alasan jelas).
+@kata Melamun
+ぼうっと | melongo tanpa fokus
+漠然[ばくぜん] | samar tanpa kejelasan
+何気[なにげ]なく | tanpa maksud khusus
+無意識[むいしき] | di luar kesadaran
+ふと | mendadak tanpa disengaja
+知[し]らず知[し]らず | tanpa disadari
+何[なん]となく | entah mengapa
+物思[ものおも]い | sedang memikirkan sesuatu
+夢想[むそう] | mengkhayal
+考[かんが]え事[ごと] | sesuatu yang dipikirkan
+@kata Tempat bersantai
+窓辺[まどべ] | tepi jendela
+黄昏[たそがれ] | senja yang temaram
+薄暮[はくぼ] | menjelang gelap
+川辺[かわべ] | tepi sungai
+揺[ゆ]り椅子[いす] | kursi goyang
+視線[しせん] | arah pandang
+手持[ても]ち無沙汰[ぶさた] | bingung tidak ada yang dikerjakan
+暇[ひま]つぶし | pengisi waktu luang
+鼻歌[はなうた] | bersenandung kecil
+雲[くも]の流[なが]れ | gerak awan
+@kata Suara dan pandangan
+虫[むし]の音[ね] | suara serangga
+蝉時雨[せみしぐれ] | riuh suara jangkrik seperti hujan
+せせらぎ | gemericik sungai kecil
+頬杖[ほおづえ] | menopang dagu dengan tangan
+耳[みみ]を傾[かたむ]けます | mendengarkan dengan saksama
+見[み]つめます | menatap lekat
+口[くち]ずさみます | bersenandung pelan
+呟[つぶや]きます | bergumam
+空[そら]を仰[あお]ぎます | mendongak melihat langit
+目[め]で追[お]います | mengikuti dengan pandangan
+@kalimat Tanpa sengaja
+テレビ~を~見[み]る ともなく 見[み]て いました 。 | Saya menonton televisi tanpa benar-benar memperhatikan.
+窓[まど]~の~外[そと]~を~見[み]る ともなく 見[み]て いました 。 | Saya memandang ke luar jendela tanpa tujuan.
+どこ から ともなく 、~いい~匂[にお]い~が して きました 。 | Entah dari mana, tercium bau yang harum.
+誰[だれ] ともなく 、~歌[うた]い~始[はじ]めました 。 | Entah siapa yang mulai, semua jadi bernyanyi.
+何[なに] ともなく 、~空[そら]~を~仰[あお]ぎました 。 | Tanpa alasan jelas, saya mendongak ke langit.
+聞[き]く ともなく~聞[き]いた~鼻歌[はなうた]~が、~耳[みみ]~に~残[のこ]って います 。 | Senandung yang kudengar sambil lalu tertinggal di telinga.
+? Isi yang kosong: "Saya menonton televisi tanpa benar-benar memperhatikan." | テレビ を 見[み]る ＿ 見[み]て いました 。 | ともなく | べく | が 早[はや]いか
+@dialog Percakapan: Sore di tepi sungai | Sepulang sekolah
+Yumi: 何[なに] を して いる の ですか 。 | Kamu sedang apa?
+Andi: 川[かわ]~を 見[み]る ともなく 見[み]て います 。 | Saya sedang memandangi sungai tanpa tujuan.
+Yumi: ぼうっと して いた の です ね 。 | Kamu sedang melamun, ya.
+Andi: はい 。~どこ から ともなく 、~虫[むし]~の~音[ね]~が 聞[き]こえて きます 。 | Iya. Entah dari mana, terdengar suara serangga.
+Yumi: 気持[きも]ち が いい です ね 。 | Rasanya nyaman, ya.
+Andi: 時々[ときどき] こう して 休[やす]む の も いい です よ 。 | Sesekali beristirahat begini juga bagus.
+
+@bagian ja-s32 | Bagian 32 · Penegasan perasaan | 強調と感情 | Menegaskan perasaan kuat, dari yang buruk sampai yang membahagiakan | N1
+
+@unit ja-b204 | きわまりない | Sangat sekali
+@panduan 極まりない
+Kata sifat な (akar kata) atau kata sifat い ditambah **極まりない** berarti **sangat sekali**: **失礼極まりない** (sungguh kurang ajar), **危険極まりない** (sangat berbahaya).
+@panduan Perasaan buruk
+Hampir selalu untuk penilaian yang buruk, jadi tidak dipakai untuk pujian. Ragam tulis dan pidato.
+@kata Perilaku buruk
+無礼[ぶれい] | tidak sopan
+不愉快[ふゆかい] | tidak menyenangkan
+横暴[おうぼう] | semena-mena
+不条理[ふじょうり] | tidak masuk akal
+愚[おろ]か | bodoh
+軽薄[けいはく] | ringan dan dangkal
+浅[あさ]はか | picik dan kurang pikir
+不謹慎[ふきんしん] | tidak pantas pada situasi tertentu
+無責任[むせきにん] | tidak bertanggung jawab
+無作法[ぶさほう] | tidak tahu tata krama
+@kata Hal yang tidak patut
+不躾[ぶしつけ] | lancang
+恥知[はじし]らず | tidak tahu malu
+礼儀知[れいぎし]らず | tidak tahu sopan santun
+無茶[むちゃ] | berlebihan tanpa pikir
+無謀[むぼう] | nekat tanpa perhitungan
+無意味[むいみ] | tidak ada artinya
+不衛生[ふえいせい] | tidak higienis
+粗末[そまつ] | buruk dan kurang layak
+粗雑[そざつ] | kasar dan asal-asalan
+窮屈[きゅうくつ] | sempit dan terasa mengekang
+@kata Perasaan tidak enak
+煩[わずら]わしい | merepotkan
+見苦[みぐる]しい | tidak enak dipandang
+嘆[なげ]かわしい | menyedihkan
+みっともない | memalukan
+腹立[はらだ]たしい | menjengkelkan
+忌々[いまいま]しい | sangat menjengkelkan
+横柄[おうへい] | angkuh dan sok kuasa
+高慢[こうまん] | sombong
+生半可[なまはんか] | setengah-setengah
+中途半端[ちゅうとはんぱ] | tidak tuntas
+@kalimat Tidak patut
+人[ひと]~の~失敗[しっぱい]~を~笑[わら]う の は 失礼[しつれい]~極[きわ]まりない です 。 | Menertawakan kegagalan orang sungguh tidak sopan.
+ごみ~を~道[みち]~に~捨[す]てる なんて、~不愉快[ふゆかい]~極[きわ]まりない 。 | Membuang sampah di jalan sungguh menjengkelkan.
+約束[やくそく]~を 破[やぶ]る の は 無責任[むせきにん]~極[きわ]まりない 話[はなし] です 。 | Mengingkari janji adalah hal yang amat tidak bertanggung jawab.
+ルール~を~守[まも]らない~態度[たいど]~は~不謹慎[ふきんしん]~極[きわ]まりない です 。 | Sikap tidak menaati aturan sungguh tidak pantas.
+この 道[みち]~は~暗[くら]くて~危険[きけん]~極[きわ]まりない 。 | Jalan ini gelap dan sangat berbahaya.
+この 部屋[へや]~は~窮屈[きゅうくつ]~極[きわ]まりない です 。 | Kamar ini sangat sempit dan pengap.
+? Isi yang kosong: "Menertawakan kegagalan orang sungguh tidak sopan." | 人[ひと] の 失敗[しっぱい] を 笑[わら]う の は 失礼[しつれい] ＿ です 。 | 極[きわ]まりない | べく | まみれ
+@dialog Percakapan: Aturan di perpustakaan | Di meja resepsionis
+Sensei: 図書館[としょかん] で 大声[おおごえ] で 話[はな]す の は どう 思[おも]います か 。 | Bagaimana pendapatmu tentang berbicara keras di perpustakaan?
+Andi: 迷惑[めいわく] だ と 思[おも]います 。 | Menurut saya mengganggu.
+Sensei: はい 。~他[ほか]の 人[ひと] に とって 迷惑[めいわく]~極[きわ]まりない です 。 | Ya. Bagi orang lain sungguh mengganggu.
+Andi: 小[ちい]さい 声[こえ] で 話[はな]す よう に します 。 | Saya akan berbicara pelan.
+Sensei: そう して ください 。 | Silakan lakukan begitu.
+Andi: はい 、~気[き]を つけます 。 | Baik, saya akan hati-hati.
