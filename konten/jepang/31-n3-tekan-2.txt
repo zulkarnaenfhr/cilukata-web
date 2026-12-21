@@ -1,0 +1,160 @@
+# Bagian 14 · Menekankan dan membatasi (N3), unit 103-105: さえ, など / なんか, てばかりいます.
+
+@unit ja-b103 | さえ | Bahkan
+@panduan さえ
+**さえ** berarti **bahkan**, untuk hal yang biasanya pasti bisa: **ひらがなさえ読めません** (bahkan hiragana pun tidak bisa baca).
+@panduan でさえ
+Untuk pelaku sering dipakai **でさえ**: **先生でさえ分かりません** (guru pun tidak tahu).
+@kata Keadaan darurat
+緊急[きんきゅう] | darurat
+避難所[ひなんじょ] | tempat pengungsian
+訓練[くんれん] | latihan siaga
+備蓄[びちく] | simpanan cadangan
+救助[きゅうじょ] | pertolongan penyelamatan
+通報[つうほう] | melapor ke petugas
+余震[よしん] | gempa susulan
+安否[あんぴ] | kabar keselamatan
+高台[たかだい] | tanah tinggi
+非常口[ひじょうぐち] | pintu darurat
+@kata Perlengkapan
+毛布[もうふ] | selimut tebal
+消火器[しょうかき] | alat pemadam api
+体温計[たいおんけい] | termometer badan
+ヘルメット | helm
+持[も]ち出[だ]し袋[ぶくろ] | tas siaga bencana
+応急手当[おうきゅうてあて] | pertolongan pertama
+傷[きず] | luka
+出血[しゅっけつ] | pendarahan
+備[そな]えます | bersiap-siap
+誘導[ゆうどう]します | mengarahkan orang
+@kata Saat genting
+慌[あわ]てます | panik terburu-buru
+混乱[こんらん] | kekacauan
+心細[こころぼそ]い | merasa sendirian dan cemas
+恐[おそ]ろしい | mengerikan
+息苦[いきぐる]しい | sesak napas
+遭難[そうなん] | tersesat di gunung atau laut
+熟睡[じゅくすい]します | tidur nyenyak
+余力[よりょく] | sisa tenaga
+一言[ひとこと] | sepatah kata
+@kalimat Bahkan
+ひらがな さえ まだ 読[よ]めません 。 | Bahkan hiragana pun belum bisa saya baca.
+先生[せんせい] で さえ 分[わ]かりません でした 。 | Guru pun tidak tahu.
+忙[いそが]しくて、~昼[ひる]ご飯[はん] を 食[た]べる 時間[じかん] さえ ありません 。 | Saya sibuk, waktu makan siang pun tidak ada.
+彼[かれ]~は~家族[かぞく]~に さえ 何[なに]も 言[い]いませんでした 。 | Dia tidak berkata apa-apa, bahkan kepada keluarganya.
+喉[のど]が 痛[いた]くて、~水[みず] さえ 飲[の]めません 。 | Tenggorokan saya sakit, air pun tidak bisa saya minum.
+子[こ]ども で さえ 避難所[ひなんじょ]~の~場所[ばしょ] を 知[し]って います 。 | Anak kecil pun tahu letak tempat pengungsian.
+? Isi yang kosong: "Bahkan hiragana pun belum bisa saya baca." | ひらがな ＿ まだ 読[よ]めません 。 | さえ | へ | と
+@dialog Percakapan: Latihan siaga | Siap sebelum terjadi
+Yumi: 明日[あした] は 避難[ひなん] の 訓練[くんれん] が あります ね 。 | Besok ada latihan evakuasi, ya.
+Andi: 私[わたし] は 避難所[ひなんじょ] の 場所[ばしょ] さえ 知[し]りません 。 | Saya bahkan tidak tahu letak tempat pengungsian.
+Yumi: 駅[えき] の 近[ちか]く の 学校[がっこう] です よ 。 | Sekolah di dekat stasiun, lho.
+Andi: 持[も]ち出[だ]し袋[ぶくろ] も 準備[じゅんび]した ほうが いい です か 。 | Sebaiknya tas siaga bencana juga disiapkan?
+Yumi: ええ 。 水[みず] と 食[た]べ物[もの] を 入[い]れて おきましょう 。 | Ya. Mari masukkan air dan makanan dari sekarang.
+Andi: 今日[きょう] 家族[かぞく] と 一緒[いっしょ]に 作[つく]ります 。 | Hari ini saya akan membuatnya bersama keluarga.
+
+@unit ja-b104 | など・なんか | Semacam itu
+@panduan など
+**など** berarti **dan lain-lain** atau **semacam**: **はさみやのりなどを使います**.
+@panduan なんか
+**なんか** adalah bentuk santai dari など: **お菓子なんかどうですか** (kue, misalnya, bagaimana?).
+@kata Perabot dan bagian rumah
+天井[てんじょう] | langit-langit
+床[ゆか] | lantai
+雨戸[あまど] | daun penutup jendela luar
+食器棚[しょっきだな] | lemari piring
+物干[ものほ]し | jemuran
+流[なが]し台[だい] | bak cuci piring
+洗面所[せんめんじょ] | ruang cuci muka
+座椅子[ざいす] | kursi lantai bersandaran
+こたつ | meja penghangat
+扇風機[せんぷうき] | kipas angin
+@kata Perkakas rumah
+洗濯機[せんたくき] | mesin cuci
+冷房[れいぼう] | pendingin ruangan
+電球[でんきゅう] | bola lampu
+雑巾[ぞうきん] | kain pel
+洗剤[せんざい] | sabun cuci
+ちりとり | pengki
+お玉[たま] | sendok sayur
+泡立[あわだ]て器[き] | pengocok telur
+缶切[かんき]り | pembuka kaleng
+爪切[つめき]り | gunting kuku
+@kata Alat tulis dan karya
+はさみ | gunting
+のり | lem
+セロテープ | selotip
+ホッチキス | stapler
+分度器[ぶんどき] | busur derajat
+虫眼鏡[むしめがね] | kaca pembesar
+磁石[じしゃく] | magnet
+電卓[でんたく] | kalkulator
+裁縫箱[さいほうばこ] | kotak jahit
+@kalimat Dan semacamnya
+机[つくえ]~の~上[うえ]~に~はさみ や のり など が あります 。 | Di atas meja ada gunting, lem, dan semacamnya.
+週末[しゅうまつ]~は~掃除[そうじ] や 洗濯[せんたく] など を します 。 | Akhir pekan saya bersih-bersih, mencuci, dan semacamnya.
+お茶[ちゃ] なんか いかが です か 。 | Teh, misalnya, mau?
+虫[むし] なんか 怖[こわ]くない です 。 | Serangga semacam itu tidak menakutkan.
+工作[こうさく]~で~は~紙[かみ] や 箱[はこ] など を 使[つか]います 。 | Dalam prakarya dipakai kertas, kotak, dan semacamnya.
+冬[ふゆ]~は~こたつ や 毛布[もうふ] など が 欲[ほ]しく なります 。 | Saat musim dingin, meja penghangat, selimut, dan semacamnya terasa diinginkan.
+? Isi yang kosong: "Di atas meja ada gunting, lem, dan semacamnya." | はさみ や のり ＿ が あります 。 | など | しか | へ
+@dialog Percakapan: Bersih-bersih | Bagi tugas
+Yumi: 掃除[そうじ] を 手伝[てつだ]いましょうか 。 | Mau saya bantu bersih-bersih?
+Andi: ありがとう 。 雑巾[ぞうきん] で 床[ゆか] を 拭[ふ]いて ください 。 | Terima kasih. Tolong lap lantai dengan kain pel.
+Yumi: 窓[まど] なんか も 拭[ふ]きます か 。 | Jendela dan semacamnya juga dilap?
+Andi: はい 、 お願[ねが]いします 。 | Ya, tolong.
+Yumi: 洗剤[せんざい] は どこ に あります か 。 | Sabun cucinya di mana?
+Andi: 洗面所[せんめんじょ] の 棚[たな] に あります 。 | Ada di rak di ruang cuci muka.
+
+@unit ja-b105 | てばかりいます | Melulu
+@panduan てばかりいます
+Bentuk て ditambah **ばかりいます** berarti **terus-terusan** atau **melulu**: **弟はゲームをしてばかりいます**.
+@panduan Nada keluhan
+Pola ini biasanya dipakai untuk mengeluh, jadi hati-hati memakainya kepada orang lain.
+@kata Kebiasaan
+夜更[よふ]かし | begadang
+間食[かんしょく] | ngemil di luar jam makan
+長電話[ながでんわ] | menelepon lama-lama
+三日坊主[みっかぼうず] | semangat cuma sebentar
+生活習慣[せいかつしゅうかん] | pola hidup harian
+癖[くせ] | tabiat yang berulang
+食[た]べ過[す]ぎ | makan kebanyakan
+片付[かたづ]け | beres-beres
+手伝[てつだ]い | bantuan di rumah
+寝坊助[ねぼすけ] | tukang bangun siang
+@kata Watak
+几帳面[きちょうめん] | sangat rapi dan teliti
+のんき | santai tak banyak pikiran
+短気[たんき] | pemarah
+頑固[がんこ] | keras kepala
+おしゃべり | suka mengobrol
+面倒[めんどう]くさい | malas dan merasa repot
+反抗[はんこう] | sikap melawan
+注意力[ちゅういりょく] | daya perhatian
+言[い]い訳[わけ] | dalih
+愚痴[ぐち] | keluh kesah
+@kata Tingkah laku
+怠[なま]けます | bermalas-malasan
+さぼります | membolos
+笑[わら]います | tertawa
+ふざけます | bercanda kelewatan
+はしゃぎます | heboh kegirangan
+ごろごろします | berguling-guling santai
+ぼんやりします | melamun
+うとうとします | terkantuk-kantuk
+いらいらします | jengkel tidak sabar
+@kalimat Melulu
+弟[おとうと]~は~ゲーム を して ばかり います 。 | Adik laki-laki saya main gim melulu.
+妹[いもうと]~は~朝[あさ]から 泣[な]いて ばかり います 。 | Adik perempuan saya menangis melulu sejak pagi.
+兄[あに]~は~最近[さいきん] 寝[ね]て ばかり います 。 | Kakak laki-laki saya belakangan ini tidur melulu.
+遊[あそ]んで ばかり いる と 、 成績[せいせき] が 下[さ]がります よ 。 | Kalau main melulu, nilaimu akan turun, lho.
+文句[もんく] を 言[い]って ばかり いないで、~手伝[てつだ]って ください 。 | Jangan mengomel melulu, tolong bantu.
+甘[あま]い もの を 食[た]べて ばかり いる の は よくない です 。 | Makan yang manis-manis melulu itu tidak baik.
+? Isi yang kosong: "Adik laki-laki saya main gim melulu." | 弟[おとうと] は ゲーム を して ＿ います 。 | ばかり | しか | へ
+@dialog Percakapan: Di rumah | Main gim terus
+Ibu: アンディ 、 また ゲーム を して いる の 。 | Andi, main gim lagi?
+Andi: 宿題[しゅくだい] は もう 終[お]わりました よ 。 | PR-nya sudah selesai, kok.
+Ibu: でも 、 遊[あそ]んで ばかり いる でしょう 。 | Tetapi kamu main melulu, bukan?
+Andi: ごめんなさい 。 何[なに] か 手伝[てつだ]いましょうか 。 | Maaf. Ada yang bisa saya bantu?
+Ibu: じゃ 、 お皿[さら] を 並[なら]べて ください 。 | Kalau begitu, tolong tata piringnya.
+Andi: はい 、 分[わ]かりました 。 | Baik, saya mengerti.

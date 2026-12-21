@@ -97,7 +97,7 @@ Kata benda ditambah **として** berarti **sebagai**: **クラスの代表と�
 この~町[まち]~は~温泉[おんせん]の 町[まち]~と して 有名[ゆうめい] です 。 | Kota kecil ini terkenal sebagai kota pemandian air panas.
 留学生[りゅうがくせい]~と して~日本[にほん]へ 来[き]ました 。 | Saya datang ke Jepang sebagai pelajar asing.
 委員長[いいんちょう]~と して 意見[いけん] を まとめます 。 | Sebagai ketua, saya merangkum pendapat.
-? Isi yang kosong: "Saya berpidato sebagai wakil kelas." | クラス の 代表[だいひょう] ＿ 発表[はっぴょう]します 。 | として | について | によって
+? Isi yang kosong: "Saya berpidato sebagai wakil kelas." | クラス の 代表[だいひょう] ＿ 発表[はっぴょう]します 。 | として | にとって | によると
 @dialog Percakapan: Pemilihan ketua | Siapa ketuanya?
 Yumi: 今年[ことし] の 委員長[いいんちょう] は 誰[だれ] です か 。 | Siapa ketua kelas tahun ini?
 Andi: 私[わたし] が 選[えら]ばれました 。 | Saya yang terpilih.
@@ -150,7 +150,7 @@ Kata kerja bentuk kamus ditambah **につれて** berarti **seiring**: **大き�
 時間[じかん]~が たつ~に~つれて 上手[じょうず]~に~なりました 。 | Seiring waktu berlalu, saya menjadi pandai.
 経済[けいざい]~の~発展[はってん]~と ともに 生活[せいかつ] が 変[か]わりました 。 | Seiring perkembangan ekonomi, kehidupan berubah.
 年[とし]~と ともに 考[かんが]え方[かた] も 変[か]わります 。 | Seiring umur, cara berpikir pun berubah.
-? Isi yang kosong: "Seiring musim semi mendekat, udara menjadi hangat." | 春[はる] が 近[ちか]づく ＿ 暖[あたた]かく なります 。 | につれて | によると | として
+? Isi yang kosong: "Seiring musim semi mendekat, udara menjadi hangat." | 春[はる] が 近[ちか]づく ＿ 暖[あたた]かく なります 。 | につれて | によると | にとって
 @dialog Percakapan: Tinggi badan | Sudah besar
 Yumi: 弟[おとうと]さん 、 大[おお]きく なりました ね 。 | Adik laki-lakimu sudah besar, ya.
 Andi: はい 。 身長[しんちょう] が 十[じっ]センチ 伸[の]びました 。 | Ya. Tinggi badannya bertambah sepuluh senti.
