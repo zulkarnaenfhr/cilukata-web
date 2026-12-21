@@ -1,0 +1,163 @@
+# Bagian 24 · Keadaan dan kesan (N2), unit 164-166: だらけ, げ, かのようだ.
+
+@unit ja-b164 | だらけ | Penuh dengan
+@panduan だらけ
+Kata benda ditambah **だらけ** berarti **penuh dengan**: **靴が泥だらけです** (sepatunya penuh lumpur).
+@panduan Kesan tidak rapi
+Dipakai untuk hal yang terlalu banyak dan biasanya tidak menyenangkan: **間違いだらけ** (penuh kesalahan).
+@kata Kotoran
+汚[よご]れ | noda kotoran
+油汚[あぶらよご]れ | noda minyak
+紙[かみ]くず | remah kertas
+食[た]べかす | sisa remah makanan
+水垢[みずあか] | kerak air
+かび | jamur di tempat lembap
+さび | karat
+くもの巣[す] | sarang laba-laba
+抜[ぬ]け毛[げ] | rambut rontok
+しみ | bercak yang meresap
+@kata Alat bersih-bersih
+バケツ | ember
+たわし | sikat sabut
+スポンジ | spons
+はたき | kemoceng
+モップ | alat pel
+ごみ袋[ぶくろ] | kantong sampah
+軍手[ぐんて] | sarung tangan kerja
+前掛[まえか]け | celemek pinggang
+雑巾[ぞうきん]がけ | mengepel dengan kain
+吸[す]い取[と]り紙[がみ] | kertas penyerap
+@kata Membersihkan
+こすります | menggosok
+すすぎます | membilas
+まみれ | berlumuran
+大掃除[おおそうじ] | bersih-bersih besar
+整理整頓[せいりせいとん] | menata rapi
+草[くさ]むしり | mencabuti rumput
+水拭[みずぶ]き | mengelap dengan lap basah
+掃[は]き掃除[そうじ] | menyapu lantai
+しわくちゃ | kusut tidak keruan
+穴[あな]あき | berlubang
+@kalimat Penuh
+公園[こうえん]~から 帰[かえ]った~弟[おとうと]~は 泥[どろ] だらけ でした 。 | Adik yang pulang dari taman penuh lumpur.
+この~作文[さくぶん]~は~間違[まちが]い~だらけ です 。 | Karangan ini penuh kesalahan.
+古[ふる]い~本棚[ほんだな]~は~ほこり~だらけ に なって いました 。 | Rak buku lama menjadi penuh debu.
+傷[きず] だらけ~の~机[つくえ]~を 大切[たいせつ]に 使[つか]って います 。 | Saya merawat baik meja yang penuh goresan.
+週末[しゅうまつ]~に、~家族[かぞく]~で 大掃除[おおそうじ]~を しました 。 | Akhir pekan, sekeluarga bersih-bersih besar.
+使[つか]った~道具[どうぐ]~は 元[もと]~の~場所[ばしょ]~に 戻[もど]して ください 。 | Tolong kembalikan alat yang sudah dipakai ke tempatnya.
+? Isi yang kosong: "Karangan ini penuh kesalahan." | この 作文[さくぶん] は 間違[まちが]い ＿ です 。 | だらけ | がてら | おき
+@dialog Percakapan: Pulang main bola | Di depan pintu
+Yumi: まあ 、~服[ふく]~が 泥[どろ] だらけ じゃ ありません か 。 | Aduh, bajumu penuh lumpur begitu.
+Andi: 雨[あめ]~の あと で 、~サッカー~を した ん です 。 | Saya main sepak bola sesudah hujan.
+Yumi: 家[いえ] に 入[はい]る 前[まえ] に 、 靴[くつ] を 脱[ぬ]いで ください 。 | Sebelum masuk rumah, lepas sepatumu.
+Andi: はい 。 自分[じぶん] で 洗[あら]います 。 | Baik. Saya cuci sendiri.
+Yumi: ブラシ は 風呂場[ふろば] に あります よ 。 | Sikatnya ada di kamar mandi, lho.
+Andi: ありがとう 。 きれい に して おきます 。 | Terima kasih. Akan saya bersihkan.
+
+@unit ja-b165 | げ | Tampak ada rasa
+@panduan げ
+Batang kata sifat ditambah **げ** berarti **tampak**: **寂しげな顔** (wajah yang tampak kesepian).
+@panduan Ragam tulis
+Artinya dekat dengan **そう**, tetapi lebih sering muncul dalam cerita. Dipakai untuk perasaan orang yang terlihat dari luar.
+@kata Perasaan yang terlihat
+うれしげ | tampak senang
+寂[さび]しげ | tampak kesepian
+不安[ふあん]げ | tampak khawatir
+得意[とくい]げ | tampak bangga diri
+満足[まんぞく]げ | tampak puas
+意味[いみ]ありげ | tampak menyimpan maksud
+悲[かな]しげ | tampak sedih
+恥[は]ずかしげ | tampak malu-malu
+眠[ねむ]たげ | tampak mengantuk
+名残惜[なごりお]しげ | tampak berat berpisah
+@kata Raut dan suara
+顔色[かおいろ] | rona wajah
+横顔[よこがお] | wajah dari samping
+後[うし]ろ姿[すがた] | sosok dari belakang
+仕草[しぐさ] | gerak-gerik kecil
+口調[くちょう] | nada bicara
+声色[こわいろ] | warna suara
+眼差[まなざ]し | sorot mata
+笑[え]み | senyum
+足取[あしど]り | cara melangkah
+眉[まゆ] | alis
+@kata Gerak badan
+うつむきます | menundukkan kepala
+首[くび]を~振[ふ]ります | menggeleng
+腕[うで]を~組[く]みます | melipat tangan di dada
+胸[むね]を~張[は]ります | membusungkan dada
+背伸[せの]びします | berjinjit meregangkan badan
+まばたきします | mengedipkan mata
+どもります | bicara terbata-bata
+立[た]ち尽[つ]くします | berdiri terpaku
+見上[みあ]げます | mendongak melihat
+見回[みまわ]します | melihat ke sekeliling
+@kalimat Tampak
+弟[おとうと]~は 寂[さび]しげ~な~顔[かお]~で 窓[まど]~の~外[そと]~を 見[み]て いました 。 | Adik memandang ke luar jendela dengan wajah kesepian.
+犬[いぬ]~が 不安[ふあん]げ~に こちら~を 見[み]て います 。 | Anjing itu melihat ke sini dengan tampak khawatir.
+妹[いもうと]~は 得意[とくい]げ~に 絵[え]~を 見[み]せました 。 | Adik perempuan memperlihatkan gambarnya dengan bangga.
+祖母[そぼ]~は 懐[なつ]かしげ~に 写真[しゃしん]~を 眺[なが]めて います 。 | Nenek memandangi foto dengan penuh kenangan.
+猫[ねこ]~は 眠[ねむ]たげ~な~目[め]~を して います 。 | Mata kucing itu tampak mengantuk.
+褒[ほ]められて、~彼女[かのじょ]~は 恥[は]ずかしげ~に 笑[わら]いました 。 | Saat dipuji, dia tertawa malu-malu.
+? Isi yang kosong: "Adik memandang ke luar dengan wajah kesepian." | 弟[おとうと] は 寂[さび]し ＿ な 顔[かお] で 外[そと] を 見[み]て いました 。 | げ | がち | ぶり
+@dialog Percakapan: Teman pindah sekolah | Sepulang sekolah
+Yumi: 田中[たなか]さん 、~何[なに]か 言[い]いたげ な~様子[ようす]~でした ね 。 | Tanaka tadi tampak ingin mengatakan sesuatu, ya.
+Andi: 来月[らいげつ] 、~引[ひ]っ越[こ]す そうです 。 | Katanya bulan depan dia pindah rumah.
+Yumi: それ で 寂[さび]しげ だった んです ね 。 | Pantas dia tampak kesepian.
+Andi: みんな で 手紙[てがみ] を 書[か]きません か 。 | Mau kita semua menulis surat?
+Yumi: いい です ね 。 写真[しゃしん] も はりましょう 。 | Bagus. Kita tempel foto juga.
+Andi: きっと 喜[よろこ]んで くれます よ 。 | Dia pasti senang.
+
+@unit ja-b166 | かのようだ | Seakan-akan
+@panduan かのようだ
+Bentuk biasa ditambah **かのようだ** berarti **seakan-akan**: **まるで夢を見ているかのようです** (seakan-akan sedang bermimpi).
+@panduan Padahal bukan
+Dipakai untuk mengumpamakan hal yang sebenarnya tidak begitu. Sering berpasangan dengan **まるで**. Di depan kata benda menjadi **かのような**.
+@kata Perumpamaan
+あたかも | bagaikan
+さながら | persis seperti
+幻[まぼろし] | bayangan yang tidak nyata
+別世界[べっせかい] | dunia lain
+楽園[らくえん] | taman surga
+宝石[ほうせき] | batu permata
+綿菓子[わたがし] | gulali kapas
+蜃気楼[しんきろう] | fatamorgana
+天[あま]の川[がわ] | gugusan Bima Sakti
+雪景色[ゆきげしき] | pemandangan bersalju
+@kata Pemandangan
+朝焼[あさや]け | langit merah pagi
+夕焼[ゆうや]け | langit merah senja
+若葉[わかば] | daun muda
+木漏[こも]れ日[び] | cahaya matahari di sela daun
+波紋[はもん] | riak melingkar di air
+水平線[すいへいせん] | garis batas laut dan langit
+地平線[ちへいせん] | garis batas tanah dan langit
+断崖[だんがい] | tebing curam
+砂丘[さきゅう] | bukit pasir
+鍾乳洞[しょうにゅうどう] | gua batu kapur
+@kata Cahaya dan gerak
+きらめきます | berkelap-kelip
+舞[ま]います | menari melayang
+漂[ただよ]います | mengambang
+そびえます | menjulang tinggi
+染[そ]まります | terwarnai
+溶[と]け込[こ]みます | menyatu dengan sekitar
+降[ふ]り注[そそ]ぎます | tercurah dari atas
+透[す]き通[とお]ります | bening tembus pandang
+静[しず]まり返[かえ]ります | menjadi sunyi sekali
+色[いろ]づきます | mulai berubah warna
+@kalimat Seakan-akan
+まるで~夢[ゆめ]~を 見[み]て いる かのよう です 。 | Seakan-akan sedang bermimpi.
+湖[みずうみ]~は~鏡[かがみ]~の よう に 光[ひか]って いました 。 | Danau berkilau seperti cermin.
+春[はる]~なのに、~冬[ふゆ]~に 戻[もど]った かのような~寒[さむ]さ です 。 | Padahal musim semi, dinginnya seakan-akan kembali ke musim dingin.
+彼[かれ]~は~何[なに]も なかった かのように 笑[わら]って います 。 | Dia tertawa seakan-akan tidak terjadi apa-apa.
+花[はな]びら~が~雪[ゆき]~の よう に 舞[ま]って います 。 | Kelopak bunga melayang seperti salju.
+山[やま]~の~上[うえ]~から~の~景色[けしき]~は 別世界[べっせかい]~の よう でした 。 | Pemandangan dari puncak gunung seperti dunia lain.
+? Isi yang kosong: "Seakan-akan sedang bermimpi." | まるで 夢[ゆめ] を 見[み]て いる ＿ です 。 | かのよう | おそれ | 一方[いっぽう]
+@dialog Percakapan: Foto liburan | Menunjukkan gambar
+Andi: これ は 旅行[りょこう]~で 撮[と]った~写真[しゃしん]~です 。 | Ini foto yang saya ambil saat berwisata.
+Yumi: わあ 、~まるで 絵[え]~の よう です ね 。 | Wah, seperti lukisan.
+Andi: 朝焼[あさや]け で 、 海[うみ] 全体[ぜんたい] が 赤[あか]く 染[そ]まりました 。 | Karena fajar, seluruh laut menjadi merah.
+Yumi: 空[そら] が 燃[も]えて いる かのよう です 。 | Seakan-akan langitnya terbakar.
+Andi: 早起[はやお]きして 本当[ほんとう] に よかった です 。 | Untung sekali saya bangun pagi.
+Yumi: 私[わたし] も いつか 見[み]て みたい です 。 | Saya juga ingin melihatnya suatu hari.
