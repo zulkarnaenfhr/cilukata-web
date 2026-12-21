@@ -17,7 +17,9 @@
     "check:data": "node tools/periksa-materi.mjs",
     "check": "npm run typecheck && npm test && npm run check:data",
     "salin-materi": "node tools/salin-materi.mjs",
-    "bangun-pinyin": "node tools/bangun-pinyin.mjs"
+    "bangun-pinyin": "node tools/bangun-pinyin.mjs",
+    "bangun-ikon": "node tools/bangun-ikon.mjs",
+    "uji:offline": "node --experimental-websocket tools/uji-offline.mjs"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",

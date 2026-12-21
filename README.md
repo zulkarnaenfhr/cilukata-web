@@ -2,7 +2,7 @@
 
 Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata. Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
 
-Status: fase 1 sedang dibangun. Sudah ada kerangka, materi, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, dan efek; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) sudah ada; PWA offline menyusul.
+Status: fase 1 sedang dibangun. Sudah ada kerangka, materi, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, dan efek; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
 
 ## Script
 Butuh Node 20.19 atau lebih baru.
@@ -16,6 +16,9 @@ npm run check         # typecheck + tes + periksa materi
 npm run build         # bangun ke folder dist/ (environment.prod.ts)
 npm run build:dev     # bangun dengan environment.dev.ts
 npm run preview       # menjalankan hasil bangun
+npm run uji:offline   # uji offline dan pembaruan di Chrome sungguhan (setelah npm run build)
+npm run bangun-ikon   # buat ulang ikon PNG dari public/icons/ikon.svg (Chrome dan sips)
+npm run bangun-pinyin # buat ulang tabel pinyin dari repo iOS
 npm run salin-materi  # salin ulang materi dari repo iOS (hanya bila materi di iOS berubah)
 SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih lama)
 ```
@@ -51,7 +54,7 @@ Penjelasan lengkap, arti tiap tingkat komponen, dan langkah membuat komponen ata
 | `/pelajaran/:id` | Pelajaran (soal, umpan balik, lalu hasil) | `src/main/belajar/pelajaran/pelajaran.page.tsx`, hasil di `hasil/hasil.page.tsx` |
 | alamat lain | Tidak ketemu / galat | `src/main/error/` |
 
-Yang menyusul: PWA offline (T17), lalu fase 2 (kamus, menulis, kartu hafalan, buku kesalahan, ujian, tes penempatan, ulangan kosakata).
+Yang menyusul: poles dan gerbang fase 1 (T18), lalu fase 2 (kamus, menulis, kartu hafalan, buku kesalahan, ujian, tes penempatan, ulangan kosakata).
 
 ## Dokumen
 - [docs/00-ide.md](docs/00-ide.md) ide dan kesepakatan

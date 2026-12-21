@@ -116,6 +116,19 @@ Dicakup:
 Temuan saat uji: urutan pemeriksaan format cadangan (format 1,5 dibaca "lebih baru" sebelum diperbaiki); jsdom tidak punya `Blob.text()`, jadi berkas dibaca lewat `FileReader` (sekaligus berjalan di browser lama).
 Belum bisa diuji di sini: unduhan berkas dan pemilih berkas di Safari iPhone, `persist()` di browser sungguhan (daftar periksa di bawah).
 
+## T17 PWA: manifest, ikon, offline, pembaruan (K8)
+Perintah: `npm run check`, `npm run build`, lalu `npm run uji:offline` (Chrome sungguhan tanpa tampilan).
+Hasil: 573 tes lulus (59 baru dibanding T16), 0 gagal; typecheck dan check:data bersih; build sukses (css 26,5 kB, js 333,6 kB, `sw.js` memuat 16 berkas: kerangka, aset, ikon, 4 wav, `course.json`, `course_en.json`, `pinyin.json`, sekitar 4 MB). `npm run uji:offline`: 10 dari 10 pemeriksaan lulus.
+Dicakup oleh tes (vitest):
+- Service worker (`tests/pwa/sw.spec.ts`, dijalankan dengan `self`, `caches`, dan jaringan tiruan): semua berkas disimpan di cache bernama versi dengan `cache: 'reload'`; satu berkas gagal berarti pemasangan gagal; tidak ada `skipWaiting` otomatis; cache `cilukata-*` lama dibuang tetapi cache milik pihak lain tidak; hanya pesan `LEWATI_TUNGGU` yang mengaktifkan versi baru; berkas tersimpan dijawab dari cache saat jaringan putus (parameter alamat diabaikan); navigasi ke alamat apa pun dijawab `index.html`; bukan GET dan situs lain tidak disentuh; tidak ada di cache diambil dari jaringan atau galat jaringan; aplikasi di subfolder. Uji sabotase: menghapus `ignoreSearch` membuat 1 tes gagal (lalu dikembalikan).
+- Plugin dan berkas (`pwa-plugin.spec.ts`, `pwa-berkas.spec.ts`): berkas mana yang disimpan offline, versi dari isi (sama untuk isi sama, berubah bila satu berkas atau nama berubah), `sw.js` hasil; manifest (nama, bahasa id, standalone, alamat relatif, warna sama dengan tema dan meta theme-color, ukuran PNG sama dengan yang tertulis, ikon maskable); `index.html` menautkan manifest, apple-touch-icon, dan meta iOS dengan berkas yang ada; setiap berkas di `public/` sudah diputuskan (disimpan offline atau sengaja tidak) dan semua materi yang dimuat aplikasi (kedua kursus dan tabel pinyin) ada di daftar offline.
+- `PwaService` dengan service worker tiruan: tanpa dukungan browser, pemasangan pertama menjadi siap-offline (bukan "versi baru"), kunjungan berikutnya, gagal mendaftar, versi baru menunggu menjadi `pembaruan`, "Perbarui sekarang" mengirim pesan lalu memuat ulang HANYA setelah versi baru mengambil alih (pengambilalihan pertama tidak memuat ulang), pemeriksaan versi baru saat halaman kembali terlihat.
+- Petunjuk "Tambah ke Layar Utama": iPhone dan iPad (iPadOS menyamar sebagai Mac) tampil, Android dan Mac tidak, mode aplikasi tidak, ditutup menghilang selamanya, data rusak aman. Layar: kartu "Versi baru tersedia" dan petunjuk di Peta, status offline dan kartu pembaruan di Profil, `buatSesiBrowser().mulaiPwa()` mendaftarkan `sw.js`, server pengembangan tidak (hanya `import.meta.env.PROD`).
+Dicakup oleh `npm run uji:offline` (Chrome 1 proses terpisah, server kecil untuk `dist/`): service worker aktif dan 16 berkas tersimpan; manifest terbaca; server DIMATIKAN lalu halaman dibuka ulang: peta dengan ratusan pelajaran (materi dari cache), Profil menyatakan siap tanpa internet, efek suara ada, halaman pelajaran terbuka; `sw.js` versi baru di server: kartu "Versi baru tersedia" muncul, versi lama dan baru berdampingan sampai pelajar menekan tombolnya, sesudahnya hanya cache baru tersisa, halaman dimuat ulang dan kartu hilang.
+Ikon: `public/icons/ikon.svg` (panda Xiongxiong di latar ungu tema, isi dalam 80% tengah) diubah menjadi PNG 512, 192, 180 (iOS), dan 32 oleh `npm run bangun-ikon` (Chrome tanpa tampilan dan `sips`, tanpa unduhan); PNG di-commit.
+Temuan saat uji: Chrome menolak jendela di bawah sekitar 500 px sehingga ikon 192 tergambar terpotong; kini hanya 512 digambar Chrome dan ukuran lain dikecilkan dengan `sips`.
+Belum bisa diuji di sini: Safari iPhone (pemasangan layar utama, batas penyimpanan, perilaku service worker iOS) dan Firefox (daftar periksa di bawah).
+
 ## Daftar periksa browser nyata (T10-T14)
 Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), atau pakai alamat preview yang sedang jalan. Periksa di Chrome desktop, Safari iPhone, dan Chrome Android.
 1. Tampilan (T10): lebar 360 px nyaman tanpa gulir samping; layar >= 900 px peta dua kolom; sasaran ketuk tidak terlalu kecil; fokus papan ketik terlihat; Tab/Enter/Esc jalan; pengaturan "kurangi gerakan" dihormati.
@@ -147,3 +160,13 @@ Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), at
 4. Cadangan: simpan berkas (Chrome/Android: masuk Unduhan; Safari iPhone: berkas terunduh atau terbuka sebagai teks, catat yang terjadi); hapus kemajuan lewat Atur ulang; pulihkan dari berkas; coba berkas foto atau berkas teks sembarang (harus ada pesan galat).
 5. Penyimpanan: selesaikan satu pelajaran, buka Profil; catat apakah browser "sudah berjanji menjaga data" (Chrome biasanya ya untuk situs yang sering dipakai, Firefox bertanya, Safari mungkin tidak).
 6. Catat browser dan versi untuk tiap hal yang gagal.
+
+## Daftar periksa browser nyata (T17, PWA)
+Butuh alamat https (atau `localhost`) dari hasil build: `npm run build` lalu `npm run preview`, atau tempat uji sementara di hosting.
+1. Chrome desktop/Android: buka sekali dengan internet, tunggu Profil menyebut "Sudah bisa dipakai tanpa internet"; matikan internet (mode pesawat) lalu buka ulang: peta, pelajaran, dan Profil jalan; suara bawaan perangkat tetap bunyi. Menu Chrome menawarkan "Pasang aplikasi" (ikon panda).
+2. Safari iPhone: kartu "Pasang di layar utama" tampil; ikuti petunjuknya (Bagikan, Tambah ke Layar Utama); buka dari layar utama: tanpa bilah alamat, ikon panda, kartu petunjuk tidak muncul lagi; mode pesawat lalu buka ulang: tetap jalan. Catat bila iOS menghapus data setelah beberapa minggu tidak dipakai (cadangan di Profil mengatasinya).
+3. Versi baru: terbitkan versi lain (mis. ubah satu teks lalu build ulang di tempat uji), buka aplikasi yang sudah terpasang: kartu "Versi baru tersedia" muncul di Belajar dan Profil; "Perbarui sekarang" memuat ulang dan kemajuan tetap ada.
+4. Firefox: buka sekali dengan internet, lalu offline; catat bila meminta izin penyimpanan.
+5. Pastikan hosting menyajikan `sw.js` dan `index.html` tanpa cache (lihat `public/_headers` untuk Cloudflare Pages).
+6. Catat browser dan versi untuk tiap hal yang gagal.
+

@@ -1,0 +1,8 @@
+# Aturan cache untuk Cloudflare Pages (berkas ini dibaca hosting, bukan aplikasi). Hosting lain perlu aturan yang sama.
+# sw.js dan index.html tidak boleh disimpan cache HTTP supaya versi baru cepat terdeteksi; berkas assets/ punya nama berhash.
+/sw.js
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
