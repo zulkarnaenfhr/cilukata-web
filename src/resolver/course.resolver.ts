@@ -1,5 +1,8 @@
-// Pemuat materi: mengambil `course.json` / `course_en.json`, memeriksa bentuknya, lalu menyiapkannya
+// Pemuat materi: mengambil `course.json` / `course_en.json` / `course_ja.json`, memeriksa bentuknya, lalu menyiapkannya
 // (saringan Mode Anak, lalu ganti nama pelajar). Padanan `CourseLoader` di iOS.
+//
+// Materi Jepang dipecah per tingkat: course_ja.json (Dasar dan N5) mendaftar berkas tingkat lanjut di `lanjutan`, dan
+// pemuat menggabungkannya. Service worker hanya pra-simpan berkas pertama; berkas lanjutan disimpan saat diambil.
 //
 // Urutan penting dan sama dengan iOS:
 //   1. `key` tiap soal sudah ada di berkas (dibuat saat disalin dari materi asli), jadi tidak berubah
@@ -47,7 +50,14 @@ export function clearCourseCache(): void {
 
 /** Alamat berkas materi relatif terhadap halaman. */
 export function courseUrl(language: AppLanguage): string {
-  return `${import.meta.env?.BASE_URL ?? './'}${environment.folderData}${languageInfo(language).courseFile}`;
+  return alamatData(languageInfo(language).courseFile);
+}
+
+const alamatData = (nama: string): string => `${import.meta.env?.BASE_URL ?? './'}${environment.folderData}${nama}`;
+
+/** True bila materi bahasa ini sudah dimuat utuh (semua tingkat). */
+export function materiLengkap(language: AppLanguage): boolean {
+  return cache.has(language);
 }
 
 /** True bila nilai berbentuk objek biasa. */
@@ -78,14 +88,30 @@ export function parseCourse(data: unknown): Course {
 }
 
 /**
- * Mengambil materi asli satu bahasa (dari cache bila sudah pernah dimuat).
+ * Menggabungkan berkas tingkat lanjut ke materi awal. Tingkat yang tidak bisa diambil (belum pernah dibuka lalu putus)
+ * dan semua tingkat di atasnya dilewati, supaya urutan pelajaran tidak bolong; `utuh` menjadi false.
+ */
+async function gabungLanjutan(awal: Course, fetcher: DataFetcher): Promise<{ course: Course; utuh: boolean }> {
+  if (!awal.lanjutan?.length) return { course: awal, utuh: true };
+  const hasil = await Promise.allSettled(awal.lanjutan.map(async (l) => parseCourse(await fetcher(`${alamatData(l.berkas)}?v=${l.versi}`))));
+  const sections = [...awal.sections];
+  for (const h of hasil) {
+    if (h.status === 'rejected') return { course: { title: awal.title, sections }, utuh: false };
+    sections.push(...h.value.sections);
+  }
+  return { course: { title: awal.title, sections }, utuh: true };
+}
+
+/**
+ * Mengambil materi asli satu bahasa (dari cache bila sudah pernah dimuat). Materi yang belum utuh tidak diingat,
+ * jadi dicoba lagi pada pemanggilan berikutnya.
  * Hasilnya dipakai bersama, jadi jangan diubah; pakai `prepareCourse` untuk versi yang siap tampil.
  */
 export async function loadRawCourse(language: AppLanguage, fetcher: DataFetcher = fetchJson): Promise<Course> {
   const cached = cache.get(language);
   if (cached) return cached;
-  const course = parseCourse(await fetcher(courseUrl(language)));
-  cache.set(language, course);
+  const { course, utuh } = await gabungLanjutan(parseCourse(await fetcher(courseUrl(language))), fetcher);
+  if (utuh) cache.set(language, course);
   return course;
 }
 

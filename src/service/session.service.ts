@@ -5,7 +5,7 @@ import type { Course } from '@base/entity/course.model';
 import { speakerName, type LearnerName } from '@base/entity/learner-name.model';
 import type { DaftarCerita, DataPanggilan } from '@base/entity/panggilan.model';
 import { loadPanggilan } from '@resolver/panggilan-data.resolver';
-import { loadCourse, type DataFetcher } from '@resolver/course.resolver';
+import { loadCourse, materiLengkap, type DataFetcher } from '@resolver/course.resolver';
 import { isPersisted, MemoryStorage, requestPersistence, type KeyValueStore, type PersistentStorageApi } from '@base/security/storage.service';
 import { PemuatKamus } from '@resolver/kamus.resolver';
 import { HanziDB } from './hanzi-db.service';
@@ -184,7 +184,8 @@ export class Session {
     if (this.progress.chineseName !== '') await this.loadPinyin();
     const learner = this.progress.learnerName(this.pinyin ? (hz) => this.pinyin!.teks(hz) : undefined);
     const key = [this.language, this.modes.restricted ? 'anak' : 'dewasa', learner.hz, learner.py, learner.id].join('|');
-    if (this.prepared?.key !== key) {
+    // Materi yang belum utuh (tingkat lanjut belum bisa diunduh) dicoba dimuat lagi.
+    if (this.prepared?.key !== key || !materiLengkap(this.language)) {
       const course = await this.materi(this.language);
       this.prepared = { key, course };
     }

@@ -10,12 +10,19 @@ import { parseCourse } from '@resolver/course.resolver';
 /** Cache materi mentah per bahasa supaya tiap berkas tes tidak membaca ulang 3,6 MB. */
 const cache = new Map<AppLanguage, Course>();
 
+/** Isi satu berkas di public/data. */
+export function berkasMateri(nama: string): unknown {
+  return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'data', nama), 'utf8'));
+}
+
 /** Materi asli satu bahasa dari public/data (jangan diubah). */
 export function materiNyata(language: AppLanguage): Course {
   let c = cache.get(language);
   if (!c) {
-    const berkas = path.join(process.cwd(), 'public', 'data', languageInfo(language).courseFile);
-    c = parseCourse(JSON.parse(fs.readFileSync(berkas, 'utf8')));
+    // Materi yang dipecah per tingkat digabung, seperti yang dilakukan pemuat.
+    const awal = parseCourse(berkasMateri(languageInfo(language).courseFile));
+    const lanjutan = (awal.lanjutan ?? []).flatMap((l) => parseCourse(berkasMateri(l.berkas)).sections);
+    c = lanjutan.length ? { title: awal.title, sections: [...awal.sections, ...lanjutan] } : awal;
     cache.set(language, c);
   }
   return c;

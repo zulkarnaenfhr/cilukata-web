@@ -73,3 +73,10 @@ describe('sw.js yang dihasilkan', () => {
     expect(() => isiKerangka('const x = 1;', 'v', [])).toThrow('penanda');
   });
 });
+
+describe('materi tingkat lanjut', () => {
+  it('berkas per tingkat tidak ikut pra-simpan (disimpan saat dipakai)', () => {
+    expect(DATA_OFFLINE).toContain('data/course_ja.json');
+    for (const j of ['data/course_ja_n4.json', 'data/course_ja_n1.json']) expect(perluOffline(j), j).toBe(false);
+  });
+});

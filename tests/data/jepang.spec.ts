@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Course } from '@base/entity/course.model';
 import { parseCourse } from '@resolver/course.resolver';
-import { bacaNaskah, bangunKursus, periksaJepang } from '../../tools/bangun-jepang.mjs';
+import { bacaNaskah, bangunKursus, pecahKursus, periksaJepang } from '../../tools/bangun-jepang.mjs';
 import { salinMateri, DAFTAR_BERKAS } from '../../tools/salin-materi.mjs';
 
 const CONTOH = `
@@ -115,7 +115,7 @@ describe('bangunKursus', () => {
     const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
     for (const s of soal) {
       for (const p of ['ね', 'よ']) if (!s.answer!.includes(p)) expect(s.distractors, s.question).not.toContain(p);
-      for (const [a, b] of [['は', 'が'], ['が', 'は'], ['へ', 'に'], ['に', 'へ']]) {
+      for (const [a, b] of [['は', 'が'], ['が', 'は'], ['へ', 'に'], ['に', 'へ'], ['に', 'と'], ['に', 'で'], ['に', 'から'], ['の', 'が'], ['から', 'ので'], ['だ', 'です']]) {
         if (s.answer!.includes(a!)) expect(s.distractors, s.question).not.toContain(b);
       }
     }
@@ -154,11 +154,41 @@ describe('periksaJepang menangkap materi yang salah', () => {
   });
 });
 
+describe('pecahKursus', () => {
+  const lanjut = '@bagian ja-s2 | B2 | か | s | N4\n@unit ja-b2 | u | Unit dua\n@kata K\nやま | gunung\nかわ | sungai\n';
+  const dua = (isi = lanjut): Course => bangunKursus([{ nama: '01.txt', teks: CONTOH }, { nama: '02.txt', teks: isi }]) as Course;
+
+  it('Dasar dan N5 di course_ja.json yang mendaftar berkas tingkat lanjut beserta versinya', () => {
+    const berkas = pecahKursus(dua());
+    expect(berkas.map((b) => b.nama)).toEqual(['course_ja.json', 'course_ja_n4.json']);
+    const [awal, n4] = berkas.map((b) => JSON.parse(b.isi) as Course);
+    expect(awal!.sections.map((s) => s.id)).toEqual(['ja-s1']);
+    expect(n4!.sections.map((s) => s.id)).toEqual(['ja-s2']);
+    expect(n4!.sections[0]!.units[0]!.title).toBe('Unit 2');
+    expect(awal!.lanjutan).toEqual([{ berkas: 'course_ja_n4.json', versi: expect.stringMatching(/^[0-9a-f]{12}$/) }]);
+  });
+
+  it('versi berubah bila isi tingkat lanjut berubah, dan bagian awal tidak ikut berubah', () => {
+    const a = JSON.parse(pecahKursus(dua())[0]!.isi) as Course;
+    const b = JSON.parse(pecahKursus(dua(lanjut.replace('sungai', 'kali')))[0]!.isi) as Course;
+    expect(a.lanjutan![0]!.versi).not.toBe(b.lanjutan![0]!.versi);
+    expect(a.sections).toEqual(b.sections);
+  });
+
+  it('tanpa tingkat lanjut hanya satu berkas, tanpa daftar lanjutan', () => {
+    const berkas = pecahKursus(kursus());
+    expect(berkas.map((b) => b.nama)).toEqual(['course_ja.json']);
+    expect(JSON.parse(berkas[0]!.isi)).not.toHaveProperty('lanjutan');
+  });
+});
+
 describe('materi Jepang di proyek', () => {
-  it('course_ja.json sama dengan hasil bangun naskah dan lolos pemeriksa', () => {
-    const tersimpan = fs.readFileSync(path.join(process.cwd(), 'public/data/course_ja.json'), 'utf8');
+  it('berkas di public/data sama dengan hasil bangun naskah dan lolos pemeriksa', () => {
+    const folder = path.join(process.cwd(), 'public/data');
     const dibangun = bangunKursus(bacaNaskah(process.cwd()));
-    expect(tersimpan).toBe(JSON.stringify(dibangun));
+    const berkas = pecahKursus(dibangun);
+    expect(fs.readdirSync(folder).filter((f) => f.startsWith('course_ja')).sort()).toEqual(berkas.map((b) => b.nama).sort());
+    for (const b of berkas) expect(fs.readFileSync(path.join(folder, b.nama), 'utf8') === b.isi, b.nama).toBe(true);
     const hasil = periksaJepang(dibangun);
     expect(hasil.galat).toEqual([]);
     expect(hasil.hitung.unit).toBeGreaterThanOrEqual(3);

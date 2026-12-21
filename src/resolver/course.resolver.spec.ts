@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ALL_LANGUAGES, isAppLanguage, languageInfo } from '@base/entity/app-language.model';
 import { allLessons, isGraded, isRecorded, type Course, type Exercise } from '@base/entity/course.model';
 import { makeLearnerName } from '@base/entity/learner-name.model';
-import { clearCourseCache, CourseLoadError, courseUrl, loadCourse, loadRawCourse, parseCourse, prepareCourse, type DataFetcher } from './course.resolver';
+import { clearCourseCache, CourseLoadError, courseUrl, loadCourse, loadRawCourse, materiLengkap, parseCourse, prepareCourse, type DataFetcher } from './course.resolver';
 
 // Vitest dijalankan dari folder proyek (lewat npm), jadi folder kerja = akar proyek.
 const akar = process.cwd();
@@ -206,5 +206,57 @@ describe('urutan saringan lalu ganti nama', () => {
   it('tanpa saringan dan nama asli, prepareCourse mengembalikan objek yang sama', () => {
     const kecil = parseCourse({ title: 't', sections: [] });
     expect(prepareCourse(kecil)).toBe(kecil);
+  });
+});
+
+describe('materi per tingkat', () => {
+  const unit = (id: string) => ({ id, title: id, subtitle: '', color: '#000', lessons: [{ id: `${id}l1`, title: '', subtitle: '', icon: '', exercises: [] }] });
+  const berkas: Record<string, unknown> = {
+    'course_ja.json': {
+      title: 'J', sections: [{ id: 'ja-s1', title: '', subtitle: '', units: [unit('ja-b1')] }],
+      lanjutan: [{ berkas: 'course_ja_n4.json', versi: 'aaa' }, { berkas: 'course_ja_n3.json', versi: 'bbb' }],
+    },
+    'course_ja_n4.json': { title: 'J', sections: [{ id: 'ja-s5', title: '', subtitle: '', units: [unit('ja-b39')] }] },
+    'course_ja_n3.json': { title: 'J', sections: [{ id: 'ja-s9', title: '', subtitle: '', units: [unit('ja-b67')] }] },
+  };
+  /** Pengambil yang membaca `berkas`; nama di `putus` gagal. */
+  const ambil = (putus: string[] = []): { fetcher: DataFetcher; panggilan: string[] } => {
+    const panggilan: string[] = [];
+    return {
+      panggilan,
+      fetcher: async (url) => {
+        panggilan.push(url.replace(/^.*data\//, ''));
+        const nama = panggilan.at(-1)!.split('?')[0]!;
+        if (putus.includes(nama)) throw new TypeError('Failed to fetch');
+        return berkas[nama];
+      },
+    };
+  };
+  const idBagian = (c: Course): string[] => c.sections.map((s) => s.id);
+
+  it('semua tingkat digabung berurutan, diambil dengan versinya, lalu diingat', async () => {
+    const { fetcher, panggilan } = ambil();
+    const c = await loadRawCourse('japanese', fetcher);
+    expect(idBagian(c)).toEqual(['ja-s1', 'ja-s5', 'ja-s9']);
+    expect(panggilan).toEqual(['course_ja.json', 'course_ja_n4.json?v=aaa', 'course_ja_n3.json?v=bbb']);
+    expect(materiLengkap('japanese')).toBe(true);
+    expect(await loadRawCourse('japanese', fetcher)).toBe(c);
+    expect(panggilan).toHaveLength(3);
+  });
+
+  it('tingkat yang tidak bisa diambil (putus) dan sesudahnya dilewati, lalu dicoba lagi lain waktu', async () => {
+    const c = await loadRawCourse('japanese', ambil(['course_ja_n4.json']).fetcher);
+    expect(idBagian(c)).toEqual(['ja-s1']);
+    expect(materiLengkap('japanese')).toBe(false);
+    expect(idBagian(await loadRawCourse('japanese', ambil().fetcher))).toEqual(['ja-s1', 'ja-s5', 'ja-s9']);
+    expect(materiLengkap('japanese')).toBe(true);
+  });
+
+  it('materi Jepang nyata: tiap berkas di daftar lanjutan ada dan id pelajaran tidak ganda', async () => {
+    const { fetcher } = { fetcher: (async (url) => JSON.parse(fs.readFileSync(path.join(akar, 'public', url.replace(/^\.\//, '').split('?')[0]!), 'utf8'))) as DataFetcher };
+    const c = await loadRawCourse('japanese', fetcher);
+    expect(materiLengkap('japanese')).toBe(true);
+    const id = allLessons(c).map((l) => l.id);
+    expect(new Set(id).size).toBe(id.length);
   });
 });

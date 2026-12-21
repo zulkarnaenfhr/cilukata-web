@@ -5,7 +5,7 @@ import { MemoryStorage } from '@base/security/storage.service';
 import type { PwaPort, StatusPwa } from '@base/entity/pwa-port.model';
 import type { HasilDengar, NamaEfek, RecognitionPort, SesiDengar, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
 import { kamusNyata } from './kamus.testing';
-import { materiNyata, pinyinNyataMentah } from './materi.testing';
+import { berkasMateri, materiNyata, pinyinNyataMentah } from './materi.testing';
 import { ceritaNyata, panggilanNyata } from './panggilan.testing';
 
 /** Pengacak tetap (LCG) supaya urutan opsi di tes selalu sama. */
@@ -88,7 +88,10 @@ export function berkasUji(url: string): unknown {
   if (url.includes('pinyin')) return pinyinNyataMentah();
   if (url.includes('panggilan')) return panggilanNyata();
   if (url.includes('cerita_vc')) return ceritaNyata();
-  return materiNyata(url.includes('course_en') ? 'english' : url.includes('course_ja') ? 'japanese' : 'mandarin');
+  // Berkas Jepang diberikan apa adanya (per tingkat); pemuat yang menggabungkannya.
+  const jepang = /course_ja\w*\.json/.exec(url)?.[0];
+  if (jepang) return berkasMateri(jepang);
+  return materiNyata(url.includes('course_en') ? 'english' : 'mandarin');
 }
 
 /**

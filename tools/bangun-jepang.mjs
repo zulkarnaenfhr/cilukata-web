@@ -1,9 +1,9 @@
-// Membangun materi bahasa Jepang: naskah teks `konten/jepang/*.txt` menjadi `public/data/course_ja.json`, dengan skema
+// Membangun materi bahasa Jepang: naskah teks `konten/jepang/*.txt` menjadi `public/data/course_ja*.json`, dengan skema
 // yang sama seperti course.json. Format naskah ada di docs/06-jepang.md. Soal dibuat otomatis dan selalu sama
-// untuk naskah yang sama.
+// untuk naskah yang sama. Dasar dan N5 masuk course_ja.json; tiap tingkat di atasnya satu berkas (course_ja_n4.json).
 //
 // Pemakaian:  node tools/bangun-jepang.mjs             bangun, periksa, lalu tulis
-//             node tools/bangun-jepang.mjs --periksa   hanya memeriksa (gagal bila course_ja.json belum dibangun ulang)
+//             node tools/bangun-jepang.mjs --periksa   hanya memeriksa (gagal bila hasilnya belum dibangun ulang)
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,10 @@ import { tambahKunci } from './kunci-soal.mjs';
 import { periksaSoal } from './periksa-materi.mjs';
 
 const folderProyek = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const HASIL = 'public/data/course_ja.json';
+const FOLDER_HASIL = 'public/data';
+/** Berkas pertama (ikut pra-simpan aplikasi) dan tingkat yang ada di dalamnya. */
+const BERKAS_AWAL = 'course_ja.json';
+const TINGKAT_AWAL = ['Dasar', 'N5'];
 const WARNA = '#58CC02';
 
 /** Tanda baca yang menjadi kata tersendiri (ikut ditulis, tidak ikut jadi ubin atau romaji). */
@@ -22,7 +25,7 @@ const HAN = /[\p{Script=Han}々]/u;
 /** Kanji dengan bacaannya: 学生[がくせい]. */
 const BERBACAAN = /([\p{Script=Han}々]+)\[([^\]]+)\]/gu;
 /** Partikel yang bisa saling menggantikan; tidak boleh menjadi ubin pengecoh bila pasangannya ada di jawaban. */
-const RANCU = [['は', 'が'], ['へ', 'に']];
+const RANCU = [['は', 'が'], ['へ', 'に'], ['に', 'と'], ['に', 'で'], ['に', 'から'], ['の', 'が'], ['から', 'ので'], ['です', 'だ']];
 
 /**
  * Teks Jepang beranotasi menjadi tulisan, bacaan per kata, romaji, dan ubin susun. Kata dipisah spasi; tanda `~`
@@ -309,6 +312,25 @@ export function bangunKursus(naskah) {
   return kursus;
 }
 
+/**
+ * Memecah kursus menjadi berkas per tingkat, supaya perangkat hanya menyimpan tingkat lanjut yang dipakai. Berkas pertama
+ * mendaftar berkas lainnya beserta versi isinya (`lanjutan`), dipakai pemuat sebagai alamat.
+ * @returns {{nama: string, isi: string}[]} berkas pertama di depan
+ */
+export function pecahKursus(kursus) {
+  const kelompok = new Map([[BERKAS_AWAL, []]]);
+  for (const s of kursus.sections) {
+    const nama = TINGKAT_AWAL.includes(s.level) ? BERKAS_AWAL : `course_ja_${s.level.toLowerCase()}.json`;
+    if (!kelompok.has(nama)) kelompok.set(nama, []);
+    kelompok.get(nama).push(s);
+  }
+  const [awal, ...lanjut] = [...kelompok].map(([nama, sections]) => ({ nama, sections }));
+  const berkas = lanjut.map(({ nama, sections }) => ({ nama, isi: JSON.stringify({ title: kursus.title, sections }) }));
+  const lanjutan = berkas.map((b) => ({ berkas: b.nama, versi: createHash('sha256').update(b.isi).digest('hex').slice(0, 12) }));
+  const isi = JSON.stringify({ title: kursus.title, sections: awal.sections, ...(lanjutan.length ? { lanjutan } : {}) });
+  return [{ nama: awal.nama, isi }, ...berkas];
+}
+
 /** Romaji disamakan untuk perbandingan: spasi, apostrof sesudah ん, dan beda baca partikel diabaikan. */
 const samakan = (r) => r.toLowerCase().replace(/[ .,?!']/g, '').replace(/wa/g, 'ha').replace(/wo/g, 'o').replace(/he/g, 'e');
 
@@ -397,17 +419,28 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   try {
     const kursus = bangunKursus(bacaNaskah());
     const { galat, hitung: h } = periksaJepang(kursus);
-    const berkas = path.join(folderProyek, HASIL);
-    const isi = JSON.stringify(kursus);
-    if (hanyaPeriksa && (!fs.existsSync(berkas) || fs.readFileSync(berkas, 'utf8') !== isi))
-      galat.push(`${HASIL} tidak sama dengan naskah; jalankan npm run bangun-jepang`);
+    const folder = path.join(folderProyek, FOLDER_HASIL);
+    const berkas = pecahKursus(kursus);
+    const usang = fs.readdirSync(folder).filter((f) => /^course_ja.*\.json$/.test(f) && !berkas.some((b) => b.nama === f));
+    if (hanyaPeriksa) {
+      for (const b of berkas) {
+        const jalur = path.join(folder, b.nama);
+        if (!fs.existsSync(jalur) || fs.readFileSync(jalur, 'utf8') !== b.isi)
+          galat.push(`${FOLDER_HASIL}/${b.nama} tidak sama dengan naskah; jalankan npm run bangun-jepang`);
+      }
+      for (const f of usang) galat.push(`${FOLDER_HASIL}/${f} tidak dihasilkan naskah; jalankan npm run bangun-jepang`);
+    }
     if (galat.length) {
       console.error(`GAGAL: ${galat.length} masalah`);
       galat.slice(0, 30).forEach((g) => console.error(' - ' + g));
       process.exit(1);
     }
-    if (!hanyaPeriksa) fs.writeFileSync(berkas, isi);
-    console.log(`course_ja.json: ${h.bagian} bagian, ${h.unit} unit, ${h.pelajaran} pelajaran, ${h.soal} soal, ${h.kata} kata`);
+    if (!hanyaPeriksa) {
+      for (const b of berkas) fs.writeFileSync(path.join(folder, b.nama), b.isi);
+      for (const f of usang) fs.rmSync(path.join(folder, f));
+    }
+    const ukuran = berkas.map((b) => `${b.nama} ${Math.round(Buffer.byteLength(b.isi) / 1024)} KB`).join(', ');
+    console.log(`materi Jepang: ${h.bagian} bagian, ${h.unit} unit, ${h.pelajaran} pelajaran, ${h.soal} soal, ${h.kata} kata (${ukuran})`);
   } catch (e) {
     console.error(`GAGAL: ${e.message}`);
     process.exit(1);

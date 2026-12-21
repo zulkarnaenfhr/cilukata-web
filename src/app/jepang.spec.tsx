@@ -11,6 +11,7 @@ import { pesan } from '@base/helper/message/id.message';
 import { berkasUji, PengenalPalsu, sesiUji } from '@base/helper/testing/sesi.testing';
 import { isWord } from '@base/helper/util/kata.util';
 import { kunciTingkat } from '@base/helper/util/tingkat.util';
+import { clearCourseCache } from '@resolver/course.resolver';
 import { resolveKartu } from '@resolver/kartu.resolver';
 import { buatCadangan, periksaCadangan, teksCadangan } from '@service/backup.service';
 import { ContentFilter } from '@service/content-filter.service';
@@ -107,6 +108,23 @@ describe('suara Jepang', () => {
 });
 
 describe('layar', () => {
+  it('tingkat lanjut belum bisa diunduh: materi awal tetap tampil, dan muncul sesudah tersambung tanpa memuat ulang', async () => {
+    clearCourseCache();
+    let putus = true;
+    const sesi = sesiUji({
+      fetcher: async (url) => {
+        if (putus && url.includes('course_ja_')) throw new TypeError('Failed to fetch');
+        return berkasUji(url);
+      },
+    });
+    sesi.setLanguage('japanese');
+    const awal = await sesi.course();
+    expect(awal.sections.map((s) => s.level)).not.toContain('N4');
+    putus = false;
+    expect((await sesi.course()).sections.map((s) => s.level)).toContain('N4');
+    clearCourseCache();
+  });
+
   it('pilih Jepang dari peta: unit tampil, tanpa tab Menulis dan Video Call, peringatan bila tak ada suara', async () => {
     const sesi = sesiUji();
     const { akar } = await bukaAlamat(sesi, '/peta');

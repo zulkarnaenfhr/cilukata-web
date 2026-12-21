@@ -1,8 +1,8 @@
-# Bahasa Jepang: Tahap 1 (Dasar + N5)
+# Bahasa Jepang: Dasar, N5, dan N4
 
-Status: ja-b1 sampai ja-b38 sudah ditulis. Belum diperiksa penutur asli.
+Status: Dasar dan N5 (ja-b1 sampai ja-b38) sudah ditulis; N4 (ja-b39 sampai ja-b66) menyusul menurut silabus di bawah. Belum diperiksa penutur asli.
 
-Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bangun-jepang` membuat `public/data/course_ja.json` (jangan diedit tangan); `npm run check` memeriksanya. Target sekitar 800 kata (`@kata`), 6 sampai 8 kata per pelajaran, 3 sampai 5 pelajaran per unit.
+Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bangun-jepang` membuat `public/data/course_ja.json` (Dasar dan N5) serta satu berkas per tingkat di atasnya (`course_ja_n4.json`); jangan diedit tangan. `npm run check` memeriksanya. Tingkat berkas mengikuti kolom tingkat di `@bagian`. Target N5 sekitar 800 kata (`@kata`), N4 sekitar 700 kata baru; 6 sampai 9 kata per pelajaran, 3 sampai 5 pelajaran per unit.
 
 ## Susunan (ja-b1 sampai ja-b38)
 **Bagian 1 · Kana (ja-s1)**: kata contoh hanya memakai huruf yang sudah diajarkan; sekitar 12 kata per unit.
@@ -45,6 +45,23 @@ Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bang
 37. Jumlah: 枚 本 台 個 冊 匹 杯 回, いくつ 何人
 38. Perbandingan dan alasan: `より` `ほうが` `一番`, `から` `でも`, penutup N5
 
+## N4 (ja-b39 sampai ja-b66)
+Urutannya dijaga: soal hanya memakai bentuk yang sudah diajarkan di unit itu atau sebelumnya. Sekitar 25 kata baru per unit (sebagian berupa bentuk tata bahasa), pola, latihan kalimat, dan satu dialog.
+
+**Bagian 5 · Bentuk baru (ja-s5)**
+39. Bentuk ない dan `ないでください` · 40. `なければなりません` `なくてもいいです` `までに` · 41. Bentuk kamus, `ことができます`, `趣味は〜ことです` · 42. Bentuk た, `たことがあります` · 43. `たり〜たりします` `たほうがいいです` `ないほうがいいです` · 44. Lampau kata sifat: `かった` `くなかった` `でした` · 45. Bentuk biasa dan `と思います`
+
+**Bagian 6 · Menyambung kalimat (ja-s6)**
+46. `と言いました`, `か知っています` · 47. Keterangan kata benda (`私が作ったケーキ`) · 48. `とき` · 49. `まえに` `あとで` `てから` · 50. `ながら`, `〜方` · 51. `ので` dan `て`/`くて`/`で` · 52. `のに`
+
+**Bagian 7 · Kemampuan, perubahan, pengandaian (ja-s7)**
+53. Bentuk potensial · 54. `なります` `ようになります` `ようにしています` · 55. `つもり` `予定` bentuk ajakan `よう` · 56. `たら` · 57. `ば` `と` `なら` · 58. `かもしれません` `でしょう` `はずです` · 59. `そうです` (tampak dan katanya) `すぎます` `やすい` `にくい`
+
+**Bagian 8 · Hubungan, pasif, dan keigo (ja-s8)**
+60. `あげます` `もらいます` `くれます` · 61. `てあげます` `てもらいます` `てくれます` · 62. Kata kerja transitif dan intransitif, `ています` `てあります` · 63. `てしまいます` `ておきます` `てみます` · 64. Pasif (`られます`) · 65. Kausatif (`させます`) · 66. Keigo dasar (hormat dan merendah)
+
+Tidak diajarkan: bentuk perintah kasar (`命令形`, `な` larangan), karena kurang cocok untuk anak.
+
 ## Format naskah
 ```
 # komentar
@@ -65,6 +82,7 @@ Yumi: はじめまして 。 | Salam kenal.
 ? pertanyaan | teks Jepang (boleh kosong) | jawaban benar | salah | salah
 ```
 Aturan:
+- Susun kalimat hanya boleh punya satu urutan sah: paling banyak satu frasa yang bisa dipindah sebelum predikat.
 - Setiap kanji diberi bacaan `漢字[かな]`. Kata dipisah spasi (menjadi ubin susun kalimat dan romaji); partikel `は へ を` ditulis terpisah supaya romajinya `wa e o`. Romaji dibuat otomatis, jangan diketik.
 - `~` menyatukan beberapa kata menjadi satu ubin susun: `本[ほん]~は~机[つくえ]~の 上[うえ] に あります` menjadi 本は机の / 上 / に / あります. Pakai bila kalimat punya dua frasa yang bisa ditukar tempatnya (topik + tempat/waktu/objek): satukan semuanya sampai kata inti frasa terakhir, sisakan partikel dan predikatnya. Hindari juga pasangan `時 から 時 まで` yang bisa dibalik.
 - Kata berakhir tanpa tanda baca; kalimat diakhiri `。` atau `？`.
@@ -78,4 +96,4 @@ Aturan:
 - Soal bicara (Mode Dewasa, ja-JP): dibandingkan per bunyi kana dengan tulisan, bacaan, dan cara tulis lain. Keterbatasan: bila pengenal menulis kanji yang tidak ada di daftar itu, ucapan bisa dinilai belum cocok.
 
 ## Ditunda
-Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang, N4 ke atas.
+Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang, N3 ke atas.

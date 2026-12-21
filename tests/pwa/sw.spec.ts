@@ -230,3 +230,45 @@ describe('service worker: potongan kamus disimpan saat dipakai', () => {
     expect([...d.cache.keys()].sort()).toEqual(['cilukata-baru', 'kamus-cilukata']);
   });
 });
+
+describe('service worker: materi tingkat lanjut', () => {
+  const N4 = 'https://contoh.test/data/course_ja_n4.json';
+  const N3 = 'https://contoh.test/data/course_ja_n3.json';
+  const teks = async (janji: unknown): Promise<string> => (await (janji as Promise<Response>)).text();
+  const ambil = async (d: Dunia, url: string): Promise<string> => teks(await d.kirim('fetch', { request: minta(url) }));
+  const tersimpan = (d: Dunia): string[] => [...(d.cache.get('materi-cilukata')?.isi.keys() ?? [])].sort();
+  const putus = (d: Dunia): void => { d.jaringan.mockImplementation(async () => { throw new TypeError('Failed to fetch'); }); };
+
+  it('disimpan saat pertama dipakai, lalu dijawab dari cache walau putus', async () => {
+    const d = muat('v1', DAFTAR);
+    expect(await ambil(d, `${N4}?v=a`)).toBe(`isi:${N4}?v=a`);
+    expect(tersimpan(d)).toEqual([`${N4}?v=a`]);
+    putus(d);
+    expect(await ambil(d, `${N4}?v=a`)).toBe(`isi:${N4}?v=a`);
+  });
+
+  it('versi baru menggantikan versi lama berkas yang sama saja', async () => {
+    const d = muat('v1', DAFTAR);
+    await ambil(d, `${N4}?v=a`);
+    await ambil(d, `${N3}?v=a`);
+    await ambil(d, `${N4}?v=b`);
+    expect(tersimpan(d)).toEqual([`${N3}?v=a`, `${N4}?v=b`]);
+  });
+
+  it('versi baru belum bisa diambil (putus atau galat server): versi lama dipakai dan tetap disimpan', async () => {
+    const d = muat('v1', DAFTAR);
+    await ambil(d, `${N4}?v=a`);
+    putus(d);
+    expect(await ambil(d, `${N4}?v=b`)).toBe(`isi:${N4}?v=a`);
+    d.jaringan.mockImplementation(async () => new Response('rusak', { status: 500 }));
+    expect(await ambil(d, `${N4}?v=b`)).toBe(`isi:${N4}?v=a`);
+    expect(tersimpan(d)).toEqual([`${N4}?v=a`]);
+  });
+
+  it('tidak ikut terbuang saat versi aplikasi berganti', async () => {
+    const d = muat('baru', DAFTAR);
+    await ambil(d, `${N4}?v=a`);
+    await d.kirim('activate');
+    expect(tersimpan(d)).toEqual([`${N4}?v=a`]);
+  });
+});

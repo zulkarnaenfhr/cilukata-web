@@ -1,0 +1,210 @@
+# Bagian 5 · Bentuk-bentuk baru (N4), unit 39-42: ない, harus dan tidak perlu, bentuk kamus, た.
+
+@bagian ja-s5 | Bagian 5 · Bentuk baru | あたらしいかたち | Bentuk ない, kamus, dan た, serta kata sifat lampau dan pendapat. | N4
+
+@unit ja-b39 | ないけい | Bentuk ない dan jangan
+@panduan Membuat bentuk ない
+Kelompok **ます** dengan bunyi i sebelumnya biasanya berubah ke bunyi a: **行きます → 行かない**, **飲みます → 飲まない**, **触ります → 触らない**. Huruf **い** menjadi **わ**: **言います → 言わない**.
+Kelompok yang cukup ganti **ます** dengan **ない**: **食べます → 食べない**, **忘れます → 忘れない**.
+Pengecualian: **します → しない**, **来ます → 来ない** (dibaca **こない**).
+@panduan ないでください
+Bentuk ない ditambah **でください** berarti "tolong jangan": **忘れないでください** (tolong jangan lupa).
+@kata Jangan, ya
+行[い]かないで ください | tolong jangan pergi
+触[さわ]らないで ください | tolong jangan disentuh
+撮[と]らないで ください | tolong jangan memotret
+忘[わす]れないで ください | tolong jangan lupa
+入[はい]らないで ください | tolong jangan masuk
+心配[しんぱい]しないで ください | tolong jangan khawatir
+遅[おく]れないで ください | tolong jangan terlambat
+笑[わら]わないで ください | tolong jangan tertawa
+@kata Tanda dan aturan
+ごみ | sampah
+ごみ箱[ばこ] | tempat sampah
+芝生[しばふ] | hamparan rumput
+立入禁止[たちいりきんし] | dilarang masuk (tulisan di papan)
+注意[ちゅうい] | peringatan, hati-hati
+規則[きそく] | peraturan
+看板[かんばん] | papan pengumuman di luar
+展示品[てんじひん] | benda pameran
+落書[らくが]き | coretan liar
+@kata Yang sering dilarang
+捨[す]てます | membuang
+拾[ひろ]います | memungut
+守[まも]ります | mematuhi, menjaga
+騒[さわ]ぎます | ribut, gaduh
+遅[おく]れます | terlambat
+消[け]します | mematikan, menghapus
+つけます | menyalakan
+押[お]します | mendorong, menekan
+@kalimat Tolong jangan
+ここ~に~ごみ を 捨[す]てないで ください 。 | Tolong jangan buang sampah di sini.
+芝生[しばふ] に 入[はい]らないで ください 。 | Tolong jangan masuk ke hamparan rumput.
+授業[じゅぎょう]~に 遅[おく]れないで ください 。 | Tolong jangan terlambat ikut pelajaran.
+電気[でんき] を 消[け]さないで ください 。 | Tolong jangan matikan lampunya.
+そんな~に 心配[しんぱい]しないで ください 。 | Tolong jangan sekhawatir itu.
+図書館[としょかん]~で 騒[さわ]がないで ください 。 | Tolong jangan ribut di perpustakaan.
+? Bentuk ない dari 行きます: | | 行[い]かない | 行[い]きない | 行[い]くない
+? Bentuk ない dari 飲みます: | | 飲[の]まない | 飲[の]みない | 飲[の]むない
+@dialog Percakapan: Di museum seni | Aturan museum
+Guru: みなさん 、 ここ は 美術館[びじゅつかん] です 。 | Anak-anak, ini museum seni.
+Guru: 絵[え] に 触[さわ]らないで ください 。 | Tolong jangan sentuh lukisannya.
+Andi: 先生[せんせい] 、 写真[しゃしん] を 撮[と]って も いい です か 。 | Bu Guru, bolehkah saya memotret?
+Guru: いいえ 、 ここ で は 撮[と]らないで ください 。 | Tidak, di sini tolong jangan memotret.
+Guru: それから 、 大[おお]きい 声[こえ] を 出[だ]さないで ください ね 。 | Lalu, tolong jangan bersuara keras, ya.
+Andi: はい 、 わかりました 。 | Baik, saya mengerti.
+
+@unit ja-b40 | しなければならない | Harus dan tidak perlu
+@panduan Harus: なければなりません
+Buang **い** dari bentuk ない, lalu tambahkan **ければなりません**: **行かない → 行かなければなりません** (harus pergi).
+@panduan Tidak perlu: なくてもいいです
+Buang **い** dari bentuk ない, lalu tambahkan **くてもいいです**: **来ない → 来なくてもいいです** (tidak perlu datang).
+**までに** berarti "paling lambat": **金曜日までに** (paling lambat hari Jumat).
+@kata Harus dan tidak perlu
+行[い]かなければ なりません | harus pergi
+帰[かえ]らなければ なりません | harus pulang
+勉強[べんきょう]しなければ なりません | harus belajar
+起[お]きなければ なりません | harus bangun
+行[い]かなくて も いい です | tidak perlu pergi
+来[こ]なくて も いい です | tidak perlu datang
+脱[ぬ]がなくて も いい です | tidak perlu melepas
+急[いそ]がなくて も いい です | tidak perlu terburu-buru
+@kata Tugas sekolah
+提出[ていしゅつ]します | mengumpulkan tugas
+締[し]め切[き]り | batas waktu pengumpulan
+レポート | laporan
+作文[さくぶん] | karangan
+予習[よしゅう] | belajar sebelum pelajaran dimulai
+復習[ふくしゅう] | mengulang pelajaran
+出席[しゅっせき] | kehadiran
+欠席[けっせき] | ketidakhadiran
+持[も]ち物[もの] | barang bawaan
+@kata Tugas di rumah
+手伝[てつだ]います | membantu
+片付[かたづ]けます | merapikan, membereskan
+払[はら]います | membayar
+返[かえ]します | mengembalikan
+届[とど]けます | mengantarkan
+留守番[るすばん] | menjaga rumah saat ditinggal
+世話[せわ] | mengurus, merawat
+早起[はやお]き | kebiasaan bangun pagi
+@kalimat Kewajiban
+今日[きょう]~は~早[はや]く 帰[かえ]らなければ なりません 。 | Hari ini saya harus pulang cepat.
+金曜日[きんようび]~までに~作文[さくぶん] を 提出[ていしゅつ]しなければ なりません 。 | Karangan harus dikumpulkan paling lambat hari Jumat.
+日曜日[にちようび]~は~学校[がっこう] へ 行[い]かなくて も いい です 。 | Hari Minggu tidak perlu pergi ke sekolah.
+部屋[へや] を 片付[かたづ]けなければ なりません 。 | Saya harus merapikan kamar.
+お金[かね] は 払[はら]わなくて も いい です 。 | Tidak perlu membayar.
+母[はは] を 手伝[てつだ]わなければ なりません 。 | Saya harus membantu ibu.
+? Apa arti 行かなければなりません? | | harus pergi | tidak perlu pergi | dilarang pergi
+? Mana yang berarti "tidak perlu datang"? | | 来[こ]なくて も いい です | 来[こ]なければ なりません | 来[き]て も いい です
+@dialog Percakapan: Hari Sabtu | Ada tugas apa?
+Yumi: 土曜日[どようび] に 遊[あそ]びません か 。 | Mau bermain hari Sabtu?
+Andi: すみません 、 土曜日[どようび]~は~留守番[るすばん] を しなければ なりません 。 | Maaf, hari Sabtu saya harus menjaga rumah.
+Yumi: そう です か 。 日曜日[にちようび] は ？ | Oh, begitu. Kalau hari Minggu?
+Andi: 日曜日[にちようび] は 大丈夫[だいじょうぶ] です 。 | Kalau hari Minggu bisa.
+Yumi: じゃあ 、 うち に 来[き]て ください 。 | Kalau begitu, datanglah ke rumahku.
+Yumi: お土産[みやげ] は 持[も]って こなくて も いい です よ 。 | Tidak usah membawa oleh-oleh, lho.
+
+@unit ja-b41 | じしょけい | Bentuk kamus dan こと
+@panduan Bentuk kamus
+Bentuk kamus adalah bentuk yang tertulis di kamus: **読みます → 読む**, **書きます → 書く**, **話します → 話す**, **食べます → 食べる**.
+Pengecualian: **します → する**, **来ます → 来る** (dibaca **くる**).
+@panduan ことができます dan こと
+**ことができます** berarti bisa: **泳ぐことができます** (bisa berenang).
+**こと** membuat kata kerja menjadi seperti kata benda: **趣味は絵を描くことです** (hobi saya menggambar).
+@kata Bentuk kamus
+読[よ]む | membaca (bentuk kamus)
+書[か]く | menulis (bentuk kamus)
+泳[およ]ぐ | berenang (bentuk kamus)
+話[はな]す | berbicara (bentuk kamus)
+食[た]べる | makan (bentuk kamus)
+見[み]る | melihat (bentuk kamus)
+する | melakukan (bentuk kamus)
+来[く]る | datang (bentuk kamus)
+@kata Hobi dan keahlian
+折[お]り紙[がみ] | seni melipat kertas
+書道[しょどう] | seni kaligrafi Jepang
+柔道[じゅうどう] | judo
+剣道[けんどう] | kendo
+将棋[しょうぎ] | catur Jepang
+釣[つ]り | memancing
+登山[とざん] | pendakian gunung
+得意[とくい] | jago, andalan
+苦手[にがて] | lemah dalam hal itu
+@kata Kegiatan lain
+編[あ]みます | merajut
+育[そだ]てます | membesarkan, merawat
+飼[か]います | memelihara hewan
+植[う]えます | menanam
+滑[すべ]ります | meluncur, tergelincir
+投[な]げます | melempar
+蹴[け]ります | menendang
+続[つづ]けます | melanjutkan
+@kalimat Bisa dan suka
+私[わたし]~は~百[ひゃく]メートル 泳[およ]ぐ こと が できます 。 | Saya bisa berenang seratus meter.
+漢字[かんじ] を 読[よ]む こと が できます 。 | Saya bisa membaca kanji.
+趣味[しゅみ]~は 切手[きって] を 集[あつ]める こと です 。 | Hobi saya mengoleksi perangko.
+私[わたし]~は~歌[うた] を 歌[うた]う こと が 好[す]き です 。 | Saya suka menyanyikan lagu.
+ピアノ を 弾[ひ]く こと が できません 。 | Saya tidak bisa bermain piano.
+母[はは]~の~趣味[しゅみ]~は 花[はな] を 育[そだ]てる こと です 。 | Hobi ibu saya merawat bunga.
+? Bentuk kamus dari 読みます: | | 読[よ]む | 読[よ]る | 読[よ]みる
+? Bentuk kamus dari 来ます dibaca... | | くる | きる | こる
+@dialog Percakapan: Hobi teman | Bisa main catur?
+Yumi: アンディ~さん~の~趣味[しゅみ] は 何[なん] です か 。 | Andi, apa hobimu?
+Andi: 趣味[しゅみ]~は 将棋[しょうぎ] を する こと です 。 | Hobi saya bermain catur Jepang.
+Yumi: すごい です ね 。 私[わたし] は 将棋[しょうぎ] が 苦手[にがて] です 。 | Hebat. Saya lemah dalam catur Jepang.
+Andi: ゆみ~さん は 何[なに] が 得意[とくい] です か 。 | Yumi jago dalam hal apa?
+Yumi: 料理[りょうり] を 作[つく]る こと が 得意[とくい] です 。 | Saya jago memasak.
+Andi: いい です ね 。 食[た]べて み たい です 。 | Asyik. Saya ingin mencicipinya.
+
+@unit ja-b42 | たけい | Bentuk た dan pengalaman
+@panduan Membuat bentuk た
+Bentuk た dibuat persis seperti bentuk て, hanya **て → た** dan **で → だ**: **行って → 行った**, **読んで → 読んだ**, **食べて → 食べた**.
+@panduan たことがあります
+Bentuk た ditambah **ことがあります** berarti pernah: **京都へ行ったことがあります** (pernah pergi ke Kyoto).
+**一度も** bersama bentuk menyangkal berarti belum pernah sama sekali.
+@kata Pernah
+行[い]った こと が あります | pernah pergi
+食[た]べた こと が あります | pernah makan
+見[み]た こと が あります | pernah melihat
+乗[の]った こと が あります | pernah naik kendaraan
+聞[き]いた こと が あります | pernah mendengar
+登[のぼ]った こと が あります | pernah mendaki
+読[よ]んだ こと が あります | pernah membaca
+会[あ]った こと が あります | pernah bertemu
+@kata Tempat wisata
+京都[きょうと] | Kyoto
+東京[とうきょう] | Tokyo
+大阪[おおさか] | Osaka
+富士山[ふじさん] | Gunung Fuji
+お寺[てら] | kuil Buddha
+神社[じんじゃ] | kuil Shinto
+お城[しろ] | kastel
+水族館[すいぞくかん] | akuarium besar
+遊園地[ゆうえんち] | taman hiburan
+@kata Khas Jepang
+刺身[さしみ] | irisan ikan mentah
+天[てん]ぷら | gorengan tepung khas Jepang
+納豆[なっとう] | kedelai fermentasi khas Jepang
+抹茶[まっちゃ] | teh hijau bubuk
+着物[きもの] | pakaian tradisional Jepang
+花火[はなび] | kembang api
+お祭[まつ]り | festival
+地震[じしん] | gempa bumi
+一度[いちど] | satu kali
+@kalimat Pengalaman
+京都[きょうと] へ 行[い]った こと が あります 。 | Saya pernah pergi ke Kyoto.
+刺身[さしみ] を 食[た]べた こと が ありません 。 | Saya belum pernah makan sashimi.
+富士山[ふじさん] に 登[のぼ]った こと が あります か 。 | Pernahkah kamu mendaki Gunung Fuji?
+一度[いちど]~も~着物[きもの] を 着[き]た こと が ありません 。 | Saya sama sekali belum pernah memakai kimono.
+日本[にほん]~の 歌[うた] を 聞[き]いた こと が あります 。 | Saya pernah mendengar lagu Jepang.
+花火[はなび] を 見[み]た こと が あります か 。 | Pernahkah kamu melihat kembang api?
+? Bentuk た dari 行きます: | | 行[い]った | 行[い]いた | 行[い]きた
+? Bentuk た dari 読みます: | | 読[よ]んだ | 読[よ]った | 読[よ]みた
+@dialog Percakapan: Pernah ke Jepang? | Liburan di Kyoto
+Andi: ゆみ~さん~は~京都[きょうと] へ 行[い]った こと が あります か 。 | Yumi, pernahkah kamu pergi ke Kyoto?
+Yumi: はい 、 一度[いちど] あります 。 | Ya, pernah satu kali.
+Andi: そこ で 何[なに] を しました か 。 | Di sana kamu melakukan apa?
+Yumi: 古[ふる]い お寺[てら] を 見[み]ました 。 | Saya melihat kuil tua.
+Yumi: それから 、 抹茶[まっちゃ] を 飲[の]みました 。 | Lalu, saya minum matcha.
+Andi: いい です ね 。 私[わたし] も 行[い]って み たい です 。 | Asyik. Saya juga ingin mencoba pergi ke sana.

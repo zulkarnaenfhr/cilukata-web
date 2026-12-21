@@ -11,6 +11,8 @@
 // - Potongan kamus (`data/kamus/`, puluhan MB) TIDAK ikut DAFTAR. Potongan disimpan saat pertama dipakai di cache
 //   terpisah `kamus-cilukata` (tidak dibuang saat aplikasi berganti versi). Alamatnya membawa `?v=<versi data>`;
 //   daftar isinya (`indeks.json`) selalu dicoba dari jaringan dulu, dan potongan versi lain dibuang.
+// - Materi Jepang tingkat lanjut (`data/course_ja_*.json`) juga tidak ikut DAFTAR: disimpan saat pertama dipakai di cache
+//   `materi-cilukata`, beralamat `?v=<versi isi>`. Versi baru menggantikan yang lama; saat putus versi lama tetap dipakai.
 // - Hanya permintaan GET ke alamat yang sama (same-origin) yang dilayani. Halaman (navigasi) selalu dijawab `index.html`
 //   dari cache karena aplikasi satu halaman dengan alamat `#/rute`. Yang tidak ada di cache diambil dari jaringan.
 const VERSI = '__VERSI__';
@@ -27,6 +29,8 @@ const ALAMAT_INDEKS = alamat('index.html');
 const FOLDER_KAMUS = alamat('data/kamus/');
 const INDEKS_KAMUS = FOLDER_KAMUS + 'indeks.json';
 const CACHE_KAMUS = 'kamus-cilukata';
+const AWAL_MATERI = alamat('data/course_ja_');
+const CACHE_MATERI = 'materi-cilukata';
 
 /** Menyimpan salinan jawaban; ruang penuh tidak menggagalkan permintaannya. */
 const simpan = (cache, permintaan, jawaban) => cache.put(permintaan, jawaban.clone()).catch(() => {});
@@ -61,6 +65,25 @@ async function potonganKamus(permintaan) {
   }
 }
 
+/** Materi tingkat lanjut: cache dulu (alamat dengan versinya), kalau belum ada diambil, disimpan, dan versi lama dibuang. */
+async function materiLanjutan(permintaan) {
+  const cache = await caches.open(CACHE_MATERI);
+  const cocok = await cache.match(permintaan, { ignoreVary: true });
+  if (cocok) return cocok;
+  const versiLain = () => cache.match(permintaan, { ignoreSearch: true, ignoreVary: true });
+  try {
+    const jawaban = await fetch(permintaan);
+    if (!jawaban.ok) return (await versiLain()) || jawaban;
+    const berkas = permintaan.url.split('?')[0];
+    const lama = (await cache.keys()).filter((r) => r.url !== permintaan.url && r.url.split('?')[0] === berkas);
+    // Yang lama baru dibuang sesudah yang baru tersimpan.
+    await cache.put(permintaan, jawaban.clone()).then(() => Promise.all(lama.map((r) => cache.delete(r))), () => {});
+    return jawaban;
+  } catch {
+    return (await versiLain()) || Response.error();
+  }
+}
+
 self.addEventListener('install', (peristiwa) => {
   peristiwa.waitUntil(
     caches.open(NAMA_CACHE).then((cache) =>
@@ -89,6 +112,10 @@ self.addEventListener('fetch', (peristiwa) => {
   if (url.origin !== DASAR.origin) return;
   if (url.href.startsWith(FOLDER_KAMUS)) {
     peristiwa.respondWith(url.href === INDEKS_KAMUS ? daftarIsiKamus(permintaan) : potonganKamus(permintaan));
+    return;
+  }
+  if (url.href.startsWith(AWAL_MATERI)) {
+    peristiwa.respondWith(materiLanjutan(permintaan));
     return;
   }
   peristiwa.respondWith(

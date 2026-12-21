@@ -1,4 +1,4 @@
-// Tipe materi kursus: isi `course.json` dan `course_en.json`.
+// Tipe materi kursus: isi `course.json`, `course_en.json`, dan `course_ja*.json`.
 // Susunannya Course > CourseSection > CourseUnit > Lesson > Exercise (sama dengan Course.swift di iOS).
 // Materi hanya dibaca; jangan diubah setelah dimuat (pemuat membuat salinan baru bila perlu mengganti nama).
 
@@ -6,6 +6,8 @@
 export interface Course {
   title: string;
   sections: CourseSection[];
+  /** Berkas tingkat lanjut yang digabung pemuat di belakang `sections` (materi Jepang). */
+  lanjutan?: { berkas: string; versi: string }[];
 }
 
 /** Satu "Bagian" buku (mis. Bagian 1 - Fondasi). */
