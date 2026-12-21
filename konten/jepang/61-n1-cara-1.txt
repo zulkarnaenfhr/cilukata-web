@@ -1,0 +1,111 @@
+# Bagian 29 · Tujuan dan cara (N1), unit 189-190: べく, んがために.
+
+@bagian ja-s29 | Bagian 29 · Tujuan dan cara | 目的と様子 | Tekad, tujuan, dan cara sesuatu terjadi | N1
+
+@unit ja-b189 | べく | Demi tujuan
+@panduan べく
+Bentuk kamus ditambah **べく** berarti **demi** atau **supaya bisa**: **原因を調べるべく、実験しました** (bereksperimen demi menyelidiki penyebab).
+@panduan Ragam tulis
+Sama artinya dengan **ために**, tetapi jauh lebih resmi. Untuk **する** bisa **すべく** atau **するべく**.
+@kata Di laboratorium
+究明[きゅうめい] | penyelidikan sampai terang
+探究[たんきゅう] | pendalaman ilmu
+模索[もさく] | mencari-cari cara
+実証[じっしょう] | pembuktian dengan kenyataan
+考察[こうさつ] | pembahasan yang mendalam
+試料[しりょう] | bahan contoh penelitian
+標本[ひょうほん] | awetan untuk dipelajari
+培養[ばいよう] | pembiakan di laboratorium
+特許[とっきょ] | hak paten
+論文[ろんぶん] | karya tulis ilmiah
+@kata Memperbaiki keadaan
+改良[かいりょう] | penyempurnaan mutu barang
+打開[だかい] | menerobos kebuntuan
+是正[ぜせい] | pembetulan hal yang salah
+撲滅[ぼくめつ] | pemberantasan sampai habis
+根絶[こんぜつ] | pembasmian sampai ke akar
+抑制[よくせい] | penekanan agar tidak bertambah
+削減[さくげん] | pemangkasan jumlah
+緩和[かんわ] | pelonggaran atau peredaan
+実用化[じつようか] | dijadikan bisa dipakai sehari-hari
+画期的[かっきてき] | membuka zaman baru
+@kata Berjuang demi cita-cita
+貢献[こうけん] | sumbangsih
+尽力[じんりょく] | mengerahkan seluruh tenaga
+奔走[ほんそう] | sibuk ke sana kemari mengurus
+邁進[まいしん] | maju terus tanpa ragu
+推進[すいしん] | mendorong agar terus berjalan
+促進[そくしん] | mempercepat kemajuan sesuatu
+軽減[けいげん] | peringanan beban
+志[こころざし] | niat luhur
+使命[しめい] | tugas mulia yang diemban
+追求[ついきゅう] | pengejaran tanpa henti
+@kalimat Demi
+原因[げんいん]~を~究明[きゅうめい]する べく、~実験[じっけん]~を 続[つづ]けて います 。 | Demi mengungkap penyebabnya, percobaan terus dilakukan.
+夢[ゆめ]~を~かなえる べく、~彼[かれ]~は~日々[ひび]~励[はげ]んで います 。 | Demi mewujudkan impiannya, dia giat setiap hari.
+ごみ~を~削減[さくげん]す べく、~町[まち]~が~動[うご]き出[だ]しました 。 | Demi memangkas sampah, kota mulai bergerak.
+科学者[かがくしゃ]~を 志[こころざ]して~勉強[べんきょう]して います 。 | Saya belajar dengan cita-cita menjadi ilmuwan.
+この 薬[くすり]~の~実用化[じつようか]~が~待[ま]たれて います 。 | Penerapan obat ini sedang dinanti-nanti.
+画期的[かっきてき]な~方法[ほうほう]~が~見[み]つかりました 。 | Ditemukan cara yang benar-benar baru.
+? Isi yang kosong: "Demi mengungkap penyebabnya, percobaan terus dilakukan." | 原因[げんいん] を 究明[きゅうめい]する ＿ 、 実験[じっけん] を 続[つづ]けて います 。 | べく | にわたって | をはじめ
+@dialog Percakapan: Cita-cita peneliti | Sesudah pelajaran sains
+Sensei: アンディ さん は~将来[しょうらい]~何[なに]~を したい です か 。 | Andi, kelak ingin melakukan apa?
+Andi: 病気[びょうき]~を~根絶[こんぜつ]す べく 、~研究者[けんきゅうしゃ]~を 目指[めざ]して います 。 | Saya ingin jadi peneliti demi membasmi penyakit.
+Sensei: すばらしい 志[こころざし] です ね 。 | Niat yang luar biasa.
+Andi: でも 、~理科[りか]~は まだ 苦手[にがて] です 。 | Tetapi saya masih lemah dalam IPA.
+Sensei: こつこつ 続[つづ]ければ 大丈夫[だいじょうぶ] です よ 。 | Kalau tekun diteruskan, pasti bisa.
+Andi: はい 、~もっと 励[はげ]みます 。 | Baik, saya akan lebih giat.
+
+@unit ja-b190 | んがために | Perjuangan hidup
+@panduan んがために
+Bentuk ない tanpa **ない** ditambah **んがために** berarti **demi** dengan tekad kuat: **生きんがために** (demi bertahan hidup). Untuk **する** menjadi **せんがため**.
+@panduan Sangat mendesak
+Bahasa tulis yang agak kuno. Dipakai untuk tujuan yang harus tercapai, sering tentang perjuangan.
+@kata Siklus hidup
+冬眠[とうみん] | tidur panjang di musim dingin
+脱皮[だっぴ] | berganti kulit
+擬態[ぎたい] | menyamar menyerupai sekitar
+産卵[さんらん] | bertelur
+孵化[ふか] | menetas
+羽化[うか] | keluar menjadi serangga bersayap
+繁殖[はんしょく] | berkembang biak
+子育[こそだ]て | membesarkan anak
+幼虫[ようちゅう] | larva serangga
+さなぎ | kepompong
+@kata Bertahan di alam
+生[い]き延[の]びます | berhasil tetap hidup
+勝[か]ち抜[ぬ]きます | menang terus sampai akhir
+縄張[なわば]り | wilayah kekuasaan hewan
+獲物[えもの] | buruan
+天敵[てんてき] | musuh alami
+越冬[えっとう] | melewati musim dingin
+回遊[かいゆう] | ikan berpindah mengikuti musim
+急流[きゅうりゅう] | arus yang sangat deras
+生存競争[せいぞんきょうそう] | persaingan untuk bertahan hidup
+川上[かわのぼ]り | menyusuri sungai ke hulu
+@kata Tubuh dan perilaku hewan
+ひれ | sirip
+たてがみ | surai
+蹄[ひづめ] | kuku kuda atau sapi
+触角[しょっかく] | sungut serangga
+鳴[な]き声[ごえ] | suara hewan
+求愛[きゅうあい] | menarik perhatian pasangan
+巣作[すづく]り | membangun sarang
+習性[しゅうせい] | kebiasaan bawaan hewan
+生態系[せいたいけい] | jaringan makhluk hidup dan lingkungannya
+絶滅危惧[ぜつめつきぐ] | terancam punah
+@kalimat Demi bertahan
+魚[さかな]~は~卵[たまご]~を 産[う]まん が ため に、~川[かわ]~を~上[のぼ]ります 。 | Demi bertelur, ikan itu berenang ke hulu sungai.
+虫[むし]~は~身[み]を守[まも]らん が ため に、~葉[は]~の~形[かたち]~を まねます 。 | Demi melindungi diri, serangga itu meniru bentuk daun.
+熊[くま]~は~秋[あき]~の うち に~栄養[えいよう]~を 蓄[たくわ]えます 。 | Beruang menimbun gizi selagi musim gugur.
+幼虫[ようちゅう]~は~何度[なんど]も~脱皮[だっぴ]して 大[おお]きく なります 。 | Larva membesar dengan berkali-kali berganti kulit.
+卵[たまご]~は~約[やく]~十日[とおか]~で 孵化[ふか]します 。 | Telur menetas dalam kira-kira sepuluh hari.
+この 鳥[とり]~は~南[みなみ]~の~島[しま]~で~越冬[えっとう]します 。 | Burung ini melewati musim dingin di pulau selatan.
+? Isi yang kosong: "Demi bertelur, ikan itu berenang ke hulu sungai." | 卵[たまご] を 産[う]まん ＿ 、 川[かわ] を 上[のぼ]ります 。 | が ため に | を もって | を 皮切[かわき]り に
+@dialog Percakapan: Perjalanan ikan salmon | Di akuarium
+Yumi: この 魚[さかな] は どうして 急流[きゅうりゅう]~を 上[のぼ]る の です か 。 | Kenapa ikan ini melawan arus deras?
+Andi: 生[う]まれた 川[かわ]~で 卵[たまご]~を 産[う]む ため です 。 | Untuk bertelur di sungai tempat ia lahir.
+Yumi: 大変[たいへん] な 旅[たび] です ね 。 | Perjalanan yang berat, ya.
+Andi: 命[いのち]~を つながん が ため の 旅[たび] だ そうです 。 | Katanya itu perjalanan demi meneruskan kehidupan.
+Yumi: 自然[しぜん] は 本当[ほんとう] に 不思議[ふしぎ] です ね 。 | Alam memang benar-benar menakjubkan.
+Andi: 図鑑[ずかん]~で もっと 調[しら]べて みます 。 | Saya mau cari tahu lagi di ensiklopedia.

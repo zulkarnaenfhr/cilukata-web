@@ -99,7 +99,7 @@ Di depan kata benda memakai **を控えた**: **受験を控えた学生** (muri
 本番[ほんばん]~の~直前[ちょくぜん]~に~胸[むね]が高鳴[たかな]りました 。 | Tepat sebelum tampil, jantung saya berdebar.
 友達[ともだち]~の~声援[せいえん]~が~力[ちから]~に なりました 。 | Seruan dukungan teman menjadi kekuatan.
 重圧[じゅうあつ]~に 負[ま]けない で ください 。 | Tolong jangan kalah oleh beban.
-? Isi yang kosong: "Menjelang pertandingan, para pemain tidur lebih awal." | 試合[しあい] ＿ 、 選手[せんしゅ] は 早[はや]く 寝[ね]ました 。 | を 控[ひか]えて | を もとに | に 反[はん]して
+? Isi yang kosong: "Menjelang pertandingan, para pemain tidur lebih awal." | 試合[しあい] ＿ 、 選手[せんしゅ] は 早[はや]く 寝[ね]ました 。 | を 控[ひか]えて | を もとに | を 通[つう]じて
 @dialog Percakapan: Malam sebelum lomba | Lewat telepon
 Sensei: 大会[たいかい]~を 控[ひか]えて 、~調子[ちょうし] は どう です か 。 | Menjelang lomba, bagaimana kondisimu?
 Andi: 少[すこ]し 緊張[きんちょう]して います 。 | Saya agak tegang.
