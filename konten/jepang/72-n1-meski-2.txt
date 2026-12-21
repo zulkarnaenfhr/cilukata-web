@@ -1,0 +1,109 @@
+# Bagian 33 · Meski dan tanpa peduli (N1), unit 211-212: いかんによらず, であれ.
+
+@unit ja-b211 | いかんによらず | Apa pun hasilnya
+@panduan いかんによらず
+**Nのいかんによらず** (kanji **如何**) berarti **apa pun N-nya**, **tidak bergantung pada N**: **結果の如何によらず、参加賞がもらえます** (apa pun hasilnya, hadiah peserta tetap diberikan).
+@panduan Variasi
+Bisa diganti **いかんにかかわらず** atau **いかんを問わず**. Selalu memakai kata benda yang menunjukkan keadaan atau syarat.
+@kata Syarat dan tolok ukur
+晴雨[せいう] | cerah atau hujan
+要件[ようけん] | syarat yang harus dipenuhi
+応募資格[おうぼしかく] | syarat untuk melamar
+採否[さいひ] | diterima atau tidaknya
+可否[かひ] | boleh atau tidaknya
+採用[さいよう] | penerimaan sebagai anggota
+不採用[ふさいよう] | tidak diterima
+選考[せんこう] | seleksi
+動機[どうき] | alasan yang melatarbelakangi
+背景[はいけい] | latar belakang
+@kata Alasan dan keadaan
+経緯[けいい] | rangkaian peristiwa yang mengantar
+実情[じつじょう] | keadaan nyata
+内情[ないじょう] | keadaan di dalam
+事由[じゆう] | alasan resmi
+要因[よういん] | faktor penyebab
+序列[じょれつ] | urutan tingkat
+年齢制限[ねんれいせいげん] | batas usia
+制限[せいげん] | pembatasan
+上限[じょうげん] | batas atas
+下限[かげん] | batas bawah
+@kata Mendaftar
+応募用紙[おうぼようし] | formulir pendaftaran lomba
+願書[がんしょ] | berkas permohonan masuk
+申込期限[もうしこみきげん] | batas waktu pendaftaran
+落選[らくせん] | gagal terpilih
+合格者[ごうかくしゃ] | orang yang lulus
+本選[ほんせん] | babak utama
+出場資格[しゅつじょうしかく] | syarat ikut tampil
+受験資格[じゅけんしかく] | syarat ikut ujian
+免許[めんきょ] | izin resmi
+認定[にんてい] | pengakuan resmi
+@kalimat Tidak bergantung
+結果[けっか]~の 如何[いかん] に よらず、~参加賞[さんかしょう]~が~もらえます 。 | Apa pun hasilnya, hadiah peserta akan diberikan.
+年齢[ねんれい]~の 如何[いかん] に よらず、~誰[だれ]~でも~応募[おうぼ]できます 。 | Berapa pun usianya, siapa saja boleh mendaftar.
+理由[りゆう]~の 如何[いかん] に よらず、~遅刻[ちこく]~は~いけません 。 | Apa pun alasannya, tidak boleh terlambat.
+天候[てんこう]~の 如何[いかん] に よらず、~試合[しあい]~は~行[おこな]われます 。 | Bagaimanapun cuacanya, pertandingan tetap dilaksanakan.
+経験[けいけん]~の 如何[いかん] に よらず、~誰[だれ]~でも~歓迎[かんげい]します 。 | Apa pun pengalamannya, siapa saja kami sambut.
+この 大会[たいかい]~に~年齢制限[ねんれいせいげん]~は ありません 。 | Lomba ini tidak ada batas usia.
+? Isi yang kosong: "Apa pun hasilnya, hadiah peserta akan diberikan." | 結果[けっか] の ＿ 、 参加賞[さんかしょう] が もらえます 。 | 如何[いかん] に よらず | とはいえ | を もって
+@dialog Percakapan: Mendaftar lomba | Di ruang administrasi
+Andi: この 大会[たいかい] に 出[で]たい の です が 。 | Saya ingin ikut lomba ini.
+Sensei: 年齢[ねんれい]~の 如何[いかん] に よらず 、~誰[だれ]~でも~出[で]られます よ 。 | Berapa pun usianya, siapa saja boleh ikut.
+Andi: 応募用紙[おうぼようし] は どこ に あります か 。 | Formulir pendaftarannya ada di mana?
+Sensei: この 机[つくえ] の 上[うえ] に あります 。 | Ada di atas meja ini.
+Andi: 申込期限[もうしこみきげん] は いつ です か 。 | Batas pendaftarannya kapan?
+Sensei: 今週[こんしゅう]~の~金曜日[きんようび] です 。 | Jumat minggu ini.
+
+@unit ja-b212 | であれ | Siapa pun atau apa pun
+@panduan であれ
+Kata benda ditambah **であれ** berarti **siapa pun atau apa pun**: **誰であれ、約束は守るべきです** (siapa pun, janji harus ditepati). Juga **どんな理由であれ** (apa pun alasannya).
+@panduan Bentuk lain
+**であれ** adalah bentuk tulis dari **であっても**. Bisa dipakai dengan kata tanya (**誰, 何, どんな**) atau kata benda yang menunjukkan keadaan.
+@kata Semua orang
+貴賤[きせん] | tinggi dan rendah kedudukan
+上下[じょうげ] | atas dan bawah
+貧富[ひんぷ] | miskin dan kaya
+誰彼[だれかれ] | siapa saja tanpa pilih
+誰[だれ]しも | setiap orang
+何者[なにもの] | siapa pun orangnya
+万人[ばんにん] | semua orang
+万民[ばんみん] | seluruh rakyat
+国民[こくみん] | warga negara
+人類[じんるい] | umat manusia
+@kata Asal dan nasib
+生命[せいめい] | nyawa
+人種[じんしゅ] | ras
+信条[しんじょう] | keyakinan
+出身[しゅっしん] | asal daerah
+身[み]の上[うえ] | riwayat hidup seseorang
+家柄[いえがら] | garis keturunan keluarga
+境遇[きょうぐう] | keadaan hidup
+局面[きょくめん] | babak keadaan
+階級[かいきゅう] | tingkatan masyarakat
+階層[かいそう] | lapisan sosial
+@kata Kaya dan miskin
+格差[かくさ] | kesenjangan
+貧困[ひんこん] | kemiskinan
+裕福[ゆうふく] | berkecukupan
+恵[めぐ]まれた | beruntung
+不遇[ふぐう] | nasib kurang baik
+順境[じゅんきょう] | keadaan yang lancar
+平凡[へいぼん] | biasa-biasa saja
+非凡[ひぼん] | luar biasa
+凡人[ぼんじん] | orang biasa
+賢者[けんじゃ] | orang bijak
+@kalimat Siapa pun
+誰[だれ] であれ、~約束[やくそく]~は~守[まも]る べき です 。 | Siapa pun, janji harus ditepati.
+どんな~理由[りゆう] であれ、~暴力[ぼうりょく]~は~許[ゆる]されません 。 | Apa pun alasannya, kekerasan tidak dibenarkan.
+たとえ~貧[まず]しい~境遇[きょうぐう] であれ、~夢[ゆめ]~を~持[も]つ こと は できます 。 | Sekalipun keadaan hidup miskin, kita tetap boleh bermimpi.
+職業[しょくぎょう]~が~何[なん] であれ、~人[ひと]~は~平等[びょうどう] です 。 | Apa pun pekerjaannya, manusia itu setara.
+何者[なにもの] であれ、~不正[ふせい]~は~許[ゆる]されません 。 | Siapa pun orangnya, kecurangan tidak dibenarkan.
+人[ひと]~の~信条[しんじょう]~は~それぞれ です 。 | Keyakinan setiap orang berbeda-beda.
+? Isi yang kosong: "Apa pun alasannya, kekerasan tidak dibenarkan." | どんな 理由[りゆう] ＿ 、 暴力[ぼうりょく] は 許[ゆる]されません 。 | であれ | が 早[はや]いか | まみれ
+@dialog Percakapan: Aturan yang sama | Di kelas
+Yumi: クラス の ルール は 誰[だれ] に でも 同[おな]じ です か 。 | Apakah aturan kelas sama untuk semua orang?
+Sensei: はい 。~誰[だれ] であれ 、~ルール は 守[まも]ります 。 | Ya. Siapa pun, aturan harus dipatuhi.
+Yumi: 転校生[てんこうせい] も です か 。 | Termasuk murid pindahan?
+Sensei: もちろん です 。~どんな 立場[たちば] であれ 、~みんな 平等[びょうどう] です 。 | Tentu. Apa pun kedudukannya, semua setara.
+Yumi: それ なら 安心[あんしん] です 。 | Kalau begitu saya tenang.
+Sensei: 分[わ]からない こと は 何[なん]でも 聞[き]いて ください 。 | Kalau ada yang tidak mengerti, tanyakan saja.
