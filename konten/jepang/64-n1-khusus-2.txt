@@ -1,0 +1,109 @@
+# Bagian 30 · Alasan dan keadaan khusus (N1), unit 195-196: ゆえに, ばこそ.
+
+@unit ja-b195 | ゆえに | Oleh sebab itu
+@panduan ゆえに
+Kata benda atau bentuk biasa ditambah **ゆえに** berarti **karena** dan **oleh sebab itu**: **未熟ゆえに、失敗しました** (karena belum matang, saya gagal).
+@panduan Bahasa tulis
+Lebih kaku daripada **ので** dan **ため**. Dipakai dalam cerita, pidato, dan karangan. Bisa juga **ゆえの** sebelum kata benda: **若さゆえの過ち**.
+@kata Belum matang
+経験不足[けいけんぶそく] | kurangnya pengalaman
+未熟[みじゅく] | belum matang atau belum terampil
+若気[わかげ]の至[いた]り | kekhilafan karena masih muda
+過信[かしん] | terlalu percaya diri
+劣等感[れっとうかん] | rasa rendah diri
+引[ひ]け目[め] | perasaan kalah dari orang lain
+負[お]い目[め] | rasa berutang budi
+嫉妬[しっと] | iri hati
+照[て]れ隠[かく]し | menutupi rasa malu
+落[お]ち度[ど] | kesalahan yang bisa dicegah
+@kata Kata-kata sulit
+気遣[きづか]い | perhatian pada perasaan orang
+配慮[はいりょ] | pertimbangan demi orang lain
+お節介[せっかい] | ikut campur yang tidak diminta
+親心[おやごころ] | perasaan kasih seperti orang tua
+老婆心[ろうばしん] | kekhawatiran berlebihan yang bermaksud baik
+建前[たてまえ] | sikap resmi yang ditampilkan
+言[い]い分[ぶん] | pendapat yang ingin disampaikan
+非[ひ] | kesalahan
+ぎこちない | kaku dan canggung
+よそよそしい | bersikap dingin seperti orang asing
+@kata Memperbaiki hubungan
+わだかまり | ganjalan di hati
+仲[なか]たがい | bertengkar sampai tidak akrab
+気[き]まずい | suasana yang canggung
+歩[あゆ]み寄[よ]ります | saling mengalah mendekati
+水[みず]に流[なが]します | melupakan masalah lama
+腹[はら]を割[わ]ります | berbicara terus terang
+許[ゆる]し合[あ]います | saling memaafkan
+詫[わ]びます | meminta maaf dengan sungguh-sungguh
+胸中[きょうちゅう] | isi hati yang terdalam
+痛感[つうかん] | merasakan dengan sangat dalam
+@kalimat Oleh karena
+未熟[みじゅく]~ゆえに、~何度[なんど]も~失敗[しっぱい]しました 。 | Karena masih belum matang, saya berkali-kali gagal.
+若[わか]さ ゆえ の~過[あやま]ち~を 悔[く]やんで います 。 | Dia menyesali kekeliruan karena masih muda.
+経験不足[けいけんぶそく]~ゆえに、~先生[せんせい]~に~助[たす]けて もらいました 。 | Karena kurang pengalaman, saya dibantu guru.
+彼[かれ]~は~照[て]れ隠[かく]し~ゆえに、~冷[つめ]たい~態度[たいど]~を とりました 。 | Karena menutupi rasa malu, dia bersikap dingin.
+二人[ふたり]~は~腹[はら]を割[わ]って 話[はな]し合[あ]いました 。 | Mereka berdua berbicara terus terang.
+過[あやま]ち~は~水[みず]に流[なが]しましょう 。 | Mari kita lupakan kesalahan itu.
+? Isi yang kosong: "Karena masih belum matang, saya berkali-kali gagal." | 未熟[みじゅく] ＿ 、 何度[なんど] も 失敗[しっぱい]しました 。 | ゆえに | を めぐって | を はじめ
+@dialog Percakapan: Berbaikan | Sesudah latihan
+Yumi: この 前[まえ] は ごめんなさい 。~言[い]い過[す]ぎました 。 | Maaf soal kemarin. Aku terlalu keras bicara.
+Andi: いいえ 。~私[わたし]~の~経験不足[けいけんぶそく]~ゆえに 、~迷惑[めいわく]~を かけました 。 | Tidak. Karena kurang pengalaman, saya merepotkan kamu.
+Yumi: もう わだかまり は ありません よ 。 | Aku sudah tidak menyimpan ganjalan.
+Andi: ありがとう 。~気[き]まずかった ので 、~ほっと しました 。 | Terima kasih. Suasananya canggung, jadi saya lega.
+Yumi: これ から は 腹[はら]を割[わ]って 話[はな]しましょう 。 | Mulai sekarang mari kita bicara terus terang.
+Andi: はい 、~そう しましょう 。 | Baik, mari begitu.
+
+@unit ja-b196 | ばこそ | Justru karena
+@panduan ばこそ
+Bentuk ば ditambah **こそ** (**ばこそ**) berarti **justru karena**: **愛情があればこそ、厳しく言うのです** (justru karena ada kasih sayang, saya berkata tegas).
+@panduan Alasan yang diyakini
+Menegaskan bahwa itulah satu-satunya alasan, dan alasannya baik. Penutup kalimat memakai **のです** atau **のだ**.
+@kata Guru yang tegas
+厳[きび]しさ | ketegasan
+叱咤[しった] | menegur sambil menyemangati
+苦言[くげん] | nasihat pahit
+諭[さと]します | menasihati dengan lembut
+戒[いまし]めます | menegur supaya tidak mengulang
+見守[みまも]ります | mengawasi dengan penuh perhatian
+目[め]をかけます | memberi perhatian khusus
+手塩[てしお]にかけます | membesarkan dengan telaten
+手取[てど]り足取[あしと]り | membimbing sampai hal terkecil
+熱血指導[ねっけつしどう] | bimbingan yang penuh semangat
+@kata Guru dan murid
+師弟[してい] | guru dan murid
+門下生[もんかせい] | murid dari seorang guru besar
+秘蔵[ひぞう]っ子[こ] | murid kesayangan yang diandalkan
+お手本[てほん] | contoh yang ditiru
+奥義[おうぎ] | ilmu rahasia tertinggi
+鍛錬[たんれん] | latihan keras menempa diri
+修行[しゅぎょう] | menempa diri belajar
+精進[しょうじん] | bersungguh-sungguh dalam latihan
+伸[の]び盛[ざか]り | masa pertumbuhan pesat
+一人前[いちにんまえ] | sudah mandiri dan terampil
+@kata Rasa percaya
+信頼関係[しんらいかんけい] | hubungan saling percaya
+絆[きずな] | ikatan batin
+二人三脚[ににんさんきゃく] | bekerja bahu-membahu
+好敵手[こうてきしゅ] | saingan yang sepadan
+同志[どうし] | rekan seperjuangan
+半人前[はんにんまえ] | belum sepenuhnya mandiri
+感謝[かんしゃ]の念[ねん] | perasaan syukur dan terima kasih
+励[はげ]まし合[あ]います | saling menyemangati
+一目[いちもく]置[お]きます | menghormati kelebihan orang
+模範[もはん]を示[しめ]します | memberi teladan
+@kalimat Justru karena
+信頼[しんらい]~が あれ ばこそ、~厳[きび]しい こと も 言[い]える のです 。 | Justru karena ada rasa percaya, hal yang tegas pun bisa dikatakan.
+愛情[あいじょう]~が あれ ばこそ、~親[おや]~は~叱[しか]る のです 。 | Justru karena sayang, orang tua menegur.
+先生[せんせい]~が~見守[みまも]って くれれ ばこそ、~安心[あんしん]して 挑戦[ちょうせん]できます 。 | Justru karena guru mengawasi, kami bisa mencoba dengan tenang.
+健康[けんこう]~で あれ ばこそ、~好[す]きな こと が できる のです 。 | Justru karena sehat, kita bisa melakukan hal yang disukai.
+二人三脚[ににんさんきゃく]~で~ここ まで~来[き]ました 。 | Kami sampai sini bergandengan tangan.
+先輩[せんぱい]~は~私[わたし]~に~お手本[てほん]~を 見[み]せて くれました 。 | Kakak kelas menunjukkan contoh kepada saya.
+? Isi yang kosong: "Justru karena ada rasa percaya, hal yang tegas pun bisa dikatakan." | 信頼[しんらい] が あれ ＿ 、 厳[きび]しい こと も 言[い]える のです 。 | ばこそ | ばかりか | ながらも
+@dialog Percakapan: Pelatih yang galak | Sesudah pertandingan
+Yumi: コーチ は どうして あんなに 厳[きび]しい の でしょう か 。 | Kenapa pelatih begitu tegas, ya?
+Andi: 期待[きたい]~して いれ ばこそ 、~叱[しか]る の だ と 思[おも]います 。 | Saya rasa justru karena berharap, dia menegur.
+Yumi: そう かも しれません ね 。 | Mungkin benar begitu.
+Andi: 手取[てど]り足取[あしと]り 教[おし]えて くれました 。 | Dia mengajari kami sampai hal kecil.
+Yumi: 感謝[かんしゃ]の念[ねん] を 伝[つた]えたい です ね 。 | Aku ingin menyampaikan rasa terima kasih.
+Andi: 明日[あした] 一緒[いっしょ] に 言[い]いましょう 。 | Besok kita sampaikan bersama.

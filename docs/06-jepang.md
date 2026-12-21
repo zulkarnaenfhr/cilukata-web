@@ -1,4 +1,4 @@
-# Bahasa Jepang: Dasar, N5, N4, N3, dan N2
+# Bahasa Jepang: Dasar, N5, N4, N3, N2, dan N1
 
 Status: Dasar dan N5 (ja-b1 sampai ja-b38, 802 kata) N4 (ja-b39 sampai ja-b66, 738 kata dan bentuk baru), serta N3 (ja-b67 sampai ja-b118, 1.517 kata) sudah ditulis. N2 (ja-b119 sampai ja-b178, 1.779 kata) sudah ditulis. Semua materi ditulis AI dan belum dicek penutur asli; aplikasi menandai N2 dan N1 sebagai **beta** (kepala bagian di peta dan "Tentang").
 
@@ -122,6 +122,18 @@ Tidak diajarkan: bentuk perintah kasar (`命令形`, `な` larangan), karena kur
 **Bagian 26 · Menjelang N1 (ja-s26)**
 173. `を問わず` · 174. `にかかわらず` · 175. `はともかく` · 176. `どころか` · 177. `に先立って` · 178. Penutup N2: `末に`
 
+## N1 (ja-b179 sampai ja-b218, beta)
+40 unit, sekitar 1.200 kata baru (30 kata per unit, bentuk unit sama seperti N2). Bagian 27 sampai 34, lima unit per bagian. N1 hampir seluruhnya ragam tulis dan resmi. Pengecoh soal isian hanya memakai pola yang sudah diajarkan dan tidak boleh cocok secara tata bahasa.
+
+**Bagian 27 · Seketika dan berurutan (ja-s27)**: 179 `が早いか` · 180 `や否や` · 181 `なり` · 182 `そばから` · 183 `てからというもの`
+**Bagian 28 · Mulai, batas, dan rentang (ja-s28)**: 184 `を皮切りに` · 185 `を限りに` · 186 `をもって` · 187 `に至るまで` · 188 `を控えて`
+**Bagian 29 · Tujuan dan cara (ja-s29)**: 189 `べく` · 190 `んがために` · 191 `ながらに` · 192 `をものともせず` · 193 `を余儀なくされる`
+**Bagian 30 · Alasan dan keadaan khusus (ja-s30)**: 194 `とあって` · 195 `ゆえに` · 196 `ばこそ` · 197 `ともなると` · 198 `ならでは`
+**Bagian 31 · Keadaan penuh (ja-s31)**: 199 `まみれ` · 200 `ずくめ` · 201 `めく` · 202 `きらいがある` · 203 `ともなく`
+**Bagian 32 · Penegasan perasaan (ja-s32)**: 204 `極まりない` · 205 `の至り` · 206 `といったらない` · 207 `を禁じ得ない` · 208 `てやまない`
+**Bagian 33 · Meski dan tanpa peduli (ja-s33)**: 209 `とはいえ` · 210 `といえども` · 211 `いかんによらず` · 212 `であれ` · 213 `ないまでも`
+**Bagian 34 · Menuju mahir (ja-s34)**: 214 `なくして` · 215 `にたえない` · 216 `に足る` · 217 `ずにはおかない` · 218 penutup N1: `てこそ`
+
 ## Format naskah
 ```
 # komentar
@@ -156,4 +168,4 @@ Aturan:
 - Soal bicara (Mode Dewasa, ja-JP): dibandingkan per bunyi kana dengan tulisan, bacaan, dan cara tulis lain. Keterbatasan: bila pengenal menulis kanji yang tidak ada di daftar itu, ucapan bisa dinilai belum cocok.
 
 ## Ditunda
-Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang, N1.
+Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang.
