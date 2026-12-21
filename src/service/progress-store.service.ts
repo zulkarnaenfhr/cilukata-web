@@ -44,6 +44,10 @@ export interface ProgressData {
   chineseName: string;
   language: AppLanguage;
   mistakes: Record<string, Mistake>;
+  /** Efek suara menyala (kolom ditambah di T16; data lama tanpa kolom ini dianggap menyala). */
+  soundEffects: boolean;
+  /** Tampilkan pinyin atau cara baca di bawah teks (kolom ditambah di T16; bawaan menyala). */
+  showPinyin: boolean;
 }
 
 /** Nilai awal untuk pelajar baru. */
@@ -51,6 +55,7 @@ export function defaultProgress(): ProgressData {
   return {
     completed: {}, skipped: [], xp: 0, streak: 0, lastStudyKey: null, dailyXP: {}, dailyGoal: 30,
     freeMode: false, userName: DEFAULT_NAME, chineseName: '', language: 'mandarin', mistakes: {},
+    soundEffects: true, showPinyin: true,
   };
 }
 
@@ -104,6 +109,8 @@ export function validateProgress(raw: unknown): ProgressData | null {
     userName: typeof raw.userName === 'string' ? raw.userName : d.userName,
     chineseName: typeof raw.chineseName === 'string' ? raw.chineseName : d.chineseName,
     language: isAppLanguage(raw.language) ? raw.language : d.language,
+    soundEffects: raw.soundEffects !== false,
+    showPinyin: raw.showPinyin !== false,
   };
 }
 
@@ -188,6 +195,8 @@ export class ProgressStore {
   get language(): AppLanguage { return this.data.language; }
   get userName(): string { return this.data.userName; }
   get chineseName(): string { return this.data.chineseName; }
+  get soundEffects(): boolean { return this.data.soundEffects; }
+  get showPinyin(): boolean { return this.data.showPinyin; }
   /** Kunci tanggal terakhir belajar, atau null. */
   get lastStudyKey(): string | null { return this.data.lastStudyKey; }
   /** Hati selalu penuh karena tak terbatas. */
@@ -216,6 +225,10 @@ export class ProgressStore {
   setLanguage(language: AppLanguage): void { this.data.language = language; this.save(); }
   /** Mode bebas: semua pelajaran terbuka tanpa harus berurutan. */
   setFreeMode(on: boolean): void { this.data.freeMode = on; this.save(); }
+  /** Menyalakan atau mematikan efek suara. */
+  setSoundEffects(on: boolean): void { this.data.soundEffects = on; this.save(); }
+  /** Menampilkan atau menyembunyikan pinyin (cara baca) di bawah teks. */
+  setShowPinyin(on: boolean): void { this.data.showPinyin = on; this.save(); }
 
   // MARK: Pelajaran
 
@@ -377,10 +390,21 @@ export class ProgressStore {
 
   // MARK: Atur ulang dan simpan
 
-  /** Menghapus seluruh kemajuan. Nama, bahasa, dan mode bebas dipertahankan (sama dengan iOS). */
+  /** Menghapus seluruh kemajuan. Nama, bahasa, mode bebas, dan pengaturan tampilan/suara dipertahankan (sama dengan iOS). */
   resetAll(): void {
-    const { userName, chineseName, language, freeMode, dailyGoal } = this.data;
-    this.data = { ...defaultProgress(), userName, chineseName, language, freeMode, dailyGoal };
+    const { userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin } = this.data;
+    this.data = { ...defaultProgress(), userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin };
+    this.save();
+  }
+
+  /** Salinan seluruh data kemajuan (untuk ekspor cadangan). Mengubah salinan tidak mengubah kemajuan. */
+  snapshot(): ProgressData {
+    return JSON.parse(JSON.stringify(this.data)) as ProgressData;
+  }
+
+  /** Mengganti seluruh kemajuan dengan `data` (hasil `validateProgress`, mis. dari berkas cadangan). */
+  replaceAll(data: ProgressData): void {
+    this.data = JSON.parse(JSON.stringify(data)) as ProgressData;
     this.save();
   }
 

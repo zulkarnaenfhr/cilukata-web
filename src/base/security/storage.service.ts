@@ -47,6 +47,7 @@ export function defaultStorage(): KeyValueStore {
 /** Bagian dari `navigator.storage` yang dipakai. */
 export interface PersistentStorageApi {
   persist?: () => Promise<boolean>;
+  persisted?: () => Promise<boolean>;
 }
 
 /**
@@ -56,6 +57,15 @@ export interface PersistentStorageApi {
 export async function requestPersistence(api: PersistentStorageApi | undefined = globalThis.navigator?.storage): Promise<boolean> {
   try {
     return (await api?.persist?.()) === true;
+  } catch {
+    return false;
+  }
+}
+
+/** Apakah browser sudah berjanji menjaga data situs ini. false bila belum, tidak didukung, atau gagal (tidak melempar galat). */
+export async function isPersisted(api: PersistentStorageApi | undefined = globalThis.navigator?.storage): Promise<boolean> {
+  try {
+    return (await api?.persisted?.()) === true;
   } catch {
     return false;
   }

@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { clearPinyinCache } from '@resolver/pinyin.resolver';
 import { PengenalPalsu, sesiUji } from '@base/helper/testing/sesi.testing';
 import { PENGENAL_KOSONG } from '@base/entity/speech-port.model';
+import { MemoryStorage } from '@base/security/storage.service';
 import { Session } from './session.service';
 
 describe('Session: soal bicara', () => {
@@ -59,5 +60,75 @@ describe('Session: pinyin dan penilai', () => {
     const teks = JSON.stringify(kursus);
     expect(teks).toContain('Lǐmíng');
     expect(teks).not.toContain('Āndí');
+  });
+});
+
+describe('Session: soal dengar dan bicara dimatikan pelajar', () => {
+  it('berlaku 1 jam lalu menyala lagi sendiri', () => {
+    let jam = 1_000_000;
+    const sesi = sesiUji({ now: () => jam });
+    expect(sesi.userListeningOff).toBe(false);
+    expect(sesi.listeningOffEnds).toBeNull();
+    sesi.userListeningOff = true;
+    expect(sesi.userListeningOff).toBe(true);
+    expect(sesi.listeningOffEnds).toBe(1_000_000 + 3_600_000);
+    jam += 3_599_999;
+    expect(sesi.userListeningOff).toBe(true);
+    jam += 1;
+    expect(sesi.userListeningOff).toBe(false);
+    expect(sesi.listeningOffEnds).toBeNull();
+  });
+
+  it('dengar dan bicara berdiri sendiri; bisa dinyalakan lagi lebih awal; ganti bahasa menyalakan keduanya', () => {
+    const sesi = sesiUji({ now: () => 5 });
+    sesi.userSpeakingOff = true;
+    expect(sesi.userListeningOff).toBe(false);
+    expect(sesi.speakingOffEnds).toBe(5 + 3_600_000);
+    sesi.userSpeakingOff = false;
+    expect(sesi.userSpeakingOff).toBe(false);
+    sesi.userListeningOff = true;
+    sesi.userSpeakingOff = true;
+    sesi.setLanguage('english');
+    expect(sesi.userListeningOff).toBe(false);
+    expect(sesi.userSpeakingOff).toBe(false);
+  });
+});
+
+describe('Session: pengaturan tampilan dan suara', () => {
+  it('pinyin dan efek suara tersimpan bersama kemajuan dan terbaca lagi di sesi berikutnya', () => {
+    const simpan = new MemoryStorage();
+    const a = sesiUji({ storage: simpan });
+    expect(a.showPinyin).toBe(true);
+    expect(a.soundEffectsOn).toBe(true);
+    a.showPinyin = false;
+    a.soundEffectsOn = false;
+    const b = sesiUji({ storage: simpan });
+    expect(b.showPinyin).toBe(false);
+    expect(b.soundEffectsOn).toBe(false);
+  });
+
+  it('atur ulang kemajuan tidak mengubah pengaturan tampilan dan suara', () => {
+    const sesi = sesiUji();
+    sesi.showPinyin = false;
+    sesi.progress.addXP(20);
+    sesi.progress.resetAll();
+    expect(sesi.progress.xp).toBe(0);
+    expect(sesi.showPinyin).toBe(false);
+  });
+});
+
+describe('Session: penyimpanan dijaga browser', () => {
+  it('meminta persist() dan membaca persisted() dari navigator.storage tiruan', async () => {
+    const panggilan: string[] = [];
+    const sesi = sesiUji({ penyimpananBrowser: { persist: async () => { panggilan.push('persist'); return true; }, persisted: async () => false } });
+    expect(await sesi.isPersisted()).toBe(false);
+    expect(await sesi.requestPersistence()).toBe(true);
+    expect(panggilan).toEqual(['persist']);
+  });
+
+  it('tanpa dukungan browser: false, tanpa galat', async () => {
+    const sesi = sesiUji({ penyimpananBrowser: {} });
+    expect(await sesi.requestPersistence()).toBe(false);
+    expect(await sesi.isPersisted()).toBe(false);
   });
 });

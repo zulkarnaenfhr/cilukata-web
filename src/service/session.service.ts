@@ -4,7 +4,7 @@ import { languageInfo, type AppLanguage } from '@base/entity/app-language.model'
 import type { Course } from '@base/entity/course.model';
 import { speakerName } from '@base/entity/learner-name.model';
 import { loadCourse, type DataFetcher } from '@resolver/course.resolver';
-import { MemoryStorage, type KeyValueStore } from '@base/security/storage.service';
+import { isPersisted, MemoryStorage, requestPersistence, type KeyValueStore, type PersistentStorageApi } from '@base/security/storage.service';
 import { filterForMode, ModeStore } from './mode-store.service';
 import { ProgressStore } from './progress-store.service';
 import { speakingOff } from './speech-policy.service';
@@ -13,6 +13,9 @@ import { PinyinTable } from '@base/entity/pinyin-table.model';
 import { loadPinyin } from '@resolver/pinyin.resolver';
 import { EFEK_KOSONG, PENGENAL_KOSONG, SUARA_KOSONG, type RecognitionPort, type SoundPort, type SpeechPort } from '@base/entity/speech-port.model';
 import type { SpeechJudge } from './grading.service';
+
+/** Lama soal dengar/bicara dimatikan pelajar (md): 1 jam, sama dengan iOS. */
+const JAM_MATI = 60 * 60 * 1000;
 
 /** Bahan yang bisa diganti saat membuat sesi (tes memberi tiruan). */
 export interface SessionDeps {
@@ -26,6 +29,8 @@ export interface SessionDeps {
   now?: () => number;
   /** Pengenalan ucapan; bawaan: tidak ada (soal bicara dilewati). */
   recognizer?: RecognitionPort;
+  /** `navigator.storage` (tes memberi tiruan); bawaan: milik browser. */
+  penyimpananBrowser?: PersistentStorageApi;
 }
 
 /** Pemilik data aplikasi. */
@@ -37,17 +42,13 @@ export class Session {
   readonly recognizer: RecognitionPort;
   readonly random: () => number;
   readonly now: () => number;
-  /** Tampilkan pinyin (atau cara baca) di bawah teks. Pengaturannya di Profil (T16). */
-  showPinyin = true;
-  /** Pelajar menekan "Lagi tidak bisa dengar": soal dengar diubah selama halaman terbuka. */
-  userListeningOff = false;
-  /** Pelajar menekan "Lagi tidak bisa bicara": soal bicara dilewati selama halaman terbuka. */
-  userSpeakingOff = false;
-  /** Efek suara menyala (pengaturannya di Profil, T16). */
-  soundEffectsOn = true;
+  /** Batas waktu soal dengar/bicara dimatikan pelajar (md), atau null bila menyala. Lamanya sama dengan iOS: 1 jam. */
+  private listeningOffUntil: number | null = null;
+  private speakingOffUntil: number | null = null;
   /** Peringatan "tidak ada suara" di layar pelajaran sudah ditampilkan sekali. */
   voiceWarningShown = false;
   private readonly fetcher: DataFetcher | undefined;
+  private readonly penyimpananBrowser: PersistentStorageApi | undefined;
   /** Tabel pinyin bila sudah dimuat (lihat `loadPinyin`). */
   private pinyin: PinyinTable | null = null;
   /** Materi siap tampil menurut bahasa, mode, dan nama (diganti bila salah satunya berubah). */
@@ -62,8 +63,28 @@ export class Session {
     this.random = deps.random ?? Math.random;
     this.now = deps.now ?? (() => Date.now());
     this.fetcher = deps.fetcher;
+    this.penyimpananBrowser = deps.penyimpananBrowser;
     this.recognizer = deps.recognizer ?? PENGENAL_KOSONG;
   }
+
+  /** Tampilkan pinyin (atau cara baca) di bawah teks. Tersimpan bersama kemajuan; diatur di Profil. */
+  get showPinyin(): boolean { return this.progress.showPinyin; }
+  set showPinyin(on: boolean) { this.progress.setShowPinyin(on); }
+
+  /** Efek suara menyala. Tersimpan bersama kemajuan; diatur di Profil. */
+  get soundEffectsOn(): boolean { return this.progress.soundEffects; }
+  set soundEffectsOn(on: boolean) { this.progress.setSoundEffects(on); }
+
+  /** Pelajar mematikan soal dengar ("Lagi tidak bisa dengar" atau di Profil): berlaku 1 jam, lalu menyala lagi sendiri. */
+  get userListeningOff(): boolean { return this.listeningOffUntil !== null && this.now() < this.listeningOffUntil; }
+  set userListeningOff(off: boolean) { this.listeningOffUntil = off ? this.now() + JAM_MATI : null; }
+  /** Pelajar mematikan soal bicara; aturannya sama dengan `userListeningOff`. */
+  get userSpeakingOff(): boolean { return this.speakingOffUntil !== null && this.now() < this.speakingOffUntil; }
+  set userSpeakingOff(off: boolean) { this.speakingOffUntil = off ? this.now() + JAM_MATI : null; }
+  /** Saat soal dengar menyala lagi (md), atau null bila sedang menyala. */
+  get listeningOffEnds(): number | null { return this.userListeningOff ? this.listeningOffUntil : null; }
+  /** Saat soal bicara menyala lagi (md), atau null bila sedang menyala. */
+  get speakingOffEnds(): number | null { return this.userSpeakingOff ? this.speakingOffUntil : null; }
 
   /** Bahasa yang sedang dipelajari. */
   get language(): AppLanguage { return this.progress.language; }
@@ -120,6 +141,16 @@ export class Session {
     }
     this.progress.configure(this.prepared.course);
     return this.prepared.course;
+  }
+
+  /** Meminta browser menjaga data situs (`navigator.storage.persist()`). true bila diberikan; tidak pernah melempar galat. */
+  requestPersistence(): Promise<boolean> {
+    return requestPersistence(this.penyimpananBrowser ?? globalThis.navigator?.storage);
+  }
+
+  /** Apakah browser sudah berjanji menjaga data situs ini. */
+  isPersisted(): Promise<boolean> {
+    return isPersisted(this.penyimpananBrowser ?? globalThis.navigator?.storage);
   }
 
   /** Mengganti bahasa belajar (tersimpan). */

@@ -384,3 +384,30 @@ describe('penyimpanan dan atur ulang', () => {
     expect(p.saveOk).toBe(false);
   });
 });
+
+describe('pengaturan tampilan dan suara (T16)', () => {
+  it('bawaan menyala; data lama tanpa kolom ini dianggap menyala', () => {
+    const simpan = new MemoryStorage();
+    simpan.setItem(storageKey('progress'), JSON.stringify({ v: 1, data: { xp: 10, completed: { a: 1 } } }));
+    const p = baru(undefined, simpan);
+    expect(p.xp).toBe(10);
+    expect(p.showPinyin).toBe(true);
+    expect(p.soundEffects).toBe(true);
+  });
+
+  it('tersimpan, terbaca lagi, memberi tahu layar, dan tidak ikut terhapus saat atur ulang', () => {
+    const simpan = new MemoryStorage();
+    const p = baru(undefined, simpan);
+    let n = 0;
+    p.subscribe(() => { n++; });
+    p.setShowPinyin(false);
+    p.setSoundEffects(false);
+    expect(n).toBe(2);
+    p.addXP(10);
+    p.resetAll();
+    const lagi = baru(undefined, simpan);
+    expect(lagi.xp).toBe(0);
+    expect(lagi.showPinyin).toBe(false);
+    expect(lagi.soundEffects).toBe(false);
+  });
+});

@@ -1,6 +1,6 @@
 // Tes tempat simpan kunci-nilai dan permintaan penyimpanan tetap.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { defaultStorage, MemoryStorage, requestPersistence } from './storage.service';
+import { defaultStorage, isPersisted, MemoryStorage, requestPersistence } from './storage.service';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -49,5 +49,15 @@ describe('requestPersistence', () => {
     expect(await requestPersistence(undefined)).toBe(false);
     expect(await requestPersistence({})).toBe(false);
     expect(await requestPersistence({ persist: async () => { throw new Error('x'); } })).toBe(false);
+  });
+});
+
+describe('isPersisted', () => {
+  it('membaca jawaban browser, dan tidak pernah melempar galat', async () => {
+    expect(await isPersisted({ persisted: async () => true })).toBe(true);
+    expect(await isPersisted({ persisted: async () => false })).toBe(false);
+    expect(await isPersisted(undefined)).toBe(false);
+    expect(await isPersisted({})).toBe(false);
+    expect(await isPersisted({ persisted: async () => { throw new Error('x'); } })).toBe(false);
   });
 });
