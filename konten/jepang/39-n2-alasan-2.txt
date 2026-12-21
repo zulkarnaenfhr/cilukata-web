@@ -1,0 +1,164 @@
+# Bagian 18 · Alasan dan akibat (N2), unit 128-130: ことから, ばかりに, だけに / だけあって.
+
+@unit ja-b128 | ことから | Dari kenyataan itu
+@panduan ことから
+**ことから** berarti **karena kenyataan bahwa** dan sering menjelaskan asal sebuah nama atau dasar sebuah dugaan.
+@panduan と呼ばれる
+Pola yang sering muncul: **形が似ていることから、〜と呼ばれます** (karena bentuknya mirip, disebut ...).
+@kata Bentang alam
+岩[いわ] | batu karang
+石[いし] | batu
+土[つち] | tanah
+砂[すな] | pasir
+沼[ぬま] | rawa
+岸[きし] | tepian
+沖[おき] | lepas pantai
+岬[みさき] | tanjung
+湾[わん] | teluk
+麓[ふもと] | kaki gunung
+@kata Asal sebuah nama
+由来[ゆらい] | asal-usul
+語源[ごげん] | asal kata
+名付[なづ]けます | memberi nama
+呼[よ]び名[な] | sebutan sehari-hari
+別名[べつめい] | nama lain
+地名[ちめい] | nama tempat
+名字[みょうじ] | nama keluarga
+伝説[でんせつ] | legenda
+言[い]い伝[つた]え | cerita turun-temurun
+昔話[むかしばなし] | cerita rakyat
+@kata Ciri yang terlihat
+丸[まる]み | bentuk membulat
+透明[とうめい] | bening tembus pandang
+真[ま]っ青[さお] | biru pekat
+真[ま]っ赤[か] | merah menyala
+細長[ほそなが]い | panjang dan ramping
+巨大[きょだい] | raksasa
+頂上[ちょうじょう] | puncak
+表面[ひょうめん] | permukaan luar
+底[そこ] | dasar paling bawah
+水面[すいめん] | permukaan air
+@kalimat Asal nama
+富士山[ふじさん]~に~形[かたち]~が 似[に]て いる ことから、~小[ちい]さい~富士[ふじ]~と 呼[よ]ばれて います 。 | Karena bentuknya mirip Gunung Fuji, ia disebut Fuji kecil.
+水[みず]~が 青[あお]い ことから、~青沼[あおぬま]~と 呼[よ]ばれます 。 | Karena airnya biru, ia disebut Rawa Biru.
+この~地名[ちめい]~の~由来[ゆらい]~を 調[しら]べました 。 | Saya mencari tahu asal-usul nama tempat ini.
+岩[いわ]~が~象[ぞう]~の~鼻[はな]~に 似[に]て いる ことから、~有名[ゆうめい]~に なりました 。 | Batu itu terkenal karena mirip belalai gajah.
+足跡[あしあと]~が 残[のこ]って いる ことから、~誰[だれ]~か~が~ここ~を 通[とお]った と 分[わ]かります 。 | Dari jejak kaki yang tertinggal, ketahuan ada orang lewat sini.
+海[うみ]~の~底[そこ]~まで 見[み]える ほど 透明[とうめい] です 。 | Air lautnya bening sampai dasarnya terlihat.
+? Isi yang kosong: "Karena airnya biru, disebut Rawa Biru." | 水[みず] が 青[あお]い ＿ 、 青沼[あおぬま] と 呼[よ]ばれます 。 | ことから | ついでに | とおりに
+@dialog Percakapan: Nama sebuah gunung | Di pusat informasi
+Andi: この~山[やま]~の~名前[なまえ]~の~由来[ゆらい]~は 何[なん] です か 。 | Dari mana asal nama gunung ini?
+Petugas: 形[かたち]~が~鳥[とり]~に~似[に]て いる こと から です 。 | Karena bentuknya mirip burung.
+Andi: どこ から 見[み]る と 分[わ]かります か 。 | Dilihat dari mana bisa kelihatan?
+Petugas: 麓[ふもと] の 町[まち] から よく 見[み]えます 。 | Kelihatan jelas dari kota di kaki gunung.
+Andi: おもしろい 伝説[でんせつ] も あります か 。 | Ada legenda yang menarik juga?
+Petugas: はい 。 大[おお]きい 鳥[とり] が ここ で 眠[ねむ]った と いう 話[はなし] が あります 。 | Ada. Katanya seekor burung besar pernah tidur di sini.
+
+@unit ja-b129 | ばかりに | Hanya gara-gara
+@panduan ばかりに
+**ばかりに** berarti **hanya gara-gara** dan diikuti akibat yang tidak enak: **傘を忘れたばかりに、濡れました**.
+@panduan Ada rasa menyesal
+Pembicara menyesali satu hal kecil itu. Untuk akibat yang baik, pakai **おかげで**.
+@kata Salah langkah
+失言[しつげん] | salah ucap
+早合点[はやがてん] | terlalu cepat menyimpulkan
+思[おも]い込[こ]み | anggapan sendiri yang keliru
+書[か]き間違[まちが]い | salah tulis
+聞[き]き間違[まちが]い | salah dengar
+見落[みお]とし | hal yang luput dari mata
+行[ゆ]き違[ちが]い | selisih jalan atau pengertian
+手違[てちが]い | kekeliruan pengurusan
+過[あやま]ち | kekhilafan
+確認不足[かくにんぶそく] | kurang teliti memeriksa
+@kata Akibatnya
+弁償[べんしょう] | ganti rugi
+損失[そんしつ] | kerugian besar
+後始末[あとしまつ] | membereskan akibat
+二度手間[にどでま] | kerja dua kali
+大騒[おおさわ]ぎ | kehebohan
+恥[はじ] | rasa malu
+恥[はじ]をかきます | menanggung malu
+信用[しんよう] | kepercayaan orang
+失[うしな]います | kehilangan
+台無[だいな]し | jadi sia-sia semua
+@kata Penyebab dari diri
+不慣[ふな]れ | belum terbiasa
+手抜[てぬ]き | dikerjakan asal-asalan
+軽率[けいそつ] | gegabah
+そそっかしい | ceroboh
+うかつ | lengah
+曖昧[あいまい] | samar dan tidak jelas
+余計[よけい] | berlebihan dan tidak perlu
+慌[あわ]て者[もの] | orang yang serba terburu-buru
+見栄[みえ] | ingin terlihat hebat
+強[つよ]がり | pura-pura kuat
+@kalimat Gara-gara itu
+傘[かさ]~を 忘[わす]れた ばかりに、~びしょびしょ~に なりました 。 | Gara-gara lupa payung, saya basah kuyup.
+余計[よけい]な~一言[ひとこと]~を 言[い]った ばかりに、~けんか~に なりました 。 | Gara-gara satu ucapan tak perlu, jadi bertengkar.
+地図[ちず]~を~よく 見[み]なかった ばかりに、~道[みち]~に 迷[まよ]いました 。 | Gara-gara tidak melihat peta baik-baik, saya tersesat.
+確認[かくにん]しなかった ばかりに、~二度手間[にどでま]~に なりました 。 | Gara-gara tidak mengecek, jadi kerja dua kali.
+友[とも]だち~の~信用[しんよう]~を 失[うしな]いました 。 | Saya kehilangan kepercayaan teman.
+聞[き]き間違[まちが]い~で、~時間[じかん]~を 間違[まちが]えました 。 | Karena salah dengar, saya keliru jamnya.
+? Isi yang kosong: "Gara-gara lupa payung, saya basah kuyup." | 傘[かさ] を 忘[わす]れた ＿ 、 びしょびしょ に なりました 。 | ばかりに | とおりに | ながら
+@dialog Percakapan: Salah tanggal | Minta maaf pada teman
+Okasan: どうしました か 。 元気[げんき] が ありません ね 。 | Ada apa? Kamu kelihatan lesu.
+Andi: 日[ひ]~を~間違[まちが]えた ばかりに 、~友[とも]だち~を 怒[おこ]らせて しまいました 。 | Gara-gara salah hari, saya membuat teman marah.
+Okasan: 聞[き]き間違[まちが]い です か 。 | Salah dengar?
+Andi: いいえ 、 私[わたし] の 思[おも]い込[こ]み でした 。 | Bukan, saya sendiri yang salah kira.
+Okasan: 早[はや]く 謝[あやま]った ほうが いい です よ 。 | Lebih baik cepat minta maaf.
+Andi: はい 、 今[いま] から 電話[でんわ]します 。 | Iya, saya telepon sekarang.
+
+@unit ja-b130 | だけに | Pantas saja
+@panduan だけあって
+**だけあって** berarti **pantas saja, karena memang**: **本場だけあって、味が違います**. Dipakai untuk memuji.
+@panduan だけに
+**だけに** berarti **justru karena**: **期待していただけに、残念です** (justru karena berharap, jadi kecewa).
+@kata Orang berkeahlian
+職人[しょくにん] | perajin ahli
+板前[いたまえ] | koki masakan Jepang
+農家[のうか] | keluarga petani
+運転手[うんてんしゅ] | sopir
+技師[ぎし] | insinyur teknis
+専門家[せんもんか] | pakar
+教授[きょうじゅ] | profesor
+店長[てんちょう] | kepala toko
+指揮者[しきしゃ] | dirigen
+庭師[にわし] | tukang taman
+@kata Mutu kerja
+熟練[じゅくれん] | kemahiran karena lama berlatih
+手際[てぎわ] | kecekatan
+仕上[しあ]がり | hasil akhir
+出来栄[できば]え | mutu hasil karya
+名人[めいじん] | maestro
+本場[ほんば] | daerah asal yang terkenal
+老舗[しにせ] | toko tua ternama
+評価[ひょうか] | penilaian
+定評[ていひょう] | nama baik yang sudah diakui
+手先[てさき] | ujung jari
+@kata Memuji
+見事[みごと] | mengagumkan
+素晴[すば]らしい | luar biasa bagus
+さすが | memang hebat
+一流[いちりゅう] | kelas satu
+抜群[ばつぐん] | jauh di atas rata-rata
+巧[たく]み | terampil dan cerdik
+正確[せいかく] | akurat
+繊細[せんさい] | halus dan peka
+豊富[ほうふ] | melimpah
+本物[ほんもの] | asli, bukan tiruan
+@kalimat Pantas saja
+有名[ゆうめい]な~職人[しょくにん] だけあって、~仕上[しあ]がり~が 見事[みごと] です 。 | Pantas hasilnya mengagumkan, ia perajin terkenal.
+本場[ほんば] だけあって、~味[あじ]~が 違[ちが]います 。 | Pantas rasanya beda, ini daerah asalnya.
+老舗[しにせ] だけあって、~客[きゃく]~が 多[おお]い です 。 | Pantas pembelinya banyak, ini toko tua ternama.
+期待[きたい]して いた だけに、~残念[ざんねん] です 。 | Justru karena berharap, saya jadi kecewa.
+指揮者[しきしゃ]~の~手[て]~の~動[うご]き~は 正確[せいかく] です 。 | Gerakan tangan dirigen itu akurat.
+板前[いたまえ]~が~手際[てぎわ]~よく~魚[さかな]~を 切[き]ります 。 | Koki itu memotong ikan dengan cekatan.
+? Isi yang kosong: "Pantas rasanya beda, ini daerah asalnya." | 本場[ほんば] ＿ 、 味[あじ] が 違[ちが]います 。 | だけあって | ばかりに | ながら
+@dialog Percakapan: Meja buatan kakek | Memuji hasil karya
+Yumi: この~机[つくえ]~は~アンディ~さん~が 作[つく]りました か 。 | Meja ini buatanmu, Andi?
+Andi: いいえ 。 祖父[そふ]~が 作[つく]りました 。 大工[だいく] でした 。 | Bukan. Kakek yang membuatnya. Beliau tukang kayu.
+Yumi: さすが 大工[だいく] だけあって 、 見事[みごと] な 出来栄[できば]え です ね 。 | Pantas saja, tukang kayu. Hasilnya mengagumkan.
+Andi: 三十年[さんじゅうねん] も この 仕事[しごと] を して いました 。 | Beliau menekuni pekerjaan ini tiga puluh tahun.
+Yumi: 私[わたし] も 習[なら]って みたい です 。 | Saya juga ingin mencoba belajar.
+Andi: 今度[こんど] 一緒[いっしょ]に 作[つく]りましょう 。 | Lain kali kita buat bersama.
+
