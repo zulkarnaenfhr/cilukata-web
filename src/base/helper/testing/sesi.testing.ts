@@ -91,8 +91,12 @@ export function berkasUji(url: string): unknown {
   return materiNyata(url.includes('course_en') ? 'english' : 'mandarin');
 }
 
-/** Sesi uji: materi dan kamus nyata dari public/data (zh dan en), penyimpanan baru, suara dan efek palsu. */
-export function sesiUji(deps: SessionDeps = {}): Session & { suara: SuaraPalsu; efek: EfekPalsu } {
+/**
+ * Sesi uji: materi dan kamus nyata dari public/data (zh dan en), penyimpanan baru, suara dan efek palsu.
+ * Mode Anak dianggap sudah dipilih (kalau tidak, aplikasi hanya menampilkan layar pilih mode);
+ * `pengunjungBaru` membiarkannya belum dipilih.
+ */
+export function sesiUji({ pengunjungBaru, ...deps }: SessionDeps & { pengunjungBaru?: boolean } = {}): Session & { suara: SuaraPalsu; efek: EfekPalsu } {
   const suara = new SuaraPalsu();
   const efek = new EfekPalsu();
   const sesi = new Session({
@@ -103,6 +107,7 @@ export function sesiUji(deps: SessionDeps = {}): Session & { suara: SuaraPalsu; 
     random: acakTetap(),
     ...deps,
   });
+  if (!pengunjungBaru && !sesi.modes.hasChosen) sesi.modes.chooseKids();
   return Object.assign(sesi, { suara, efek });
 }
 

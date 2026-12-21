@@ -127,15 +127,14 @@ describe('Profil: bahasa dan mode', () => {
     expect(peran(akar, 'switch', 'Tampilkan Cara baca')).toBeTruthy();
   });
 
-  it('mode belum dipilih dianggap Anak dan diberi tahu; ke Dewasa ditanya dulu, batal tidak mengubah', async () => {
+  it('Mode Anak tercentang; ke Dewasa ditanya dulu, batal tidak mengubah', async () => {
     const { akar, sesi } = await buka();
     expect(peran(akar, 'radio', /Mode Anak/).getAttribute('aria-checked')).toBe('true');
-    expect(akar.textContent).toContain('belum memilih mode, jadi dipakai Mode Anak');
     await ketukTunggu(peran(akar, 'radio', /Mode Dewasa/));
     const dialog = screen.getByRole('alertdialog');
     expect(dialog.textContent).toContain('Pindah ke Mode Dewasa?');
     await ketukTunggu(within(dialog).getByRole('button', { name: 'Batal' }));
-    expect(sesi.modes.mode).toBe('belumDipilih');
+    expect(sesi.modes.mode).toBe('anak');
     expect(screen.queryByRole('alertdialog')).toBeNull();
   });
 

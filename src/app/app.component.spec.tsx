@@ -98,3 +98,35 @@ describe('tab lain mengganti mode atau bahasa', () => {
     expect(akar.querySelector('.profil__tingkat')?.textContent).toContain('Pelajar Inggris');
   });
 });
+
+describe('pemakaian pertama: pilih mode', () => {
+  afterEach(async () => { await tutupSemua(); });
+  const baru = () => sesiUji({ pengunjungBaru: true });
+  const pilihan = (akar: HTMLElement, awal: string): HTMLButtonElement =>
+    [...akar.querySelectorAll('button')].find((b) => b.textContent?.startsWith(awal))!;
+
+  it('bertanya "Siapa yang main?" dan tidak bisa dilewati lewat alamat', async () => {
+    const sesi = baru();
+    const { akar } = await bukaAlamat(sesi, '/profil');
+    expect(akar.querySelector('h1')!.textContent).toBe('Siapa yang main?');
+    expect(akar.querySelectorAll('button')).toHaveLength(2);
+    await act(async () => { window.location.hash = '#/kamus'; });
+    await tunggu(20);
+    expect(akar.querySelector('h1')!.textContent).toBe('Siapa yang main?');
+    expect(sesi.modes.hasChosen).toBe(false);
+  });
+
+  it.each([['Anak', 'anak'], ['Dewasa', 'dewasa']])('memilih %s menyimpan mode lalu membuka aplikasi', async (awal, mode) => {
+    const sesi = baru();
+    const { akar } = await bukaAlamat(sesi, '/peta');
+    await act(async () => { pilihan(akar, awal).click(); });
+    await tunggu(30);
+    expect(sesi.modes.mode).toBe(mode);
+    expect(akar.querySelector('[data-pelajaran]')).not.toBeNull();
+  });
+
+  it('pilihan yang menyebut mikrofon ada di kartu Dewasa sebelum dipilih', async () => {
+    const { akar } = await bukaAlamat(baru(), '/peta');
+    expect(pilihan(akar, 'Dewasa').textContent).toContain('dikirim ke server browser');
+  });
+});

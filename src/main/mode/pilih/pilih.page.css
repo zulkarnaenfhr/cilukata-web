@@ -1,0 +1,2 @@
+/* Gaya layar pilih mode. Bentuk kartunya dari komponen Kartu. */
+.pilih-mode__kartu { display: flex; flex-direction: column; gap: 4px; width: 100%; max-width: 420px; text-align: left; cursor: pointer; }

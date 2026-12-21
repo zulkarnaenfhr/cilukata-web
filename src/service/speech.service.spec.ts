@@ -304,6 +304,7 @@ describe('peringatan dan penggantian soal dengar di layar', () => {
   async function sesiDenganMesin(mesin: MesinPalsu | null) {
     const { session } = buatSesiBrowser({ storage: new MemoryStorage(), mesin, buatUcapan: ucapan, buatPemutar: () => pemutarPalsu().p });
     (session as unknown as { fetcher: unknown }).fetcher = (url: string) => Promise.resolve(materiNyata(url.includes('course_en') ? 'english' : 'mandarin'));
+    session.modes.chooseKids(); // lewati layar pilih mode
     return session;
   }
 

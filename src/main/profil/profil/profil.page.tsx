@@ -76,7 +76,7 @@ function ProfilIsi({ course }: { course: Course }) {
     { id: 'anak', judul: pesan('profil.mode.anak'), keterangan: pesan('profil.mode.anak.ket') },
     { id: 'dewasa', judul: pesan('profil.mode.dewasa'), keterangan: pesan('profil.mode.dewasa.ket') },
   ];
-  const ketMode = !session.modes.hasChosen ? pesan('profil.mode.belum') : pesan(mode === 'dewasa' ? 'profil.mode.dewasa.isi' : 'profil.mode.anak.isi');
+  const ketMode = pesan(mode === 'dewasa' ? 'profil.mode.dewasa.isi' : 'profil.mode.anak.isi');
 
   return (
     <TataLetakBertab aktif="profil" tanpaMenulis={inggris}>
