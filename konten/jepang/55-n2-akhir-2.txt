@@ -1,0 +1,157 @@
+# Bagian 26 · Menjelang N1 (N2), unit 176-178: どころか, に先立って, 末に (penutup N2).
+
+@unit ja-b176 | どころか | Jangankan
+@panduan どころか
+Bentuk biasa atau kata benda ditambah **どころか** berarti **jangankan**: **漢字どころか、ひらがなも読めません** (jangankan kanji, hiragana pun tidak bisa dibaca).
+@panduan Justru sebaliknya
+Bisa juga berarti **malah sebaliknya**: **涼しくなるどころか、もっと暑くなりました**.
+@kata Hari yang kacau
+一文無[いちもんな]し | tidak punya uang sepeser pun
+大混乱[だいこんらん] | kekacauan besar
+大失敗[だいしっぱい] | kegagalan total
+てんてこ舞[ま]い | sibuk bukan main
+散々[さんざん] | habis-habisan buruknya
+踏[ふ]んだり蹴[け]ったり | sial bertubi-tubi
+災難[さいなん] | musibah
+不運[ふうん] | nasib sial
+水浸[みずびた]し | terendam air seluruhnya
+びしょ濡[ぬ]れ | basah kuyup
+@kata Berbalik dari harapan
+逆効果[ぎゃくこうか] | hasil yang berlawanan
+悪循環[あくじゅんかん] | lingkaran yang makin memburuk
+正反対[せいはんたい] | bertolak belakang
+裏目[うらめ] | niat baik yang berakibat buruk
+期待外[きたいはず]れ | tidak sesuai harapan
+見当外[けんとうはず]れ | salah sasaran
+肩透[かたす]かし | dibuat kecele
+大違[おおちが]い | berbeda jauh
+一苦労[ひとくろう] | susah payah tersendiri
+@kata Rasa badan dan hati
+へとへと | sangat capek sampai lemas
+ぐったり | terkulai tanpa tenaga
+げっそり | mendadak tampak kurus
+はらはら | cemas melihat orang lain
+すやすや | tidur lelap dengan tenang
+冷[ひ]や冷[ひ]や | cemas takut ketahuan atau gagal
+くたびれます | merasa sangat lelah
+しょんぼり | lesu karena sedih
+@kalimat Jangankan
+漢字[かんじ] どころか、~ひらがな~も 読[よ]めません でした 。 | Jangankan kanji, hiragana pun dulu tidak bisa saya baca.
+忙[いそが]しくて、~遊[あそ]ぶ どころか~寝[ね]る~時間[じかん]~も ありません 。 | Sibuk sekali, jangankan bermain, waktu tidur pun tidak ada.
+雨[あめ]~は 止[や]む どころか、~もっと 強[つよ]く なりました 。 | Hujannya bukan reda, malah makin deras.
+千円[せんえん] どころか、~百円[ひゃくえん]~も 持[も]って いません 。 | Jangankan seribu yen, seratus yen pun saya tidak punya.
+薬[くすり]~を 飲[の]んだ のに、~よく なる どころか~悪[わる]く なりました 。 | Sudah minum obat, bukan membaik malah memburuk.
+急[いそ]いだ の が~裏目[うらめ]~に 出[で]て しまいました 。 | Terburu-buru justru berakibat buruk.
+? Isi yang kosong: "Jangankan kanji, hiragana pun tidak bisa saya baca." | 漢字[かんじ] ＿ 、 ひらがな も 読[よ]めません 。 | どころか | にわたって | に 沿[そ]って
+@dialog Percakapan: Liburan yang gagal | Hari pertama sekolah
+Yumi: 休[やす]み~は ゆっくり できました か 。 | Bisa bersantai selama libur?
+Andi: ゆっくり する どころか 、~とても 大変[たいへん] でした 。 | Jangankan bersantai, malah repot sekali.
+Yumi: 何[なに] が あった んです か 。 | Ada apa memangnya?
+Andi: 引[ひ]っ越[こ]し の 手伝[てつだ]い を した ん です 。 | Saya membantu pindahan rumah.
+Yumi: それ は お疲[つか]れ様[さま] でした 。 | Wah, pasti capek.
+Andi: でも 、 新[あたら]しい 部屋[へや] は 気[き]に 入[い]って います 。 | Tetapi saya suka kamar barunya.
+
+@unit ja-b177 | に先立って | Sebelum acara
+@panduan に先立って
+Kata benda atau bentuk kamus ditambah **に先立って** berarti **sebelum** dan **mendahului**: **開会式に先立って、説明会があります** (sebelum upacara pembukaan ada penjelasan).
+@panduan Persiapan acara resmi
+Dipakai untuk hal yang dilakukan lebih dulu sebagai persiapan sebuah acara besar atau pekerjaan penting.
+@kata Upacara
+落成式[らくせいしき] | peresmian gedung baru
+授与式[じゅよしき] | upacara penyerahan penghargaan
+式次第[しきしだい] | susunan acara
+在校生[ざいこうせい] | murid yang masih bersekolah di situ
+校歌斉唱[こうかせいしょう] | menyanyikan lagu sekolah bersama
+壇上[だんじょう] | di atas panggung
+厳[おごそ]か | khidmat
+皆勤賞[かいきんしょう] | penghargaan tidak pernah absen
+卒業証書[そつぎょうしょうしょ] | ijazah kelulusan
+@kata Sebelum dibuka
+内覧会[ないらんかい] | peninjauan khusus sebelum dibuka
+試運転[しうんてん] | uji coba jalan
+現地調査[げんちちょうさ] | peninjauan ke lokasi
+前夜祭[ぜんやさい] | pesta malam sebelum acara
+前触[まえぶ]れ | pertanda sebelum terjadi
+開幕[かいまく] | dimulainya pertandingan atau pertunjukan
+就航[しゅうこう] | kapal atau pesawat mulai melayani
+発足[ほっそく] | organisasi baru mulai berjalan
+着工[ちゃっこう] | pembangunan dimulai
+説明会[せつめいかい] | pertemuan penjelasan
+@kata Menata tempat
+会場設営[かいじょうせつえい] | menyiapkan tempat acara
+座席表[ざせきひょう] | denah tempat duduk
+紙[かみ]ふぶき | hamburan potongan kertas
+風船[ふうせん] | balon
+舞台裏[ぶたいうら] | belakang panggung
+段取[だんど]りよく | dengan urutan yang tertata
+滞[とどこお]りなく | lancar tanpa hambatan
+盛大[せいだい] | meriah dan besar-besaran
+受付係[うけつけがかり] | petugas penerima tamu
+@kalimat Sebelum itu
+開会式[かいかいしき] に 先立[さきだ]って、~説明会[せつめいかい]~が 行[おこな]われました 。 | Sebelum upacara pembukaan, diadakan pertemuan penjelasan.
+試合[しあい] に 先立[さきだ]って、~両[りょう]チーム~が 挨拶[あいさつ]しました 。 | Sebelum pertandingan, kedua tim saling memberi salam.
+工事[こうじ] に 先立[さきだ]って、~住民[じゅうみん]~の~意見[いけん]~を 聞[き]きます 。 | Sebelum pembangunan, pendapat warga didengarkan.
+発表会[はっぴょうかい] に 先立[さきだ]って、~会場[かいじょう]~を 掃除[そうじ]しました 。 | Sebelum pentas, kami membersihkan tempat acara.
+卒業式[そつぎょうしき]~は~滞[とどこお]りなく 終[お]わりました 。 | Upacara kelulusan selesai dengan lancar.
+在校生[ざいこうせい]~が~花束[はなたば]~を 渡[わた]しました 。 | Adik kelas menyerahkan buket bunga.
+? Isi yang kosong: "Sebelum upacara pembukaan, diadakan pertemuan penjelasan." | 開会式[かいかいしき] ＿ 、 説明会[せつめいかい] が 行[おこな]われました 。 | に 先立[さきだ]って | に 応[おう]じて | を 通[つう]じて
+@dialog Percakapan: Persiapan pentas | Di aula sekolah
+Andi: 発表会[はっぴょうかい] に 先立[さきだ]って 、~何[なに]~を すれば いい です か 。 | Sebelum pentas, apa yang perlu saya kerjakan?
+Sensei: まず 、~いす を 並[なら]べて ください 。 | Pertama, tolong tata kursinya.
+Andi: 何脚[なんきゃく] くらい 並[なら]べます か 。 | Ditata kira-kira berapa buah?
+Sensei: 座席表[ざせきひょう] の とおりに お願[ねが]いします 。 | Ikuti denah tempat duduk, ya.
+Andi: 分[わ]かりました 。 終[お]わったら 知[し]らせます 。 | Baik. Kalau sudah selesai saya beri tahu.
+Sensei: ありがとう 。 助[たす]かります 。 | Terima kasih. Sangat membantu.
+
+@unit ja-b178 | 末に | Akhirnya sesudah
+@panduan 末に
+Bentuk た atau kata benda + の ditambah **末に** berarti **akhirnya sesudah**: **何度も話し合った末に、決めました** (akhirnya diputuskan sesudah berunding berkali-kali).
+@panduan Penutup N2
+Dipakai untuk hasil yang dicapai sesudah proses panjang. Selamat, kamu sudah sampai di ujung materi N2!
+@kata Jalan berliku
+試行錯誤[しこうさくご] | mencoba dan gagal berulang kali
+悪戦苦闘[あくせんくとう] | berjuang dengan susah payah
+紆余曲折[うよきょくせつ] | jalan yang berliku-liku
+熟慮[じゅくりょ] | pertimbangan matang
+議論[ぎろん] | perdebatan pendapat
+交渉[こうしょう] | perundingan
+挫折[ざせつ] | patah di tengah jalan
+猛練習[もうれんしゅう] | latihan sangat keras
+執念[しゅうねん] | tekad yang tidak mau lepas
+底力[そこぢから] | tenaga terpendam saat terdesak
+@kata Meraih hasil
+成[な]し遂[と]げます | menuntaskan hal besar
+こぎ着[つ]けます | akhirnya berhasil sampai
+つかみ取[と]ります | merebut dengan usaha
+築[きず]き上[あ]げます | membangun sampai kukuh
+報[むく]われます | terbayar usahanya
+立[た]て直[なお]します | memulihkan yang hampir gagal
+巻[ま]き返[かえ]します | bangkit mengejar ketinggalan
+大成[たいせい] | menjadi orang yang berhasil
+結実[けつじつ] | usaha yang membuahkan hasil
+@kata Rasa sesudah berhasil
+達成感[たっせいかん] | rasa puas karena berhasil
+感無量[かんむりょう] | terharu tak terkira
+晴[は]れ舞台[ぶたい] | panggung kebanggaan
+念願[ねんがん] | cita-cita yang lama diidamkan
+門出[かどで] | awal perjalanan baru
+集大成[しゅうたいせい] | puncak dari semua hasil belajar
+道[みち]のり | jarak yang ditempuh
+飛躍[ひやく] | lompatan kemajuan
+充実感[じゅうじつかん] | rasa hidup yang berisi
+栄冠[えいかん] | mahkota kejayaan
+@kalimat Akhirnya
+何度[なんど]も 話[はな]し合[あ]った 末[すえ] に、~行[ゆ]き先[さき]~を 決[き]めました 。 | Sesudah berunding berkali-kali, akhirnya tujuan diputuskan.
+長[なが]い~練習[れんしゅう]~の 末[すえ] に、~優勝[ゆうしょう]しました 。 | Sesudah latihan panjang, akhirnya kami juara.
+試行錯誤[しこうさくご]~の 末[すえ] に、~ロボット~が 完成[かんせい]しました 。 | Sesudah berkali-kali mencoba, akhirnya robotnya jadi.
+よく 考[かんが]えた 末[すえ] に、~参加[さんか]する こと に しました 。 | Sesudah berpikir matang, saya memutuskan ikut.
+毎日[まいにち]~の~努力[どりょく]~が~報[むく]われました 。 | Usaha setiap hari akhirnya terbayar.
+ここ まで~の~道[みち]のり は 長[なが]かった です 。 | Perjalanan sampai di sini panjang.
+? Isi yang kosong: "Sesudah latihan panjang, akhirnya kami juara." | 長[なが]い 練習[れんしゅう] の ＿ 、 優勝[ゆうしょう]しました 。 | 末[すえ] に | 際[さい] に | たび に
+@dialog Percakapan: Selesai N2 | Merayakan bersama
+Yumi: とうとう N2 の 勉強[べんきょう]~が 終[お]わりました ね 。 | Akhirnya belajar N2 selesai juga, ya.
+Andi: はい 。 長[なが]い 道[みち]のり でした 。 | Iya. Perjalanan yang panjang.
+Yumi: 途中[とちゅう]で やめたく なりません でした か 。 | Di tengah jalan tidak ingin berhenti?
+Andi: なりました 。 でも 、 悩[なや]んだ 末[すえ] に 続[つづ]ける こと に しました 。 | Ingin. Tetapi sesudah bimbang, saya memutuskan lanjut.
+Yumi: 本当[ほんとう] に よく がんばりました 。 | Kamu sungguh sudah berusaha keras.
+Andi: ゆみ さん の おかげ です 。 これから も よろしく お願[ねが]いします 。 | Ini berkat Yumi. Mohon bantuannya terus.
