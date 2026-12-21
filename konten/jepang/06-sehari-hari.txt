@@ -1,0 +1,189 @@
+# Bagian 3 · Sehari-hari, unit 18-21.
+
+@bagian ja-s3 | Bagian 3 · Sehari-hari | まいにちの生活 | Tempat, posisi, makanan, minuman, dan kegiatan sehari-hari. | N5
+
+@unit ja-b18 | ばしょ | Tempat
+@panduan ここ, そこ, あそこ, どこ
+**ここ** (di sini), **そこ** (di situ, dekat lawan bicara), **あそこ** (di sana, jauh), **どこ** (di mana).
+@panduan Bertanya lokasi
+**トイレはどこですか** (Toilet di mana?). Jawabannya: **あそこです** (di sana).
+@kata Di sekitar kita
+ここ | di sini
+そこ | di situ (dekat lawan bicara)
+あそこ | di sana (jauh dari kita berdua)
+どこ | di mana
+駅[えき] | stasiun
+銀行[ぎんこう] | bank
+病院[びょういん] | rumah sakit
+郵便局[ゆうびんきょく] | kantor pos
+@kata Tempat di sekolah
+学校[がっこう] | sekolah
+教室[きょうしつ] | ruang kelas
+図書館[としょかん] | perpustakaan
+食堂[しょくどう] | kantin
+トイレ | toilet
+公園[こうえん] | taman
+家[いえ] | rumah
+@kata Tempat di kota
+コンビニ | minimarket
+本屋[ほんや] | toko buku
+市場[いちば] | pasar
+交番[こうばん] | pos polisi
+空港[くうこう] | bandara
+道[みち] | jalan
+地図[ちず] | peta
+@kalimat Bertanya tempat
+トイレ は どこ です か 。 | Toilet di mana?
+駅[えき] は あそこ です 。 | Stasiunnya di sana.
+ここ は 図書館[としょかん] です 。 | Tempat ini perpustakaan.
+郵便局[ゆうびんきょく] は どこ です か 。 | Kantor pos di mana?
+私[わたし] の 学校[がっこう] は そこ です 。 | Sekolah saya di situ.
+? Menunjuk tempat yang jauh dari kalian berdua: | | あそこ | ここ | そこ
+? Isi yang kosong: "Toilet di mana?" | トイレ ＿ どこ です か 。 | は | を | へ
+@dialog Percakapan: Di mana stasiun? | Bertanya jalan
+Andi: すみません 、 駅[えき] は どこ です か 。 | Permisi, stasiun di mana?
+Pejalan: 駅[えき] は あそこ です 。 | Stasiun di sana.
+Andi: コンビニ も あそこ です か 。 | Apakah minimarket juga di sana?
+Pejalan: いいえ 、 コンビニ は そこ です 。 | Tidak, minimarket di situ.
+Andi: どうも ありがとう ございます 。 | Terima kasih banyak.
+
+@unit ja-b19 | いち | Posisi
+@panduan Pola AはBの上にあります
+**本は机の上にあります** (Buku ada di atas meja). Susunannya: benda **は** tempat **の** posisi **に** あります.
+@panduan あります dan います
+**あります** untuk benda mati dan tumbuhan, **います** untuk orang dan hewan. **に** menandai tempat keberadaan.
+@kata Arah dan posisi
+上[うえ] | atas
+下[した] | bawah
+中[なか] | dalam
+外[そと] | luar
+前[まえ] | depan
+後[うし]ろ | belakang
+右[みぎ] | kanan
+左[ひだり] | kiri
+@kata Jarak dan letak
+隣[となり] | sebelah
+近[ちか]く | dekat
+遠[とお]く | jauh
+間[あいだ] | antara
+向[む]かい | seberang
+あります | ada (benda)
+ありません | tidak ada (benda)
+@kata Benda dan hewan
+机[つくえ] | meja tulis
+テーブル | meja makan
+箱[はこ] | kotak
+木[き] | pohon
+猫[ねこ] | kucing
+犬[いぬ] | anjing
+鳥[とり] | burung
+ボール | bola
+@kalimat Menyebut letak
+本[ほん] は 机[つくえ] の 上[うえ] に あります 。 | Buku ada di atas meja.
+猫[ねこ] は いす の 下[した] に います 。 | Kucing ada di bawah kursi.
+銀行[ぎんこう] は 駅[えき] の 前[まえ] に あります 。 | Bank ada di depan stasiun.
+病院[びょういん] は 公園[こうえん] の 隣[となり] です 。 | Rumah sakit ada di sebelah taman.
+犬[いぬ] は 箱[はこ] の 中[なか] に います 。 | Anjing ada di dalam kotak.
+? Isi yang kosong: "Buku ada di atas meja." | 本[ほん] は 机[つくえ] の 上[うえ] ＿ あります 。 | に | を | の
+? Isi yang kosong: "Kucing ada di dalam kotak." | 猫[ねこ] は 箱[はこ] の 中[なか] に ＿ 。 | います | あります | ありません
+@dialog Percakapan: Mana kunciku? | Mencari kunci
+Andi: 私[わたし] の 鍵[かぎ] は どこ です か 。 | Kunci saya di mana?
+Ibu: 机[つくえ] の 上[うえ] に あります か 。 | Apakah ada di atas meja?
+Andi: いいえ 、 ありません 。 | Tidak, tidak ada.
+Ibu: かばん の 中[なか] に あります か 。 | Apakah ada di dalam tas?
+Andi: はい 、 あります 。 ありがとう 。 | Ya, ada. Terima kasih.
+
+@unit ja-b20 | たべもの | Makanan
+@panduan ご飯
+**ご飯** berarti nasi, juga berarti makan secara umum: **朝ご飯** (sarapan), **昼ご飯** (makan siang), **晩ご飯** (makan malam).
+@panduan Bertanya isi makanan
+**これは何の肉ですか** (Ini daging apa?) berguna kalau kamu perlu memilih makanan.
+@kata Bahan makanan
+ご飯[はん] | nasi
+肉[にく] | daging
+魚[さかな] | ikan
+野菜[やさい] | sayur
+卵[たまご] | telur
+果物[くだもの] | buah-buahan
+米[こめ] | beras
+パン | roti
+@kata Daging dan masakan
+鶏肉[とりにく] | daging ayam
+牛肉[ぎゅうにく] | daging sapi
+豚肉[ぶたにく] | daging babi
+ラーメン | ramen
+うどん | udon (mi tebal)
+カレー | kari
+味噌汁[みそしる] | sup miso
+お菓子[かし] | camilan manis
+@kata Waktu makan dan rasa
+朝[あさ]ご飯[はん] | sarapan
+昼[ひる]ご飯[はん] | makan siang
+晩[ばん]ご飯[はん] | makan malam
+お弁当[べんとう] | bekal makan
+おいしい | enak
+甘[あま]い | manis
+辛[から]い | pedas
+箸[はし] | sumpit
+@kalimat Membicarakan makanan
+この ラーメン は おいしい です 。 | Ramen ini enak.
+朝[あさ]ご飯[はん] は パン です 。 | Sarapannya roti.
+この カレー は 辛[から]い です か 。 | Apakah kari ini pedas?
+これ は 何[なん] の 肉[にく] です か 。 | Ini daging apa?
+それ は 牛肉[ぎゅうにく] です 。 | Itu daging sapi.
+? Mana yang berarti daging babi? | | 豚肉[ぶたにく] | 牛肉[ぎゅうにく] | 鶏肉[とりにく]
+? Mana yang berarti sarapan? | | 朝[あさ]ご飯[はん] | 昼[ひる]ご飯[はん] | 晩[ばん]ご飯[はん]
+@dialog Percakapan: Makan siang | Bekal hari ini
+Yumi: アンディ さん の 昼[ひる]ご飯[はん] は 何[なん] です か 。 | Makan siang Andi apa?
+Andi: 私[わたし] の 昼[ひる]ご飯[はん] は カレー です 。 | Makan siang saya kari.
+Yumi: その カレー は 辛[から]い です か 。 | Apakah karinya pedas?
+Andi: いいえ 、 甘[あま]い です 。 | Tidak, manis.
+Yumi: おいしい です か 。 | Enak?
+Andi: はい 、 おいしい です 。 | Ya, enak.
+
+@unit ja-b21 | のみものとレストラン | Minuman dan restoran
+@panduan Memesan
+**水をください** (Minta air). **カレーをお願いします** (Karinya, ya). Keduanya sopan; **お願いします** terdengar sedikit lebih halus.
+@panduan Menghitung pesanan
+**一つ** (satu), **二つ** (dua), **三つ** (tiga) diletakkan setelah **を**: **これを二つください**.
+@kata Minuman
+水[みず] | air putih
+お茶[ちゃ] | teh (hijau)
+紅茶[こうちゃ] | teh hitam
+コーヒー | kopi
+牛乳[ぎゅうにゅう] | susu sapi
+ジュース | jus
+お湯[ゆ] | air panas
+氷[こおり] | es batu
+@kata Di restoran
+レストラン | restoran
+メニュー | daftar menu
+注文[ちゅうもん] | pesanan
+お会計[かいけい] | tagihan, pembayaran | 会計
+店員[てんいん] | pelayan toko
+席[せき] | tempat duduk
+コップ | gelas
+お皿[さら] | piring
+@kata Jumlah dan suhu
+一[ひと]つ | satu buah | 1つ
+二[ふた]つ | dua buah | 2つ
+三[みっ]つ | tiga buah | 3つ
+冷[つめ]たい | dingin (minuman atau benda)
+熱[あつ]い | panas (minuman atau benda)
+飲[の]み物[もの] | minuman
+食[た]べ物[もの] | makanan
+@kalimat Memesan
+水[みず] を ください 。 | Minta air putih.
+冷[つめ]たい お茶[ちゃ] を ください 。 | Minta teh dingin.
+カレー を お願[ねが]いします 。 | Saya pesan karinya, ya.
+お会計[かいけい] を お願[ねが]いします 。 | Tolong tagihannya.
+この コーヒー は 熱[あつ]い です 。 | Kopi ini panas.
+? Isi yang kosong: "Minta air putih." | 水[みず] ＿ ください 。 | を | へ | の
+? Mana yang berarti "dua buah"? | | 二[ふた]つ | 一[ひと]つ | 三[みっ]つ
+@dialog Percakapan: Di restoran | Memesan makanan
+Pelayan: いらっしゃいませ 。 | Selamat datang.
+Andi: すみません 、 カレー を お願[ねが]いします 。 | Permisi, saya pesan kari.
+Pelayan: お 飲[の]み物[もの] は ？ | Minumannya?
+Andi: 冷[つめ]たい お茶[ちゃ] を ください 。 | Minta teh dingin.
+Andi: 水[みず] も 二[ふた]つ ください 。 | Air putihnya juga dua, ya.
+Pelayan: はい 。 | Baik.
