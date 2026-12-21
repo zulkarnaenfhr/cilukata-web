@@ -91,6 +91,13 @@ describe('isi public/ dan penyimpanan offline', () => {
     expect(kamus.filter((j) => perluOffline(j))).toEqual([]);
   });
 
+  it('teks lisensi data Hanzi ada dan bisa dibaca tanpa internet', () => {
+    for (const n of ['ARPHICPL.TXT', 'LGPL.txt']) {
+      expect(fs.existsSync(path.join(PUBLIK, 'licenses', n)), n).toBe(true);
+      expect(perluOffline(`licenses/${n}`)).toBe(true);
+    }
+  });
+
   it('empat efek suara ikut disimpan offline', () => {
     for (const n of ['complete', 'correct', 'match', 'wrong']) expect(perluOffline(`sounds/${n}.wav`)).toBe(true);
   });

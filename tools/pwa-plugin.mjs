@@ -13,13 +13,13 @@ export const DATA_OFFLINE = ['data/course.json', 'data/course_en.json', 'data/pi
 
 /**
  * Apakah sebuah berkas hasil build harus disimpan offline. `jalur` memakai garis miring dan relatif terhadap dist.
- * Disimpan: halaman, manifest, aset (js dan css), ikon, efek suara, dan materi di DATA_OFFLINE.
+ * Disimpan: halaman, manifest, aset (js dan css), ikon, efek suara, teks lisensi, dan materi di DATA_OFFLINE.
  * Tidak: peta sumber (.map), sw.js sendiri, dan berkas data lain.
  */
 export function perluOffline(jalur) {
   if (jalur === 'sw.js' || jalur.endsWith('.map') || path.basename(jalur).startsWith('.')) return false;
   if (jalur.startsWith('data/')) return DATA_OFFLINE.includes(jalur);
-  return jalur === 'index.html' || jalur === 'manifest.webmanifest' || /^(assets|icons|sounds)\//.test(jalur);
+  return jalur === 'index.html' || jalur === 'manifest.webmanifest' || /^(assets|icons|sounds|licenses)\//.test(jalur);
 }
 
 /** Semua berkas di sebuah folder (jalur relatif dengan garis miring), terurut. */

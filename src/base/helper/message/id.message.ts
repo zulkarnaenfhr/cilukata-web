@@ -254,6 +254,8 @@ export const PESAN = {
   'tentang.web': 'Cilukata Web berjalan di browser dan menyimpan kemajuan di perangkat ini. Tidak ada akun dan tidak ada server.',
   'tentang.mandarin': 'Materi diambil dari buku modul "Bahasa Mandarin dari Nol". Suara memakai pengucapan bawaan perangkat (bahasa Mandarin, zh-CN); untuk suara yang lebih alami, pasang suara Mandarin tambahan di pengaturan perangkat.',
   'tentang.atribusi': 'Kamus memakai CC-CEDICT (MDBG, lisensi CC BY-SA 4.0). Urutan goresan dan asal-usul karakter dari Make Me a Hanzi (Arphic Public License).',
+  'tentang.lisensi.arphic': 'Baca teks Arphic Public License (data goresan)',
+  'tentang.lisensi.lgpl': 'Baca teks LGPL (data asal-usul karakter)',
   'tentang.english': 'Materi kursus bahasa Inggris diambil dari buku modul "Bahasa Inggris dari Nol" (setara CEFR A1 sampai B2). Suara memakai pengucapan bawaan perangkat (bahasa Inggris Amerika, en-US).',
 
   // ---- cadangan dan penyimpanan ----
