@@ -1,0 +1,166 @@
+# Bagian 17 · Waktu dan kesempatan (N2), unit 119-121: 際に, にあたって, 次第.
+
+@bagian ja-s17 | Bagian 17 · Waktu dan kesempatan | 時と場面 | Saat resmi, menjelang acara, dan begitu sesuatu terjadi | N2
+
+@unit ja-b119 | さいに | Saat (resmi)
+@panduan 際に
+**際に** berarti **pada saat**, mirip **ときに**, tetapi lebih resmi: **下車の際に** (saat turun). Sering terdengar di pengumuman stasiun.
+@panduan Cara menyambung
+Kata benda memakai **の際に**: **下車の際に**. Kata kerja memakai bentuk kamus atau bentuk た: **切符を買う際に**.
+@kata Perjalanan
+旅客[りょかく] | penumpang (istilah resmi)
+乗客[じょうきゃく] | orang yang sedang naik kendaraan
+座席[ざせき] | tempat duduk di kendaraan
+指定席[していせき] | kursi bernomor pesanan
+自由席[じゆうせき] | kursi bebas pilih
+時刻表[じこくひょう] | jadwal keberangkatan
+往復[おうふく] | pulang-pergi
+片道[かたみち] | sekali jalan
+行[ゆ]き先[さき] | tempat yang dituju
+乗車券[じょうしゃけん] | karcis naik kendaraan
+@kata Di stasiun
+窓口[まどぐち] | loket
+売店[ばいてん] | kios kecil
+待合室[まちあいしつ] | ruang tunggu
+出入[でい]り口[ぐち] | pintu keluar masuk
+通路[つうろ] | lorong untuk lewat
+踏切[ふみきり] | perlintasan kereta
+終点[しゅうてん] | pemberhentian terakhir
+始発[しはつ] | kereta pertama hari itu
+終電[しゅうでん] | kereta terakhir hari itu
+各駅停車[かくえきていしゃ] | kereta yang berhenti di tiap stasiun
+@kata Pengumuman
+下車[げしゃ] | turun dari kendaraan
+停車[ていしゃ] | berhentinya kereta atau bus
+発車[はっしゃ] | keberangkatan kereta atau bus
+通過[つうか] | lewat tanpa berhenti
+乗[の]り越[こ]し | kelewatan stasiun tujuan
+払[はら]い戻[もど]し | pengembalian uang tiket
+手荷物[てにもつ] | barang jinjingan
+網棚[あみだな] | rak barang di atas kursi
+運賃[うんちん] | ongkos angkutan
+乗[の]り遅[おく]れます | ketinggalan kereta
+@kalimat Saat di kereta
+下車[げしゃ]~の 際[さい]~に、~足元[あしもと]~に~気[き]~を~つけて ください 。 | Saat turun, harap perhatikan langkah Anda.
+指定席[していせき]~を 買[か]う 際[さい]~に、~窓口[まどぐち]~で 聞[き]きました 。 | Saat membeli kursi pesanan, saya bertanya di loket.
+払[はら]い戻[もど]し~の 際[さい]~は、~切符[きっぷ]~を 見[み]せて ください 。 | Saat meminta uang kembali, tunjukkan karcisnya.
+乗[の]り換[か]え~の 際[さい]~は、~通路[つうろ]~を 走[はし]らないで ください 。 | Saat berganti kereta, jangan berlari di lorong.
+発車[はっしゃ]~の 際[さい]~に、~ベル~が 鳴[な]ります 。 | Saat kereta berangkat, bel berbunyi.
+次[つぎ]~の 電車[でんしゃ]~は~この~駅[えき]~を 通過[つうか]します 。 | Kereta berikutnya tidak berhenti di stasiun ini.
+? Isi yang kosong: "Saat turun, harap berhati-hati." | 下車[げしゃ] の ＿ に 、 気[き] を つけて ください 。 | 際[さい] | ほど | ばかり
+@dialog Percakapan: Di loket | Membeli karcis
+Andi: すみません 、 指定席[していせき]~は~まだ あります か 。 | Permisi, apakah kursi pesanan masih ada?
+Ekiin: はい 。 往復[おうふく]~です~か 、~片道[かたみち] です か 。 | Ada. Pulang-pergi atau sekali jalan?
+Andi: 往復[おうふく] で お願[ねが]いします 。 | Tolong yang pulang-pergi.
+Ekiin: 乗[の]る 際[さい] は 、 この 切符[きっぷ] を 見[み]せて ください 。 | Saat naik, tolong tunjukkan karcis ini.
+Andi: この 電車[でんしゃ] は 終点[しゅうてん] まで 行[い]きます か 。 | Apakah kereta ini sampai pemberhentian terakhir?
+Ekiin: はい 。 各駅停車[かくえきていしゃ] なので 、 二時間[にじかん] かかります 。 | Ya. Karena berhenti di tiap stasiun, perlu dua jam.
+
+@unit ja-b120 | にあたって | Menjelang peristiwa
+@panduan にあたって
+**にあたって** berarti **dalam rangka** atau **menjelang** peristiwa penting: **開会にあたって** (menjelang pembukaan).
+@panduan Ragam resmi
+Banyak dipakai dalam sambutan dan surat. Kata kerja memakai bentuk kamus: **始めるにあたって** (sebelum memulai).
+@kata Acara resmi
+開会[かいかい] | pembukaan acara
+閉会[へいかい] | penutupan acara
+祝辞[しゅくじ] | pidato ucapan selamat
+来賓[らいひん] | tamu kehormatan
+出席者[しゅっせきしゃ] | peserta yang hadir
+主催者[しゅさいしゃ] | penyelenggara
+会場[かいじょう] | tempat acara
+舞台[ぶたい] | panggung
+客席[きゃくせき] | deretan kursi penonton
+幕[まく] | tirai panggung
+@kata Persiapan
+打[う]ち合[あ]わせ | rapat persiapan
+手配[てはい] | pengurusan pesanan
+下見[したみ] | meninjau lokasi lebih dulu
+設置[せっち] | pemasangan perlengkapan
+飾[かざ]り付[つ]け | hiasan ruangan
+案内図[あんないず] | denah petunjuk
+横断幕[おうだんまく] | spanduk
+名簿[めいぼ] | daftar nama
+進行表[しんこうひょう] | susunan acara tertulis
+段取[だんど]り | urutan kerja persiapan
+@kata Sambutan
+開始[かいし] | saat dimulai
+終了[しゅうりょう]時刻[じこく] | jam berakhirnya acara
+述[の]べます | menyampaikan dengan resmi
+心[こころ]から | dengan sepenuh hati
+一同[いちどう] | segenap anggota
+記念品[きねんひん] | cendera mata
+贈呈[ぞうてい] | penyerahan hadiah
+入場[にゅうじょう] | memasuki tempat acara
+退場[たいじょう] | meninggalkan tempat acara
+記念撮影[きねんさつえい] | foto bersama sebagai kenangan
+@kalimat Menjelang acara
+開会[かいかい] に~あたって、~主催者[しゅさいしゃ]~が 挨拶[あいさつ]します 。 | Menjelang pembukaan, penyelenggara memberi salam.
+会場[かいじょう]~を 使[つか]う に~あたって、~下見[したみ]~を しました 。 | Sebelum memakai tempat acara, kami meninjaunya dulu.
+進行表[しんこうひょう]~を 作[つく]る に~あたって、~打[う]ち合[あ]わせ~を しました 。 | Dalam rangka membuat susunan acara, kami rapat.
+新[あたら]しい~仕事[しごと]~を 始[はじ]める に~あたって、~目標[もくひょう]~を 決[き]めました 。 | Sebelum memulai tugas baru, saya menetapkan target.
+入場[にゅうじょう]~の 前[まえ]~に、~名簿[めいぼ]~で 名前[なまえ]~を 確[たし]かめます 。 | Sebelum masuk, nama dicek di daftar.
+一同[いちどう]~を 代表[だいひょう]して、~お礼[れい]~を 述[の]べます 。 | Mewakili segenap anggota, saya menyampaikan terima kasih.
+? Isi yang kosong: "Menjelang pembukaan, penyelenggara memberi salam." | 開会[かいかい] に ＿ 、 主催者[しゅさいしゃ] が 挨拶[あいさつ]します 。 | あたって | くらべて | よると
+@dialog Percakapan: Menyiapkan festival | Pembagian tugas
+Sensei: 文化祭[ぶんかさい] を 開[ひら]く に~あたって 、~何[なに]~が 必要[ひつよう] です か 。 | Menjelang festival budaya, apa yang diperlukan?
+Andi: まず~会場[かいじょう]~の~下見[したみ]~が 必要[ひつよう] だと 思[おも]います 。 | Menurut saya, pertama perlu meninjau tempatnya.
+Sensei: そう です ね 。 段取[だんど]り も 大切[たいせつ] です 。 | Betul. Urutan kerjanya juga penting.
+Andi: 舞台[ぶたい] の 飾[かざ]り付[つ]け は 私[わたし] が します 。 | Hiasan panggung saya yang kerjakan.
+Sensei: では 、 案内図[あんないず] も お願[ねが]いします 。 | Kalau begitu, tolong denah petunjuknya juga.
+Andi: はい 、 今日[きょう] の 放課後[ほうかご] に 作[つく]ります 。 | Baik, saya buat hari ini sepulang sekolah.
+
+@unit ja-b121 | しだい | Begitu selesai, segera
+@panduan 次第
+Batang bentuk ます ditambah **次第** berarti **begitu ... , segera**: **分かり次第** (begitu tahu), **終わり次第** (begitu selesai).
+@panduan Untuk rencana
+Sesudah **次第** datang rencana atau permintaan, bukan cerita lampau: **着き次第、電話します**.
+@kata Di kantor
+上司[じょうし] | atasan
+部下[ぶか] | bawahan
+同僚[どうりょう] | rekan kerja
+社員[しゃいん] | karyawan perusahaan
+部署[ぶしょ] | divisi
+出張[しゅっちょう] | dinas luar kota
+残業[ざんぎょう] | kerja lembur
+出勤[しゅっきん] | berangkat ke tempat kerja
+退勤[たいきん] | pulang dari tempat kerja
+有給休暇[ゆうきゅうきゅうか] | cuti berbayar
+@kata Berkas
+書類[しょるい] | dokumen
+用紙[ようし] | lembar isian
+議事録[ぎじろく] | catatan rapat
+報告書[ほうこくしょ] | laporan tertulis resmi
+見積[みつ]もり | perkiraan biaya
+請求書[せいきゅうしょ] | surat tagihan
+領収書[りょうしゅうしょ] | kuitansi
+控[ひか]え | salinan untuk disimpan
+添付[てんぷ] | lampiran
+送付[そうふ] | pengiriman berkas
+@kata Urusan kerja
+確認[かくにん] | pengecekan
+承認[しょうにん] | persetujuan dari atasan
+取引先[とりひきさき] | mitra dagang
+報告[ほうこく] | penyampaian laporan
+了解[りょうかい] | tanda sudah mengerti
+折[お]り返[かえ]し | menelepon balik segera
+対応[たいおう] | penanganan
+至急[しきゅう] | secepatnya
+完了[かんりょう] | rampung
+判明[はんめい]します | menjadi jelas
+@kalimat Begitu selesai
+確認[かくにん]でき 次第[しだい]、~メール~を 送[おく]ります 。 | Begitu selesai dicek, saya kirim surel.
+会議[かいぎ]~が 終[お]わり 次第[しだい]、~お~電話[でんわ]します 。 | Begitu rapat selesai, saya akan menelepon.
+日程[にってい]~が 決[き]まり 次第[しだい]、~報告[ほうこく]して ください 。 | Begitu jadwal ditetapkan, tolong laporkan.
+書類[しょるい]~が 届[とど]き 次第[しだい]、~内容[ないよう]~を 確認[かくにん]します 。 | Begitu dokumen tiba, saya cek isinya.
+上司[じょうし]~が 戻[もど]り 次第[しだい]、~承認[しょうにん]~を もらいます 。 | Begitu atasan kembali, saya minta persetujuan.
+手[て]~が 空[あ]き 次第[しだい]、~見積[みつ]もり~を 作[つく]ります 。 | Begitu ada waktu luang, saya buat perkiraan biayanya.
+? Isi yang kosong: "Begitu selesai dicek, saya kirim surel." | 確認[かくにん]でき ＿ 、 メール を 送[おく]ります 。 | 次第[しだい] | ばかり | ながら
+@dialog Percakapan: Menunggu pesanan | Di toko buku
+Andi: すみません 、 注文[ちゅうもん]した 本[ほん]~は~もう 届[とど]きました か 。 | Permisi, apakah buku yang saya pesan sudah datang?
+Tenin: まだ です 。 届[とど]き 次第[しだい] 、 お~電話[でんわ]します 。 | Belum. Begitu datang, kami telepon.
+Andi: いつ に なります か 。 | Kira-kira kapan?
+Tenin: 金曜日[きんようび] の 予定[よてい] です 。 | Rencananya hari Jumat.
+Andi: では 、 電話番号[でんわばんごう] を 書[か]きます 。 | Kalau begitu, saya tulis nomor telepon saya.
+Tenin: ありがとうございます 。 この 控[ひか]え を お 持[も]ち ください 。 | Terima kasih. Silakan bawa salinan ini.
+
