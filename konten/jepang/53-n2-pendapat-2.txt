@@ -1,0 +1,162 @@
+# Bagian 25 · Pendapat dan penegasan (N2), unit 170-172: ものだ, ことだ, というものだ.
+
+@unit ja-b170 | ものだ | Memang begitu
+@panduan ものだ
+Bentuk kamus ditambah **ものだ** menyatakan hal yang **memang sewajarnya**: **約束は守るものです** (janji itu memang harus ditepati).
+@panduan Mengenang masa lalu
+Dengan bentuk た, artinya **dulu sering**: **子供のころ、よく川で遊んだものです** (waktu kecil, saya sering bermain di sungai).
+@kata Tradisi setahun
+昔[むかし]ながら | seperti dari dulu
+年中行事[ねんじゅうぎょうじ] | acara rutin tahunan
+正月飾[しょうがつかざ]り | hiasan tahun baru
+雛祭[ひなまつ]り | festival boneka anak perempuan
+花火大会[はなびたいかい] | pesta kembang api
+お花見[はなみ] | piknik melihat bunga sakura
+月見[つきみ] | menikmati bulan purnama
+餅[もち]つき | menumbuk kue ketan
+世代[せだい] | generasi
+古風[こふう] | bergaya lama
+@kata Masa hidup
+幼少期[ようしょうき] | masa kanak-kanak
+思春期[ししゅんき] | masa remaja awal
+青春[せいしゅん] | masa muda
+年頃[としごろ] | kisaran usia
+物心[ものごころ] | kesadaran saat mulai mengerti sekitar
+恩[おん] | jasa baik yang diterima
+歳月[さいげつ] | rentang tahun yang panjang
+人生[じんせい] | perjalanan hidup
+世間[せけん] | masyarakat sekitar
+月日[つきひ] | hari dan bulan yang berlalu
+@kata Mengenang
+しみじみ | dengan perasaan mendalam
+つくづく | benar-benar terasa
+懐[なつ]かしみます | mengenang dengan rindu
+語[かた]り継[つ]ぎます | meneruskan cerita turun-temurun
+移[うつ]り変[か]わります | berubah seiring waktu
+廃[すた]れます | tidak lagi dilakukan orang
+根付[ねづ]きます | mengakar
+慕[した]います | merindukan orang yang dikagumi
+いたわります | memperlakukan dengan penuh perhatian
+しのびます | mengenang orang yang sudah tiada
+@kalimat Sudah sewajarnya
+約束[やくそく]~は 守[まも]る もの です 。 | Janji itu memang harus ditepati.
+人[ひと]~に~親切[しんせつ]に されたら、~お礼[れい]~を 言[い]う もの です 。 | Kalau diperlakukan baik, memang sepatutnya berterima kasih.
+子供[こども]~の~ころ、~よく~この~川[かわ]~で 遊[あそ]んだ もの です 。 | Waktu kecil, saya sering bermain di sungai ini.
+祖父[そふ]~は~夏[なつ]~に~よく~花火[はなび]~を 買[か]って くれた もの です 。 | Dulu kakek sering membelikan saya kembang api saat musim panas.
+月日[つきひ]~が たつ の は 早[はや]い もの です 。 | Waktu memang cepat berlalu.
+この~祭[まつ]り~は~百年[ひゃくねん]~も 受[う]け継[つ]がれて います 。 | Festival ini sudah diwariskan selama seratus tahun.
+? Isi yang kosong: "Janji itu memang harus ditepati." | 約束[やくそく] は 守[まも]る ＿ 。 | もの です | おそれ が あります | っこ ありません
+@dialog Percakapan: Cerita nenek | Di beranda
+Yumi: おばあさん 、~子供[こども]~の~ころ~は 何[なに] を して 遊[あそ]びました か 。 | Nenek, waktu kecil bermain apa?
+Andi: 祖母[そぼ]~は 、~よく お手玉[てだま] を した もの だ と 言[い]って いました 。 | Nenek bilang dulu sering bermain lempar kantong biji.
+Yumi: 今[いま]の 遊[あそ]び と ずいぶん 違[ちが]います ね 。 | Beda jauh dengan permainan sekarang, ya.
+Andi: 作[つく]り方[かた] も 教[おし]えて もらいました 。 | Saya juga diajari cara membuatnya.
+Yumi: 私[わたし] も 作[つく]って みたい です 。 | Saya juga ingin mencoba membuatnya.
+Andi: じゃあ 、 次[つぎ]の 日曜日[にちようび] に 作[つく]りましょう 。 | Kalau begitu, ayo buat hari Minggu depan.
+
+@unit ja-b171 | ことだ | Sebaiknya
+@panduan ことだ
+Bentuk kamus atau bentuk ない ditambah **ことだ** berarti **sebaiknya**: **上手になりたければ、毎日練習することです** (kalau ingin mahir, berlatihlah tiap hari).
+@panduan Nasihat
+Dipakai oleh orang yang menasihati, misalnya guru kepada murid. Tidak dipakai kepada atasan.
+@kata Menghadapi ujian
+計画表[けいかくひょう] | tabel rencana
+配点[はいてん] | pembagian nilai tiap soal
+音読[おんどく] | membaca bersuara
+黙読[もくどく] | membaca dalam hati
+要約[ようやく] | rangkuman
+丸暗記[まるあんき] | menghafal mentah-mentah
+過去問[かこもん] | soal ujian tahun-tahun lalu
+模試[もし] | ujian percobaan
+追試[ついし] | ujian susulan
+予備校[よびこう] | bimbingan belajar persiapan ujian
+@kata Sikap belajar
+秘訣[ひけつ] | rahasia keberhasilan
+積[つ]み重[かさ]ね | usaha yang ditumpuk sedikit demi sedikit
+地道[じみち] | tekun tanpa mencolok
+慢心[まんしん] | rasa puas diri
+初心[しょしん] | niat awal
+没頭[ぼっとう] | tenggelam dalam kesibukan
+効率[こうりつ] | hasil dibanding tenaga yang dipakai
+粘[ねば]り強[づよ]さ | kegigihan
+切磋琢磨[せっさたくま] | saling mengasah kemampuan
+一歩一歩[いっぽいっぽ] | selangkah demi selangkah
+@kata Giat berlatih
+怠[おこた]らない | tidak lalai
+解[と]き直[なお]します | mengerjakan ulang soal
+書[か]き写[うつ]します | menyalin tulisan
+読[よ]み込[こ]みます | membaca sampai paham betul
+見習[みなら]います | mencontoh yang baik
+磨[みが]き上[あ]げます | mengasah sampai matang
+積[つ]み上[あ]げます | menyusun sedikit demi sedikit
+清書[せいしょ]します | menulis ulang dengan rapi
+考[かんが]え抜[ぬ]きます | memikirkan sampai tuntas
+調[しら]べ上[あ]げます | menyelidiki sampai lengkap
+@kalimat Saran
+上手[じょうず]に なりたければ、~毎日[まいにち] 練習[れんしゅう]する こと です 。 | Kalau ingin mahir, berlatihlah tiap hari.
+風邪[かぜ]~を 早[はや]く 治[なお]す に は、~よく 寝[ね]る こと です 。 | Supaya cepat sembuh, tidurlah yang cukup.
+分[わ]からない~こと~は、~そのまま に しない こと です 。 | Hal yang belum paham, jangan dibiarkan begitu saja.
+漢字[かんじ]~を 覚[おぼ]えたい なら、~何度[なんど]も 書[か]く こと です 。 | Kalau ingin hafal kanji, tulislah berulang kali.
+間違[まちが]えた~問題[もんだい]~は、~必[かなら]ず 解[と]き直[なお]しましょう 。 | Soal yang salah, ayo pasti dikerjakan ulang.
+地道[じみち]な~努力[どりょく]~が~力[ちから]~に なります 。 | Usaha yang tekun menjadi kekuatan.
+? Isi yang kosong: "Kalau ingin mahir, berlatihlah tiap hari." | 上手[じょうず] に なりたければ 、 毎日[まいにち] 練習[れんしゅう]する ＿ 。 | こと です | はず が ありません | わけ に は いきません
+@dialog Percakapan: Nilai turun | Konsultasi dengan guru
+Andi: 先生[せんせい] 、~算数[さんすう]~の~点[てん]~が 上[あ]がりません 。 | Pak, nilai matematika saya tidak naik.
+Sensei: まず 、~間違[まちが]えた~ところ~を 見直[みなお]す こと です 。 | Pertama, tinjaulah bagian yang salah.
+Andi: 新[あたら]しい 問題集[もんだいしゅう] を 買[か]った ほう が いい です か 。 | Apakah sebaiknya beli buku soal baru?
+Sensei: いいえ 。 一冊[いっさつ] を 何回[なんかい]も やる こと です 。 | Tidak. Kerjakan satu buku berkali-kali.
+Andi: 分[わ]かりました 。 今日[きょう]から 始[はじ]めます 。 | Baik. Saya mulai hari ini.
+Sensei: 分[わ]からない とき は 、 いつでも 聞[き]いて ください 。 | Kalau tidak paham, tanyakan kapan saja.
+
+@unit ja-b172 | というものだ | Itu namanya
+@panduan というものだ
+Bentuk biasa atau kata benda ditambah **というものだ** berarti **itulah yang namanya**: **困ったときに助け合うのが友達というものです** (saling menolong saat susah, itulah yang namanya teman).
+@panduan Menilai dengan yakin
+Dipakai untuk menyatakan penilaian yang dianggap berlaku umum, sering kali tentang sikap yang baik atau tidak baik.
+@kata Sikap mulia
+礼節[れいせつ] | sopan santun
+公共心[こうきょうしん] | kepedulian pada kepentingan umum
+平等[びょうどう] | kesetaraan
+正義[せいぎ] | keadilan yang benar
+協調性[きょうちょうせい] | kemampuan bekerja sama
+品格[ひんかく] | martabat
+良識[りょうしき] | akal budi yang sehat
+律儀[りちぎ] | teguh memegang janji
+心遣[こころづか]い | perhatian yang halus
+譲[ゆず]り合[あ]い | saling mengalah
+@kata Kehidupan bersama
+町内会[ちょうないかい] | rukun warga
+自治体[じちたい] | pemerintah daerah
+議会[ぎかい] | dewan perwakilan
+投票[とうひょう] | pemungutan suara
+公共施設[こうきょうしせつ] | fasilitas umum
+世論[よろん] | pendapat umum masyarakat
+多数決[たすうけつ] | keputusan suara terbanyak
+立候補[りっこうほ] | mencalonkan diri
+公約[こうやく] | janji calon pemimpin
+公正[こうせい] | tidak memihak
+@kata Sikap tidak terpuji
+ずるい | licik
+横着[おうちゃく] | malas dan ingin gampangnya
+怠慢[たいまん] | lalai terhadap tugas
+独[ひと]り占[じ]め | memonopoli sendiri
+迷惑行為[めいわくこうい] | perbuatan yang mengganggu
+独断[どくだん] | memutuskan sendiri
+傲慢[ごうまん] | sombong
+恩知[おんし]らず | tidak tahu balas budi
+後[うし]ろめたい | merasa tidak enak karena bersalah
+@kalimat Itulah namanya
+困[こま]った~とき~に 助[たす]け合[あ]う の が~友達[ともだち] という もの です 。 | Saling menolong saat susah, itulah yang namanya teman.
+自分[じぶん]~の~ごみ~を~持[も]ち帰[かえ]る の が~礼儀[れいぎ] という もの です 。 | Membawa pulang sampah sendiri, itulah tata krama.
+一人[ひとり]~で 全部[ぜんぶ] 食[た]べる の は、~わがまま という もの です 。 | Makan semuanya sendiri, itu namanya egois.
+順番[じゅんばん]~を 守[まも]らない の は、~ずるい という もの です 。 | Tidak ikut antrean, itu namanya curang.
+学級[がっきゅう]~の~代表[だいひょう]~は~投票[とうひょう]~で 決[き]めます 。 | Ketua kelas ditentukan lewat pemungutan suara.
+相手[あいて]~の~意見[いけん]~も 尊重[そんちょう]しましょう 。 | Ayo hargai juga pendapat orang lain.
+? Isi yang kosong: "Saling menolong saat susah, itulah yang namanya teman." | 助[たす]け合[あ]う の が 友達[ともだち] ＿ です 。 | という もの | に よる こと | に かけて
+@dialog Percakapan: Rapat kelas | Memilih kegiatan
+Yumi: 多[おお]い~意見[いけん]~だけ で 決[き]めて も いい です か 。 | Bolehkah memutuskan hanya dari pendapat terbanyak?
+Andi: 少[すく]ない~意見[いけん]~も 聞[き]く の が 公平[こうへい] という もの です 。 | Mendengar pendapat yang sedikit juga, itu namanya adil.
+Yumi: それ では 、 理由[りゆう] を 聞[き]いて みましょう 。 | Kalau begitu, ayo kita dengar alasannya.
+Andi: 足[あし] が 悪[わる]い 人[ひと] は 、 長[なが]く 歩[ある]けない そうです 。 | Katanya yang kakinya sakit tidak bisa berjalan jauh.
+Yumi: それ なら 、 別[べつ]の 場所[ばしょ] が いい です ね 。 | Kalau begitu, lebih baik tempat lain.
+Andi: みんな が 楽[たの]しめる 所[ところ] に しましょう 。 | Ayo pilih tempat yang bisa dinikmati semua.
