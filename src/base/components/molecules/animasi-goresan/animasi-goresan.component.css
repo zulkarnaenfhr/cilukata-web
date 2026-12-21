@@ -1,0 +1,11 @@
+/* Gaya komponen animasi-goresan. Warna hanya lewat variabel tema. */
+.animasi { position: relative; display: inline-block; flex: none; max-width: 100%; }
+.goresan--tinta { fill: var(--teks); }
+.goresan--bayang { fill: var(--nonaktif); }
+.goresan--aktif { fill: var(--pilihan); }
+.goresan__topeng { fill: none; stroke: var(--putih); stroke-width: 160; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: goresan-jalan linear both; }
+@keyframes goresan-jalan { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.animasi__putar { position: absolute; right: 6px; bottom: 6px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--pilihan); color: var(--putih); }
+@media (prefers-reduced-motion: reduce) {
+  .goresan__topeng { animation: none; }
+}

@@ -212,3 +212,7 @@ Belum diuji (butuh perangkat nyata): Safari iPhone, VoiceOver, mikrofon dan suar
 - Perkiraan unduhan satu pencarian (diukur di tes, sebelum kompresi): 0,5 sampai 2,6 MB, lalu tersimpan.
 - Belum dibawa dari iOS: tulisan tangan, pembaca teks, riwayat, simpan ke kartu hafalan (T23), tombol "unduh seluruh kamus".
 - `npm run check`: 650 tes lulus.
+
+## T21 Detail aksara dan urutan goresan (K10)
+- `/kamus/huruf/:ch`: animasi SVG dari data Make Me a Hanzi (`AnimasiGoresan`), pinyin, arti, radikal, komponen, asal-usul, dan kata yang memuatnya.
+- Tes: `animasi-goresan.component.spec.tsx` (urutan goresan dan putar ulang), `huruf.page.spec.tsx`, `goresan.util.spec.ts`.

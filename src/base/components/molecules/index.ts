@@ -1,4 +1,5 @@
 // Molecules: gabungan beberapa atom (tombol suara, opsi jawaban, kartu pelajaran, ...). Hanya boleh memakai atoms.
+export * from './animasi-goresan';
 export * from './baris-huruf';
 export * from './baris-kalimat';
 export * from './baris-kata';

@@ -342,6 +342,10 @@ export const PESAN = {
   'kamus.inggris.jumlah': '{n} kata dari semua pelajaran. Ketuk ikon suara untuk mendengarkan.',
   'kamus.putarKalimat': 'Putar kalimat {kalimat}',
 
+  // ---- goresan ----
+  'goresan.gambar': 'Urutan goresan {huruf}, {n} goresan',
+  'goresan.putar': 'Putar urutan goresan',
+
   // ---- jenis kata ----
   'kelas.kb': 'kata benda',
   'kelas.kk': 'kata kerja',

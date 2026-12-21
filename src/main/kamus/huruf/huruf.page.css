@@ -1,0 +1,11 @@
+/* Gaya halaman detail aksara. Warna hanya lewat variabel tema. */
+.huruf__atas { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; }
+.huruf__ringkas { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 130px; }
+.huruf__idn { font-size: 16px; font-weight: 700; }
+.huruf__fakta { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.huruf__fakta > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.huruf__fakta dt { font-size: 15px; font-weight: 700; color: var(--teks-kedua); }
+.huruf__fakta dd { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 0; font-size: 15px; font-weight: 600; text-align: right; }
+.huruf__petunjuk { font-style: italic; }
+.keping { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; background: var(--pilihan-muda); color: var(--pilihan); font-size: 20px; font-weight: 500; text-decoration: none; }
+.keping--mati { background: var(--nonaktif); color: var(--teks); }
