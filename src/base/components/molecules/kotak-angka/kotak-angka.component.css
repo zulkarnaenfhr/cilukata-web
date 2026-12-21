@@ -1,0 +1,6 @@
+/* Gaya komponen kotak-angka. Warna hanya lewat variabel tema. */
+.kotak-angka { display: flex; align-items: center; gap: 10px; padding: 14px; }
+.kotak-angka__ikon { display: inline-flex; flex: none; color: var(--pilihan); }
+.kotak-angka__teks { display: flex; flex-direction: column; min-width: 0; }
+.kotak-angka__nilai { font-family: var(--huruf-judul); font-size: 20px; font-weight: 800; }
+.kotak-angka__label { font-size: 13px; color: var(--teks-kedua); }

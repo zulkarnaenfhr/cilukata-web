@@ -38,7 +38,8 @@ describe('tema', () => {
     const css = cssSemua();
     expect(css.match(/#[0-9a-fA-F]{3,8}\b/g)).toBeNull();
     // Setiap variabel yang dipakai CSS harus ada di tema (kecuali yang diisi per elemen lewat style).
-    const diisiPerElemen = new Set(['--warna-unit', '--warna-avatar', '--warna-konfeti']);
+    // `--tinggi-isi` bukan warna: tinggi isi halaman bertab, diisi CSS tata-letak-bertab.
+    const diisiPerElemen = new Set(['--warna-unit', '--warna-avatar', '--warna-konfeti', '--tinggi-isi']);
     const akar = document.createElement('div');
     pasangTema(akar);
     for (const m of css.matchAll(/var\((--[a-z-]+)\)/g)) {

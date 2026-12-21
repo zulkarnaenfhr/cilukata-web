@@ -1,0 +1,6 @@
+/* Gaya komponen baris-pengaturan. Warna hanya lewat variabel tema. */
+.baris-pengaturan { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; }
+.baris-pengaturan__teks { min-width: 0; }
+.baris-pengaturan__judul { font-size: 16px; font-weight: 700; }
+.baris-pengaturan__ket { margin-top: 2px; font-size: 14px; color: var(--teks-kedua); }
+.baris-pengaturan__ket--tekan { color: var(--pilihan); font-weight: 600; }

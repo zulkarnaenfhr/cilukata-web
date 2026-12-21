@@ -288,6 +288,16 @@ describe('hasil pelajaran', () => {
     expect(sesi.progress.xp).toBe(15);
   });
 
+  it('menyelesaikan pelajaran meminta browser menjaga data (navigator.storage.persist), sekali per pelajaran', async () => {
+    const persist = vi.fn(async () => true);
+    const sesi = sesiKecil([pil()], {}, { penyimpananBrowser: { persist } });
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    expect(persist).not.toHaveBeenCalled();
+    jawab(akar, pil(), true);
+    expect(adaHasil(akar)).toBe(true);
+    expect(persist).toHaveBeenCalledTimes(1);
+  });
+
   it('ada yang salah: judul "Selesai...", XP 10, akurasi dihitung termasuk ulangan; pelajaran kedua jadi terbuka', async () => {
     const sesi = sesiKecil([pil()]);
     const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');

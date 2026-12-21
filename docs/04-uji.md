@@ -104,6 +104,18 @@ Pencocokan Swift: `SpeechGrader.swift` ASLI dijalankan pada 4.386 pasangan [diuc
 Perbedaan yang diketahui: iOS menurunkan pinyin dengan transformasi Apple (`mandarinToLatin`), web memakai tabel dari `hanzi.sqlite` (bacaan pertama tiap aksara; dibuat `npm run bangun-pinyin`). Aksara berbunyi ganda hanya dihitung satu bunyi (di iOS juga per aksara, tanpa konteks).
 Belum bisa diuji di sini: pengenalan ucapan nyata dan izin mikrofon di browser sungguhan (daftar periksa di bawah, bagian T15).
 
+## T16 Beranda, hasil, Profil, cadangan (K4, K7)
+Perintah: `npm run check`, `npm run build`.
+Hasil: 514 tes lulus (78 baru dibanding T15), 0 gagal; typecheck dan check:data bersih; build sukses (css 26,1 kB, js 328,5 kB).
+Beranda adalah tab Belajar (peta): bilah statistik (cincin target harian, hari beruntun, XP), tombol Main untuk pelajaran sekarang beserta tombol "ke pelajaran saat ini" (kartu lanjut), dan layar hasil pelajaran; ketiganya sudah ada sejak T11-T12 dan kini ditambah navigasi bawah (Belajar, Profil) dan tesnya.
+Dicakup:
+- Navigasi bawah: dua tautan hash, butir aktif bertanda `aria-current`, peta setinggi layar dikurangi navigasi, lembar bawah peta tetap menutupi navigasi.
+- Profil: nama (ubah, kosong tidak mengubah, Esc membatalkan), tingkat menurut jumlah pelajaran (batas sama dengan iOS, diuji untuk kedua bahasa), pilihan bahasa (radio, panah papan ketik), statistik, target harian, mode Anak/Dewasa (belum dipilih dianggap Anak dan diberi tahu; ke Dewasa ditanya dulu; kembali ke Anak tanpa tanya; jumlah pelajaran 580 dan 634 ikut berubah), keterangan privasi suara, nama di pelajaran (Hanzi disaring, maks 6, pratinjau pinyin, contoh kalimat; kursus Inggris hanya keterangan), mode bebas, efek suara, pinyin atau cara baca (tersimpan di `cilukata.progress.v1` sebagai kolom opsional, data lama dianggap menyala), latihan suara (1 jam lalu menyala sendiri, jam menyala ditampilkan; terkunci dengan alasan di Mode Anak, tanpa pengenal ucapan, dan tanpa suara), atur ulang (tanya dulu, nama/bahasa/pengaturan tetap), tentang dan atribusi CC-CEDICT dan Make Me a Hanzi (hanya kursus Mandarin, seperti iOS).
+- Cadangan: ekspor berkas `cilukata-cadangan-<tanggal>.json` (isi kemajuan dan penanda), impor dengan pemeriksaan (bukan JSON, JSON lain, versi lebih baru, isi rusak termasuk angka negatif dan tanggal salah, terlalu besar > 2 MB, tidak terbaca) dengan pesan jelas tanpa mengubah kemajuan; berkas benar ditanya dulu (XP, jumlah pelajaran, tanggal), batal tidak mengubah; ekspor lalu impor di sesi lain menghasilkan kemajuan identik; cadangan dari versi lama yang kolomnya kurang dilengkapi nilai bawaan; pilihan Mode Anak/Dewasa sengaja tidak ikut cadangan.
+- Penyimpanan: `navigator.storage.persist()` diminta sekali tiap pelajaran selesai (kemajuan pertama yang layak dijaga) dan lewat tombol di Profil; status `persisted()` ditampilkan; ditolak atau tidak didukung tidak melempar galat; peringatan bila ruang penyimpanan penuh.
+Temuan saat uji: urutan pemeriksaan format cadangan (format 1,5 dibaca "lebih baru" sebelum diperbaiki); jsdom tidak punya `Blob.text()`, jadi berkas dibaca lewat `FileReader` (sekaligus berjalan di browser lama).
+Belum bisa diuji di sini: unduhan berkas dan pemilih berkas di Safari iPhone, `persist()` di browser sungguhan (daftar periksa di bawah).
+
 ## Daftar periksa browser nyata (T10-T14)
 Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), atau pakai alamat preview yang sedang jalan. Periksa di Chrome desktop, Safari iPhone, dan Chrome Android.
 1. Tampilan (T10): lebar 360 px nyaman tanpa gulir samping; layar >= 900 px peta dua kolom; sasaran ketuk tidak terlalu kecil; fokus papan ketik terlihat; Tab/Enter/Esc jalan; pengaturan "kurangi gerakan" dihormati.
@@ -127,3 +139,11 @@ Buka `npm run build` lalu `npm run preview` (alamat `http://localhost:4173`), at
 5. Safari iPhone dan Firefox: bila browser tidak punya pengenalan ucapan, tidak ada soal bicara sama sekali.
 6. Mode Anak: tidak pernah ada soal bicara maupun permintaan mikrofon.
 7. Catat browser dan versi untuk tiap hal yang gagal.
+
+## Daftar periksa browser nyata (T16)
+1. Navigasi bawah selalu terlihat di Peta dan Profil, tidak menutupi tombol Main; di layar pendek isi Profil bisa digulir sampai tombol Atur ulang.
+2. Profil: ubah nama, ganti bahasa, ganti mode (Dewasa meminta konfirmasi); nyalakan dan matikan tiap saklar lalu muat ulang halaman, pengaturan tetap.
+3. Nama Mandarin: ketik pinyin atau Hanzi dengan papan ketik ponsel; hanya Hanzi yang masuk; pelajaran memakai nama baru.
+4. Cadangan: simpan berkas (Chrome/Android: masuk Unduhan; Safari iPhone: berkas terunduh atau terbuka sebagai teks, catat yang terjadi); hapus kemajuan lewat Atur ulang; pulihkan dari berkas; coba berkas foto atau berkas teks sembarang (harus ada pesan galat).
+5. Penyimpanan: selesaikan satu pelajaran, buka Profil; catat apakah browser "sudah berjanji menjaga data" (Chrome biasanya ya untuk situs yang sering dipakai, Firefox bertanya, Safari mungkin tidak).
+6. Catat browser dan versi untuk tiap hal yang gagal.

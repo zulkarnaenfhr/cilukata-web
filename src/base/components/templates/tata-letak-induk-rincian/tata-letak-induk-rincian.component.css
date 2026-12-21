@@ -1,5 +1,5 @@
 /* Gaya komponen tata-letak-induk-rincian. Warna hanya lewat variabel tema. */
-.peta { display: flex; height: 100dvh; position: relative; background: var(--latar); }
+.peta { display: flex; height: var(--tinggi-isi, 100dvh); position: relative; background: var(--latar); }
 .peta__kolom { display: flex; flex-direction: column; flex: 1; min-width: 0; max-width: 700px; margin: 0 auto; height: 100%; }
 .peta__gulir { flex: 1; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 130px; }
 .peta__detail { display: none; }

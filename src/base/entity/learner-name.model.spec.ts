@@ -1,6 +1,6 @@
 // Tes nama pelajar (pengganti Andi). Contoh diambil dari tes iOS (CourseTests, CallStoryTests).
 import { describe, expect, it } from 'vitest';
-import { applyLearnerName, DEFAULT_NAME, isOriginalName, makeLearnerName, ORIGINAL_NAME, speakerName } from './learner-name.model';
+import { applyLearnerName, bersihkanNamaMandarin, DEFAULT_NAME, isOriginalName, makeLearnerName, ORIGINAL_NAME, speakerName } from './learner-name.model';
 
 /** Pengubah pinyin palsu untuk tes (tabel sungguhan dibuat di T15). */
 const pinyin = (hz: string): string => ({ 布迪: 'bù dí', 李明: 'lǐ míng' }[hz] ?? hz);
@@ -74,5 +74,14 @@ describe('speakerName', () => {
     expect(speakerName(budi, 'mandarin')).toBe('布迪');
     expect(speakerName(budi, 'english')).toBe('Budi');
     expect(speakerName(ORIGINAL_NAME, 'mandarin')).toBe('安迪');
+  });
+});
+
+describe('bersihkanNamaMandarin', () => {
+  it('hanya menyisakan Hanzi, membuang spasi dan huruf lain, paling banyak 6 aksara', () => {
+    expect(bersihkanNamaMandarin(' 李 明 ')).toBe('李明');
+    expect(bersihkanNamaMandarin('Li明x1！')).toBe('明');
+    expect(bersihkanNamaMandarin('一二三四五六七八')).toBe('一二三四五六');
+    expect(bersihkanNamaMandarin('abc')).toBe('');
   });
 });

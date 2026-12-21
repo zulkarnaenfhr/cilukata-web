@@ -2,7 +2,7 @@
 
 Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata. Dibuat terpisah dari aplikasi iOS supaya bisa dibuka di iPhone, iPad, Android, dan laptop tanpa akun toko aplikasi.
 
-Status: fase 1 sedang dibangun. Sudah ada kerangka, materi, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, dan efek; dibangun dengan React + TypeScript. Beranda, Profil, dan PWA offline menyusul.
+Status: fase 1 sedang dibangun. Sudah ada kerangka, materi, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, dan efek; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) sudah ada; PWA offline menyusul.
 
 ## Script
 Butuh Node 20.19 atau lebih baru.
@@ -26,7 +26,7 @@ src/app/          titik masuk, rute, router, sesi
 src/base/         entity, security, helper (constants, message, util), hooks, components (atomic design)
 src/service/      aturan tanpa tampilan (*.service.ts)
 src/resolver/     pemuat data sebelum halaman tampil (*.resolver.ts)
-src/main/         halaman per alur: belajar/{peta, panduan-unit, pelajaran, hasil}, error/
+src/main/         halaman per alur: belajar/{peta, panduan-unit, pelajaran, hasil}, profil/profil, error/
 src/environments/ pengaturan per lingkungan (local, dev, prod)
 src/assets/       gaya global (styles/)
 public/           materi (data/) dan efek suara (sounds/)
@@ -47,10 +47,11 @@ Penjelasan lengkap, arti tiap tingkat komponen, dan langkah membuat komponen ata
 |---|---|---|
 | `/peta` (bawaan) | Peta belajar | `src/main/belajar/peta/peta.page.tsx` |
 | `/panduan/:unit` | Panduan unit | `src/main/belajar/panduan-unit/panduan-unit.page.tsx` |
+| `/profil` | Profil: bahasa, mode Anak/Dewasa, pengaturan, cadangan, tentang | `src/main/profil/profil/profil.page.tsx` |
 | `/pelajaran/:id` | Pelajaran (soal, umpan balik, lalu hasil) | `src/main/belajar/pelajaran/pelajaran.page.tsx`, hasil di `hasil/hasil.page.tsx` |
 | alamat lain | Tidak ketemu / galat | `src/main/error/` |
 
-Yang menyusul: Beranda dan Profil (T16), PWA offline (T17), lalu fase 2 (kamus, menulis, kartu hafalan, buku kesalahan, ujian, tes penempatan, ulangan kosakata).
+Yang menyusul: PWA offline (T17), lalu fase 2 (kamus, menulis, kartu hafalan, buku kesalahan, ujian, tes penempatan, ulangan kosakata).
 
 ## Dokumen
 - [docs/00-ide.md](docs/00-ide.md) ide dan kesepakatan

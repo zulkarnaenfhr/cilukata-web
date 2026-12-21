@@ -68,3 +68,11 @@ export function applyLearnerName(name: LearnerName, text: string): string {
 export function speakerName(name: LearnerName, language: AppLanguage): string {
   return language === 'english' ? name.id : name.hz;
 }
+
+/** Paling banyak aksara pada nama Mandarin pelajar. */
+export const MAKS_AKSARA_NAMA_MANDARIN = 6;
+
+/** Menyaring isian nama Mandarin: hanya aksara Hanzi (spasi dan huruf lain dibuang), paling banyak 6. Sama dengan iOS. */
+export function bersihkanNamaMandarin(teks: string): string {
+  return [...teks].filter((c) => /[\u3400-\u9fff]/u.test(c)).slice(0, MAKS_AKSARA_NAMA_MANDARIN).join('');
+}

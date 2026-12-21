@@ -7,6 +7,7 @@ export * from './lencana';
 export * from './panda';
 export * from './penanda-memuat';
 export * from './peringatan';
+export * from './saklar-geser';
 export * from './sr-saja';
 export * from './teks-markdown';
 export * from './toast';

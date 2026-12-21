@@ -5,7 +5,7 @@
 import { Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
 import { KotakTanya } from '@base/components/molecules';
 import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, PanelMulai, type ButirPelajaran } from '@base/components/organisms';
-import { TataLetakIndukRincian } from '@base/components/templates';
+import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templates';
 import { isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
@@ -143,36 +143,38 @@ function PetaIsi({ course }: { course: Course }) {
   const lembarTerbuka = dipilih !== null;
 
   return (
-    <TataLetakIndukRincian
-      akarRef={akar}
-      judul={<h1 className="sr-saja" tabIndex={-1}>{pesan('peta.judul')}</h1>}
-      kepala={(
-        <>
-          <BilahStatistik language={progress.language} todayXP={progress.todayXP} dailyGoal={progress.dailyGoal} streak={progress.displayStreak} xp={progress.xp} />
-          {session.voiceMissing ? <Peringatan>{teksPeringatanSuara(session.language, session.speech.supported)}</Peringatan> : null}
-        </>
-      )}
-      daftar={daftar}
-      bawah={<BilahMain judulSekarang={sekarang?.title ?? null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
-      rincian={dipilih ? (
-        <PanelMulai
-          judul={dipilih.lesson.title} subjudul={dipilih.lesson.subtitle} ikon={dipilih.lesson.icon}
-          unit={`${dipilih.unit.title} · ${dipilih.unit.subtitle}`} warna={dipilih.warna}
-          jumlahSoal={dipilih.lesson.exercises.filter(isGraded).length}
-          terbuka={progress.isUnlocked(dipilih.lesson)} selesai={progress.isCompleted(dipilih.lesson)} kali={progress.timesCompleted(dipilih.lesson)}
-          dilewati={progress.isUnlocked(dipilih.lesson) ? 0 : progress.lessonsToSkip(dipilih.lesson).length}
-          onMulai={() => main(dipilih.lesson)}
-          onLompat={() => { const l = dipilih.lesson; void lompat(l).then((jadi) => { if (jadi) main(l); }); }}
-          onTutup={tutupPanel}
-        />
-      ) : <p className="mulai__kosong">{pesan('peta.pilihPelajaran')}</p>}
-      lembarTerbuka={lembarTerbuka}
-      // Di layar sempit panel menutupi peta, jadi pembaca layar diberi tahu bahwa ia kotak dialog.
-      rincianModal={lembarTerbuka && sempit}
-      onTutupLembar={tutupPanel}
-      onKeyDown={(e: KeyboardEvent) => { if (e.key === 'Escape' && dipilih) tutupPanel(); }}
-    >
-      {dialog ? <KotakTanya {...dialog} /> : null}
-    </TataLetakIndukRincian>
+    <TataLetakBertab aktif="belajar">
+      <TataLetakIndukRincian
+        akarRef={akar}
+        judul={<h1 className="sr-saja" tabIndex={-1}>{pesan('peta.judul')}</h1>}
+        kepala={(
+          <>
+            <BilahStatistik language={progress.language} todayXP={progress.todayXP} dailyGoal={progress.dailyGoal} streak={progress.displayStreak} xp={progress.xp} />
+            {session.voiceMissing ? <Peringatan>{teksPeringatanSuara(session.language, session.speech.supported)}</Peringatan> : null}
+          </>
+        )}
+        daftar={daftar}
+        bawah={<BilahMain judulSekarang={sekarang?.title ?? null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
+        rincian={dipilih ? (
+          <PanelMulai
+            judul={dipilih.lesson.title} subjudul={dipilih.lesson.subtitle} ikon={dipilih.lesson.icon}
+            unit={`${dipilih.unit.title} · ${dipilih.unit.subtitle}`} warna={dipilih.warna}
+            jumlahSoal={dipilih.lesson.exercises.filter(isGraded).length}
+            terbuka={progress.isUnlocked(dipilih.lesson)} selesai={progress.isCompleted(dipilih.lesson)} kali={progress.timesCompleted(dipilih.lesson)}
+            dilewati={progress.isUnlocked(dipilih.lesson) ? 0 : progress.lessonsToSkip(dipilih.lesson).length}
+            onMulai={() => main(dipilih.lesson)}
+            onLompat={() => { const l = dipilih.lesson; void lompat(l).then((jadi) => { if (jadi) main(l); }); }}
+            onTutup={tutupPanel}
+          />
+        ) : <p className="mulai__kosong">{pesan('peta.pilihPelajaran')}</p>}
+        lembarTerbuka={lembarTerbuka}
+        // Di layar sempit panel menutupi peta, jadi pembaca layar diberi tahu bahwa ia kotak dialog.
+        rincianModal={lembarTerbuka && sempit}
+        onTutupLembar={tutupPanel}
+        onKeyDown={(e: KeyboardEvent) => { if (e.key === 'Escape' && dipilih) tutupPanel(); }}
+      >
+        {dialog ? <KotakTanya {...dialog} /> : null}
+      </TataLetakIndukRincian>
+    </TataLetakBertab>
   );
 }

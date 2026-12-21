@@ -101,6 +101,8 @@ function PelajaranIsi({ lesson }: { lesson: Lesson }) {
     session.speech.stop();
     if (run.countsForStreak) progress.recordStudy();
     run.save(lesson, progress);
+    // Sudah ada kemajuan yang layak dijaga: minta browser tidak menghapus data situs ini (hasilnya tidak dipakai di sini).
+    void session.requestPersistence();
     session.sound.play('complete');
     const detik = (session.now() - mulaiMs) / 1000;
     setHasil({ xp: run.earnedXP, ketepatan: run.accuracy, detik, sempurna: run.mistakes === 0, onLanjut: () => router.go('/peta') });

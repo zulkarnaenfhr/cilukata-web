@@ -5,5 +5,6 @@ export * from './bilah-statistik';
 export * from './daftar-unit';
 export * from './kartu-bagian';
 export * from './kartu-soal';
+export * from './navigasi-bawah';
 export * from './panel-mulai';
 export * from './panel-umpan';

@@ -20,6 +20,16 @@ const kartu = (akar: HTMLElement) => [...akar.querySelectorAll<HTMLButtonElement
 const tombol = (akar: ParentNode, teks: string) => [...akar.querySelectorAll('button')].find((b) => b.textContent === teks) as HTMLButtonElement | undefined;
 
 describe('Peta belajar', () => {
+  it('Beranda: navigasi bawah (Belajar aktif, Profil), statistik harian, dan tombol Main', async () => {
+    const { akar } = await buka();
+    expect(within(akar).getByRole('navigation', { name: 'Menu utama' })).toBeTruthy();
+    expect(within(akar).getByRole('link', { name: 'Belajar' }).getAttribute('aria-current')).toBe('page');
+    expect(within(akar).getByRole('link', { name: 'Profil' }).getAttribute('href')).toBe('#/profil');
+    expect(within(akar).getByRole('img', { name: /target harian 0 dari 30 XP/ })).toBeTruthy();
+    expect(within(akar).getByRole('img', { name: 'Hari beruntun 0 hari' })).toBeTruthy();
+    expect(tombol(akar, 'Main') ?? akar.querySelector('.main-bar__main')).toBeTruthy();
+  });
+
   it('Mode Anak (belum dipilih): 6 bagian, 69 unit, 580 pelajaran sesuai saringan; Dewasa: 74 unit, 634 pelajaran', async () => {
     const { akar, sesi } = await buka();
     expect(akar.querySelectorAll('.bagian')).toHaveLength(6);

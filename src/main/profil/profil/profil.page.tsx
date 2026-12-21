@@ -1,0 +1,151 @@
+// Halaman Profil: nama dan tingkat, bahasa yang dipelajari, statistik, target harian, pengaturan (mode Anak/Dewasa,
+// nama di pelajaran, mode bebas, efek suara, pinyin, latihan suara), cadangan kemajuan, tentang, dan atur ulang.
+// Padanan `ProfileView` di iOS, tanpa PIN orang tua, akun online, pengingat, dan buku PDF (di luar lingkup web fase 1).
+import { Kartu, BatangKemajuan, PenandaMemuat, SaklarGeser, Tombol } from '@base/components/atoms';
+import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya } from '@base/components/molecules';
+import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
+import { ALL_LANGUAGES, languageInfo, type AppLanguage } from '@base/entity/app-language.model';
+import type { Course } from '@base/entity/course.model';
+import { allLessons } from '@base/entity/course.model';
+import { pesan } from '@base/helper/message/id.message';
+import { angka } from '@base/helper/util/teks.util';
+import { kunciTingkat } from '@base/helper/util/tingkat.util';
+import { useHalaman, useLangganan, usePemuat, useSession, useTanya } from '@base/hooks';
+import { resolveProfil } from '@resolver/profil.resolver';
+import { useRef, useState } from 'react';
+import { BagianCadangan } from './bagian-cadangan.component';
+import { BagianSuara } from './bagian-suara.component';
+import { KartuNama } from './kartu-nama.component';
+import { KepalaProfil } from './kepala-profil.component';
+import './profil.page.css';
+
+/** Halaman profil: memuat materi dulu (lewat resolver), dan tetap memakai materi lama selama materi baru dimuat. */
+export function ProfilPage() {
+  const session = useSession();
+  useLangganan(session.progress);
+  useLangganan(session.modes);
+  const baru = usePemuat(() => resolveProfil(session), [session, session.language, session.modes.mode]);
+  // Saat bahasa atau mode berganti, halaman tidak dikosongkan: materi terakhir tetap dipakai sampai yang baru siap.
+  const terakhir = useRef<Course | null>(null);
+  if (baru) terakhir.current = baru;
+  const course = terakhir.current;
+  if (!course) return <TataLetakBertab aktif="profil"><PenandaMemuat /></TataLetakBertab>;
+  return <ProfilIsi course={course} />;
+}
+
+/** Isi profil setelah materi siap. */
+function ProfilIsi({ course }: { course: Course }) {
+  const session = useSession();
+  const progress = session.progress;
+  const akar = useHalaman<HTMLElement>(pesan('profil.judul'));
+  const { tanya, dialog } = useTanya();
+  const [kabarReset, setKabarReset] = useState('');
+  const semua = allLessons(course);
+  const selesai = semua.filter((l) => progress.isCompleted(l)).length;
+  const bahasa = progress.language;
+  const inggris = bahasa === 'english';
+  const mode = session.modes.mode;
+  const tabel = session.pinyinTable;
+
+  /** Pindah mode; ke Mode Dewasa ditanya dulu karena soal bicara memakai mikrofon dan server browser. */
+  const pilihMode = async (id: string): Promise<void> => {
+    if (id === 'anak') { session.modes.chooseKids(); return; }
+    if (mode === 'dewasa') return;
+    const setuju = await tanya({ judul: pesan('profil.mode.ganti.judul'), pesan: pesan('profil.mode.ganti.isi'), ya: pesan('profil.mode.ganti.ya'), batal: pesan('umum.batal') });
+    if (setuju) session.modes.chooseAdult();
+  };
+
+  /** Atur ulang kemajuan setelah konfirmasi. */
+  const aturUlang = async (): Promise<void> => {
+    const setuju = await tanya({ judul: pesan('profil.reset.judul'), pesan: pesan('profil.reset.isi'), ya: pesan('profil.reset.ya'), batal: pesan('umum.batal'), berbahaya: true });
+    if (!setuju) return;
+    progress.resetAll();
+    setKabarReset(pesan('profil.reset.selesai'));
+  };
+
+  const pilihanBahasa = ALL_LANGUAGES.map((b) => ({
+    id: b, judul: languageInfo(b).name, hiasan: b === 'english' ? 'En' : '中', label: pesan('profil.bahasa.pilih', { bahasa: languageInfo(b).name }),
+  }));
+  const pilihanMode = [
+    { id: 'anak', judul: pesan('profil.mode.anak'), keterangan: pesan('profil.mode.anak.ket') },
+    { id: 'dewasa', judul: pesan('profil.mode.dewasa'), keterangan: pesan('profil.mode.dewasa.ket') },
+  ];
+  const ketMode = !session.modes.hasChosen ? pesan('profil.mode.belum') : pesan(mode === 'dewasa' ? 'profil.mode.dewasa.isi' : 'profil.mode.anak.isi');
+
+  return (
+    <TataLetakBertab aktif="profil">
+      <TataLetakSatuKolom akarRef={akar} kelas="profil">
+        <h1 className="sr-saja" tabIndex={-1}>{pesan('profil.judul')}</h1>
+        <div className="profil__kolom">
+          <KepalaProfil
+            nama={progress.userName}
+            tingkat={pesan('profil.pelajar', { bahasa: languageInfo(bahasa).name, tingkat: pesan(kunciTingkat(bahasa, progress.completedInLanguage)) })}
+            onSimpan={(nama) => progress.setUserName(nama)}
+          />
+
+          <section className="profil__bagian" aria-labelledby="profil-bahasa">
+            <h2 id="profil-bahasa" className="judul">{pesan('profil.bahasa.judul')}</h2>
+            <GrupPilihan nama={pesan('profil.bahasa.judul')} pilihan={pilihanBahasa} terpilih={bahasa} onPilih={(b) => { if (b !== bahasa) session.setLanguage(b as AppLanguage); }} />
+            <p className="teks-kedua profil__catatan">{pesan('profil.bahasa.ket')}</p>
+          </section>
+
+          <section className="profil__bagian" aria-labelledby="profil-statistik">
+            <h2 id="profil-statistik" className="judul">{pesan('profil.statistik.judul')}</h2>
+            <div className="profil__angka">
+              <KotakAngka ikon="periksa" nilai={angka(progress.displayStreak)} label={pesan('profil.statistik.beruntun')} />
+              <KotakAngka ikon="berlian" nilai={angka(progress.xp)} label={pesan('profil.statistik.xp')} />
+              <KotakAngka ikon="toga" nilai={`${angka(selesai)}/${angka(semua.length)}`} label={pesan('profil.statistik.selesai')} />
+            </div>
+          </section>
+
+          <section className="profil__bagian" aria-labelledby="profil-target">
+            <h2 id="profil-target" className="judul">{pesan('profil.target.judul')}</h2>
+            <Kartu kelas="profil__kartu">
+              <p className="profil__judul-kecil">{pesan('profil.target.isi', { xp: angka(progress.todayXP), target: progress.dailyGoal })}</p>
+              <BatangKemajuan nilai={Math.min(1, progress.todayXP / Math.max(1, progress.dailyGoal))} label={pesan('profil.target.judul')} />
+            </Kartu>
+          </section>
+
+          <BagianCadangan session={session} tanya={tanya} onDipulihkan={() => setKabarReset('')} />
+        </div>
+
+        <div className="profil__kolom">
+          <section className="profil__bagian" aria-labelledby="profil-pengaturan">
+            <h2 id="profil-pengaturan" className="judul">{pesan('profil.pengaturan.judul')}</h2>
+            <GrupPilihan nama={pesan('profil.mode.pilih')} pilihan={pilihanMode} terpilih={mode === 'dewasa' ? 'dewasa' : 'anak'} onPilih={(id) => { void pilihMode(id); }} />
+            <p className="teks-kedua profil__catatan">{ketMode}</p>
+            <p className="teks-kedua profil__catatan">{pesan('profil.mode.privasi')}</p>
+            <KartuNama
+              bahasa={bahasa} nama={progress.learnerName((hz) => tabel.teks(hz))} namaMandarin={progress.chineseName}
+              pinyinDari={(hz) => tabel.teks(hz)} onSimpanMandarin={(hz) => progress.setChineseName(hz)}
+            />
+            <BarisPengaturan judul={pesan('profil.bebas.judul')} keterangan={pesan('profil.bebas.ket')}>
+              <SaklarGeser aktif={progress.freeMode} label={pesan('profil.bebas.judul')} onUbah={(nyala) => progress.setFreeMode(nyala)} />
+            </BarisPengaturan>
+            <BarisPengaturan judul={pesan('profil.efek.judul')} keterangan={pesan('profil.efek.ket')}>
+              <SaklarGeser aktif={session.soundEffectsOn} label={pesan('profil.efek.judul')} onUbah={(nyala) => { session.soundEffectsOn = nyala; if (nyala) session.sound.play('correct'); }} />
+            </BarisPengaturan>
+            <BarisPengaturan judul={pesan('profil.pinyin.judul', { label: languageInfo(bahasa).readingLabel })} keterangan={pesan(inggris ? 'profil.pinyin.ket.english' : 'profil.pinyin.ket.mandarin')}>
+              <SaklarGeser aktif={session.showPinyin} label={pesan('profil.pinyin.judul', { label: languageInfo(bahasa).readingLabel })} onUbah={(nyala) => { session.showPinyin = nyala; }} />
+            </BarisPengaturan>
+          </section>
+
+          <BagianSuara session={session} />
+
+          <section className="profil__bagian" aria-labelledby="profil-tentang">
+            <h2 id="profil-tentang" className="judul">{pesan('tentang.judul')}</h2>
+            <p className="teks-kedua">{pesan('tentang.web')}</p>
+            <p className="teks-kedua">{pesan(inggris ? 'tentang.english' : 'tentang.mandarin')}</p>
+            {inggris ? null : <p className="teks-kedua">{pesan('tentang.atribusi')}</p>}
+          </section>
+
+          <div className="profil__reset">
+            <Tombol gaya="berbahaya" onKlik={() => { void aturUlang(); }}>{pesan('profil.reset')}</Tombol>
+            <div role="status">{kabarReset ? <p className="profil__kabar">{kabarReset}</p> : null}</div>
+          </div>
+        </div>
+        {dialog ? <KotakTanya {...dialog} /> : null}
+      </TataLetakSatuKolom>
+    </TataLetakBertab>
+  );
+}
