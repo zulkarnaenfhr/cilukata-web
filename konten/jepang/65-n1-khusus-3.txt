@@ -1,0 +1,109 @@
+# Bagian 30 · Alasan dan keadaan khusus (N1), unit 197-198: ともなると, ならでは.
+
+@unit ja-b197 | ともなると | Kalau sudah jadi
+@panduan ともなると
+Kata benda ditambah **ともなると** berarti **kalau sudah sampai tahap ...**, hal yang wajar pun terjadi: **六年生ともなると、後輩の面倒を見ます** (kalau sudah kelas enam, mengurus adik kelas).
+@panduan Tingkat atau kedudukan
+Dipakai untuk usia, jabatan, atau waktu yang menuntut keadaan tertentu. Mirip **ともなれば** dan **ともなったら**.
+@kata Sudah dewasa
+社会人[しゃかいじん] | orang yang sudah bekerja
+成人[せいじん] | orang dewasa menurut hukum
+年長者[ねんちょうしゃ] | orang yang lebih tua
+最上級生[さいじょうきゅうせい] | murid kelas tertinggi
+世帯主[せたいぬし] | kepala keluarga
+新年度[しんねんど] | tahun ajaran atau anggaran baru
+重責[じゅうせき] | tanggung jawab berat
+肩書[かたが]き | gelar atau jabatan
+役職[やくしょく] | jabatan dalam organisasi
+責任者[せきにんしゃ] | penanggung jawab
+@kata Orang yang diandalkan
+幹事[かんじ] | penyelenggara acara kelompok
+ベテラン | orang yang sudah berpengalaman
+まとめ役[やく] | orang yang mengurus kebersamaan
+調整役[ちょうせいやく] | orang yang menengahi kepentingan
+相談役[そうだんやく] | penasihat
+采配[さいはい] | pengaturan sebagai pemimpin
+目配[めくば]り | memperhatikan sekitar
+率先[そっせん] | menjadi yang pertama bergerak
+後輩指導[こうはいしどう] | membimbing adik kelas
+風格[ふうかく] | wibawa yang terpancar
+@kata Pantas dan sopan
+威厳[いげん] | kewibawaan
+振[ふ]る舞[ま]い | cara bertingkah laku
+所作[しょさ] | gerak-gerik
+礼儀作法[れいぎさほう] | tata krama
+マナー | sopan santun
+格別[かくべつ] | istimewa
+ひとしお | terasa lebih dalam
+年[とし]の瀬[せ] | akhir tahun yang sibuk
+晩秋[ばんしゅう] | akhir musim gugur
+盛夏[せいか] | puncak musim panas
+@kalimat Kalau sudah
+六年生[ろくねんせい] ともなる と、~後輩[こうはい]~の~面倒[めんどう]~を 見[み]ます 。 | Kalau sudah kelas enam, murid mengurus adik kelas.
+年[とし]の瀬[せ] ともなる と、~町[まち]~は~急[きゅう]に~忙[いそが]しく なります 。 | Kalau sudah akhir tahun, kota mendadak sibuk.
+責任者[せきにんしゃ] ともなる と、~毎日[まいにち]~気[き]~を 配[くば]ります 。 | Kalau sudah jadi penanggung jawab, setiap hari harus berhati-hati.
+盛夏[せいか] ともなる と、~この 辺[あた]り は 人[ひと]~が~増[ふ]えます 。 | Kalau sudah puncak musim panas, daerah ini ramai pengunjung.
+先生[せんせい]~の~振[ふ]る舞[ま]い~は~いつも 立派[りっぱ] です 。 | Tingkah laku guru selalu terhormat.
+彼[かれ]~は~率先[そっせん]して~手伝[てつだ]って くれました 。 | Dia menjadi yang pertama turun tangan membantu.
+? Isi yang kosong: "Kalau sudah kelas enam, murid mengurus adik kelas." | 六年生[ろくねんせい] ＿ 、 後輩[こうはい] の 面倒[めんどう] を 見[み]ます 。 | ともなる と | べく | が 早[はや]いか
+@dialog Percakapan: Murid kelas enam | Di halaman sekolah
+Yumi: 最近[さいきん] 先輩[せんぱい] は 頼[たよ]もしく なりました ね 。 | Belakangan ini kakak kelas tampak lebih dapat diandalkan, ya.
+Andi: 六年生[ろくねんせい] ともなる と 、~みんな 責任[せきにん]~が ある ん です 。 | Kalau sudah kelas enam, semua punya tanggung jawab.
+Yumi: 運動会[うんどうかい] の まとめ役[やく] も そう です か 。 | Penyelenggara pesta olahraga juga begitu?
+Andi: ええ 。~幹事[かんじ]~は~六年生[ろくねんせい]~が やります 。 | Iya. Penyelenggaranya murid kelas enam.
+Yumi: 私[わたし] も 早[はや]く 先輩[せんぱい] みたい に なりたい です 。 | Saya ingin cepat menjadi seperti kakak kelas.
+Andi: だいじょうぶ 。~すぐ に なれます よ 。 | Tenang. Sebentar lagi juga bisa.
+
+@unit ja-b198 | ならでは | Khas hanya di sini
+@panduan ならでは
+Kata benda ditambah **ならでは** berarti **khas** dan **hanya bisa ditemukan pada**: **この町ならではの味** (rasa khas kota ini).
+@panduan Memuji
+Dipakai untuk memuji keistimewaan yang tidak ada di tempat lain. Biasanya dalam bentuk **Nならではの + kata benda**.
+@kata Kerajinan tangan
+工芸品[こうげいひん] | barang kerajinan
+民芸品[みんげいひん] | kerajinan rakyat
+織物[おりもの] | kain tenun
+陶磁器[とうじき] | barang tembikar dan porselen
+漆器[しっき] | perabot berlapis pernis
+和紙[わし] | kertas tradisional Jepang
+染[そ]め物[もの] | kain celupan
+竹細工[たけざいく] | kerajinan bambu
+木彫[きぼ]り | ukiran kayu
+匠[たくみ] | pengrajin ulung
+@kata Makanan khas
+名産[めいさん] | hasil terkenal suatu daerah
+銘菓[めいか] | kue khas daerah yang terkenal
+山[やま]の幸[さち] | hasil hutan dan gunung
+海[うみ]の幸[さち] | hasil laut
+持[も]ち味[あじ] | ciri khas rasa asli bahan
+味[あじ]わい | kesan rasa dan suasana
+醍醐味[だいごみ] | kenikmatan yang paling dalam
+産地直送[さんちちょくそう] | dikirim langsung dari penghasil
+もてなし | penyambutan tamu dengan tulus
+手仕事[てしごと] | pekerjaan buatan tangan
+@kata Wajah daerah
+風土[ふうど] | iklim dan lingkungan daerah
+土地柄[とちがら] | watak khas suatu daerah
+趣向[しゅこう] | gagasan unik yang ditampilkan
+伝承[でんしょう] | warisan yang diturunkan
+なまり | aksen daerah
+温[ぬく]もり | kehangatan yang terasa
+旅情[りょじょう] | perasaan syahdu saat bepergian
+雪国[ゆきぐに] | daerah bersalju
+港町[みなとまち] | kota pelabuhan
+城下町[じょうかまち] | kota yang tumbuh di sekitar kastel
+@kalimat Khas
+この 町[まち] ならでは の 味[あじ]~を 楽[たの]しみました 。 | Kami menikmati rasa khas kota ini.
+雪国[ゆきぐに] ならでは の~景色[けしき]~に 感動[かんどう]しました 。 | Saya terharu oleh pemandangan khas daerah bersalju.
+手[て]作[づく]り ならでは の~温[ぬく]もり~が あります 。 | Ada kehangatan khas buatan tangan.
+港町[みなとまち] ならでは の~新鮮[しんせん]な~魚[さかな]~を 食[た]べました 。 | Saya makan ikan segar khas kota pelabuhan.
+この 工芸品[こうげいひん]~は~匠[たくみ]~の~手仕事[てしごと]~で 作[つく]られます 。 | Kerajinan ini dibuat oleh pengrajin dengan tangan.
+地方[ちほう]~の~なまり~を~聞[き]く と ほっと します 。 | Mendengar aksen daerah membuat saya lega.
+? Isi yang kosong: "Kami menikmati rasa khas kota ini." | この 町[まち] ＿ の 味[あじ] を 楽[たの]しみました 。 | ならでは | べく | を 余儀[よぎ]なく
+@dialog Percakapan: Perjalanan ke kota tua | Di toko oleh-oleh
+Yumi: この 和紙[わし] は きれい です ね 。 | Kertas Jepang ini indah, ya.
+Andi: この 町[まち] ならでは の 工芸品[こうげいひん] だ そうです 。 | Katanya kerajinan khas kota ini.
+Yumi: 職人[しょくにん]さん が 作[つく]って いる の です か 。 | Apakah dibuat oleh pengrajin?
+Andi: はい 、~全部[ぜんぶ]~手仕事[てしごと] です 。 | Ya, semuanya buatan tangan.
+Yumi: 友達[ともだち] への お土産[みやげ] に しましょう 。 | Jadikan oleh-oleh untuk teman.
+Andi: いい です ね 。~二[ふた]つ 買[か]います 。 | Bagus. Saya beli dua.
