@@ -8,7 +8,7 @@ import { BawahPelajaran, IsiPelajaran, TataLetakPelajaran } from '@base/componen
 import { isGraded, type Exercise, type Lesson } from '@base/entity/course.model';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
-import { useHalaman, useSession, useTanya } from '@base/hooks';
+import { useHalaman, useRouter, useSession, useTanya } from '@base/hooks';
 import { LessonRun, type SessionKind } from '@service/lesson-run.service';
 import { useEffect, useRef, useState } from 'react';
 import { HasilPage, type BahanHasil } from '../hasil/hasil.page';
@@ -129,11 +129,18 @@ export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup,
     if (umpan) akar.current?.querySelector<HTMLElement>('.umpan [data-fokus]')?.focus({ preventScroll: true });
   }, [umpan, akar]);
 
-  /** Menutup sesi dengan konfirmasi. */
-  const keluar = async (): Promise<void> => {
+  /** Bertanya dulu sebelum meninggalkan sesi; `pergi` dijalankan bila disetujui. */
+  const keluar = async (pergi: () => void): Promise<void> => {
     const ya = await tanya({ judul: pesan('pelajaran.keluar.judul'), pesan: pesan(PESAN_KELUAR[kind]), ya: pesan('pelajaran.keluar.ya'), batal: pesan('pelajaran.keluar.batal'), berbahaya: true });
-    if (ya) { session.speech.stop(); onTutup(); }
+    if (ya) { session.speech.stop(); pergi(); }
   };
+
+  // Selama soal berjalan, "kembali" di browser (dan menutup tab) tidak langsung membuang jawaban.
+  const { jaga } = useRouter();
+  const berjalan = hasil === null;
+  useEffect(() => {
+    if (berjalan) return jaga((teruskan) => { void keluar(teruskan); });
+  }, [berjalan, jaga]);
 
   /** Pelajar tidak bisa mendengar atau berbicara: ubah atau lewati soal ini dan sisanya. */
   const lewati = (jenis: 'dengar' | 'bicara'): void => {
@@ -185,7 +192,7 @@ export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup,
     <TataLetakPelajaran akarRef={akar}>
       <h1 className="sr-saja">{kind === 'lesson' ? pesan('pelajaran.judulSr', { judul }) : judul}</h1>
       <KepalaPelajaran
-        nilai={kemajuan} onTutup={() => { void keluar(); }}
+        nilai={kemajuan} onTutup={() => { void keluar(onTutup); }}
         onLewati={kind === 'warmup' ? () => { session.speech.stop(); onTutup(); } : undefined}
       />
       <IsiPelajaran isiRef={isiRef}>

@@ -1,4 +1,5 @@
 // Tes layar pelajaran (T12, K3): kerangka sesi, kartu materi, pilihan ganda, dan soal dengar.
+import { act } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { allLessons, isGraded, type Exercise } from '@base/entity/course.model';
 import { adapted } from '@service/grading.service';
@@ -360,5 +361,74 @@ describe('pelajaran nyata (info, pilihan, dengar)', () => {
       expect(akar.querySelector('.hasil__kotak')?.getAttribute('aria-label')).toBe('XP 15');
       expect(bernilai).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('tombol "kembali" di tengah pelajaran', () => {
+  /** Pindah seperti pelajar (menambah riwayat) atau menekan kembali/maju di browser, lalu menunggu layarnya. */
+  const pindah = async (aksi: () => void): Promise<void> => {
+    await act(async () => { aksi(); });
+    await tunggu(30);
+  };
+  const tanya = (akar: HTMLElement): Element | null => akar.querySelector('[role="alertdialog"]');
+  const kemajuan = (akar: HTMLElement): string | null | undefined => akar.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow');
+  /** Peta, lalu pelajaran dengan satu soal sudah dijawab. */
+  async function diTengahPelajaran() {
+    const sesi = sesiKecil([pil(), pil({ key: 'zh:p2' })]);
+    const { akar } = await bukaAlamat(sesi, '/peta');
+    await pindah(() => { window.location.hash = '#/pelajaran/t-1'; });
+    ketuk(opsi(akar, 'Halo'));
+    klik(akar, 'Periksa');
+    klik(akar, 'Lanjut');
+    return { akar, sesi, maju: kemajuan(akar) };
+  }
+
+  it('bertanya dulu; "Lanjut main" membiarkan pelajaran apa adanya', async () => {
+    const { akar, maju } = await diTengahPelajaran();
+    await pindah(() => window.history.back());
+    expect(tanya(akar)?.textContent).toContain('Keluar dulu?');
+    expect(window.location.hash).toBe('#/pelajaran/t-1');
+    expect(kemajuan(akar)).toBe(maju);
+    klik(akar, 'Lanjut main');
+    expect(tanya(akar)).toBeNull();
+    // Berlaku juga untuk kali berikutnya.
+    await pindah(() => window.history.back());
+    expect(tanya(akar)).not.toBeNull();
+    expect(kemajuan(akar)).toBe(maju);
+  });
+
+  it('"Keluar" baru meninggalkan pelajaran, ke halaman sebelumnya', async () => {
+    const { akar } = await diTengahPelajaran();
+    await pindah(() => window.history.back());
+    await pindah(() => klik(tanya(akar)!, 'Keluar'));
+    expect(window.location.hash).toBe('#/peta');
+    expect(akar.querySelector('.pelajaran-layar')).toBeNull();
+    expect(akar.querySelector('[data-pelajaran]')).not.toBeNull();
+  });
+
+  it('alamat lain juga ditahan, dan "Keluar" menuju alamat itu', async () => {
+    const { akar } = await diTengahPelajaran();
+    await pindah(() => { window.location.hash = '#/profil'; });
+    expect(tanya(akar)).not.toBeNull();
+    expect(window.location.hash).toBe('#/pelajaran/t-1');
+    await pindah(() => klik(tanya(akar)!, 'Keluar'));
+    expect(window.location.hash).toBe('#/profil');
+  });
+
+  it('menutup atau memuat ulang tab diperingatkan hanya selama soal berjalan', async () => {
+    const tutupTab = (): boolean => !window.dispatchEvent(new Event('beforeunload', { cancelable: true }));
+    const sesi = sesiKecil([pil()]);
+    const { akar } = await bukaAlamat(sesi, '/peta');
+    expect(tutupTab()).toBe(false);
+    await pindah(() => { window.location.hash = '#/pelajaran/t-1'; });
+    expect(tutupTab()).toBe(true);
+    ketuk(opsi(akar, 'Halo'));
+    klik(akar, 'Periksa');
+    klik(akar, 'Lanjut');
+    expect(adaHasil(akar)).toBe(true);
+    expect(tutupTab()).toBe(false);
+    await pindah(() => window.history.back());
+    expect(tanya(akar)).toBeNull();
+    expect(window.location.hash).toBe('#/peta');
   });
 });

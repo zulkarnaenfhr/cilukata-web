@@ -10,6 +10,12 @@ export interface RouterApi {
   go(path: string): void;
   /** Membuat ulang halaman untuk alamat sekarang dari awal. */
   muatUlang(): void;
+  /**
+   * Menahan "kembali" atau alamat lain dari browser: alamat dikembalikan, lalu `cegah` dipanggil. `teruskan()` melepas
+   * penahan dan menuju tujuan tadi. Menutup atau memuat ulang tab juga diperingatkan. `go()` tidak ditahan.
+   * Mengembalikan fungsi untuk berhenti menjaga.
+   */
+  jaga(cegah: (teruskan: () => void) => void): () => void;
 }
 
 /** Konteks yang diisi `Router`. */

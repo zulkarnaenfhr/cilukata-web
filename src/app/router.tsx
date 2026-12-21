@@ -29,16 +29,40 @@ export function Router({ rute, bawaan = '/peta', win = window }: PropsRouter) {
   // Pendengar hash dan pemberitahuan manual saat `go()` (supaya pindah halaman langsung, tanpa menunggu `hashchange`).
   const toko = useMemo(() => {
     const pendengar = new Set<() => void>();
+    const beritahu = (): void => { for (const fn of [...pendengar]) fn(); };
+    /** Halaman yang sedang menahan "kembali" (lihat `jaga`), bila ada. */
+    let penahan: { alamat: string; cegah: (teruskan: () => void) => void } | null = null;
+    const saatHash = (): void => {
+      const dijaga = penahan;
+      if (!dijaga) { beritahu(); return; }
+      if (dariHash(win.location.hash) === dijaga.alamat) return;
+      // Alamat dikembalikan sebagai entri baru, jadi `back()` selalu mendarat di tujuan yang tadi diminta.
+      win.history.pushState(null, '', '#' + dijaga.alamat);
+      dijaga.cegah(() => { penahan = null; win.history.back(); });
+    };
+    const ingatkan = (e: Event): void => { e.preventDefault(); };
     return {
       langgan(fn: () => void): () => void {
         pendengar.add(fn);
-        win.addEventListener('hashchange', fn);
-        return () => { pendengar.delete(fn); win.removeEventListener('hashchange', fn); };
+        win.addEventListener('hashchange', saatHash);
+        return () => { pendengar.delete(fn); if (pendengar.size === 0) win.removeEventListener('hashchange', saatHash); };
       },
-      beritahu(): void { for (const fn of [...pendengar]) fn(); },
+      beritahu,
+      /** Alamat yang ditahan, atau null. */
+      ditahan: (): string | null => penahan?.alamat ?? null,
+      lepas(): void { penahan = null; },
+      jaga(alamat: string, cegah: (teruskan: () => void) => void): () => void {
+        const milik = { alamat, cegah };
+        penahan = milik;
+        win.addEventListener('beforeunload', ingatkan);
+        return () => {
+          if (penahan === milik) penahan = null;
+          win.removeEventListener('beforeunload', ingatkan);
+        };
+      },
     };
   }, [win]);
-  const path = useSyncExternalStore(toko.langgan, () => dariHash(win.location.hash) || bawaan);
+  const path = useSyncExternalStore(toko.langgan, () => toko.ditahan() ?? (dariHash(win.location.hash) || bawaan));
   // Naik tiap "muat ulang": memaksa halaman dibuat dari awal walau alamatnya sama.
   const [nomor, setNomor] = useState(0);
 
@@ -50,11 +74,13 @@ export function Router({ rute, bawaan = '/peta', win = window }: PropsRouter) {
   const muatUlang = useCallback(() => setNomor((n) => n + 1), []);
   const go = useCallback((tujuan: string) => {
     const hash = '#' + (tujuan.startsWith('/') ? tujuan : '/' + tujuan);
+    toko.lepas(); // pindah yang disengaja aplikasi tidak ditahan
     if (win.location.hash === hash) { muatUlang(); return; }
     win.location.hash = hash;
     toko.beritahu();
   }, [win, toko, muatUlang]);
-  const api = useMemo<RouterApi>(() => ({ path, go, muatUlang }), [path, go, muatUlang]);
+  const jaga = useCallback<RouterApi['jaga']>((cegah) => toko.jaga(dariHash(win.location.hash) || bawaan, cegah), [win, toko, bawaan]);
+  const api = useMemo<RouterApi>(() => ({ path, go, muatUlang, jaga }), [path, go, muatUlang, jaga]);
 
   let halaman: ReactNode = <TidakAdaPage />;
   for (const r of rute) {
