@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { adaKana, keHiragana, romajiKalimat } from '../src/base/helper/util/kana.util.mjs';
+import { adaKana, keHiragana, keRomaji, romajiKalimat } from '../src/base/helper/util/kana.util.mjs';
 import { tambahKunci } from './kunci-soal.mjs';
 import { periksaSoal } from './periksa-materi.mjs';
 
@@ -21,11 +21,19 @@ const TANDA = /^[。、？！]$/;
 const HAN = /[\p{Script=Han}々]/u;
 /** Kanji dengan bacaannya: 学生[がくせい]. */
 const BERBACAAN = /([\p{Script=Han}々]+)\[([^\]]+)\]/gu;
+/** Partikel yang bisa saling menggantikan; tidak boleh menjadi ubin pengecoh bila pasangannya ada di jawaban. */
+const RANCU = [['は', 'が'], ['へ', 'に']];
 
-/** Teks Jepang beranotasi menjadi tulisan, bacaan per kata, dan romaji. */
+/**
+ * Teks Jepang beranotasi menjadi tulisan, bacaan per kata, romaji, dan ubin susun. Kata dipisah spasi; tanda `~`
+ * memisahkan kata yang menjadi satu ubin (supaya susunan jawaban tidak bisa dibalik).
+ */
 function jepang(teks, galat) {
-  const kata = teks.trim().split(/\s+/).flatMap((k) => k.split(/([。、？！])/)).filter(Boolean)
-    .map((k) => ({ tulis: k.replace(BERBACAAN, '$1'), baca: k.replace(BERBACAAN, '$2'), tanda: TANDA.test(k) }));
+  const kata = teks.trim().split(/\s+/).flatMap((blok) => blok.split('~')
+    .flatMap((bagian, i) => bagian.split(/([。、？！])/).filter(Boolean).map((k, j) => ({
+      tulis: k.replace(BERBACAAN, '$1'), baca: k.replace(BERBACAAN, '$2'), tanda: TANDA.test(k),
+      berbacaan: k.includes('['), sambung: i > 0 && j === 0,
+    }))));
   if (!kata.length) galat('teks Jepang kosong');
   for (const k of kata) {
     if (/[[\]]/.test(k.tulis)) galat(`anotasi kanji[kana] salah: ${k.tulis}`);
@@ -35,9 +43,14 @@ function jepang(teks, galat) {
   const hz = kata.map((k) => k.tulis).join('');
   const bacaan = isi.map((k) => k.baca);
   // Nama tokoh ditulis kapital di romaji supaya bisa diganti nama pelajar.
-  const romaji = romajiKalimat(bacaan).replace(/\bandi\b/g, 'Andi');
+  const romaji = romajiKalimat(bacaan, isi.map((k) => k.berbacaan)).replace(/\bandi\b/g, 'Andi');
   const py = HAN.test(hz) ? `${bacaan.join(' ')} · ${romaji}` : romaji;
-  return { hz, kana: bacaan.join(''), romaji, py, ubin: isi.map((k) => k.tulis) };
+  const ubin = [];
+  for (const k of isi) {
+    if (k.sambung && ubin.length) ubin[ubin.length - 1] += k.tulis;
+    else ubin.push(k.tulis);
+  }
+  return { hz, kana: bacaan.join(''), romaji, py, ubin, lepas: isi.map((k) => k.tulis) };
 }
 
 /** Membaca satu naskah ke daftar bagian (diisi bertahap, lintas berkas). */
@@ -154,10 +167,16 @@ const dengarKalimat = (b, kolam, benih, audio = b.hz) => ({
   type: 'listen', prompt: 'Dengarkan, lalu pilih yang kamu dengar', audio,
   options: pilihan(b.hz, b, kolam, (x) => x.hz, (x) => x.kana === b.kana, benih),
 });
-const susun = (b, kolam, benih) => ({
-  type: 'build', prompt: 'Susun dalam bahasa Jepang', question: b.arti, answer: b.ubin,
-  distractors: acakTetap([...new Set(kolam.flat().flatMap((x) => x.ubin ?? []))].filter((u) => !b.ubin.includes(u)), benih).slice(0, 2),
-});
+const susun = (b, kolam, benih) => {
+  // Kata yang sudah ada di jawaban (termasuk di dalam ubin gabungan) dan partikel rancu tidak ditawarkan.
+  const dilarang = new Set([...b.ubin, ...b.lepas]);
+  for (const [x, y] of b.hz.includes('たい') ? [...RANCU, ['を', 'が']] : RANCU) {
+    if (b.lepas.includes(x)) dilarang.add(y);
+    if (b.lepas.includes(y)) dilarang.add(x);
+  }
+  const calon = [...new Set(kolam.flat().flatMap((x) => x.lepas ?? []))].filter((u) => !dilarang.has(u));
+  return { type: 'build', prompt: 'Susun dalam bahasa Jepang', question: b.arti, answer: b.ubin, distractors: acakTetap(calon, benih).slice(0, 2) };
+};
 const bicara = (b, petunjuk) => ({
   type: 'speak', prompt: petunjuk, question: b.hz, questionSub: b.py, body: b.arti, audio: b.hz,
   accept: [...new Set([b.kana, ...(b.lain ?? [])])],
@@ -295,7 +314,13 @@ const samakan = (r) => r.toLowerCase().replace(/[ .,?!']/g, '').replace(/wa/g, '
 /** True bila `py` cocok dengan tulisannya menurut tabel konversi. */
 function romajiCocok(hz, py) {
   const bagian = py.split(' · ');
-  if (bagian.length === 2) return romajiKalimat(bagian[0].split(' ')).replace(/\bandi\b/g, 'Andi') === bagian[1];
+  if (bagian.length === 2) {
+    // Kata は/へ/を boleh dibaca sebagai partikel atau sebagai huruf (bacaan kanji seperti 歯).
+    const kata = bagian[0].split(' ');
+    const partikel = romajiKalimat(kata).split(' ');
+    const tertulis = bagian[1].replace(/\bAndi\b/g, 'andi').split(' ');
+    return tertulis.length === kata.length && tertulis.every((r, i) => r === partikel[i] || r === keRomaji(kata[i]));
+  }
   const kana = hz.replace(/[。、？！\s]/g, '');
   // Huruf Latin (nama pelajar) atau kanji tanpa bacaan tidak bisa dicocokkan.
   return !adaKana(kana) || HAN.test(kana) || samakan(romajiKalimat([kana])) === samakan(py);

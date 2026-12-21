@@ -53,9 +53,12 @@ export function keRomaji(teks) {
 /** Kata yang di dalam kalimat dibaca lain daripada huruf per huruf. */
 const BACA_LAIN = { は: 'wa', へ: 'e', を: 'o', こんにちは: 'konnichiwa', こんばんは: 'konbanwa', では: 'dewa', には: 'niwa' };
 
-/** Romaji sebuah kalimat dari daftar kata (bacaan kana). Satu kata saja berisi は/へ tetap dibaca huruf. */
-export function romajiKalimat(kata) {
-  return kata.map((k) => (kata.length > 1 || k.length > 1 ? BACA_LAIN[k] : undefined) ?? keRomaji(k)).join(' ');
+/**
+ * Romaji sebuah kalimat dari daftar kata (bacaan kana). Satu kata saja berisi は/へ tetap dibaca huruf, begitu juga
+ * kata yang ditandai di `harfiah` (bacaan kanji seperti 歯[は] bukan partikel).
+ */
+export function romajiKalimat(kata, harfiah = []) {
+  return kata.map((k, i) => (!harfiah[i] && (kata.length > 1 || k.length > 1) ? BACA_LAIN[k] : undefined) ?? keRomaji(k)).join(' ');
 }
 
 /** Ejaan romaji lain yang lazim diketik (kunrei-shiki dan sejenisnya). */

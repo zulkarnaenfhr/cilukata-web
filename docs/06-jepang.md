@@ -64,6 +64,7 @@ Yumi: はじめまして 。 | Salam kenal.
 ```
 Aturan:
 - Setiap kanji diberi bacaan `漢字[かな]`. Kata dipisah spasi (menjadi ubin susun kalimat dan romaji); partikel `は へ を` ditulis terpisah supaya romajinya `wa e o`. Romaji dibuat otomatis, jangan diketik.
+- `~` menyatukan beberapa kata menjadi satu ubin susun: `本[ほん]~は~机[つくえ]~の 上[うえ] に あります` menjadi 本は机の / 上 / に / あります. Pakai bila kalimat punya dua frasa yang bisa ditukar tempatnya (topik + tempat/waktu/objek): satukan semuanya sampai kata inti frasa terakhir, sisakan partikel dan predikatnya. Hindari juga pasangan `時 から 時 まで` yang bisa dibalik.
 - Kata berakhir tanpa tanda baca; kalimat diakhiri `。` atau `？`.
 - Nama tokoh utama ditulis `アンディ` (pembicara: `Andi`), otomatis diganti nama pelajar.
 - Arti harus berbeda antar kata dalam satu unit (kalau tidak, pilihan jawaban jadi membingungkan).

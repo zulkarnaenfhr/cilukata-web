@@ -35,7 +35,7 @@ Jam 4 dibaca **よじ**, jam 7 **しちじ**, jam 9 **くじ**.
 今[いま] 七時[しちじ] です 。 | Sekarang pukul tujuh.
 授業[じゅぎょう] は 八時[はちじ] から です 。 | Pelajaran mulai pukul delapan.
 学校[がっこう] は 午後[ごご] 三時[さんじ] まで です 。 | Sekolah sampai pukul tiga sore.
-授業[じゅぎょう] は 八時[はちじ] から 二時[にじ] まで です 。 | Pelajaran dari pukul delapan sampai pukul dua.
+授業[じゅぎょう] は 八時[はちじ]~から~二時[にじ] まで です 。 | Pelajaran dari pukul delapan sampai pukul dua.
 ? Bagaimana membaca 四時? | | よじ | よんじ | しじ
 ? Bagaimana membaca 九時? | | くじ | きゅうじ | こじ
 ? Isi yang kosong: "sampai pukul tiga" | 三時[さんじ] ＿ | まで | から | を
@@ -140,11 +140,11 @@ Untuk orang dan hewan, "ada" atau "punya" memakai **います**. Yang tidak ada:
 姉[あね] は いません 。 | Saya tidak punya kakak perempuan.
 父[ちち] は 会社員[かいしゃいん] です 。 | Ayah saya karyawan kantor.
 妹[いもうと] は 七歳[ななさい] です 。 | Adik perempuan saya berumur 7 tahun.
-きょうだい は 何人[なんにん] います か 。 | Ada berapa saudaramu?
+きょうだい~は~何人[なんにん] います か 。 | Ada berapa saudaramu?
 ? Isi yang kosong: "Saya punya adik laki-laki." | 弟[おとうと] ＿ います 。 | が | を | の
 ? Menyebut ibu sendiri saat bercerita kepada guru: | | 母[はは] | お母[かあ]さん | 姉[あね]
 @dialog Percakapan: Keluargaku | Saudara
-Yumi: アンディ さん は きょうだい が います か 。 | Andi punya saudara?
+Yumi: アンディ~さん~は~きょうだい が います か 。 | Andi punya saudara?
 Andi: はい 、 妹[いもうと] が います 。 | Ya, saya punya adik perempuan.
 Yumi: 妹[いもうと] さん は 何歳[なんさい] です か 。 | Adikmu umur berapa?
 Andi: 八歳[はっさい] です 。 | Delapan tahun.

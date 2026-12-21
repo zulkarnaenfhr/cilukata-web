@@ -34,10 +34,10 @@
 地図[ちず] | peta
 @kalimat Bertanya tempat
 トイレ は どこ です か 。 | Toilet di mana?
-駅[えき] は あそこ です 。 | Stasiunnya di sana.
-ここ は 図書館[としょかん] です 。 | Tempat ini perpustakaan.
+駅[えき]~は あそこ です 。 | Stasiunnya di sana.
+ここ~は 図書館[としょかん] です 。 | Tempat ini perpustakaan.
 郵便局[ゆうびんきょく] は どこ です か 。 | Kantor pos di mana?
-私[わたし] の 学校[がっこう] は そこ です 。 | Sekolah saya di situ.
+私[わたし]~の~学校[がっこう]~は そこ です 。 | Sekolah saya di situ.
 ? Menunjuk tempat yang jauh dari kalian berdua: | | あそこ | ここ | そこ
 ? Isi yang kosong: "Toilet di mana?" | トイレ ＿ どこ です か 。 | は | を | へ
 @dialog Percakapan: Di mana stasiun? | Bertanya jalan
@@ -79,11 +79,11 @@ Andi: どうも ありがとう ございます 。 | Terima kasih banyak.
 鳥[とり] | burung
 ボール | bola
 @kalimat Menyebut letak
-本[ほん] は 机[つくえ] の 上[うえ] に あります 。 | Buku ada di atas meja.
-猫[ねこ] は いす の 下[した] に います 。 | Kucing ada di bawah kursi.
-銀行[ぎんこう] は 駅[えき] の 前[まえ] に あります 。 | Bank ada di depan stasiun.
-病院[びょういん] は 公園[こうえん] の 隣[となり] です 。 | Rumah sakit ada di sebelah taman.
-犬[いぬ] は 箱[はこ] の 中[なか] に います 。 | Anjing ada di dalam kotak.
+本[ほん]~は~机[つくえ]~の 上[うえ] に あります 。 | Buku ada di atas meja.
+猫[ねこ]~は~いす~の 下[した] に います 。 | Kucing ada di bawah kursi.
+銀行[ぎんこう]~は~駅[えき]~の 前[まえ] に あります 。 | Bank ada di depan stasiun.
+病院[びょういん]~は~公園[こうえん]~の 隣[となり] です 。 | Rumah sakit ada di sebelah taman.
+犬[いぬ]~は~箱[はこ]~の 中[なか] に います 。 | Anjing ada di dalam kotak.
 ? Isi yang kosong: "Buku ada di atas meja." | 本[ほん] は 机[つくえ] の 上[うえ] ＿ あります 。 | に | を | の
 ? Isi yang kosong: "Kucing ada di dalam kotak." | 猫[ねこ] は 箱[はこ] の 中[なか] に ＿ 。 | います | あります | ありません
 @dialog Percakapan: Mana kunciku? | Mencari kunci

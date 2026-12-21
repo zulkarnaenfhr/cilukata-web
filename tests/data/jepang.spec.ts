@@ -84,6 +84,40 @@ describe('bangunKursus', () => {
     expect(periksaJepang(bangunKursus([{ nama: '01.txt', teks }]) as Course).galat).toEqual([]);
   });
 
+  it('kanji berbacaan は di dalam kalimat diromajikan "ha", bukan partikel "wa"', () => {
+    const teks = `${CONTOH}@kalimat Gigi\n歯[は] が 痛[いた]い です 。 | Gigi saya sakit.\n私[わたし] は 歯[は] を みがきます 。 | Saya menyikat gigi.\n`;
+    const c = bangunKursus([{ nama: '01.txt', teks }]) as Course;
+    const contoh = c.sections[0]!.units[0]!.lessons.at(-1)!.exercises[0]!.examples!;
+    expect(contoh.map((x) => x.py)).toEqual(['は が いたい です · ha ga itai desu', 'わたし は は を みがきます · watashi wa ha o migakimasu']);
+    expect(periksaJepang(c).galat).toEqual([]);
+  });
+
+  it('tanda ~ menyatukan kata menjadi satu ubin susun, romaji tetap per kata', () => {
+    const teks = `${CONTOH}@kalimat Letak\n本[ほん]~は~机[つくえ]~の 上[うえ] に あります 。 | Buku ada di atas meja.\n`;
+    const c = bangunKursus([{ nama: '01.txt', teks }]) as Course;
+    const l = c.sections[0]!.units[0]!.lessons.at(-1)!;
+    expect(l.exercises[0]!.examples![0]).toMatchObject({ hz: '本は机の上にあります。', py: 'ほん は つくえ の うえ に あります · hon wa tsukue no ue ni arimasu' });
+    const susun = l.exercises.find((e) => e.type === 'build')!;
+    expect(susun.answer).toEqual(['本は机の', '上', 'に', 'あります']);
+    for (const d of susun.distractors!) expect(['本', '机', 'の', '本は机の']).not.toContain(d);
+    expect(periksaJepang(c).galat).toEqual([]);
+  });
+
+  it('pengecoh ubin tidak menawarkan partikel yang bisa saling menggantikan', () => {
+    const teks = `@bagian ja-s1 | B | か | s\n@unit ja-b1 | u | s\n@kalimat K
+弟[おとうと] が います 。 | Saya punya adik.
+これ は 本[ほん] です 。 | Ini buku.
+学校[がっこう] へ 行[い]きます 。 | Pergi ke sekolah.
+うち に います 。 | Ada di rumah.
+`;
+    const soal = (bangunKursus([{ nama: '01.txt', teks }]) as Course).sections[0]!.units[0]!.lessons[0]!.exercises.filter((e) => e.type === 'build');
+    for (const s of soal) {
+      for (const [a, b] of [['は', 'が'], ['が', 'は'], ['へ', 'に'], ['に', 'へ']]) {
+        if (s.answer!.includes(a!)) expect(s.distractors, s.question).not.toContain(b);
+      }
+    }
+  });
+
   it.each([
     ['kanji tanpa bacaan', '@kata K\n学生 | pelajar', /kanji tanpa bacaan/],
     ['baris kata tanpa arti', '@kata K\nいえ', /arti/],
