@@ -1,0 +1,109 @@
+# Bagian 32 · Penegasan perasaan (N1), unit 207-208: を禁じ得ない, てやまない.
+
+@unit ja-b207 | をきんじえない | Tak tertahan
+@panduan を禁じ得ない
+Kata benda perasaan ditambah **を禁じ得ない** berarti **tidak bisa menahan**: **涙を禁じ得ません** (tidak bisa menahan air mata).
+@panduan Bahasa resmi
+Dipakai dalam berita, pidato, dan tulisan. Kata bendanya perasaan: **涙, 笑い, 怒り, 驚き, 同情**.
+@kata Rasa yang meluap
+憐[あわ]れみ | rasa iba
+感傷[かんしょう] | perasaan sentimental
+疑念[ぎねん] | rasa curiga
+疑問[ぎもん] | tanda tanya di hati
+失笑[しっしょう] | tertawa tak tertahan karena geli
+苦笑[くしょう] | tertawa kecut
+哀惜[あいせき] | rasa kehilangan yang dalam
+嘆息[たんそく] | helaan napas panjang
+慈悲[じひ] | belas kasih
+共鳴[きょうめい] | merasa sepaham dan terharu
+@kata Menahan perasaan
+噴[ふ]き出[だ]します | tertawa meledak
+胸[むね]を打[う]たれます | hati terenyuh
+心[こころ]に響[ひび]きます | menyentuh hati
+心[こころ]に残[のこ]ります | membekas di hati
+笑[え]みがこぼれます | senyum merekah
+笑[わら]いをこらえます | menahan tawa
+怒[いか]りを覚[おぼ]えます | merasa marah
+抑[おさ]えます | menekan perasaan
+目頭[めがしら]が熱[あつ]くなります | mata mulai berkaca-kaca
+嘲笑[ちょうしょう] | tertawa mengejek
+@kata Tak kuasa menahan
+驚[おどろ]きを隠[かく]せません | tak bisa menyembunyikan keterkejutan
+隠[かく]しきれません | tak sanggup disembunyikan
+抑[おさ]えきれません | tak sanggup ditahan
+堪[こら]えきれません | tak sanggup ditanggung
+偲[しの]びます | mengenang dengan rindu
+悼[いた]みます | berduka atas kepergian
+同調[どうちょう] | ikut menyetujui perasaan
+作[つく]り笑[わら]い | tawa yang dibuat-buat
+愛想笑[あいそわら]い | tawa sopan
+微笑[びしょう] | senyum tipis
+@kalimat Tak tertahan
+その 話[はなし]~を~聞[き]いて、~涙[なみだ]~を 禁[きん]じ 得[え]ません でした 。 | Mendengar cerita itu, saya tidak bisa menahan air mata.
+彼[かれ]~の~失敗[しっぱい]~に、~笑[わら]い~を 禁[きん]じ 得[え]ません でした 。 | Melihat kegagalannya, saya tidak bisa menahan tawa.
+ひどい~事故[じこ]~に、~驚[おどろ]き~を 禁[きん]じ 得[え]ない 。 | Pada kecelakaan yang parah itu, rasa terkejut tak tertahan.
+不正[ふせい]~に~対[たい]する~怒[いか]り~を 禁[きん]じ 得[え]ません 。 | Saya tidak bisa menahan marah terhadap kecurangan.
+被災地[ひさいち]~の~様子[ようす]~に、~同情[どうじょう]~を 禁[きん]じ 得[え]ません 。 | Melihat keadaan daerah bencana, saya tidak bisa menahan rasa iba.
+その 歌[うた]~は~心[こころ]~に 響[ひび]きます 。 | Lagu itu menyentuh hati.
+? Isi yang kosong: "Mendengar cerita itu, saya tidak bisa menahan air mata." | その 話[はなし] を 聞[き]いて、 涙[なみだ] ＿ でした 。 | を 禁[きん]じ 得[え]ません | が 早[はや]いか | ともなく
+@dialog Percakapan: Film yang mengharukan | Sesudah menonton
+Yumi: あの 映画[えいが] は どう でした か 。 | Bagaimana filmnya?
+Andi: 最後[さいご] の 場面[ばめん] で 涙[なみだ] を 禁[きん]じ 得[え]ません でした 。 | Pada adegan terakhir, saya tidak bisa menahan air mata.
+Yumi: 私[わたし] も 目頭[めがしら] が 熱[あつ]く なりました 。 | Aku juga mata berkaca-kaca.
+Andi: 心[こころ] に 響[ひび]く 歌[うた] でした ね 。 | Lagunya menyentuh hati, ya.
+Yumi: もう 一度[いちど] 見[み]たい です 。 | Aku ingin menonton lagi.
+Andi: 今度[こんど] は 一緒[いっしょ] に 行[い]きましょう 。 | Lain kali ayo pergi bersama.
+
+@unit ja-b208 | てやまない | Tidak berhenti
+@panduan てやまない
+Bentuk て ditambah **やまない** berarti **terus-menerus (dalam hati)**: **成功を願ってやみません** (saya terus berharap sukses). Dipakai untuk **願う, 信じる, 愛する, 期待する**.
+@panduan Ungkapan hati
+Menyatakan perasaan tulus yang tak pernah putus. Ragam tulis dan pidato, sering di akhir surat atau ucapan.
+@kata Harapan besar
+切望[せつぼう] | harapan yang sangat mendalam
+熱望[ねつぼう] | keinginan yang berkobar
+悲願[ひがん] | cita-cita yang diperjuangkan lama
+宿願[しゅくがん] | harapan lama yang belum tercapai
+懇願[こんがん] | memohon sungguh-sungguh
+嘆願[たんがん] | memohon dengan penuh harap
+祈念[きねん] | memanjatkan harapan
+願望[がんぼう] | keinginan yang tersimpan
+信念[しんねん] | keyakinan yang teguh
+憧憬[しょうけい] | kerinduan pada yang diidamkan
+@kata Hidup yang damai
+平穏[へいおん] | tenang tanpa gangguan
+安泰[あんたい] | aman sejahtera
+繁栄[はんえい] | kemakmuran
+健在[けんざい] | masih sehat dan berjaya
+達者[たっしゃ] | sehat dan lincah
+息災[そくさい] | sehat tanpa penyakit
+無病息災[むびょうそくさい] | sehat tanpa sakit
+安[やす]らか | tenteram
+健[すこ]やか | sehat segar
+幸[さいわ]い | keberuntungan
+@kata Menanti dengan sayang
+待[ま]ち望[のぞ]みます | menanti dengan penuh harap
+待[ま]ちわびます | menanti sampai tak sabar
+慈[いつく]しみます | menyayangi dengan lembut
+愛[め]でます | mengagumi dan menyayangi
+見守[みまも]り続[つづ]けます | terus mengawasi dengan sayang
+応援[おうえん]し続[つづ]けます | terus mendukung
+敬愛[けいあい] | hormat dan sayang
+畏敬[いけい] | hormat sekaligus segan
+真心[まごころ] | ketulusan hati
+恩情[おんじょう] | kebaikan hati yang dirasakan
+@kalimat Terus berharap
+皆様[みなさま]~の~ご健康[けんこう]~を 願[ねが]って やみません 。 | Saya terus berharap kesehatan Anda semua.
+彼[かれ]~の~成功[せいこう]~を 信[しん]じて やみません 。 | Saya terus percaya pada keberhasilannya.
+この 町[まち]~を 愛[あい]して やみません 。 | Saya selalu mencintai kota ini.
+先生[せんせい]~の~ご活躍[かつやく]~を 期待[きたい]して やみません 。 | Saya terus berharap kegiatan Bapak lancar.
+二人[ふたり]~の~幸[しあわ]せ~を 祈[いの]って やみません 。 | Saya terus mendoakan kebahagiaan Anda berdua.
+いつか~会[あ]える~日[ひ]~を~待[ま]ち望[のぞ]んで います 。 | Saya menanti hari ketika bisa bertemu lagi.
+? Isi yang kosong: "Saya terus berharap kesehatan Anda semua." | 皆様[みなさま] の ご健康[けんこう] を 願[ねが]って ＿ 。 | やみません | まみれ | ずくめ
+@dialog Percakapan: Surat untuk guru | Di perpustakaan
+Yumi: 先生[せんせい] への 手紙[てがみ] を 書[か]いて いる の です 。 | Aku sedang menulis surat untuk guru.
+Andi: どんな こと を 書[か]きました か 。 | Apa yang kamu tulis?
+Yumi: 先生[せんせい] の ご健康[けんこう] を 願[ねが]って やみません と 書[か]きました 。 | Aku menulis bahwa terus berharap guru sehat.
+Andi: いい 手紙[てがみ] です ね 。 | Surat yang bagus.
+Yumi: 真心[まごころ] を 込[こ]めて 書[か]きました 。 | Aku menulisnya dengan setulus hati.
+Andi: 先生[せんせい] も きっと 喜[よろこ]びます よ 。 | Guru pasti senang.
