@@ -178,7 +178,7 @@ Tab Kamus untuk bahasa Jepang: daftar kata yang bisa dicari lewat kana, romaji, 
 - **Mode Anak**: kata disembunyikan bila (1) penanda JMdict menandainya kasar atau vulgar pada semua maknanya (`anak` = 0), (2) teksnya memuat pemicu daftar saring yang sudah ada (`teksTerlarang`, sama dengan saringan materi), atau (3) arti Inggrisnya memuat kata dewasa dari daftar khusus di `src/service/kamus-jepang.service.ts`. Daftar khusus itu ada karena daftar saring yang ada hanya berbahasa Indonesia dan Mandarin. Makna yang kasar dibuang dari arti; jadi kata biasa yang punya satu makna kasar tetap tampil tanpa makna itu.
 - **Kanji detail belum dimuat**: arti dan bacaan kanji (KANJIDIC2) dan goresan (KanjiVG) belum dipakai. Goresan akan diambil dari KanjiVG oleh tugas latihan menulis kanji, dan sumbernya ditambahkan ke `public/licenses/LISENSI-KAMUS-JEPANG.txt` saat itu.
 - **Sumber dan lisensi**: JMdict (EDRDG, CC BY-SA 4.0) disebut di halaman Tentang (bahasa Jepang) dan di `public/licenses/LISENSI-KAMUS-JEPANG.txt`.
-- **Perlu ditinjau**: arti Inggris dan daftar khusus Mode Anak belum dicek penutur asli atau orang tua. Kata seperti 性別 (sex, gender) atau 胸 (chest, breast) sengaja disembunyikan di Mode Anak; keputusan ini bisa diubah pemilik.
+- **Perlu ditinjau**: arti Inggris dan daftar khusus Mode Anak belum dicek penutur asli atau orang tua. Kata seperti 性別 (sex, gender) sengaja disembunyikan di Mode Anak, sedangkan 胸 (chest, breast) tetap tampil; keputusan ini bisa diubah pemilik.
 
 ## Ditunda
 Latihan menulis kana/kanji, Video Call Jepang.
