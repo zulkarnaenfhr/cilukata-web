@@ -1,6 +1,6 @@
 # Bahasa Jepang: Dasar, N5, N4, N3, dan N2
 
-Status: Dasar dan N5 (ja-b1 sampai ja-b38, 802 kata) N4 (ja-b39 sampai ja-b66, 738 kata dan bentuk baru), serta N3 (ja-b67 sampai ja-b118, 1.517 kata) sudah ditulis. N2 (ja-b119 sampai ja-b178, sekitar 1.800 kata) baru separuh: paruh pertama (ja-b119 sampai ja-b148, 900 kata) sudah ditulis, paruh kedua belum. Semua materi ditulis AI dan belum dicek penutur asli; aplikasi menandai N2 dan N1 sebagai **beta** (kepala bagian di peta dan "Tentang").
+Status: Dasar dan N5 (ja-b1 sampai ja-b38, 802 kata) N4 (ja-b39 sampai ja-b66, 738 kata dan bentuk baru), serta N3 (ja-b67 sampai ja-b118, 1.517 kata) sudah ditulis. N2 (ja-b119 sampai ja-b178, 1.779 kata) sudah ditulis. Semua materi ditulis AI dan belum dicek penutur asli; aplikasi menandai N2 dan N1 sebagai **beta** (kepala bagian di peta dan "Tentang").
 
 Sumber materi: `konten/jepang/*.txt` (diurut menurut nama berkas). `npm run bangun-jepang` membuat `public/data/course_ja.json` (Dasar dan N5) serta satu berkas per tingkat di atasnya (`course_ja_n4.json`, `course_ja_n3.json`, `course_ja_n2.json`); jangan diedit tangan. `npm run check` memeriksanya. Tingkat berkas mengikuti kolom tingkat di `@bagian`. Target N5 sekitar 800 kata (`@kata`), N4 sekitar 700 kata baru, N3 sekitar 1.500 kata baru, N2 sekitar 1.800 kata baru; 6 sampai 9 kata per pelajaran, 3 sampai 5 pelajaran per unit.
 
@@ -90,7 +90,7 @@ Tidak diajarkan: bentuk perintah kasar (`命令形`, `な` larangan), karena kur
 113. `とおりに` · 114. `かわりに` · 115. `一方で` · 116. `向き` `向け` · 117. `ようがありません` · 118. Penutup N3: bahasa hormat lanjutan
 
 ## N2 (ja-b119 sampai ja-b178, beta)
-60 unit, sekitar 1.800 kata baru. Susunan unit sama seperti N3 (dua kartu panduan, tiga pelajaran kata, pola kalimat, satu soal isian, satu dialog). Paruh pertama (bagian 17 sampai 21) lebih dulu; paruh kedua belum ditulis. N2 lebih banyak memakai ragam tulis dan resmi, jadi panduan menyebutkannya.
+60 unit, sekitar 1.800 kata baru. Susunan unit sama seperti N3 (dua kartu panduan, tiga pelajaran kata, pola kalimat, satu soal isian, satu dialog). Semua unit (bagian 17 sampai 26) sudah ditulis. N2 lebih banyak memakai ragam tulis dan resmi, jadi panduan menyebutkannya.
 
 **Bagian 17 · Waktu dan kesempatan (ja-s17)**
 119. `際に` (perjalanan) · 120. `にあたって` (acara) · 121. `次第` (urusan kantor) · 122. `たとたん` (kejadian mendadak) · 123. `最中に` (olahraga) · 124. `上で` (formulir dan keputusan)
@@ -107,19 +107,19 @@ Tidak diajarkan: bentuk perintah kasar (`命令形`, `な` larangan), karena kur
 **Bagian 21 · Meski dan berlawanan (ja-s21)**
 143. `ものの` (perangkat) · 144. `にもかかわらず` (relawan) · 145. `つつも` (kebiasaan) · 146. `ながらも` (hunian) · 147. `といっても` (masak) · 148. `からといって` (kesehatan)
 
-**Bagian 22 · Tidak bisa tidak (ja-s22, belum ditulis)**
+**Bagian 22 · Tidak bisa tidak (ja-s22)**
 149. `ざるを得ない` · 150. `ずにはいられない` · 151. `わけにはいかない` · 152. `しかない` `ほかない` · 153. `ないことはない` · 154. `ないことには`
 
-**Bagian 23 · Kemungkinan (ja-s23, belum ditulis)**
+**Bagian 23 · Kemungkinan (ja-s23)**
 155. `おそれがある` · 156. `かねない` · 157. `かねます` · 158. `得る` `得ない` · 159. `っこない` · 160. `がたい`
 
-**Bagian 24 · Keadaan dan kesan (ja-s24, belum ditulis)**
+**Bagian 24 · Keadaan dan kesan (ja-s24)**
 161. `気味` · 162. `がち` · 163. `っぽい` · 164. `だらけ` · 165. `げ` · 166. `かのようだ`
 
-**Bagian 25 · Pendapat dan penegasan (ja-s25, belum ditulis)**
+**Bagian 25 · Pendapat dan penegasan (ja-s25)**
 167. `に違いない` · 168. `に決まっている` · 169. `にすぎない` · 170. `ものだ` · 171. `ことだ` · 172. `というものだ`
 
-**Bagian 26 · Menjelang N1 (ja-s26, belum ditulis)**
+**Bagian 26 · Menjelang N1 (ja-s26)**
 173. `を問わず` · 174. `にかかわらず` · 175. `はともかく` · 176. `どころか` · 177. `に先立って` · 178. Penutup N2: `末に`
 
 ## Format naskah
@@ -156,4 +156,4 @@ Aturan:
 - Soal bicara (Mode Dewasa, ja-JP): dibandingkan per bunyi kana dengan tulisan, bacaan, dan cara tulis lain. Keterbatasan: bila pengenal menulis kanji yang tidak ada di daftar itu, ucapan bisa dinilai belum cocok.
 
 ## Ditunda
-Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang, N2 paruh kedua, N1.
+Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang, N1.
