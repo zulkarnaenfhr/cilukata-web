@@ -1,0 +1,109 @@
+# Bagian 28 · Mulai, batas, dan rentang (N1), unit 187-188: に至るまで, を控えて.
+
+@unit ja-b187 | にいたるまで | Sampai sekecil-kecilnya
+@panduan に至るまで
+Kata benda ditambah **に至るまで** berarti **sampai ke ... sekalipun**: **持ち物の名前に至るまで、調べます** (sampai nama pada barang bawaan pun diperiksa).
+@panduan Rentang yang mengejutkan
+Menonjolkan jangkauan yang sangat luas atau sangat rinci. Sering berpasangan dengan **から**: **頭から爪先に至るまで**.
+@kata Rinci sekali
+隅々[すみずみ] | setiap sudut
+細部[さいぶ] | bagian kecil-kecil
+一部始終[いちぶしじゅう] | seluruh kejadian dari awal sampai akhir
+根掘[ねほ]り葉掘[はほ]り | menanyai sampai ke akar-akarnya
+洗[あら]いざらい | semuanya tanpa disembunyikan
+くまなく | tanpa ada yang terlewat
+丹念[たんねん] | telaten dan teliti
+入念[にゅうねん] | sangat cermat dalam persiapan
+綿密[めんみつ] | terperinci dan matang
+克明[こくめい] | jelas sampai hal terkecil
+@kata Barang dan bahan
+網羅[もうら] | mencakup semuanya
+目録[もくろく] | daftar isi koleksi
+索引[さくいん] | indeks buku
+仕様[しよう] | rincian teknis barang
+配色[はいしょく] | paduan warna
+材質[ざいしつ] | jenis bahan pembuat
+留[と]め具[ぐ] | pengait penutup
+縫[ぬ]い目[め] | jahitan
+裏地[うらじ] | kain pelapis bagian dalam
+爪先[つまさき] | ujung jari kaki
+@kata Ketelitian
+吟味[ぎんみ] | memilih dengan saksama
+こだわり | hal yang sangat diperhatikan
+抜[ぬ]かりない | tidak ada yang luput
+微[び]に入[い]り細[さい]を穿[うが]ち | sampai hal yang paling halus
+端[はし]から端[はし]まで | dari ujung ke ujung
+調度品[ちょうどひん] | perabot penghias ruangan
+詳細[しょうさい] | rincian lengkap
+箇条書[かじょうが]き | ditulis butir per butir
+頭[あたま]のてっぺん | ubun-ubun
+念入[ねんい]り | dikerjakan dengan penuh perhatian
+@kalimat Sampai ke
+持[も]ち物[もの]~の~名前[なまえ]~に 至[いた]る まで、~先生[せんせい]~が~確認[かくにん]します 。 | Sampai nama pada barang bawaan pun diperiksa guru.
+頭[あたま]~から~爪先[つまさき]~に 至[いた]る まで、~泥[どろ]だらけ です 。 | Dari kepala sampai ujung kaki penuh lumpur.
+この 図鑑[ずかん]~は~小[ちい]さな~虫[むし]~に 至[いた]る まで 網羅[もうら]して います 。 | Ensiklopedia bergambar ini mencakup sampai serangga kecil.
+彼[かれ]~は~旅行[りょこう]~の~一部始終[いちぶしじゅう]~を 話[はな]しました 。 | Dia menceritakan seluruh perjalanannya dari awal sampai akhir.
+部屋[へや]~を~くまなく 探[さが]しました 。 | Saya mencari di seluruh kamar tanpa terlewat.
+出発[しゅっぱつ]前[まえ]~に~入念[にゅうねん]な 準備[じゅんび]~を しました 。 | Sebelum berangkat kami bersiap dengan sangat cermat.
+? Isi yang kosong: "Dari kepala sampai ujung kaki penuh lumpur." | 頭[あたま] から 爪先[つまさき] ＿ 、 泥[どろ]だらけ です 。 | に 至[いた]る まで | に 先立[さきだ]って | を もって
+@dialog Percakapan: Barang hilang | Di kelas
+Yumi: 鍵[かぎ] は 見[み]つかりました か 。 | Kuncinya sudah ketemu?
+Andi: いいえ 。~教室[きょうしつ]~の~隅々[すみずみ]~まで 探[さが]した の です が 。 | Belum. Padahal sudah saya cari sampai setiap sudut kelas.
+Yumi: かばん の 中[なか] は 見[み]ました か 。 | Di dalam tas sudah dilihat?
+Andi: ポケット に 至[いた]る まで 調[しら]べました 。 | Sampai ke saku-sakunya sudah saya periksa.
+Yumi: では 、~事務室[じむしつ]~に 聞[き]いて みましょう 。 | Kalau begitu, ayo tanya ke ruang tata usaha.
+Andi: はい 、~一緒[いっしょ] に 来[き]て ください 。 | Baik, temani saya, ya.
+
+@unit ja-b188 | をひかえて | Menjelang hari besar
+@panduan を控えて
+Kata benda ditambah **を控えて** berarti **menjelang**, saat hal itu sudah dekat: **試合を控えて、早く寝ます** (menjelang pertandingan, tidur lebih awal).
+@panduan Sebelum kata benda
+Di depan kata benda memakai **を控えた**: **受験を控えた学生** (murid yang akan menghadapi ujian).
+@kata Sudah dekat
+目前[もくぜん] | sudah di depan mata
+間際[まぎわ] | saat sudah mepet
+直前[ちょくぜん] | tepat sebelumnya
+通[とお]し稽古[げいこ] | latihan utuh dari awal sampai akhir
+総仕上[そうしあ]げ | penyempurnaan terakhir
+追[お]い込[こ]み | kerja keras tahap akhir
+最終調整[さいしゅうちょうせい] | penyetelan terakhir
+体調管理[たいちょうかんり] | menjaga kondisi badan
+壮行会[そうこうかい] | acara melepas peserta lomba
+正念場[しょうねんば] | saat penentuan yang paling berat
+@kata Berdebar
+重圧[じゅうあつ] | beban berat di hati
+意気込[いきご]み | tekad yang menggebu
+気合[きあ]い | semangat yang dikumpulkan
+武者震[むしゃぶる]い | gemetar karena bersemangat
+胸[むね]が高鳴[たかな]ります | jantung berdebar karena menanti
+平常心[へいじょうしん] | hati yang tetap tenang
+願掛[がんか]け | memanjatkan harapan
+験担[げんかつ]ぎ | kebiasaan kecil demi membawa untung
+合格祈願[ごうかくきがん] | doa memohon kelulusan
+固唾[かたず]をのみます | menahan napas menanti hasil
+@kata Dukungan
+激励[げきれい] | ucapan pemberi semangat
+声援[せいえん] | seruan dukungan
+後援[こうえん] | dukungan resmi penyelenggara
+応援団[おうえんだん] | regu penyorak
+鉢巻[はちまき] | ikat kepala
+大一番[おおいちばん] | pertandingan paling menentukan
+瀬戸際[せとぎわ] | ambang antara berhasil dan gagal
+下馬評[げばひょう] | ramalan orang sebelum pertandingan
+勝算[しょうさん] | peluang untuk menang
+出番[でばん] | giliran tampil
+@kalimat Menjelang
+試合[しあい]~を 控[ひか]えて、~選手[せんしゅ]~は~早[はや]く 寝[ね]ました 。 | Menjelang pertandingan, para pemain tidur lebih awal.
+発表会[はっぴょうかい]~を 控[ひか]えて、~毎日[まいにち]~通[とお]し稽古[げいこ]~を して います 。 | Menjelang pentas, setiap hari kami berlatih utuh.
+受験[じゅけん]~を 控[ひか]えた~姉[あね]~は~夜[よる]~まで 勉強[べんきょう]して います 。 | Kakak yang menjelang ujian belajar sampai malam.
+本番[ほんばん]~の~直前[ちょくぜん]~に~胸[むね]が高鳴[たかな]りました 。 | Tepat sebelum tampil, jantung saya berdebar.
+友達[ともだち]~の~声援[せいえん]~が~力[ちから]~に なりました 。 | Seruan dukungan teman menjadi kekuatan.
+重圧[じゅうあつ]~に 負[ま]けない で ください 。 | Tolong jangan kalah oleh beban.
+? Isi yang kosong: "Menjelang pertandingan, para pemain tidur lebih awal." | 試合[しあい] ＿ 、 選手[せんしゅ] は 早[はや]く 寝[ね]ました 。 | を 控[ひか]えて | を もとに | に 反[はん]して
+@dialog Percakapan: Malam sebelum lomba | Lewat telepon
+Sensei: 大会[たいかい]~を 控[ひか]えて 、~調子[ちょうし] は どう です か 。 | Menjelang lomba, bagaimana kondisimu?
+Andi: 少[すこ]し 緊張[きんちょう]して います 。 | Saya agak tegang.
+Sensei: 緊張[きんちょう]する の は 当然[とうぜん] です よ 。 | Tegang itu wajar.
+Andi: 眠[ねむ]れない かも しれません 。 | Mungkin saya tidak bisa tidur.
+Sensei: 温[あたた]かい 牛乳[ぎゅうにゅう]~を 飲[の]む と いい です 。 | Minumlah susu hangat.
+Andi: はい 、~そう して みます 。 | Baik, akan saya coba.

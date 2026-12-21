@@ -165,6 +165,8 @@ const acakTetap = (daftar, benih) => daftar
 function pilihan(benar, butir, kolam, ambil, samaArti, benih, n = 3) {
   const hasil = [ambil(butir)];
   for (const daftar of kolam) {
+    // Sudah cukup: jangan mengacak kolam besar unit-unit lama (mahal, hasilnya tidak dipakai).
+    if (hasil.length > n) break;
     for (const x of acakTetap(daftar.map(ambil), benih)) {
       if (hasil.length > n) break;
       const asal = daftar.filter((d) => ambil(d) === x);
