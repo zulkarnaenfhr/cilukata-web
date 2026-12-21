@@ -9,3 +9,5 @@ test-results/
 
 # Tautan proyek Vercel dan hasil bangunnya, hanya untuk komputer ini
 .vercel/
+.vercel
+.env*
