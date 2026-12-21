@@ -140,6 +140,41 @@ describe('pembuatMesinBrowser', () => {
   });
 });
 
+describe('RecognitionService: melepas mikrofon antar giliran (nyangkut di Safari)', () => {
+  it('sesudah mesin selesai sendiri, mesin tetap dibatalkan supaya mikrofon dilepas', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    mesin.hasil(['你好']);
+    mesin.onend?.();
+    expect((await sesi.hasil).status).toBe('ok');
+    expect(mesin.dibatalkan).toBe(1);
+  });
+
+  it('mulai mendengarkan lagi membuang sesi sebelumnya yang belum tuntas', async () => {
+    const mesin = [new MesinPalsu(), new MesinPalsu()];
+    let ke = 0;
+    const layanan = new RecognitionService(() => mesin[ke++]!);
+    const pertama = layanan.listen('zh-CN');
+    layanan.listen('zh-CN');
+    expect(await pertama.hasil).toEqual({ status: 'batal' });
+    expect(mesin[0]!.dibatalkan).toBe(1);
+    expect(mesin[1]!.dimulai).toBe(1);
+  });
+
+  it('mencatat kejadian untuk dicari penyebabnya, tanpa isi ucapan', async () => {
+    const catatan: string[] = [];
+    const mesin = new MesinPalsu();
+    const layanan = new RecognitionService(() => mesin, (t) => catatan.push(t));
+    const sesi = layanan.listen('zh-CN');
+    mesin.hasil(['你好']);
+    mesin.onend?.();
+    await sesi.hasil;
+    expect(catatan.join(' | ')).toContain('mulai zh-CN');
+    expect(catatan.join(' | ')).toContain('selesai ok');
+    expect(catatan.join(' | ')).not.toContain('你好');
+  });
+});
+
 describe('RecognitionService: mesin yang diam (Safari dan iPhone)', () => {
   beforeEach(() => { vi.useFakeTimers(); });
   afterEach(() => { vi.useRealTimers(); });

@@ -21,8 +21,14 @@
 <button id="suara">Tes 2: sesudah suara tokoh</button>
 <button id="stop" class="kedua">Selesai bicara</button>
 <pre id="catatan"></pre>
+<h2>Catatan dari Video Call</h2>
+<p>Kalau Video Call nyangkut, buka halaman ini di tab biasa (bukan Pribadi) lalu screenshot bagian ini. Isi ucapanmu tidak dicatat.</p>
+<pre id="riwayat"></pre>
 <script>
   var kotak = document.getElementById('catatan');
+  var riwayat = [];
+  try { riwayat = JSON.parse(localStorage.getItem('cilukata.catatan-mik') || '[]'); } catch (e) {}
+  document.getElementById('riwayat').textContent = riwayat.length ? riwayat.join('\n') : '(belum ada)';
   var mulai = Date.now();
   var mesin = null;
   function catat(t) { kotak.textContent += ((Date.now() - mulai) / 1000).toFixed(1) + 's  ' + t + '\n'; }

@@ -22,6 +22,8 @@ export interface MesinPengenal {
   onresult: ((e: PeristiwaHasil) => void) | null;
   onerror: ((e: PeristiwaGalat) => void) | null;
   onend: (() => void) | null;
+  onstart?: (() => void) | null;
+  onaudiostart?: (() => void) | null;
   start(): void;
   stop(): void;
   abort(): void;
@@ -47,6 +49,19 @@ export const JEDA_DIAM = 2000;
 /** Lama menunggu `onend` sesudah mesin diminta berhenti (md). */
 export const TUNGGU_SELESAI = 2000;
 
+/** Kunci catatan kejadian mikrofon di perangkat (dibaca `public/cek-mikrofon.html`). */
+export const KUNCI_CATATAN = 'cilukata.catatan-mik';
+const MAKS_CATATAN = 60;
+
+/** Menyimpan satu baris kejadian di perangkat saja. Isi ucapan tidak pernah dicatat. */
+function catatDiPerangkat(baris: string): void {
+  try {
+    const lama = JSON.parse(window.localStorage.getItem(KUNCI_CATATAN) ?? '[]') as string[];
+    const jam = new Date().toTimeString().slice(0, 8);
+    window.localStorage.setItem(KUNCI_CATATAN, JSON.stringify([...lama, `${jam} ${baris}`].slice(-MAKS_CATATAN)));
+  } catch { /* penyimpanan penuh atau dimatikan: catatan tidak penting */ }
+}
+
 /** Teks terbaik dan alternatifnya dari daftar hasil mesin, tanpa yang kosong atau kembar. */
 export function kumpulkanUcapan(hasil: ArrayLike<HasilPotong>): string[] {
   const potong = Array.from(hasil);
@@ -61,7 +76,13 @@ export class RecognitionService implements RecognitionPort {
   /** Izin mikrofon pernah ditolak di sesi ini. */
   private ditolak = false;
 
-  constructor(private readonly buat: PembuatMesin | null = pembuatMesinBrowser()) {}
+  /** Membuang sesi yang sedang jalan; Safari macet bila dua pengenal hidup bersamaan. */
+  private buang: (() => void) | null = null;
+
+  constructor(
+    private readonly buat: PembuatMesin | null = pembuatMesinBrowser(),
+    private readonly catat: (baris: string) => void = catatDiPerangkat,
+  ) {}
 
   get supported(): boolean { return this.buat !== null; }
   get available(): boolean { return this.supported && !this.ditolak; }
@@ -70,6 +91,7 @@ export class RecognitionService implements RecognitionPort {
     if (!this.buat || this.ditolak) {
       return { stop() {}, cancel() {}, hasil: Promise.resolve({ status: this.ditolak ? 'ditolak' : 'galat' } as HasilDengar) };
     }
+    this.buang?.();
     let mesin: MesinPengenal;
     try { mesin = this.buat(); } catch { return { stop() {}, cancel() {}, hasil: Promise.resolve({ status: 'galat' }) }; }
     mesin.lang = bahasa;
@@ -91,6 +113,7 @@ export class RecognitionService implements RecognitionPort {
     };
     const lepas = (): void => {
       tamat = true;
+      this.buang = null;
       clearTimeout(jaga);
       mesin.onresult = null;
       mesin.onerror = null;
@@ -100,19 +123,25 @@ export class RecognitionService implements RecognitionPort {
     const tutup = (): void => {
       if (tamat) return;
       lepas();
-      if (galat?.status === 'ditolak') selesai(galat);
-      else if (didengar.length > 0) selesai({ status: 'ok', heard: didengar });
+      let akhir: HasilDengar;
+      if (galat?.status === 'ditolak') akhir = galat;
+      else if (didengar.length > 0) akhir = { status: 'ok', heard: didengar };
       // "batal" dari mesin sendiri (bukan dari `cancel`) tetap harus memberi pesan ke pelajar.
-      else selesai(galat && galat.status !== 'batal' ? galat : { status: 'tidakAda' });
+      else akhir = galat && galat.status !== 'batal' ? galat : { status: 'tidakAda' };
+      this.catat(`selesai ${akhir.status}`);
+      // Safari bisa tetap memegang mikrofon sesudah selesai, lalu giliran berikutnya tidak mendengar apa pun.
+      try { mesin.abort(); } catch { /* sudah berhenti */ }
+      selesai(akhir);
     };
     /** Sudah diminta berhenti: hasil susulan tidak boleh menggeser jadwal penutupan. */
     let berhenti = false;
     const hentikan = (): void => {
       if (tamat || berhenti) return;
       berhenti = true;
+      this.catat('diminta berhenti');
       jadwalkan(TUNGGU_SELESAI, () => {
+        this.catat('mesin tidak menjawab');
         tutup();
-        try { mesin.abort(); } catch { /* sudah berhenti */ }
       });
       try { mesin.stop(); } catch { /* sudah berhenti */ }
     };
@@ -121,27 +150,37 @@ export class RecognitionService implements RecognitionPort {
       const sebelum = didengar[0];
       didengar = kumpulkanUcapan(e.results);
       if (!didengar[0]) return;
+      if (!sebelum) this.catat('ada ucapan');
       // Safari bisa mengirim teks yang sama berulang kali; hanya teks yang berubah yang berarti masih bicara.
       if (!berhenti && didengar[0] !== sebelum) jadwalkan(JEDA_DIAM, hentikan);
       onSementara?.(didengar[0]);
     };
     mesin.onerror = (e) => {
+      this.catat(`galat ${e.error}`);
       if (GALAT_IZIN.has(e.error)) { this.ditolak = true; galat = { status: 'ditolak' }; }
       else if (e.error === 'no-speech') galat = { status: 'tidakAda' };
       else if (e.error === 'aborted') galat = { status: 'batal' };
       else galat = { status: 'galat' };
     };
+    mesin.onstart = () => this.catat('pengenal menyala');
+    mesin.onaudiostart = () => this.catat('suara masuk');
     mesin.onend = tutup;
-    jadwalkan(TUNGGU_BICARA, hentikan);
-    try { mesin.start(); } catch { lepas(); selesai({ status: 'galat' }); }
-    return {
-      stop: hentikan,
-      cancel: () => {
-        lepas();
-        try { mesin.abort(); } catch { /* sudah berhenti */ }
-        selesai({ status: 'batal' });
-      },
-      hasil,
+    const batalkan = (): void => {
+      if (tamat) return;
+      lepas();
+      this.catat('dibatalkan');
+      try { mesin.abort(); } catch { /* sudah berhenti */ }
+      selesai({ status: 'batal' });
     };
+    this.buang = batalkan;
+    jadwalkan(TUNGGU_BICARA, hentikan);
+    const suaraMasihJalan = typeof speechSynthesis !== 'undefined' && (speechSynthesis.speaking || speechSynthesis.pending);
+    this.catat(`mulai ${bahasa}${suaraMasihJalan ? ' (suara tokoh masih jalan)' : ''}`);
+    try { mesin.start(); } catch (e) {
+      this.catat(`gagal mulai ${e instanceof Error ? e.name : ''}`);
+      lepas();
+      selesai({ status: 'galat' });
+    }
+    return { stop: hentikan, cancel: batalkan, hasil };
   }
 }
