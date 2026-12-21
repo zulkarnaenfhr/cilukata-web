@@ -200,3 +200,8 @@ Butuh alamat https (atau `localhost`) dari hasil build: `npm run build` lalu `np
 - `SEMUA_PELAJARAN=1 npx vitest run`: 84 berkas, 577 tes lulus, 0 gagal (seluruh pelajaran kedua bahasa dimainkan; jumlah tes sama karena mode ini hanya memperluas isi tes yang sudah ada).
 - `npm run uji:offline` (Chrome sungguhan): 10 dari 10 pemeriksaan lulus.
 Belum diuji (butuh perangkat nyata): Safari iPhone, VoiceOver, mikrofon dan suara Mandarin di perangkat pelajar, Firefox. Panduan ada di bagian "Panduan uji di perangkat nyata".
+
+## T19 Potongan kamus (K10)
+- Perintah: `npm run bangun-kamus` (Python bawaan, membaca `hanzi.sqlite` dan `kamus_anak.json` repo iOS tanpa mengubahnya). Hasil: 319 berkas, 55,6 MB di `public/data/kamus/`, asal dicatat di `ASAL.json`.
+- Tes: `tests/data/kamus.spec.ts` (jumlah 125.264 kata, 9.574 huruf, 2.165 kalimat; batas ukuran; indeks menunjuk kata yang benar; tanda Mode Anak sama dengan `kamus_anak.json`), `pinyin-cari.util.spec.ts`, `kamus.model.spec.ts`.
+- Ukuran `dist/` dengan kamus sekitar 62 MB. Batas unggah Vercel Hobby yang dipakai sebagai acuan: 100 MB (tidak diverifikasi ulang ke dokumentasi Vercel).

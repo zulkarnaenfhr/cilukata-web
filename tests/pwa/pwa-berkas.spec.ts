@@ -72,7 +72,8 @@ describe('isi public/ dan penyimpanan offline', () => {
 
   it('setiap berkas di public/ sudah diputuskan: disimpan offline atau ada di daftar "sengaja tidak"', () => {
     // Berkas tersembunyi (.gitkeep) hanya penanda folder.
-    const belumDiputuskan = (daftarBerkas(PUBLIK) as string[]).filter((j) => !path.basename(j).startsWith('.') && !perluOffline(j) && !SENGAJA_TIDAK.has(j));
+    // Potongan kamus (data/kamus/) disimpan saat dipakai oleh service worker, bukan pra-simpan.
+    const belumDiputuskan = (daftarBerkas(PUBLIK) as string[]).filter((j) => !path.basename(j).startsWith('.') && !perluOffline(j) && !SENGAJA_TIDAK.has(j) && !j.startsWith('data/kamus/'));
     expect(belumDiputuskan).toEqual([]);
   });
 
@@ -82,6 +83,12 @@ describe('isi public/ dan penyimpanan offline', () => {
       expect(DATA_OFFLINE, j).toContain(j);
       expect(fs.existsSync(path.join(PUBLIK, j)), j).toBe(true);
     }
+  });
+
+  it('potongan kamus tidak ikut pra-simpan (puluhan MB), jadi jalur pelajaran tidak mengunduhnya', () => {
+    const kamus = (daftarBerkas(PUBLIK) as string[]).filter((j) => j.startsWith('data/kamus/'));
+    expect(kamus.length).toBeGreaterThan(100);
+    expect(kamus.filter((j) => perluOffline(j))).toEqual([]);
   });
 
   it('empat efek suara ikut disimpan offline', () => {

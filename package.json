@@ -18,6 +18,7 @@
     "check": "npm run typecheck && npm test && npm run check:data",
     "salin-materi": "node tools/salin-materi.mjs",
     "bangun-pinyin": "node tools/bangun-pinyin.mjs",
+    "bangun-kamus": "python3 tools/bangun-kamus.py",
     "bangun-ikon": "node tools/bangun-ikon.mjs",
     "uji:offline": "node --experimental-websocket tools/uji-offline.mjs"
   },
