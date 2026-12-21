@@ -70,6 +70,10 @@ export interface ProgressData {
   placementDismissed: boolean;
   /** Jadwal ulangan kosakata per kata "kata|cara baca" (T26). */
   vocab: Record<string, JadwalKata>;
+  /** Pengingat belajar harian menyala (T27). */
+  reminderOn: boolean;
+  /** Jam pengingat, menit sejak tengah malam. */
+  reminderMinutes: number;
 }
 
 /** Nilai awal untuk pelajar baru. */
@@ -78,7 +82,7 @@ export function defaultProgress(): ProgressData {
     completed: {}, skipped: [], xp: 0, streak: 0, lastStudyKey: null, dailyXP: {}, dailyGoal: 30,
     freeMode: false, userName: DEFAULT_NAME, chineseName: '', language: 'mandarin', mistakes: {},
     soundEffects: true, showPinyin: true, examBest: {}, warmupDay: null,
-    placementDismissed: false, vocab: {},
+    placementDismissed: false, vocab: {}, reminderOn: false, reminderMinutes: 19 * 60,
   };
 }
 
@@ -151,6 +155,8 @@ export function validateProgress(raw: unknown): ProgressData | null {
     warmupDay: typeof raw.warmupDay === 'string' ? raw.warmupDay : null,
     placementDismissed: raw.placementDismissed === true,
     vocab,
+    reminderOn: raw.reminderOn === true,
+    reminderMinutes: isCount(raw.reminderMinutes) && raw.reminderMinutes < 24 * 60 ? Math.floor(raw.reminderMinutes) : d.reminderMinutes,
   };
 }
 
@@ -269,6 +275,19 @@ export class ProgressStore {
   setSoundEffects(on: boolean): void { this.data.soundEffects = on; this.save(); }
   /** Menampilkan atau menyembunyikan pinyin (cara baca) di bawah teks. */
   setShowPinyin(on: boolean): void { this.data.showPinyin = on; this.save(); }
+
+  /** Pengingat harian menyala. */
+  get reminderOn(): boolean { return this.data.reminderOn; }
+  /** Jam pengingat, menit sejak tengah malam. */
+  get reminderMinutes(): number { return this.data.reminderMinutes; }
+  /** Menyalakan atau mematikan pengingat harian. */
+  setReminderOn(on: boolean): void { this.data.reminderOn = on; this.save(); }
+  /** Mengganti jam pengingat (0..1439); nilai lain diabaikan. */
+  setReminderMinutes(menit: number): void {
+    if (!Number.isInteger(menit) || menit < 0 || menit >= 24 * 60) return;
+    this.data.reminderMinutes = menit;
+    this.save();
+  }
 
   // MARK: Pelajaran
 
@@ -490,8 +509,8 @@ export class ProgressStore {
 
   /** Menghapus seluruh kemajuan. Nama, bahasa, mode bebas, dan pengaturan tampilan/suara dipertahankan (sama dengan iOS). */
   resetAll(): void {
-    const { userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin } = this.data;
-    this.data = { ...defaultProgress(), userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin };
+    const { userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin, reminderOn, reminderMinutes } = this.data;
+    this.data = { ...defaultProgress(), userName, chineseName, language, freeMode, dailyGoal, soundEffects, showPinyin, reminderOn, reminderMinutes };
     this.store.clearBackups();
     this.save();
   }

@@ -18,6 +18,7 @@
 .profil__judul-kecil { font-size: 16px; font-weight: 700; }
 .profil__kabar { font-size: 15px; font-weight: 600; color: var(--benar-tua); }
 .profil__kabar--galat { color: var(--salah-tua); }
+.profil__jam { height: 44px; padding: 0 8px; border: 2px solid var(--garis); border-radius: 12px; background: var(--kartu); color: var(--teks); font: inherit; font-size: 16px; }
 .profil__reset { display: flex; flex-direction: column; gap: 10px; }
 .kartu-nama { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
 .kartu-nama__judul { font-size: 16px; font-weight: 700; }

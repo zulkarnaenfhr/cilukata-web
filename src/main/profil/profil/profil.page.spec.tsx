@@ -464,3 +464,34 @@ describe('Navigasi bawah antara Belajar dan Profil', () => {
     expect(akar.querySelector('.profil')).toBeTruthy();
   });
 });
+
+describe('Profil: pengingat harian', () => {
+  it('tanpa dukungan browser: saklar mati dan dijelaskan', async () => {
+    const { akar } = await buka();
+    expect((peran(akar, 'switch', 'Pengingat harian') as HTMLButtonElement).disabled).toBe(true);
+    expect(akar.textContent).toContain('Browser ini tidak mendukung notifikasi');
+  });
+
+  it('menyalakan meminta izin, menampilkan jam dan keterangan jujur, dan jam tersimpan', async () => {
+    let izin: 'default' | 'granted' = 'default';
+    const sesi = sesiUji({ notif: { didukung: true, izin: () => izin, minta: async () => (izin = 'granted'), tampilkan: async () => {} } });
+    const { akar } = await buka(sesi);
+    ketuk(peran(akar, 'switch', 'Pengingat harian'));
+    await tunggu();
+    expect(sesi.progress.reminderOn).toBe(true);
+    expect(akar.textContent).toContain('hanya muncul selama halaman Cilukata masih terbuka');
+    const jam = akar.querySelector('input[type="time"]') as HTMLInputElement;
+    expect(jam.value).toBe('19:00');
+    fireEvent.change(jam, { target: { value: '07:30' } });
+    expect(sesi.progress.reminderMinutes).toBe(450);
+  });
+
+  it('izin ditolak: tetap mati dan diberi tahu', async () => {
+    const sesi = sesiUji({ notif: { didukung: true, izin: () => 'default', minta: async () => 'denied', tampilkan: async () => {} } });
+    const { akar } = await buka(sesi);
+    ketuk(peran(akar, 'switch', 'Pengingat harian'));
+    await tunggu();
+    expect(sesi.progress.reminderOn).toBe(false);
+    expect(akar.textContent).toContain('Izin notifikasi belum diberikan.');
+  });
+});

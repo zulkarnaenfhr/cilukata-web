@@ -6,6 +6,7 @@ import { pembuatMesinBrowser, RecognitionService, type PembuatMesin } from './re
 import { SoundFX, type PemutarBerkas } from './sound-fx.service';
 import { SpeechService, type MesinSuara, type UcapanBrowser } from './speech.service';
 import { PetunjukPasang, lingkunganDariJendela } from './petunjuk-pasang.service';
+import { buatNotifBrowser, Pengingat } from './reminder.service';
 import { Session } from './session.service';
 
 /** Bahan yang bisa diganti saat membuat sesi browser (tes memberi tiruan). */
@@ -33,6 +34,8 @@ export interface SesiBrowser {
   pasangPembukaSuara(): void;
   /** Mendaftarkan service worker (hanya dipanggil pada hasil build, bukan server pengembangan). */
   mulaiPwa(): void;
+  /** Mulai menjaga jam pengingat harian selama halaman terbuka. */
+  mulaiPengingat(): void;
 }
 
 /** Membuat sesi untuk browser. */
@@ -55,7 +58,8 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
   const recognizer = new RecognitionService(bahan.mesinPengenal !== undefined ? bahan.mesinPengenal : pembuatMesinBrowser(win));
   const pwa = bahan.pwa ?? buatPwaBrowser(win);
   const storage = bahan.storage ?? defaultStorage();
-  session = new Session({ storage, speech, sound, recognizer, pwa, petunjukPasang: new PetunjukPasang(storage, () => lingkunganDariJendela(win)) });
+  const notif = buatNotifBrowser(win);
+  session = new Session({ storage, speech, sound, recognizer, pwa, notif, petunjukPasang: new PetunjukPasang(storage, () => lingkunganDariJendela(win)) });
   return {
     session,
     pasangPembukaSuara() {
@@ -66,5 +70,6 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
       for (const j of ['pointerdown', 'keydown', 'touchend']) win.addEventListener(j, buka, true);
     },
     mulaiPwa() { void pwa.mulai(); },
+    mulaiPengingat() { new Pengingat({ storage, notif, progress: session.progress }).mulai(win); },
   };
 }

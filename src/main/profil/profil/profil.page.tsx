@@ -1,6 +1,7 @@
 // Halaman Profil: nama dan tingkat, bahasa yang dipelajari, statistik, target harian, pengaturan (mode Anak/Dewasa,
 // nama di pelajaran, mode bebas, efek suara, pinyin, latihan suara), cadangan kemajuan, tentang, dan atur ulang.
-// Padanan `ProfileView` di iOS, tanpa PIN orang tua, akun online, pengingat, dan buku PDF (di luar lingkup web fase 1).
+// Padanan `ProfileView` di iOS, pengingat harian; tanpa PIN orang tua, akun online,
+// dan buku PDF.
 import { Kartu, BatangKemajuan, PenandaMemuat, SaklarGeser, Tombol } from '@base/components/atoms';
 import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya } from '@base/components/molecules';
 import { PemberitahuanAplikasi } from '@base/components/organisms';
@@ -16,6 +17,7 @@ import { resolveProfil } from '@resolver/profil.resolver';
 import { tesTersedia } from '@service/placement.service';
 import { useRef, useState } from 'react';
 import { BagianCadangan } from './bagian-cadangan.component';
+import { BagianPengingat } from './bagian-pengingat.component';
 import { BagianSuara } from './bagian-suara.component';
 import { KartuNama } from './kartu-nama.component';
 import { KepalaProfil } from './kepala-profil.component';
@@ -138,6 +140,8 @@ function ProfilIsi({ course }: { course: Course }) {
           </section>
 
           <BagianSuara session={session} />
+
+          <BagianPengingat session={session} />
 
           <section className="profil__bagian" aria-labelledby="profil-tentang">
             <h2 id="profil-tentang" className="judul">{pesan('tentang.judul')}</h2>

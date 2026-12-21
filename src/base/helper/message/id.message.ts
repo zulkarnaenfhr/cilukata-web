@@ -351,6 +351,27 @@ export const PESAN = {
   'kosakata.judul': 'Ulangan kosakata',
   'kosakata.tombol': 'Ulangan kosakata · {n} kartu',
 
+  // ---- pengingat harian ----
+  'pengingat.judul': 'Pengingat',
+  'pengingat.saklar': 'Pengingat harian',
+  'pengingat.saklar.ket': 'Diingatkan sekali sehari pada jam yang kamu pilih.',
+  'pengingat.jam': 'Jam pengingat',
+  'pengingat.jujur': 'Pengingat hanya muncul selama halaman Cilukata masih terbuka (boleh di tab belakang). Kalau halamannya ditutup, tidak ada pengingat. Di HP, halaman di belakang bisa dibekukan, jadi pengingat bisa telat atau tidak muncul. Tidak dikirim kalau target harian sudah tercapai.',
+  'pengingat.tidakDidukung': 'Browser ini tidak mendukung notifikasi, jadi pengingat tidak bisa dipakai.',
+  'pengingat.ditolak': 'Izin notifikasi belum diberikan. Buka pengaturan situs di browser untuk mengizinkannya, lalu nyalakan lagi.',
+  'pengingat.ajakan.1.judul': 'Ada kata yang ngumpet',
+  'pengingat.ajakan.1.isi': 'Mau intip satu pelajaran {bahasa}?',
+  'pengingat.ajakan.2.judul': 'Mau main sebentar?',
+  'pengingat.ajakan.2.isi': 'Satu pelajaran cuma beberapa menit.',
+  'pengingat.ajakan.3.judul': 'Coba tebak satu kata',
+  'pengingat.ajakan.3.isi': 'Buka satu kartu {bahasa}, lalu cek artinya.',
+  'pengingat.ajakan.4.judul': 'Masih ingat kata kemarin?',
+  'pengingat.ajakan.4.isi': 'Intip lagi satu pelajaran {bahasa}.',
+  'pengingat.ajakan.5.judul': 'Pasang telinga',
+  'pengingat.ajakan.5.isi': 'Dengarkan satu kalimat {bahasa}, lalu tebak artinya.',
+  'pengingat.ajakan.6.judul': 'Satu kartu saja',
+  'pengingat.ajakan.6.isi': 'Balik satu kartu {bahasa} hari ini.',
+
   // ---- kartu hafalan ----
   'kartu.judul': 'Kartu hafalan',
   'kartu.simpan': 'Simpan ke kartu hafalan',

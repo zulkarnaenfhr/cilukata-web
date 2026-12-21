@@ -436,3 +436,18 @@ describe('ProgressStore: data fase 2', () => {
     expect(lagi.warmupShownToday).toBe(false);
   });
 });
+
+describe('ProgressStore: pengaturan pengingat', () => {
+  it('bawaan mati jam 19.00, bertahan setelah atur ulang, dan nilai aneh diabaikan', () => {
+    const storage = new MemoryStorage();
+    const p = new ProgressStore({ storage });
+    expect([p.reminderOn, p.reminderMinutes]).toEqual([false, 1140]);
+    p.setReminderOn(true);
+    p.setReminderMinutes(450);
+    p.setReminderMinutes(-1);
+    p.setReminderMinutes(1440);
+    p.resetAll();
+    const lagi = new ProgressStore({ storage });
+    expect([lagi.reminderOn, lagi.reminderMinutes]).toEqual([true, 450]);
+  });
+});

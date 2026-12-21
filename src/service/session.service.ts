@@ -18,6 +18,7 @@ import { PetunjukPasang } from './petunjuk-pasang.service';
 import { PWA_KOSONG, type PwaPort } from '@base/entity/pwa-port.model';
 import { EFEK_KOSONG, PENGENAL_KOSONG, SUARA_KOSONG, type RecognitionPort, type SoundPort, type SpeechPort } from '@base/entity/speech-port.model';
 import type { SpeechJudge } from './grading.service';
+import { NOTIF_KOSONG, type NotifPort } from '@base/entity/notif-port.model';
 
 /** Lama soal dengar/bicara dimatikan pelajar (md): 1 jam, sama dengan iOS. */
 const JAM_MATI = 60 * 60 * 1000;
@@ -40,6 +41,8 @@ export interface SessionDeps {
   pwa?: PwaPort;
   /** Petunjuk "Tambah ke Layar Utama"; bawaan: dibuat dari penyimpanan sesi dan perangkat browser. */
   petunjukPasang?: PetunjukPasang;
+  /** Notifikasi untuk pengingat; bawaan: tidak didukung. */
+  notif?: NotifPort;
 }
 
 /** Pemilik data aplikasi. */
@@ -53,6 +56,7 @@ export class Session {
   readonly recognizer: RecognitionPort;
   readonly pwa: PwaPort;
   readonly petunjukPasang: PetunjukPasang;
+  readonly notif: NotifPort;
   readonly random: () => number;
   readonly now: () => number;
   /** Batas waktu soal dengar/bicara dimatikan pelajar (md), atau null bila menyala. Lamanya sama dengan iOS: 1 jam. */
@@ -88,6 +92,7 @@ export class Session {
     this.recognizer = deps.recognizer ?? PENGENAL_KOSONG;
     this.pwa = deps.pwa ?? PWA_KOSONG;
     this.petunjukPasang = deps.petunjukPasang ?? new PetunjukPasang(storage);
+    this.notif = deps.notif ?? NOTIF_KOSONG;
   }
 
   /** Tampilkan pinyin (atau cara baca) di bawah teks. Tersimpan bersama kemajuan; diatur di Profil. */
