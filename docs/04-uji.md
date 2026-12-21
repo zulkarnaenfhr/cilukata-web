@@ -216,3 +216,8 @@ Belum diuji (butuh perangkat nyata): Safari iPhone, VoiceOver, mikrofon dan suar
 ## T21 Detail aksara dan urutan goresan (K10)
 - `/kamus/huruf/:ch`: animasi SVG dari data Make Me a Hanzi (`AnimasiGoresan`), pinyin, arti, radikal, komponen, asal-usul, dan kata yang memuatnya.
 - Tes: `animasi-goresan.component.spec.tsx` (urutan goresan dan putar ulang), `huruf.page.spec.tsx`, `goresan.util.spec.ts`.
+
+## T22 Latihan menulis Hanzi (K10)
+- `/menulis` (aksara per unit, lanjutkan, latih dari Hanzi ketikan), `/menulis/huruf/:ch` (Lihat, Jiplak, Dari ingatan), `/menulis/latihan/:huruf` (sesi terpandu). Tab Menulis hanya di kursus Mandarin.
+- Penilaian goresan adalah port `StrokeMatcher` iOS dengan angka yang sama (tidak disederhanakan). Catatan latihan di `cilukata.library.v1`, ikut berkas cadangan, tidak dihapus oleh "Atur ulang kemajuan" (sama dengan iOS).
+- Tes: `stroke-matcher`, `library-store`, `writing-curriculum`, `papan-tulis`, dan tiga halaman menulis. jsdom tidak menghitung ukuran, jadi goresan tes memakai kotak tiruan 1024 px; rasa menggores dengan jari perlu diuji di perangkat nyata.

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { bukaAlamat, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { sesiUji } from '@base/helper/testing/sesi.testing';
+import { waitFor } from '@testing-library/react';
 
 afterEach(tutupSemua);
 
@@ -39,6 +40,10 @@ async function alamatUji(): Promise<{ alamat: string; sesi: ReturnType<typeof se
     { alamat: '/peta', sesi },
     { alamat: '/profil', sesi },
     { alamat: '/kamus', sesi },
+    { alamat: '/kamus/huruf/%E5%A5%BD', sesi },
+    { alamat: '/menulis', sesi },
+    { alamat: '/menulis/huruf/%E5%A5%BD', sesi },
+    { alamat: '/menulis/latihan/%E5%A5%BD', sesi },
     { alamat: `/panduan/${unitBerpanduan.id}`, sesi },
     { alamat: `/pelajaran/${pertama.id}`, sesi },
     { alamat: '/tidak-ada-halaman-ini', sesi },
@@ -50,6 +55,8 @@ describe('aksesibilitas dasar semua halaman', () => {
     const masalah: string[] = [];
     for (const { alamat, sesi } of await alamatUji()) {
       const { akar } = await bukaAlamat(sesi, alamat);
+      // Halaman kamus dan menulis mengambil potongan data dulu.
+      await waitFor(() => expect(akar.querySelector('h1')).not.toBeNull(), { timeout: 4000 });
       const tambah = (m: string): void => { masalah.push(`${alamat}: ${m}`); };
       if (akar.querySelectorAll('h1').length !== 1) tambah(`jumlah h1 = ${akar.querySelectorAll('h1').length}`);
       if (akar.querySelectorAll('main').length !== 1) tambah(`jumlah main = ${akar.querySelectorAll('main').length}`);

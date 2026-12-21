@@ -1,7 +1,8 @@
 // Berkas cadangan kemajuan: ekspor ke berkas JSON dan impor kembali dengan pemeriksaan. Karena data hanya ada di
 // browser (tanpa akun), berkas ini satu-satunya cara memindahkan kemajuan ke perangkat lain atau menyelamatkannya
-// bila data browser terhapus. Yang dicadangkan hanya kemajuan; pilihan Mode Anak/Dewasa tidak ikut supaya cadangan
+// bila data browser terhapus. Yang dicadangkan kemajuan dan catatan latihan menulis; pilihan Mode Anak/Dewasa tidak ikut supaya cadangan
 // dari perangkat lain tidak mengubah pengaturan mode di perangkat ini.
+import { validateTulisan, type LibraryData } from './library-store.service';
 import { validateProgress, type ProgressData } from './progress-store.service';
 
 /** Penanda bahwa berkas ini cadangan Cilukata Web. */
@@ -18,6 +19,8 @@ export interface Cadangan {
   /** Saat dibuat, ISO 8601. */
   dibuat: string;
   kemajuan: ProgressData;
+  /** Catatan latihan menulis. Tidak ada di cadangan lama. */
+  pustaka?: LibraryData;
 }
 
 /** Alasan berkas cadangan ditolak (teksnya di `id.message.ts`, kunci `cadangan.galat.*`). */
@@ -27,8 +30,8 @@ export type AlasanGalat = 'terlalu-besar' | 'bukan-json' | 'bukan-cadangan' | 'l
 export type HasilPeriksa = { ok: true; cadangan: Cadangan } | { ok: false; alasan: AlasanGalat };
 
 /** Membuat isi cadangan dari kemajuan sekarang. */
-export function buatCadangan(kemajuan: ProgressData, sekarang: Date = new Date()): Cadangan {
-  return { aplikasi: PENANDA_CADANGAN, format: FORMAT_CADANGAN, dibuat: sekarang.toISOString(), kemajuan };
+export function buatCadangan(kemajuan: ProgressData, sekarang: Date = new Date(), pustaka?: LibraryData): Cadangan {
+  return { aplikasi: PENANDA_CADANGAN, format: FORMAT_CADANGAN, dibuat: sekarang.toISOString(), kemajuan, ...(pustaka ? { pustaka } : {}) };
 }
 
 /** Teks JSON berkas cadangan (rapi, supaya bisa dibaca orang). */
@@ -60,5 +63,7 @@ export function periksaCadangan(teks: string, ukuranByte: number = teks.length):
   const kemajuan = validateProgress(b.kemajuan);
   if (!kemajuan) return { ok: false, alasan: 'rusak' };
   const dibuat = typeof b.dibuat === 'string' && !Number.isNaN(Date.parse(b.dibuat)) ? b.dibuat : '';
-  return { ok: true, cadangan: { aplikasi: PENANDA_CADANGAN, format: b.format, dibuat, kemajuan } };
+  const pustaka = b.pustaka === undefined ? undefined : validateTulisan(b.pustaka);
+  if (pustaka === null) return { ok: false, alasan: 'rusak' };
+  return { ok: true, cadangan: { aplikasi: PENANDA_CADANGAN, format: b.format, dibuat, kemajuan, ...(pustaka ? { pustaka } : {}) } };
 }

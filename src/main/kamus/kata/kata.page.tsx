@@ -1,10 +1,11 @@
 // Halaman detail satu kata: tulisan, pinyin, suara, arti, bacaan lain, aksara penyusun, contoh kalimat, dan kata
 // terkait. Padanan `EntryView` di iOS, tanpa simpan ke kartu hafalan.
-import { Kartu, Lencana, PenandaMemuat } from '@base/components/atoms';
+import { Ikon, Kartu, Lencana, PenandaMemuat, Tombol } from '@base/components/atoms';
 import { BarisHuruf, BarisKalimat, BarisKata, TombolKembali, TombolSuara } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { artiInggris } from '@base/entity/kamus.model';
 import { PESAN, pesan, type KunciPesan } from '@base/helper/message/id.message';
+import { alamatLatihan } from '@base/helper/util/alamat-kamus.util';
 import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
 import { resolveKata, type DataKata } from '@resolver/kata.resolver';
 import type { ReactNode } from 'react';
@@ -57,6 +58,10 @@ function KataIsi({ data }: { data: DataKata }) {
             {entri.cls ? <Lencana>{namaKelas(entri.cls)}</Lencana> : null}
             {entri.book ? <Lencana gaya="benar">{pesan('kamus.kosakataBuku')}</Lencana> : null}
           </div>
+        ) : null}
+
+        {huruf.length > 0 ? (
+          <Tombol onKlik={() => router.go(alamatLatihan(huruf.map((h) => h.ch).join('')))}><Ikon nama="pensil" />{pesan('kamus.latihMenulis')}</Tombol>
         ) : null}
 
         <Kartu kelas="detail__arti">

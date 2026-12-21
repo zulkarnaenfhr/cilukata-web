@@ -7,6 +7,7 @@ import { loadCourse, type DataFetcher } from '@resolver/course.resolver';
 import { isPersisted, MemoryStorage, requestPersistence, type KeyValueStore, type PersistentStorageApi } from '@base/security/storage.service';
 import { PemuatKamus } from '@resolver/kamus.resolver';
 import { HanziDB } from './hanzi-db.service';
+import { LibraryStore } from './library-store.service';
 import { filterForMode, ModeStore } from './mode-store.service';
 import { ProgressStore } from './progress-store.service';
 import { speakingOff } from './speech-policy.service';
@@ -45,6 +46,8 @@ export interface SessionDeps {
 export class Session {
   readonly progress: ProgressStore;
   readonly modes: ModeStore;
+  /** Catatan latihan menulis. */
+  readonly library: LibraryStore;
   readonly speech: SpeechPort;
   readonly sound: SoundPort;
   readonly recognizer: RecognitionPort;
@@ -73,6 +76,7 @@ export class Session {
     const storage = deps.storage ?? new MemoryStorage();
     this.progress = new ProgressStore({ storage });
     this.modes = new ModeStore(storage);
+    this.library = new LibraryStore(storage);
     this.speech = deps.speech ?? SUARA_KOSONG;
     this.sound = deps.sound ?? EFEK_KOSONG;
     this.random = deps.random ?? Math.random;

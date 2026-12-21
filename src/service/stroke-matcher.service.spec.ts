@@ -1,0 +1,43 @@
+// Tes penilai goresan (port `StrokeMatcher` iOS): bentuk, posisi, arah, dan panjang harus cukup dekat.
+import { describe, expect, it } from 'vitest';
+import type { Titik } from '@base/entity/kamus.model';
+import { kamusNyata } from '@base/helper/testing/kamus.testing';
+import { PemuatKamus } from '@resolver/kamus.resolver';
+import { HanziDB } from './hanzi-db.service';
+import { ambilUlang, goresanCocok } from './stroke-matcher.service';
+
+const t = (x: number, y: number): Titik => ({ x, y });
+/** Goresan mendatar dari kiri ke kanan. */
+const DATAR = [t(200, 500), t(500, 500), t(800, 500)];
+const geser = (p: readonly Titik[], dx: number, dy: number): Titik[] => p.map((a) => t(a.x + dx, a.y + dy));
+
+describe('ambilUlang', () => {
+  it('membagi garis menjadi titik berjarak sama', () => {
+    expect(ambilUlang([t(0, 0), t(10, 0)], 3)).toEqual([t(0, 0), t(5, 0), t(10, 0)]);
+    expect(ambilUlang([t(2, 2)], 3)).toEqual([t(2, 2), t(2, 2), t(2, 2)]);
+    expect(ambilUlang([], 2)).toEqual([t(0, 0), t(0, 0)]);
+    expect(ambilUlang([t(1, 1), t(1, 1)], 2)).toEqual([t(1, 1), t(1, 1)]);
+  });
+});
+
+describe('goresanCocok', () => {
+  it('menerima goresan yang sama atau sedikit meleset', () => {
+    expect(goresanCocok(DATAR, DATAR)).toBe(true);
+    expect(goresanCocok(geser(DATAR, 60, 90), DATAR)).toBe(true);
+  });
+
+  it('menolak arah terbalik, tempat yang jauh, terlalu pendek, atau terlalu panjang', () => {
+    expect(goresanCocok([...DATAR].reverse(), DATAR)).toBe(false);
+    expect(goresanCocok(geser(DATAR, 0, 350), DATAR)).toBe(false);
+    expect(goresanCocok([t(200, 500), t(215, 500)], DATAR)).toBe(false);
+    expect(goresanCocok([t(200, 500)], DATAR)).toBe(false);
+    const zigzag = Array.from({ length: 12 }, (_, i) => t(200 + i * 55, i % 2 ? 380 : 620));
+    expect(goresanCocok(zigzag, DATAR)).toBe(false);
+  });
+
+  it('median asli sebuah aksara lolos terhadap dirinya sendiri dan tidak terhadap goresan lain', async () => {
+    const data = (await new HanziDB(new PemuatKamus(kamusNyata), false).strokes('永'))!;
+    for (const g of data.medians) expect(goresanCocok(g, g)).toBe(true);
+    expect(goresanCocok(data.medians[0]!, data.medians[data.medians.length - 1]!)).toBe(false);
+  });
+});

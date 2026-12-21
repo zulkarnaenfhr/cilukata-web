@@ -1,0 +1,99 @@
+// Papan latihan menulis satu aksara (padanan `WritingPadView` di iOS): pelajar menggores satu per satu sesuai urutan.
+// Goresan yang cocok menjadi tinta; yang meleset memerah sebentar; setelah beberapa kali meleset ditampilkan petunjuk
+// (2 kali saat menjiplak, 3 kali saat menulis dari ingatan). Saat menjiplak ada bayangan aksaranya.
+import { GoresanJalan, KisiHanzi } from '@base/components/atoms';
+import { SISI_GORESAN, TRANSFORM_GORESAN, type DataGoresan, type Titik } from '@base/entity/kamus.model';
+import { pesan } from '@base/helper/message/id.message';
+import { panjangGaris, pathGaris } from '@base/helper/util/goresan.util';
+import { useTunda } from '@base/hooks';
+import { goresanCocok } from '@service/stroke-matcher.service';
+import { useRef, useState, type PointerEvent } from 'react';
+import './papan-tulis.component.css';
+
+/** Lama goresan salah tetap terlihat (md). */
+const LAMA_SALAH = 350;
+
+/** Pilihan papan. */
+export interface PropsPapanTulis {
+  ch: string;
+  data: DataGoresan;
+  /** Menjiplak (ada bayangan) atau dari ingatan. */
+  mode: 'jiplak' | 'ingatan';
+  ukuran: number;
+  /** Semua goresan selesai; `salah` = banyaknya goresan yang meleset. */
+  onSelesai: (salah: number) => void;
+}
+
+/** Papan menulis. Untuk mengulang dari awal, beri `key` baru. */
+export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTulis) {
+  const jumlah = data.medians.length;
+  const [selesai, setSelesai] = useState(0);
+  const [goresan, setGoresan] = useState<Titik[]>([]);
+  const [keliru, setKeliru] = useState(false);
+  const [petunjuk, setPetunjuk] = useState(0);
+  /** Titik goresan yang sedang dibuat (null: jari tidak menempel). */
+  const titik = useRef<Titik[] | null>(null);
+  const meleset = useRef({ beruntun: 0, semua: 0 });
+  const tunda = useTunda();
+  const tamat = selesai >= jumlah;
+
+  /** Posisi penunjuk dalam kotak 1024. */
+  const posisi = (e: PointerEvent<SVGSVGElement>): Titik => {
+    const kotak = e.currentTarget.getBoundingClientRect();
+    const k = SISI_GORESAN / (kotak.width || ukuran);
+    return { x: (e.clientX - kotak.left) * k, y: (e.clientY - kotak.top) * k };
+  };
+
+  const mulai = (e: PointerEvent<SVGSVGElement>): void => {
+    if (tamat || keliru || e.button > 0) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    titik.current = [posisi(e)];
+    setGoresan(titik.current);
+  };
+  const gerak = (e: PointerEvent<SVGSVGElement>): void => {
+    if (!titik.current) return;
+    titik.current = [...titik.current, posisi(e)];
+    setGoresan(titik.current);
+  };
+  /** Menilai goresan yang baru dibuat. */
+  const angkat = (): void => {
+    const dibuat = titik.current;
+    titik.current = null;
+    if (!dibuat || panjangGaris(dibuat) <= 20) { setGoresan([]); return; }
+    if (goresanCocok(dibuat, data.medians[selesai]!)) {
+      setGoresan([]);
+      setPetunjuk(0);
+      meleset.current.beruntun = 0;
+      setSelesai(selesai + 1);
+      if (selesai + 1 === jumlah) onSelesai(meleset.current.semua);
+      return;
+    }
+    meleset.current = { beruntun: meleset.current.beruntun + 1, semua: meleset.current.semua + 1 };
+    setKeliru(true);
+    tunda(LAMA_SALAH, () => {
+      setGoresan([]);
+      setKeliru(false);
+      if (meleset.current.beruntun >= (mode === 'ingatan' ? 3 : 2)) setPetunjuk((n) => n + 1);
+    });
+  };
+
+  const keadaan = tamat ? pesan('tulis.tamat') : keliru ? pesan('tulis.meleset') : pesan('tulis.goresanKe', { ke: selesai + 1, n: jumlah });
+  return (
+    <div className="papan">
+      <KisiHanzi
+        ukuran={ukuran} label={pesan('tulis.papan', { huruf: ch })} kelas="papan__kisi"
+        onPointerDown={mulai} onPointerMove={gerak} onPointerUp={angkat} onPointerCancel={() => { titik.current = null; setGoresan([]); }}
+      >
+        <g transform={TRANSFORM_GORESAN}>
+          {data.outlines.map((d, i) => {
+            if (i < selesai) return <path key={i} className={tamat ? 'goresan goresan--jadi' : 'goresan goresan--tinta'} d={d} />;
+            return mode === 'jiplak' ? <path key={i} className="goresan goresan--bayang" d={d} /> : null;
+          })}
+        </g>
+        {petunjuk > 0 && !tamat ? <GoresanJalan key={`${selesai}-${petunjuk}`} outline={data.outlines[selesai]!} median={data.medians[selesai]!} /> : null}
+        {goresan.length > 1 ? <path className={`papan__jari${keliru ? ' papan__jari--salah' : ''}`} d={pathGaris(goresan)} /> : null}
+      </KisiHanzi>
+      <p className="papan__keadaan" role="status">{keadaan}</p>
+    </div>
+  );
+}

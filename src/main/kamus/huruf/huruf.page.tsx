@@ -1,11 +1,11 @@
 // Halaman detail satu aksara: animasi urutan goresan, bacaan, arti, radikal, komponen, asal-usul, dan kata yang
 // memuatnya. Padanan `HanziDetailView` di iOS.
-import { Kartu, PenandaMemuat } from '@base/components/atoms';
+import { Ikon, Kartu, PenandaMemuat, Tombol } from '@base/components/atoms';
 import { AnimasiGoresan, BarisKata, TombolKembali, TombolSuara } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { komponenHuruf, type InfoHuruf } from '@base/entity/kamus.model';
 import { PESAN, pesan, type KunciPesan } from '@base/helper/message/id.message';
-import { alamatHuruf } from '@base/helper/util/alamat-kamus.util';
+import { alamatHuruf, alamatLatihan } from '@base/helper/util/alamat-kamus.util';
 import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
 import { resolveHuruf, type DataHuruf } from '@resolver/huruf.resolver';
 import { KamusTidakAda } from '../tidak-ada.component';
@@ -72,6 +72,8 @@ function HurufIsi({ data }: { data: DataHuruf }) {
           </dl>
           {info.ehint ? <p className="huruf__petunjuk" lang="en">{info.ehint}</p> : null}
         </Kartu>
+
+        <Tombol onKlik={() => router.go(alamatLatihan(info.ch))}><Ikon nama="pensil" />{pesan('kamus.latihMenulisHuruf', { huruf: info.ch })}</Tombol>
 
         {entri ? <BarisKata entri={entri} /> : null}
         {kata.length > 0 ? (

@@ -50,7 +50,7 @@ export function BagianCadangan({ session, tanya, onDipulihkan }: PropsBagianCada
   const ekspor = (): void => {
     const sekarang = new Date();
     const nama = namaBerkasCadangan(sekarang);
-    unduhBerkas(nama, teksCadangan(buatCadangan(session.progress.snapshot(), sekarang)));
+    unduhBerkas(nama, teksCadangan(buatCadangan(session.progress.snapshot(), sekarang, session.library.snapshot())));
     setKabar({ galat: false, teks: pesan('cadangan.diekspor', { nama }) });
   };
 
@@ -75,6 +75,8 @@ export function BagianCadangan({ session, tanya, onDipulihkan }: PropsBagianCada
     });
     if (!setuju) return;
     session.progress.replaceAll(kemajuan);
+    // Cadangan lama tanpa catatan menulis tidak menghapus catatan yang ada.
+    if (hasil.cadangan.pustaka) session.library.replaceAll(hasil.cadangan.pustaka);
     setKabar({ galat: false, teks: pesan('cadangan.berhasil') });
     onDipulihkan();
   };

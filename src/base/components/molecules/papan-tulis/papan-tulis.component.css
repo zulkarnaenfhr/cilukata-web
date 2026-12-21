@@ -1,0 +1,9 @@
+/* Gaya komponen papan-tulis. Warna hanya lewat variabel tema. `touch-action: none` supaya menggores tidak menggulir halaman. */
+.papan { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 100%; }
+.papan__kisi { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: crosshair; }
+.papan .goresan--tinta { fill: var(--teks); }
+.papan .goresan--jadi { fill: var(--benar); }
+.papan .goresan--bayang { fill: var(--nonaktif); }
+.papan__jari { fill: none; stroke: var(--pilihan); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+.papan__jari--salah { stroke: var(--salah); }
+.papan__keadaan { font-size: 14px; color: var(--teks-kedua); }

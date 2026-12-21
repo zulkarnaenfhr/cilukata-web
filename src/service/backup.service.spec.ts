@@ -116,3 +116,20 @@ describe('galat impor', () => {
     expect(h.cadangan.dibuat).toBe('');
   });
 });
+
+describe('cadangan: catatan latihan menulis', () => {
+  const pustaka = { writing: { 好: { practiced: 2, bestRecall: 0, last: '2026-12-21T00:00:00.000Z' } } };
+  const kemajuan = new ProgressStore({ storage: new MemoryStorage() }).snapshot();
+
+  it('ikut diekspor dan dibaca kembali; cadangan lama tanpa catatan tetap diterima', () => {
+    const baru = periksaCadangan(teksCadangan(buatCadangan(kemajuan, new Date(), pustaka)));
+    expect(baru.ok && baru.cadangan.pustaka).toEqual(pustaka);
+    const lama = periksaCadangan(teksCadangan(buatCadangan(kemajuan)));
+    expect(lama.ok && lama.cadangan.pustaka).toBeUndefined();
+  });
+
+  it('catatan berbentuk salah ditolak sebagai rusak', () => {
+    const teks = JSON.stringify({ ...buatCadangan(kemajuan), pustaka: 'x' });
+    expect(periksaCadangan(teks)).toEqual({ ok: false, alasan: 'rusak' });
+  });
+});

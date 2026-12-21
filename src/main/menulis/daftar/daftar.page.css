@@ -1,0 +1,22 @@
+/* Gaya tab Menulis. Warna hanya lewat variabel tema. */
+.bertab .tulis { gap: 14px; padding: 16px 16px 24px; }
+.tulis__legenda { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 12px; font-weight: 600; color: var(--teks-kedua); }
+.tulis__legenda li { display: flex; align-items: center; gap: 5px; }
+.tulis__contoh { width: 16px; height: 16px; border: 1px solid var(--garis); border-radius: 4px; }
+.tulis__contoh--belum, .tulis__huruf--belum { background: var(--kartu); }
+.tulis__contoh--pernah, .tulis__huruf--pernah { background: var(--pilihan-muda); }
+.tulis__contoh--kuasai, .tulis__huruf--kuasai { background: var(--benar-muda); }
+.tulis__bebas { display: flex; flex-direction: column; gap: 8px; }
+.tulis__baris { display: flex; gap: 10px; }
+.tulis__isian { flex: 1; min-width: 0; height: 52px; padding: 0 12px; border: 2px solid var(--garis); border-radius: 12px; background: var(--kartu); color: var(--teks); font-size: 18px; }
+.tulis__tolak { font-size: 15px; font-weight: 600; color: var(--salah-tua); }
+.tulis__unit { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 2px solid var(--garis); border-radius: 16px; background: var(--kartu); }
+.tulis__kepala { display: flex; align-items: center; gap: 10px; }
+.tulis__kepala > div { flex: 1; min-width: 0; }
+.tulis__label { font-size: 13px; font-weight: 800; color: var(--warna-unit); }
+.tulis__sub { font-size: 16px; font-weight: 700; }
+.tulis__hitung { font-size: 15px; font-weight: 800; color: var(--teks-kedua); }
+.tulis__main { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--warna-unit); color: var(--putih); }
+.tulis__main:disabled { background: var(--nonaktif); color: var(--teks-nonaktif); cursor: not-allowed; }
+.tulis__kisi { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tulis__huruf { display: grid; place-items: center; min-height: 48px; border: 1px solid var(--garis); border-radius: 10px; color: var(--teks); font-size: 24px; font-weight: 500; text-decoration: none; }

@@ -1,0 +1,2 @@
+/* Gaya komponen hasil-tulis. Warna hanya lewat variabel tema. */
+.hasil-tulis { display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px; border-radius: 14px; background: var(--benar-muda); color: var(--benar-tua); font-weight: 700; }

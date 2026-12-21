@@ -1,0 +1,138 @@
+// Tab Menulis: aksara tiap unit kursus beserta tingkat penguasaannya, lanjutkan latihan, dan latihan dari Hanzi yang
+// diketik sendiri. Padanan `WritingHubView` di iOS.
+import { BatangKemajuan, Ikon, PenandaMemuat, Tombol } from '@base/components/atoms';
+import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
+import { warnaUnit } from '@base/helper/constants/tema.constants';
+import { pesan, type KunciPesan } from '@base/helper/message/id.message';
+import { alamatLatihan, alamatTulis } from '@base/helper/util/alamat-kamus.util';
+import { gayaVar } from '@base/helper/util/css.util';
+import { adaHanzi } from '@base/helper/util/teks.util';
+import { useHalaman, useLangganan, usePemuat, useRouter, useSession } from '@base/hooks';
+import { resolveMenulis, type DataMenulis } from '@resolver/menulis.resolver';
+import { bisaDilatih, type UnitTulis } from '@service/writing-curriculum.service';
+import { useState, type FormEvent } from 'react';
+import './daftar.page.css';
+
+/** Banyaknya aksara dalam satu sesi "Lanjutkan" dan "Latih unit". */
+const SESI_LANJUT = 5;
+const SESI_UNIT = 8;
+
+/** Halaman daftar latihan menulis. */
+export function DaftarTulisPage() {
+  const session = useSession();
+  useLangganan(session.progress);
+  const data = usePemuat(() => resolveMenulis(session), [session, session.language, session.modes.mode]);
+  if (!data) return <TataLetakBertab aktif="menulis"><PenandaMemuat /></TataLetakBertab>;
+  return <DaftarIsi data={data} />;
+}
+
+/** Keadaan satu aksara: kunci teks legendanya. */
+type Keadaan = 'belum' | 'pernah' | 'kuasai';
+const LEGENDA: readonly Keadaan[] = ['belum', 'pernah', 'kuasai'];
+const teksKeadaan = (k: Keadaan): string => pesan(`tulis.legenda.${k}` as KunciPesan);
+
+/** Isi tab Menulis. */
+function DaftarIsi({ data }: { data: DataMenulis }) {
+  const session = useSession();
+  const router = useRouter();
+  const library = session.library;
+  useLangganan(library);
+  const akar = useHalaman<HTMLElement>(pesan('tulis.judul'));
+  const semua = data.unit.flatMap((u) => u.chars);
+  const kuasai = library.jumlahDikuasai(semua);
+  const lanjut = semua.filter((c) => !library.dikuasai(c)).slice(0, SESI_LANJUT);
+
+  if (session.language !== 'mandarin') {
+    return (
+      <TataLetakBertab aktif="menulis" tanpaMenulis>
+        <TataLetakSatuKolom tengah akarRef={akar}>
+          <h1 tabIndex={-1}>{pesan('tulis.judul')}</h1>
+          <p>{pesan('tulis.khususMandarin')}</p>
+        </TataLetakSatuKolom>
+      </TataLetakBertab>
+    );
+  }
+
+  return (
+    <TataLetakBertab aktif="menulis">
+      <TataLetakSatuKolom akarRef={akar} kelas="tulis">
+        <h1 className="judul judul--besar" tabIndex={-1}>{pesan('tulis.kepala')}</h1>
+        <p className="teks-kedua">{pesan('tulis.dikuasai', { n: kuasai, total: semua.length })}</p>
+        <BatangKemajuan nilai={kuasai / Math.max(1, semua.length)} label={pesan('tulis.dikuasai', { n: kuasai, total: semua.length })} />
+        {lanjut.length > 0 ? (
+          <Tombol onKlik={() => router.go(alamatLatihan(lanjut.join('')))}>
+            <Ikon nama="pensil" />{pesan('tulis.lanjutkan', { huruf: lanjut.join('') })}
+          </Tombol>
+        ) : null}
+        <ul className="tulis__legenda">
+          {LEGENDA.map((k) => <li key={k}><span className={`tulis__contoh tulis__contoh--${k}`} aria-hidden="true" />{teksKeadaan(k)}</li>)}
+        </ul>
+        <LatihBebas berdata={data.berdata} />
+        {data.unit.map((u) => <Unit key={u.id} unit={u} />)}
+      </TataLetakSatuKolom>
+    </TataLetakBertab>
+  );
+}
+
+/** Latihan dari Hanzi yang diketik sendiri. */
+function LatihBebas({ berdata }: { berdata: ReadonlySet<string> }) {
+  const router = useRouter();
+  const [teks, setTeks] = useState('');
+  const [ditolak, setDitolak] = useState(false);
+
+  const latih = (e: FormEvent): void => {
+    e.preventDefault();
+    if (!adaHanzi(teks)) return;
+    const aksara = bisaDilatih(teks, berdata);
+    if (aksara.length === 0) { setDitolak(true); return; }
+    router.go(alamatLatihan(aksara.join('')));
+  };
+
+  return (
+    <form className="tulis__bebas" onSubmit={latih}>
+      <div className="tulis__baris">
+        <input
+          className="tulis__isian hanzi" lang="zh-CN" type="text" value={teks} placeholder={pesan('tulis.isian.contoh')}
+          aria-label={pesan('tulis.isian.label')} autoComplete="off" onChange={(e) => { setTeks(e.target.value); setDitolak(false); }}
+        />
+        <button type="submit" className="btn btn--kedua btn--kecil" disabled={!adaHanzi(teks)}>{pesan('tulis.isian.latih')}</button>
+      </div>
+      <div role="alert">{ditolak ? <p className="tulis__tolak">{pesan('tulis.isian.tolak')}</p> : null}</div>
+    </form>
+  );
+}
+
+/** Kotak-kotak aksara satu unit. */
+function Unit({ unit }: { unit: UnitTulis }) {
+  const session = useSession();
+  const router = useRouter();
+  const library = session.library;
+  const belum = unit.chars.filter((c) => !library.dikuasai(c));
+  return (
+    <section className="tulis__unit" style={gayaVar({ '--warna-unit': warnaUnit(unit.indeks) })}>
+      <div className="tulis__kepala">
+        <div>
+          <p className="tulis__label">{unit.title}</p>
+          <h2 className="tulis__sub">{unit.subtitle}</h2>
+        </div>
+        <span className="tulis__hitung">{unit.chars.length - belum.length}/{unit.chars.length}</span>
+        <button
+          type="button" className="tulis__main" aria-label={pesan('tulis.unit.latih', { unit: unit.title })} disabled={belum.length === 0}
+          onClick={() => router.go(alamatLatihan(belum.slice(0, SESI_UNIT).join('')))}
+        >
+          <Ikon nama="main" ukuran={16} />
+        </button>
+      </div>
+      <ul className="tulis__kisi">
+        {unit.chars.map((c) => {
+          const k: Keadaan = library.dikuasai(c) ? 'kuasai' : library.status(c) ? 'pernah' : 'belum';
+          return (
+            <li key={c}>
+              <a className={`tulis__huruf tulis__huruf--${k} hanzi`} lang="zh-CN" href={`#${alamatTulis(c)}`} aria-label={pesan('tulis.kotak', { huruf: c, status: teksKeadaan(k) })}>{c}</a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
