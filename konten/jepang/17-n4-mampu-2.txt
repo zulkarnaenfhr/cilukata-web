@@ -1,0 +1,158 @@
+# Bagian 7 · Kemampuan, perubahan, pengandaian (N4), unit 57-59: ば と なら, perkiraan, そうです dan すぎます.
+
+@unit ja-b57 | ば と なら | Tiga macam "kalau"
+@panduan ば dan と
+**ば** berarti "asalkan": **行けば** (asalkan pergi), **安ければ** (asalkan murah).
+**と** dipakai untuk hal yang selalu terjadi: **春になると、桜が咲きます** (setiap musim semi, sakura mekar).
+@panduan なら
+**なら** berarti "kalau soal itu": **京都なら、秋がきれいです** (kalau Kyoto, musim gugurnya indah).
+@kata Asalkan dan setiap kali
+行[い]けば | asalkan pergi
+読[よ]めば | asalkan membaca
+食[た]べれば | asalkan makan
+すれば | asalkan melakukan
+安[やす]ければ | asalkan murah
+よければ | jika berkenan
+春[はる] に なる と | setiap musim semi tiba
+右[みぎ] に 曲[ま]がる と | begitu belok kanan
+日本[にほん] なら | kalau soal Jepang
+@kata Mesin dan gedung
+機械[きかい] | mesin
+ボタン | tombol
+自動[じどう]ドア | pintu otomatis
+自動販売機[じどうはんばいき] | mesin penjual otomatis
+売[う]り場[ば] | bagian penjualan
+お釣[つ]り | uang kembalian
+エレベーター | lift
+エアコン | pendingin ruangan
+暖房[だんぼう] | pemanas ruangan
+@kata Alam dan musim
+花見[はなみ] | piknik melihat bunga sakura
+紅葉[こうよう] | daun yang berubah merah
+梅雨[つゆ] | musim hujan di Jepang
+落[お]ち葉[ば] | daun yang gugur
+芽[め] | tunas
+葉[は] | daun
+枝[えだ] | ranting
+根[ね] | akar
+種[たね] | benih
+@kalimat Kalau begini
+春[はる]~に~なる と 、 桜[さくら] が 咲[さ]きます 。 | Setiap musim semi, sakura mekar.
+この~ボタン~を~押[お]す と 、 水[みず] が 出[で]ます 。 | Kalau tombol ini ditekan, air keluar.
+右[みぎ] に 曲[ま]がる と 、 銀行[ぎんこう] が あります 。 | Begitu belok kanan, ada bank.
+安[やす]ければ 、 買[か]います 。 | Asalkan murah, saya beli.
+毎日[まいにち]~練習[れんしゅう]すれば 、 上手[じょうず] に なります 。 | Asalkan berlatih tiap hari, kamu akan pandai.
+京都[きょうと] なら 、 秋[あき]~が~きれい です 。 | Kalau Kyoto, musim gugurnya indah.
+? Bentuk "asalkan" dari 行きます: | | 行[い]けば | 行[い]くば | 行[い]きば
+? Bentuk "asalkan" dari 安い: | | 安[やす]ければ | 安[やす]いば | 安[やす]いれば
+@dialog Percakapan: Mesin minuman | Cara membeli
+Andi: この 機械[きかい]~の~使[つか]い方[かた]~が~わかりません 。 | Saya tidak mengerti cara memakai mesin ini.
+Yumi: お金[かね] を 入[い]れて 、 ボタン を 押[お]す と 、 ジュース が 出[で]ます 。 | Kalau uang dimasukkan lalu tombol ditekan, jusnya keluar.
+Andi: お釣[つ]り は ？ | Kembaliannya?
+Yumi: 下[した] から 出[で]ます よ 。 | Keluar dari bawah.
+Andi: お茶[ちゃ] なら 、 どれ が おいしい です か 。 | Kalau teh, yang mana yang enak?
+Yumi: この 緑[みどり] の が おいしい です 。 | Yang hijau ini enak.
+
+@unit ja-b58 | たぶん の いいかた | Mungkin dan seharusnya
+@panduan かもしれません dan でしょう
+**かもしれません** berarti mungkin (belum pasti). **でしょう** berarti kira-kira akan, sering dipakai dalam prakiraan cuaca.
+@panduan はずです
+**はずです** berarti "seharusnya" karena ada alasan yang jelas: **来るはずです**. Kata benda memakai **の**: **休みのはずです**.
+@kata Perkiraan
+雨[あめ] かもしれません | mungkin hujan
+来[こ]ない かもしれません | mungkin tidak datang
+忘[わす]れた かもしれません | mungkin saya sudah lupa
+晴[は]れる でしょう | diperkirakan akan cerah
+寒[さむ]く なる でしょう | diperkirakan akan menjadi dingin
+知[し]っている はず です | seharusnya tahu
+来[く]る はず です | seharusnya datang
+休[やす]み の はず です | seharusnya libur
+簡単[かんたん] な はず です | seharusnya mudah
+@kata Barang hilang
+落[お]とします | menjatuhkan
+なくします | kehilangan
+探[さが]します | mencari
+見[み]つけます | menemukan
+見[み]つかります | berhasil ketemu
+落[お]とし物[もの] | barang temuan yang terjatuh
+ポケット | saku
+引[ひ]き出[だ]し | laci
+ロッカー | loker
+@kata Angkasa dan masa depan
+宇宙[うちゅう] | luar angkasa
+地球[ちきゅう] | bumi
+惑星[わくせい] | planet
+火星[かせい] | Mars
+ロケット | roket
+宇宙飛行士[うちゅうひこうし] | astronaut
+ロボット | robot
+発明[はつめい] | penemuan alat baru
+未来[みらい] | zaman yang akan datang
+@kalimat Mungkin begitu
+明日[あした]~は~雨[あめ] かもしれません 。 | Besok mungkin hujan.
+鍵[かぎ]~は かばん の 中[なか] かもしれません 。 | Kuncinya mungkin di dalam tas.
+田中[たなか]~さん~は~もう 着[つ]いた はず です 。 | Tanaka seharusnya sudah sampai.
+今日[きょう]~は~日曜日[にちようび] だ から 、 図書館[としょかん]~は~休[やす]み の はず です 。 | Hari ini Minggu, jadi perpustakaan seharusnya libur.
+午後[ごご] は 晴[は]れる でしょう 。 | Siang nanti diperkirakan cerah.
+未来[みらい]~に~は 、 ロボット~が~先生[せんせい]~に なる かもしれません 。 | Di masa depan, mungkin robot menjadi guru.
+? Mana yang berarti "mungkin tidak datang"? | | 来[こ]ない かもしれません | 来[こ]ない はず です | 来[く]る かもしれません
+? Isi yang kosong: "seharusnya libur" | 休[やす]み ＿ はず です 。 | の | な | だ
+@dialog Percakapan: Kunci hilang | Mencari bersama
+Andi: ロッカー の 鍵[かぎ] を なくしました 。 | Kunci loker saya hilang.
+Yumi: ポケット の 中[なか] は 見[み]ました か 。 | Sudah lihat di dalam saku?
+Andi: はい 。 でも 、 ありません でした 。 | Sudah. Tetapi tidak ada.
+Yumi: 教室[きょうしつ] に 忘[わす]れた かもしれません ね 。 | Mungkin tertinggal di kelas.
+Andi: あ 、 机[つくえ]~の~上[うえ] に ありました 。 | Ah, ada di atas meja.
+Yumi: 見[み]つかって よかった です ね 。 | Syukurlah ketemu.
+
+@unit ja-b59 | そうです と すぎます | Kelihatannya, katanya, dan terlalu
+@panduan Dua macam そうです
+**おいしそうです** (kata sifat tanpa い) berarti **kelihatannya** enak. **おいしいそうです** (kata sifat utuh) berarti **katanya** enak.
+@panduan すぎます, やすい, にくい
+**食べすぎます** (makan berlebihan), **高すぎます** (terlalu mahal). **使いやすい** (mudah dipakai), **読みにくい** (sulit dibaca).
+@kata Kelihatan dan terlalu
+おいしそう です | kelihatannya enak
+重[おも]そう です | kelihatannya berat
+元気[げんき] そう です | kelihatannya sehat
+降[ふ]り そう です | tampaknya akan turun hujan
+雨[あめ] だ そう です | katanya hujan
+食[た]べ すぎます | makan berlebihan
+高[たか] すぎます | terlalu mahal
+使[つか]い やすい | mudah dipakai
+読[よ]み にくい | sulit dibaca
+@kata Rasa makanan
+味[あじ] | rasa di lidah
+におい | bau, aroma
+苦[にが]い | pahit
+酸[す]っぱい | asam
+しょっぱい | asin
+ご馳走[ちそう] | hidangan istimewa
+弁当箱[べんとうばこ] | kotak bekal
+量[りょう] | banyaknya porsi
+旬[しゅん] | musim terbaik suatu makanan
+@kata Rupa benda
+形[かたち] | bentuk
+色[いろ] | warna
+模様[もよう] | motif, corak
+大[おお]きさ | ukuran besarnya
+重[おも]さ | bobot
+長[なが]さ | ukuran panjangnya
+丈夫[じょうぶ] | kokoh, awet
+派手[はで] | mencolok
+地味[じみ] | kalem, tidak mencolok
+@kalimat Kesan dan kabar
+この ケーキ は おいしそう です 。 | Kue ini kelihatannya enak.
+雨[あめ]~が 降[ふ]り そう です 。 | Tampaknya akan turun hujan.
+天気予報[てんきよほう]~に~よる~と 、 明日[あした]~は~雪[ゆき] だ そう です 。 | Menurut prakiraan cuaca, katanya besok turun salju.
+昨日[きのう]~は~食[た]べ すぎました 。 | Kemarin saya makan berlebihan.
+この 靴[くつ] は 歩[ある]き やすい です 。 | Sepatu ini enak dipakai berjalan.
+字[じ]~が~小[ちい]さすぎて 、 読[よ]み にくい です 。 | Hurufnya terlalu kecil sehingga sulit dibaca.
+? Mana yang berarti "kelihatannya enak"? | | おいしそう です | おいしい そう です | おいしい はず です
+? Mana yang berarti "katanya hujan"? | | 雨[あめ] だ そう です | 雨[あめ] そう です | 雨[あめ] の そう です
+@dialog Percakapan: Di toko roti | Memilih roti
+Yumi: この パン 、 おいしそう です ね 。 | Roti ini kelihatannya enak, ya.
+Andi: この~店[みせ]~の~メロンパン は 有名[ゆうめい] だ そう です 。 | Katanya roti melon toko ini terkenal.
+Yumi: じゃあ 、 二[ふた]つ 買[か]いましょう 。 | Kalau begitu, ayo beli dua.
+Andi: これ は 大[おお]きすぎます 。 | Yang ini terlalu besar.
+Yumi: 小[ちい]さい の は 食[た]べ やすい です よ 。 | Yang kecil mudah dimakan.
+Andi: 本当[ほんとう] です ね 。 小[ちい]さい の に します 。 | Betul juga. Saya pilih yang kecil.

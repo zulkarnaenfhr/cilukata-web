@@ -1,0 +1,210 @@
+# Bagian 8 · Hubungan dan sopan santun (N4), unit 60-63: memberi dan menerima, keadaan benda, てしまう ておく てみる.
+
+@bagian ja-s8 | Bagian 8 · Memberi, pasif, keigo | ひととのかかわり | Memberi dan menerima, keadaan benda, pasif, menyuruh, dan bahasa hormat. | N4
+
+@unit ja-b60 | あげます もらいます | Memberi dan menerima
+@panduan あげます dan くれます
+**あげます** dipakai saat memberi kepada orang lain: **友だちに本をあげます**. **くれます** dipakai saat orang lain memberi kepada **saya**: **友だちが本をくれます**.
+@panduan もらいます
+**もらいます** berarti menerima. Orang yang memberi ditandai **に** atau **から**: **母にもらいました** (menerima dari ibu).
+@kata Memberi dan menerima
+あげます | memberi kepada orang lain
+くれます | memberi kepada saya
+もらいます | menerima, mendapat
+あげました | sudah memberikan
+くれました | sudah memberi saya
+もらいました | sudah mendapat
+交換[こうかん]します | bertukar
+配[くば]ります | membagikan
+受[う]け取[と]ります | mengambil kiriman
+@kata Hari istimewa
+お正月[しょうがつ] | tahun baru
+お年玉[としだま] | uang tahun baru untuk anak
+年賀状[ねんがじょう] | kartu ucapan tahun baru
+記念日[きねんび] | hari peringatan
+お祝[いわ]い | perayaan, ucapan selamat
+お礼[れい] | tanda terima kasih
+お返[かえ]し | balasan atas pemberian
+包装紙[ほうそうし] | kertas kado
+リボン | pita
+@kata Macam hadiah
+花束[はなたば] | buket bunga
+お小遣[こづか]い | uang saku
+飴[あめ] | permen
+クッキー | kue kering
+図書券[としょけん] | voucer buku
+色鉛筆[いろえんぴつ] | pensil warna
+画用紙[がようし] | kertas gambar
+腕時計[うでどけい] | jam tangan
+筆箱[ふでばこ] | kotak pensil
+@kalimat Siapa memberi siapa
+私[わたし]~は~友[とも]だち~に~本[ほん] を あげました 。 | Saya memberi teman sebuah buku.
+母[はは]~に~腕時計[うでどけい] を もらいました 。 | Saya mendapat jam tangan dari ibu.
+祖母[そぼ]~が~お年玉[としだま] を くれました 。 | Nenek memberi saya uang tahun baru.
+これ~は 父[ちち]~に~もらった カメラ です 。 | Ini kamera pemberian ayah.
+誕生日[たんじょうび]~に~何[なに] を もらいました か 。 | Waktu ulang tahun kamu mendapat apa?
+友[とも]だち~と~カード を 交換[こうかん]しました 。 | Saya bertukar kartu dengan teman.
+? Isi yang kosong: "Teman memberi saya buku." | 友[とも]だち が 本[ほん] を ＿ 。 | くれました | あげました | もらいました
+? Isi yang kosong: "Saya mendapat buku dari ibu." | 母[はは] に 本[ほん] を ＿ 。 | もらいました | くれました | あげました
+@dialog Percakapan: Hadiah ulang tahun | Dapat apa?
+Yumi: その 腕時計[うでどけい] 、 かっこいい です ね 。 | Jam tanganmu keren.
+Andi: ありがとう 。 誕生日[たんじょうび]~に~父[ちち] が くれました 。 | Terima kasih. Ayah memberikannya pada ulang tahun saya.
+Yumi: ほか に も 何[なに]~か もらいました か 。 | Dapat hadiah lain juga?
+Andi: はい 、 姉[あね]~に~筆箱[ふでばこ] を もらいました 。 | Ya, saya mendapat kotak pensil dari kakak perempuan.
+Yumi: これ 、 私[わたし]~から~の プレゼント です 。 どうぞ 。 | Ini hadiah dari saya. Silakan.
+Andi: わあ 、 ありがとう ございます 。 | Wah, terima kasih banyak.
+
+@unit ja-b61 | てあげます てもらいます | Berbuat baik untuk orang
+@panduan てあげます dan てくれます
+Bentuk て ditambah **あげます** berarti melakukan untuk orang lain. Ditambah **くれます** berarti orang lain melakukannya untuk saya.
+@panduan てもらいます
+Bentuk て ditambah **もらいます** berarti saya mendapat bantuan itu: **先輩に教えてもらいました** (saya diajari kakak kelas). Kepada orang yang lebih tua, jangan pakai **てあげます** karena terdengar menyombong.
+@kata Kebaikan
+手伝[てつだ]って あげます | membantunya
+手伝[てつだ]って もらいます | dibantu
+手伝[てつだ]って くれます | membantu saya
+教[おし]えて あげます | mengajarinya
+教[おし]えて もらいます | diajari
+教[おし]えて くれます | mengajari saya
+貸[か]して くれます | meminjami saya
+読[よ]んで あげます | membacakan untuknya
+作[つく]って もらいます | dibuatkan
+@kata Peduli sesama
+思[おも]いやり | kepedulian
+協力[きょうりょく] | kerja sama
+感謝[かんしゃ] | rasa terima kasih
+道案内[みちあんない] | menunjukkan jalan
+お年寄[としよ]り | orang lanjut usia
+迷子[まいご] | anak yang terpisah dari orang tuanya
+近所[きんじょ] | lingkungan sekitar rumah
+ボランティア | relawan
+募金[ぼきん] | penggalangan dana
+@kata Menolong
+助[たす]けます | menolong
+運[はこ]びます | mengangkut
+譲[ゆず]ります | memberikan tempat, mengalah
+支[ささ]えます | menopang
+励[はげ]まします | menyemangati
+直[なお]します | memperbaiki
+掃[は]きます | menyapu
+拭[ふ]きます | mengelap
+ほうき | sapu
+@kalimat Saling membantu
+私[わたし]~は~弟[おとうと]~に~絵本[えほん] を 読[よ]んで あげました 。 | Saya membacakan buku cerita untuk adik.
+先輩[せんぱい]~に~数学[すうがく] を 教[おし]えて もらいました 。 | Saya diajari matematika oleh kakak kelas.
+友[とも]だち~が~傘[かさ] を 貸[か]して くれました 。 | Teman meminjami saya payung.
+母[はは]~に~お弁当[べんとう] を 作[つく]って もらいました 。 | Saya dibuatkan bekal oleh ibu.
+お年寄[としよ]り~の~荷物[にもつ] を 持[も]って あげました 。 | Saya membawakan barang orang lanjut usia.
+手伝[てつだ]って~くれて~ありがとう 。 | Terima kasih sudah membantu saya.
+? Isi yang kosong: "Guru mengajari saya kanji." | 先生[せんせい] が 漢字[かんじ] を 教[おし]えて ＿ 。 | くれました | もらいました | あげました
+? Isi yang kosong: "Saya dibantu ayah." | 父[ちち] に 手伝[てつだ]って ＿ 。 | もらいました | くれました | あげました
+@dialog Percakapan: Anak tersesat | Di pusat perbelanjaan
+Yumi: 昨日[きのう]~は~迷子[まいご] の 子[こ] を 助[たす]けました 。 | Kemarin saya menolong anak yang terpisah dari orang tuanya.
+Andi: どう しました か 。 | Lalu bagaimana?
+Yumi: 受付[うけつけ]~まで~一緒[いっしょ]~に~行[い]って あげました 。 | Saya antar dia sampai ke meja informasi.
+Andi: お母[かあ]さん は 見[み]つかりました か 。 | Apakah ibunya ketemu?
+Yumi: はい 。 お母[かあ]さん が 放送[ほうそう] を 聞[き]いて 来[き]て くれました 。 | Ya. Ibunya mendengar pengumuman lalu datang.
+Andi: ゆみ~さん は 優[やさ]しい です ね 。 | Yumi baik hati, ya.
+
+@unit ja-b62 | じどうし と たどうし | Keadaan benda
+@panduan Dua kata kerja
+Sebagian kata kerja berpasangan. Dengan **を**, ada yang melakukan: **ドアを開けます** (membuka pintu). Dengan **が**, benda itu berubah sendiri: **ドアが開きます** (pintunya terbuka).
+@panduan ています dan てあります
+**開いています** menyatakan keadaan: sedang terbuka. **書いてあります** berarti sudah ditulis oleh seseorang dan masih ada.
+@kata Terbuka dan menyala
+開[あ]きます | terbuka
+閉[し]まります | tertutup
+つきます | menyala
+消[き]えます | padam
+開[あ]いています | dalam keadaan terbuka
+閉[し]まっています | dalam keadaan tertutup
+消[き]えています | dalam keadaan padam
+書[か]いて あります | sudah ditulis (masih ada)
+置[お]いて あります | sudah diletakkan (masih ada)
+@kata Rusak dan jatuh
+壊[こわ]れます | menjadi rusak
+壊[こわ]します | merusakkan
+割[わ]れます | pecah
+割[わ]ります | memecahkan
+落[お]ちます | jatuh
+汚[よご]れます | menjadi kotor
+汚[よご]します | mengotori
+並[なら]べます | menata berjajar
+決[き]まります | sudah ditetapkan
+@kata Benda di ruangan
+黒板[こくばん] | papan tulis
+掲示板[けいじばん] | papan pengumuman
+ポスター | poster
+カレンダー | kalender
+カーテン | tirai
+花瓶[かびん] | vas bunga
+茶碗[ちゃわん] | mangkuk nasi
+ガラス | kaca
+蛇口[じゃぐち] | keran air
+@kalimat Keadaannya
+窓[まど]~が 開[あ]いています 。 | Jendelanya terbuka.
+黒板[こくばん]~に~名前[なまえ] が 書[か]いて あります 。 | Di papan tulis tertulis nama.
+風[かぜ]~で~ドア が 閉[し]まりました 。 | Pintunya tertutup karena angin.
+教室[きょうしつ]~の~電気[でんき] が 消[き]えています 。 | Lampu kelas padam.
+机[つくえ]~の~上[うえ]~に~辞書[じしょ] が 置[お]いて あります 。 | Di atas meja sudah diletakkan kamus.
+弟[おとうと]~が~花瓶[かびん] を 割[わ]りました 。 | Adik laki-laki saya memecahkan vas.
+? Isi yang kosong: "Pintunya terbuka sendiri." | ドア が ＿ 。 | 開[あ]きます | 開[あ]けます | 閉[し]まります
+? Isi yang kosong: "Saya membuka pintu." | ドア を ＿ 。 | 開[あ]けます | 開[あ]きます | 閉[し]めます
+@dialog Percakapan: Sebelum pulang | Memeriksa kelas
+Guru: 窓[まど] は 閉[し]まっています か 。 | Apakah jendelanya sudah tertutup?
+Andi: いいえ 、 一[ひと]つ 開[あ]いています 。 | Belum, ada satu yang terbuka.
+Guru: じゃあ 、 閉[し]めて ください 。 | Kalau begitu, tolong tutup.
+Andi: はい 。 電気[でんき] も 消[け]します か 。 | Baik. Lampunya juga saya matikan?
+Guru: ええ 、 お願[ねが]いします 。 | Ya, tolong.
+Andi: 先生[せんせい] 、 掲示板[けいじばん] の ポスター が 落[お]ちています 。 | Pak, poster di papan pengumuman jatuh.
+
+@unit ja-b63 | てしまう ておく てみる | Terlanjur, bersiap, dan mencoba
+@panduan てしまいます
+Bentuk て ditambah **しまいます** berarti selesai sampai habis, atau terlanjur (dengan rasa menyesal): **忘れてしまいました**.
+@panduan ておきます dan てみます
+**ておきます** berarti melakukan lebih dulu sebagai persiapan. **てみます** berarti mencoba: **食べてみます** (coba makan).
+@kata Terlanjur, bersiap, mencoba
+忘[わす]れて しまいました | terlanjur lupa
+壊[こわ]して しまいました | tidak sengaja merusakkan
+食[た]べて しまいました | sudah dimakan habis
+読[よ]んで しまいました | sudah selesai dibaca semua
+買[か]って おきます | membeli lebih dulu
+用意[ようい]して おきます | menyediakan sebelumnya
+着[き]て みます | mencoba memakai baju
+食[た]べて みます | mencoba makan
+作[つく]って みます | mencoba membuat
+@kata Perlengkapan berkemah
+テント | tenda
+寝袋[ねぶくろ] | kantong tidur
+懐中電灯[かいちゅうでんとう] | senter
+虫[むし]よけ | penangkal serangga
+救急箱[きゅうきゅうばこ] | kotak obat darurat
+雨具[あまぐ] | perlengkapan hujan
+飲[の]み水[みず] | air untuk diminum
+非常食[ひじょうしょく] | makanan cadangan darurat
+たき火[び] | api unggun
+@kata Keadaan darurat
+避難[ひなん]します | mengungsi
+避難訓練[ひなんくんれん] | latihan evakuasi
+避難場所[ひなんばしょ] | tempat pengungsian
+消防車[しょうぼうしゃ] | mobil pemadam kebakaran
+救急車[きゅうきゅうしゃ] | ambulans
+警察官[けいさつかん] | petugas polisi
+火事[かじ] | kebakaran
+逃[に]げます | menyelamatkan diri
+揺[ゆ]れます | berguncang
+@kalimat Persiapan dan percobaan
+宿題[しゅくだい] を 忘[わす]れて しまいました 。 | Aduh, saya terlanjur lupa PR.
+旅行[りょこう]~の~まえ~に~切符[きっぷ] を 買[か]って おきます 。 | Sebelum bepergian, saya beli tiket lebih dulu.
+この 服[ふく] を 着[き]て みて も いい です か 。 | Bolehkah saya mencoba baju ini?
+水[みず]~と~非常食[ひじょうしょく] を 用意[ようい]して おきます 。 | Saya menyediakan air dan makanan darurat.
+日本[にほん]~の~料理[りょうり] を 作[つく]って みたい です 。 | Saya ingin mencoba memasak masakan Jepang.
+大切[たいせつ] な 花瓶[かびん] を 割[わ]って しまいました 。 | Saya tidak sengaja memecahkan vas berharga.
+? Mana yang berarti "mencoba makan"? | | 食[た]べて みます | 食[た]べて おきます | 食[た]べて しまいます
+? Mana yang berarti "membeli lebih dulu"? | | 買[か]って おきます | 買[か]って しまいます | 買[か]って みます
+@dialog Percakapan: Latihan evakuasi | Saat gempa
+Guru: 今日[きょう]~は~避難訓練[ひなんくんれん] を します 。 | Hari ini kita latihan evakuasi.
+Guru: 揺[ゆ]れたら 、 机[つくえ]~の~下[した]~に~入[はい]って ください 。 | Kalau ada guncangan, masuklah ke bawah meja.
+Andi: その あと 、 どこ へ 逃[に]げます か 。 | Sesudah itu, menyelamatkan diri ke mana?
+Guru: 運動場[うんどうじょう] です 。 避難場所[ひなんばしょ] を 覚[おぼ]えて おいて ください 。 | Ke lapangan. Ingatlah tempat pengungsiannya.
+Andi: はい 。 うち で も 家族[かぞく]~と~話[はな]して おきます 。 | Baik. Di rumah juga akan saya bicarakan dengan keluarga.
