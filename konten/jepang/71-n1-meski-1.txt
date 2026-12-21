@@ -1,0 +1,111 @@
+# Bagian 33 · Meski dan tanpa peduli (N1), unit 209-210: とはいえ, といえども.
+
+@bagian ja-s33 | Bagian 33 · Meski dan tanpa peduli | 逆接と例外 | Meski keadaannya begitu, hal lain tetap berlaku | N1
+
+@unit ja-b209 | とはいえ | Meski dibilang
+@panduan とはいえ
+Kata benda atau bentuk biasa ditambah **とはいえ** berarti **meski dikatakan begitu**: **暦の上では秋とはいえ、まだ暑い** (meski menurut kalender sudah musim gugur, masih panas).
+@panduan Kenyataan yang berbeda
+Kalimat pertama berisi keadaan yang diakui, kalimat kedua mengatakan sesuatu yang tidak sesuai harapan. Lebih tulis dan lebih tegas daripada **といっても**.
+@kata Menurut kalender
+暦[こよみ] | kalender tradisional
+暦[こよみ]の上[うえ] | menurut penanggalan
+立春[りっしゅん] | awal musim semi menurut kalender
+立夏[りっか] | awal musim panas menurut kalender
+立秋[りっしゅう] | awal musim gugur menurut kalender
+立冬[りっとう] | awal musim dingin menurut kalender
+寒[かん]の戻[もど]り | dingin yang kembali di musim semi
+春先[はるさき] | awal musim semi
+三寒四温[さんかんしおん] | selang-seling tiga hari dingin empat hari hangat
+残暑[ざんしょ] | sisa panas sesudah musim panas
+@kata Panas dan dingin
+猛暑日[もうしょび] | hari dengan suhu amat panas
+熱帯夜[ねったいや] | malam yang tetap panas
+夏日[なつび] | hari dengan suhu 25 derajat atau lebih
+真夏日[まなつび] | hari dengan suhu 30 derajat atau lebih
+冬日[ふゆび] | hari yang suhunya di bawah nol
+梅雨明[つゆあ]け | berakhirnya musim hujan
+入梅[にゅうばい] | mulai musim hujan
+梅雨寒[つゆざむ]い | dingin di tengah musim hujan
+日向[ひなた] | tempat yang kena matahari
+木陰[こかげ] | bayangan pohon
+@kata Menyiasati cuaca
+避暑[ひしょ] | menghindari panas
+避寒[ひかん] | menghindari dingin
+朝晩[あさばん] | pagi dan malam
+寒暖差[かんだんさ] | selisih suhu panas dingin
+季節外[きせつはず]れ | tidak sesuai musimnya
+体感[たいかん] | suhu yang dirasakan badan
+薄着[うすぎ] | berpakaian tipis
+厚着[あつぎ] | berpakaian tebal
+防寒[ぼうかん] | perlindungan dari dingin
+湯[ゆ]たんぽ | botol penghangat berisi air panas
+@kalimat Meski
+暦[こよみ]~の~上[うえ]~では~秋[あき] とはいえ、~まだ~暑[あつ]い~日[ひ]~が~続[つづ]きます 。 | Meski menurut kalender sudah musim gugur, hari panas masih berlanjut.
+春先[はるさき]~とはいえ、~朝晩[あさばん]~は~冷[ひ]え込[こ]みます 。 | Meski sudah awal musim semi, pagi dan malam tetap dingin.
+子[こ]ども~とはいえ、~約束[やくそく]~は~守[まも]らなければ なりません 。 | Meski masih anak-anak, janji harus ditepati.
+日本[にほん]~に~住[す]んで~三年[さんねん]~とはいえ、~まだ 知[し]らない こと が 多[おお]い です 。 | Meski sudah tiga tahun tinggal di Jepang, masih banyak yang belum saya tahu.
+夏[なつ]~とはいえ、~山[やま]~の~上[うえ]~は~肌寒[はだざむ]い です 。 | Meski musim panas, di atas gunung terasa dingin.
+三寒四温[さんかんしおん]~で、~暖[あたた]かい~日[ひ]~と~寒[さむ]い~日[ひ]~が~交互[こうご]~に 来[き]ます 。 | Saat tiga hari dingin diselingi hari hangat, cuaca silih berganti.
+? Isi yang kosong: "Meski menurut kalender sudah musim gugur, hari panas masih berlanjut." | 暦[こよみ] の 上[うえ] では 秋[あき] ＿ 、 まだ 暑[あつ]い 日[ひ] が 続[つづ]きます 。 | とはいえ | べく | まみれ
+@dialog Percakapan: Awal musim gugur | Di jalan sekolah
+Yumi: 今日[きょう] も 暑[あつ]い です ね 。 | Hari ini panas juga, ya.
+Andi: 暦[こよみ]~の~上[うえ]~では~立秋[りっしゅう]~とは いえ 、~まだ 夏[なつ] みたい です 。 | Meski menurut kalender sudah awal musim gugur, masih seperti musim panas.
+Yumi: 朝晩[あさばん] は 少[すこ]し 涼[すず]しく なりました よ 。 | Pagi dan malam sedikit lebih sejuk.
+Andi: 寒暖差[かんだんさ] で 風邪[かぜ] を 引[ひ]かない よう に しましょう 。 | Mari jaga supaya tidak masuk angin karena selisih suhu.
+Yumi: そう です ね 。~薄着[うすぎ] は やめます 。 | Benar. Saya tidak akan berpakaian terlalu tipis.
+Andi: 私[わたし] も 気[き]を つけます 。 | Saya juga berhati-hati.
+
+@unit ja-b210 | といえども | Sekalipun
+@panduan といえども
+Kata benda ditambah **といえども** berarti **sekalipun**, **meski ... sekalipun**: **王様といえども、法律を破ってはいけません** (sekalipun raja, tidak boleh melanggar hukum).
+@panduan Tidak ada pengecualian
+Dipakai untuk menegaskan bahwa orang atau hal yang dianggap istimewa pun tidak terkecuali. Ragam tulis dan tegas.
+@kata Aturan dan hukuman
+特例[とくれい] | pengecualian aturan
+免除[めんじょ] | pembebasan dari kewajiban
+情[なさ]け容赦[ようしゃ] | belas kasihan yang diberikan
+掟[おきて] | aturan adat yang harus ditaati
+罰則[ばっそく] | ketentuan hukuman
+罰[ばつ] | hukuman
+規律[きりつ] | disiplin
+秩序[ちつじょ] | ketertiban
+慣例[かんれい] | kebiasaan yang berlaku
+前例[ぜんれい] | contoh yang sudah ada
+@kata Orang yang berkuasa
+権力[けんりょく] | kekuasaan
+権威[けんい] | wibawa
+地位[ちい] | kedudukan
+特権[とっけん] | hak istimewa
+特別扱[とくべつあつか]い | perlakuan istimewa
+贔屓[ひいき] | berat sebelah karena suka
+手加減[てかげん] | melonggarkan kekuatan
+王様[おうさま] | raja
+総理[そうり] | perdana menteri
+大臣[だいじん] | menteri
+@kata Pihak yang berbeda
+融通[ゆうずう] | keluwesan menyesuaikan
+年少者[ねんしょうしゃ] | orang yang lebih muda
+未成年[みせいねん] | belum dewasa
+子供扱[こどもあつか]い | diperlakukan seperti anak kecil
+社長[しゃちょう] | pemimpin perusahaan
+裁判官[さいばんかん] | hakim
+慣習[かんしゅう] | adat kebiasaan
+目下[めした] | orang yang kedudukannya lebih rendah
+部外者[ぶがいしゃ] | orang di luar kelompok
+よそ者[もの] | pendatang dari luar
+@kalimat Sekalipun
+王様[おうさま] といえども 、~法律[ほうりつ]~を~破[やぶ]っては~いけません 。 | Sekalipun raja, tidak boleh melanggar hukum.
+社長[しゃちょう] といえども 、~規則[きそく]~は~守[まも]らなければ なりません 。 | Sekalipun direktur, aturan harus ditaati.
+子[こ]ども といえども 、~責任[せきにん]~は あります 。 | Sekalipun anak-anak, tetap ada tanggung jawab.
+特例[とくれい]~は~誰[だれ]~に~も~認[みと]められません 。 | Pengecualian tidak diizinkan untuk siapa pun.
+どんな~名人[めいじん] といえども 、~失敗[しっぱい]~する こと は あります 。 | Setinggi apa pun keahliannya, pasti pernah gagal.
+先生[せんせい]~は~誰[だれ]~にも~手加減[てかげん]~を しません 。 | Guru tidak pilih kasih kepada siapa pun.
+? Isi yang kosong: "Sekalipun raja, tidak boleh melanggar hukum." | 王様[おうさま] ＿ 、 法律[ほうりつ] を 破[やぶ]っては いけません 。 | といえども | べく | ずくめ
+@dialog Percakapan: Aturan sekolah | Di ruang guru
+Andi: 先生[せんせい] 、~携帯[けいたい]~は~持[も]って きて も いい です か 。 | Pak, boleh membawa ponsel?
+Sensei: 校則[こうそく] で 決[き]まって います から 、~だめ です 。 | Ada di aturan sekolah, jadi tidak boleh.
+Andi: 特例[とくれい]~は ありません か 。 | Apakah tidak ada pengecualian?
+Sensei: 六年生[ろくねんせい] といえども 、~同[おな]じ です 。 | Sekalipun kelas enam, sama saja.
+Andi: 分[わ]かりました 。~家[いえ] に 置[お]いて きます 。 | Mengerti. Akan saya tinggalkan di rumah.
+Sensei: ありがとう 。~助[たす]かります 。 | Terima kasih. Sangat membantu.
