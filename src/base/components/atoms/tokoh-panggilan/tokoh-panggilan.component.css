@@ -1,0 +1,24 @@
+/* Gaya komponen tokoh-panggilan. Warna wajah hanya lewat variabel tema (warna tokoh dari data). */
+.tokoh { display: inline-flex; flex: none; max-width: 100%; }
+.tokoh svg { height: auto; transition: transform 0.4s; }
+.tokoh[data-mendengar="ya"] svg { transform: rotate(-4deg); }
+.tokoh__putih { fill: var(--putih); }
+.tokoh__pupil { fill: var(--mata); }
+.tokoh__pipi { fill: var(--pipi); opacity: 0.55; }
+.tokoh__hidung { fill: var(--mulut); opacity: 0.18; }
+.tokoh__kerah { fill: var(--putih); opacity: 0.9; }
+.tokoh__kacamata { fill: none; stroke: var(--mata); stroke-width: 1.2; }
+.tokoh__senyum { fill: none; stroke: var(--mulut); stroke-width: 1.8; stroke-linecap: round; }
+.tokoh__rongga { fill: var(--mulut); }
+.tokoh__lidah { fill: var(--lidah); }
+.tokoh__bulu { fill: var(--bulu); }
+.tokoh__kepala-panda { fill: var(--putih); stroke: var(--nonaktif); stroke-width: 1.5; }
+.tokoh__mata, .tokoh__mulut { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .tokoh svg { animation: tokoh-goyang 1.6s ease-in-out infinite alternate; }
+  .tokoh__mata { animation: tokoh-kedip 3.4s infinite; }
+  .tokoh__mulut { animation: tokoh-ucap 0.28s ease-in-out infinite alternate; }
+  @keyframes tokoh-goyang { from { translate: 0 2px; } to { translate: 0 -3px; } }
+  @keyframes tokoh-kedip { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+  @keyframes tokoh-ucap { from { transform: scaleY(0.35); } to { transform: scaleY(1.15); } }
+}

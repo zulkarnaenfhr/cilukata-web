@@ -42,6 +42,10 @@ export const BENTUK: Record<string, string> = {
   simpan: '<path d="M6 3h12v18l-6-4-6 4z"/>',
   tersimpan: '<path d="M6 3h12v18l-6-4-6 4z" fill="currentColor"/>',
   ulang: '<path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 11l6-4v10l-6-4z"/>',
+  telepon: '<path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/>',
+  papanKetik: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+  kirim: '<path d="M4 12l16-8-6 16-3-6z"/>',
 };
 
 /** Nama ikon pelajaran dari materi (nama SF Symbol) ke ikon di berkas ini. Yang tidak dikenal memakai `buku`. */

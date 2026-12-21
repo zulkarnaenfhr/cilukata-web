@@ -6,6 +6,7 @@ import type { PwaPort, StatusPwa } from '@base/entity/pwa-port.model';
 import type { HasilDengar, NamaEfek, RecognitionPort, SesiDengar, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
 import { kamusNyata } from './kamus.testing';
 import { materiNyata, pinyinNyataMentah } from './materi.testing';
+import { ceritaNyata, panggilanNyata } from './panggilan.testing';
 
 /** Pengacak tetap (LCG) supaya urutan opsi di tes selalu sama. */
 export function acakTetap(benih = 7): () => number {
@@ -23,7 +24,17 @@ export class SuaraPalsu implements SpeechPort {
   supported = true;
   /** Bahasa yang dianggap punya suara. */
   suara = new Set<string>(['zh-CN', 'en-US']);
-  speak(teks: string, opsi?: { pelan?: boolean }): void { this.catatan.push(`${opsi?.pelan ? 'pelan' : 'speak'}:${teks}`); }
+  /** Pemberitahuan "selesai bicara" dari ucapan terakhir; tes memanggilnya lewat `selesaiBicara`. */
+  private selesai: (() => void) | null = null;
+  /** Nada ucapan terakhir yang diminta. */
+  nada: number | undefined;
+  speak(teks: string, opsi?: { pelan?: boolean; nada?: number; selesai?: () => void }): void {
+    this.catatan.push(`${opsi?.pelan ? 'pelan' : 'speak'}:${teks}`);
+    this.nada = opsi?.nada;
+    this.selesai = opsi?.selesai ?? null;
+  }
+  /** Menirukan mesin suara yang selesai membaca ucapan terakhir. */
+  selesaiBicara(): void { const f = this.selesai; this.selesai = null; f?.(); }
   speakAuto(teks: string): void { this.catatan.push(`auto:${teks}`); }
   speakSequence(daftar: readonly string[]): void { this.catatan.push(`urut:${daftar.join('|')}`); }
   stop(): void { this.catatan.push('stop'); }
@@ -72,13 +83,21 @@ export class PwaPalsu implements PwaPort {
   atur(status: StatusPwa): void { act(() => { this.status = status; for (const f of [...this.pendengar]) f(); }); }
 }
 
+/** Isi berkas data nyata untuk satu alamat (selain potongan kamus). */
+export function berkasUji(url: string): unknown {
+  if (url.includes('pinyin')) return pinyinNyataMentah();
+  if (url.includes('panggilan')) return panggilanNyata();
+  if (url.includes('cerita_vc')) return ceritaNyata();
+  return materiNyata(url.includes('course_en') ? 'english' : 'mandarin');
+}
+
 /** Sesi uji: materi dan kamus nyata dari public/data (zh dan en), penyimpanan baru, suara dan efek palsu. */
 export function sesiUji(deps: SessionDeps = {}): Session & { suara: SuaraPalsu; efek: EfekPalsu } {
   const suara = new SuaraPalsu();
   const efek = new EfekPalsu();
   const sesi = new Session({
     storage: new MemoryStorage(),
-    fetcher: (url) => (url.includes('/kamus/') ? kamusNyata(url) : Promise.resolve(url.includes('pinyin') ? pinyinNyataMentah() : materiNyata(url.includes('course_en') ? 'english' : 'mandarin'))),
+    fetcher: (url) => (url.includes('/kamus/') ? kamusNyata(url) : Promise.resolve(berkasUji(url))),
     speech: suara,
     sound: efek,
     random: acakTetap(),

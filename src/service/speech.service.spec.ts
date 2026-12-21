@@ -156,6 +156,18 @@ describe('SpeechService: membaca', () => {
     expect(mesin.dibatalkan).toBe(2);
   });
 
+  it('nada dan pemberitahuan selesai bicara (Video Call): selesai atau terputus sama-sama memanggilnya', () => {
+    const mesin = new MesinPalsu(SEMUA);
+    const s = buat(mesin);
+    let selesai = 0;
+    s.speak('你好', { nada: 1.15, selesai: () => { selesai++; } });
+    const u = mesin.diucapkan.at(-1)!;
+    expect(u.pitch).toBe(1.15);
+    u.onend!();
+    u.onerror!();
+    expect(selesai).toBe(2);
+  });
+
   it('speakAuto hanya membaca bila diizinkan (mis. soal dengar tidak dimatikan)', () => {
     const mesin = new MesinPalsu(SEMUA);
     let boleh = false;

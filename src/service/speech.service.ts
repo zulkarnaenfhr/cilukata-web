@@ -23,6 +23,8 @@ export interface UcapanBrowser {
   pitch: number;
   volume: number;
   voice: SuaraBrowser | null;
+  onend?: (() => void) | null;
+  onerror?: (() => void) | null;
 }
 
 /** Mesin suara browser (subset `SpeechSynthesis`). */
@@ -159,12 +161,16 @@ export class SpeechService implements SpeechPort {
     if (this.mesin && (this.mesin.speaking || this.mesin.pending)) this.mesin.cancel();
   }
 
-  speak(teks: string, opsi: { pelan?: boolean; bahasa?: string } = {}): void {
+  speak(teks: string, opsi: { pelan?: boolean; bahasa?: string; nada?: number; selesai?: () => void } = {}): void {
     if (!this.mesin || teks.trim() === '') return;
     try {
       this.segarkan();
       this.bersihkan();
-      this.mesin.speak(this.siapkan(teks, this.bahasaUntuk(teks, opsi.bahasa), opsi.pelan === true));
+      const u = this.siapkan(teks, this.bahasaUntuk(teks, opsi.bahasa), opsi.pelan === true);
+      if (opsi.nada !== undefined) u.pitch = opsi.nada;
+      // Selesai atau terputus sama-sama berarti tokoh sudah berhenti bicara.
+      if (opsi.selesai) u.onend = u.onerror = opsi.selesai;
+      this.mesin.speak(u);
     } catch {
       // Suara hanya pelengkap: galat mesin tidak boleh menjatuhkan pelajaran.
     }

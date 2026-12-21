@@ -26,6 +26,12 @@ export const WARNA = {
   /** Hiasan saja, bukan untuk teks. */
   headphone: '#FF8A1F',
   putih: '#FFFFFF',
+  /** Gambar tokoh Video Call (hiasan). */
+  mata: '#2B2B2B',
+  mulut: '#7A2E2E',
+  lidah: '#FF8A8A',
+  pipi: '#FF9EB5',
+  bulu: '#2F2F35',
 } as const;
 
 /** Warna unit menurut urutan, lalu berulang: ungu, biru, magenta, nila. Semuanya terbaca dengan teks putih. */

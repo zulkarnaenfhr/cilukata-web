@@ -1,0 +1,7 @@
+/* Gaya komponen kartu-tokoh. Warna hanya lewat variabel tema. */
+.kartu-tokoh { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 12px 8px; border: 2px solid var(--garis); border-radius: 16px; background: var(--kartu); text-align: center; }
+.kartu-tokoh[aria-pressed="true"] { border-width: 3px; border-color: var(--pilihan); background: var(--pilihan-muda); }
+.kartu-tokoh__gambar { display: flex; justify-content: center; width: 80px; height: 80px; overflow: hidden; border-radius: 50%; background: var(--pilihan-muda); }
+.kartu-tokoh__nama { font-family: var(--huruf-judul); font-size: 15px; font-weight: 800; }
+.kartu-tokoh__hz { font-size: 15px; font-weight: 600; color: var(--pilihan); }
+.kartu-tokoh__peran { font-size: 12px; color: var(--teks-kedua); }
