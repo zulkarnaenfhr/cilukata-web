@@ -1,0 +1,15 @@
+Sumber data goresan aksara Jepang di Cilukata Web
+=================================================
+
+1. KanjiVG (urutan goresan kana dan kanji)
+   Dipakai untuk: garis tengah tiap goresan kana (hiragana dan katakana) dan kanji yang dipakai pelajaran Jepang,
+   di public/data/goresan_ja.json. Hanya garis tengah yang diambil, diskalakan ke kotak 1024 x 1024 dan dipotong
+   menjadi titik berjarak tetap. Bentuk goresan di aplikasi dibuat dari garis tengah itu, jadi ini adalah turunan
+   dari karya KanjiVG.
+   Hak cipta: Ulrich Apel dan kontributor KanjiVG, 2009-2011 dan seterusnya.
+   Lisensi: Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).
+   Teks lisensi: https://creativecommons.org/licenses/by-sa/3.0/
+   Proyek KanjiVG: http://kanjivg.tagaini.net
+
+   Karena ini turunan, data goresan Jepang di atas ikut dilisensikan CC BY-SA 3.0 dengan pencantuman sumber ini.
+   Kode pembangunnya (tools/bangun-goresan-ja.mjs) tidak menyalin isi KanjiVG; berkas SVG-nya diberikan dari luar repo.
