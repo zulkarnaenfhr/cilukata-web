@@ -1,0 +1,109 @@
+# Bagian 29 · Tujuan dan cara (N1), unit 191-192: ながらに, をものともせず.
+
+@unit ja-b191 | ながらに | Sejak dari sananya
+@panduan ながらに
+**ながらに** dipakai dalam ungkapan tetap yang berarti **dalam keadaan**: **生まれながらに** (sejak lahir), **涙ながらに** (sambil berlinang air mata).
+@panduan ながらの
+Di depan kata benda memakai **ながらの**: **昔ながらの味** (rasa yang masih seperti dulu).
+@kata Bawaan lahir
+生来[せいらい] | pembawaan sejak lahir
+天性[てんせい] | tabiat alami
+天賦[てんぷ] | anugerah bakat
+持[も]ち前[まえ] | sifat yang memang dimiliki
+素養[そよう] | bekal dasar dari latihan
+才覚[さいかく] | kecerdikan mencari akal
+器量[きりょう] | kemampuan dan wibawa seseorang
+気質[きしつ] | watak khas
+気性[きしょう] | perangai
+柔和[にゅうわ] | lembut dan ramah raut wajahnya
+@kata Watak yang baik
+大胆[だいたん] | berani tanpa ragu
+豪快[ごうかい] | lepas dan besar gayanya
+素朴[そぼく] | sederhana tanpa dibuat-buat
+純朴[じゅんぼく] | polos dan tulus
+実直[じっちょく] | lurus dan jujur dalam bekerja
+意地[いじ]っ張[ぱ]り | keras kepala tidak mau mengalah
+いつもながら | seperti biasanya
+居[い]ながら | tanpa perlu beranjak
+郷愁[きょうしゅう] | rindu kampung halaman
+涙[なみだ]ながら | sambil berlinang air mata
+@kata Rumah zaman dulu
+古民家[こみんか] | rumah tradisional yang tua
+土間[どま] | bagian rumah berlantai tanah
+囲炉裏[いろり] | tungku tengah rumah Jepang
+かまど | tungku masak dari tanah
+水車[すいしゃ] | kincir air
+手打[てう]ち | mi dibuat dengan tangan
+手作業[てさぎょう] | pekerjaan dengan tangan
+天日干[てんぴぼ]し | dijemur di bawah matahari
+発酵[はっこう] | peragian
+醸造[じょうぞう] | pembuatan bahan makanan lewat peragian
+@kalimat Masih seperti dulu
+祖母[そぼ]~は~昔[むかし]ながら の 方法[ほうほう]~で~みそ~を 作[つく]ります 。 | Nenek membuat miso dengan cara seperti dulu.
+彼女[かのじょ]~は~生[う]まれながら に~歌[うた]~が~上手[じょうず] です 。 | Dia pandai bernyanyi sejak lahir.
+その 子[こ]~は~涙[なみだ]ながら に~訳[わけ]~を 話[はな]しました 。 | Anak itu menceritakan alasannya sambil berlinang air mata.
+今[いま]~は~家[いえ]~に~居[い]ながら 買[か]い物[もの]~が できます 。 | Sekarang kita bisa berbelanja tanpa beranjak dari rumah.
+古民家[こみんか]~に~は~大[おお]きな~囲炉裏[いろり]~が あります 。 | Di rumah tua itu ada tungku tengah yang besar.
+持[も]ち前[まえ]~の~明[あか]るさ~で~みんな~を 笑[わら]わせました 。 | Dengan keceriaan bawaannya dia membuat semua tertawa.
+? Isi yang kosong: "Nenek membuat miso dengan cara seperti dulu." | 祖母[そぼ] は 昔[むかし] ＿ 方法[ほうほう] で みそ を 作[つく]ります 。 | ながら の | ばかり で | だらけ の
+@dialog Percakapan: Kunjungan ke desa | Di rumah nenek
+Yumi: この 家[いえ] は ずいぶん 古[ふる]い です ね 。 | Rumah ini tua sekali, ya.
+Andi: 昔[むかし]ながら の 古民家[こみんか] な ん です 。 | Ini rumah tradisional yang masih seperti dulu.
+Yumi: あれ は 何[なん] です か 。 | Yang itu apa?
+Andi: かまど です 。~今[いま] でも ご飯[はん]~を 炊[た]きます 。 | Tungku. Sampai sekarang masih dipakai menanak nasi.
+Yumi: 居[い]ながら に して 昔[むかし]~の 生活[せいかつ]~が 分[わ]かります ね 。 | Di sini kita langsung paham kehidupan zaman dulu.
+Andi: 泊[と]まる と もっと よく 分[わ]かります よ 。 | Kalau menginap, lebih terasa lagi.
+
+@unit ja-b192 | をものともせず | Pantang mundur
+@panduan をものともせず
+Kata benda ditambah **をものともせず** berarti **tanpa gentar menghadapi**: **吹雪をものともせず、進みました** (terus maju tanpa gentar pada badai salju).
+@panduan Memuji keberanian
+Dipakai untuk memuji orang lain yang berani menghadapi rintangan. Tidak dipakai untuk diri sendiri.
+@kata Rintangan alam
+荒波[あらなみ] | ombak ganas
+絶壁[ぜっぺき] | tebing tegak curam
+極寒[ごっかん] | dingin yang luar biasa
+凍傷[とうしょう] | luka karena beku
+高山病[こうざんびょう] | sakit akibat udara tipis di gunung
+漂流[ひょうりゅう] | hanyut terbawa arus
+航海[こうかい] | pelayaran
+縦断[じゅうだん] | melintasi dari ujung utara ke selatan
+踏破[とうは] | berhasil menempuh seluruh jalur sulit
+登頂[とうちょう] | sampai di puncak gunung
+@kata Para penjelajah
+冒険家[ぼうけんか] | petualang
+探検隊[たんけんたい] | regu penjelajah
+装備[そうび] | perlengkapan
+勇敢[ゆうかん] | pemberani
+果敢[かかん] | tegas dan berani bertindak
+不屈[ふくつ] | pantang menyerah
+気概[きがい] | semangat kuat menghadapi kesulitan
+度胸[どきょう] | nyali
+栄誉[えいよ] | kehormatan atas prestasi
+前人未到[ぜんじんみとう] | belum pernah dicapai siapa pun
+@kata Menghadapi kesulitan
+逆境[ぎゃっきょう] | keadaan yang serba sulit
+難関[なんかん] | rintangan yang sukar dilewati
+障壁[しょうへき] | penghalang
+ひるみます | gentar sesaat
+くじけます | patah semangat
+たじろぎます | mundur karena terkejut atau takut
+怖気[おじけ]づきます | menjadi ciut nyali
+立[た]ち向[む]かいます | menghadapi dengan berani
+満身創痍[まんしんそうい] | penuh luka di sekujur badan
+突[つ]き進[すす]みます | menerobos terus
+@kalimat Tanpa gentar
+探検隊[たんけんたい]~は~吹雪[ふぶき]~を ものともせず、~進[すす]みました 。 | Regu penjelajah terus maju tanpa gentar pada badai salju.
+選手[せんしゅ]~は~けが~を ものともせず、~走[はし]り続[つづ]けました 。 | Atlet itu terus berlari tanpa memedulikan cederanya.
+彼[かれ]~は~逆境[ぎゃっきょう]~を~乗[の]り越[こ]えて 夢[ゆめ]~を かなえました 。 | Dia melewati masa sulit dan mewujudkan impiannya.
+失敗[しっぱい]して も~くじけない で ください 。 | Sekalipun gagal, tolong jangan patah semangat.
+冒険家[ぼうけんか]~は~ついに~登頂[とうちょう]に 成功[せいこう]しました 。 | Petualang itu akhirnya berhasil sampai di puncak.
+これ は 前人未到[ぜんじんみとう] の~偉業[いぎょう] です 。 | Ini karya besar yang belum pernah dicapai siapa pun.
+? Isi yang kosong: "Regu penjelajah terus maju tanpa gentar pada badai salju." | 探検隊[たんけんたい] は 吹雪[ふぶき] ＿ 、 進[すす]みました 。 | を ものともせず | を はじめ | を もとに
+@dialog Percakapan: Buku petualangan | Di perpustakaan
+Andi: この 冒険家[ぼうけんか]~の~話[はなし] は 本当[ほんとう] に すごい です 。 | Kisah petualang ini sungguh hebat.
+Sensei: どんな 話[はなし] です か 。 | Kisah tentang apa?
+Andi: 荒波[あらなみ]~を ものともせず 、~一人[ひとり]~で 海[うみ]~を 渡[わた]った 話[はなし] です 。 | Tentang menyeberangi laut sendirian tanpa gentar pada ombak ganas.
+Sensei: 怖[こわ]くなかった の でしょう か 。 | Apa dia tidak takut?
+Andi: 何度[なんど]も くじけそう に なった そうです 。 | Katanya berkali-kali hampir menyerah.
+Sensei: それでも 続[つづ]けた の が 立派[りっぱ] です ね 。 | Hebatnya, dia tetap meneruskan.
