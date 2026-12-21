@@ -1,0 +1,111 @@
+# Bagian 29 (penutup) dan Bagian 30 (awal), N1 unit 193-194: を余儀なくされる, とあって.
+
+@unit ja-b193 | をよぎなくされる | Terpaksa oleh keadaan
+@panduan を余儀なくされる
+Kata benda ditambah **を余儀なくされる** berarti **terpaksa** karena keadaan: **雨で中止を余儀なくされました** (terpaksa dibatalkan karena hujan).
+@panduan Bahasa berita
+Sangat resmi, sering dipakai di berita. Penyebabnya hal di luar kemauan, seperti cuaca atau bencana.
+@kata Terhalang
+休業[きゅうぎょう] | tidak beroperasi sementara
+休場[きゅうじょう] | absen dari gelanggang
+棄権[きけん] | mundur dari lomba
+立[た]ち退[の]き | keharusan mengosongkan tempat
+移転[いてん] | pindah lokasi
+迂回[うかい] | mengambil jalan memutar
+代替[だいたい] | pengganti sementara
+臨時[りんじ] | bersifat sementara di luar jadwal
+仮住[かりず]まい | tempat tinggal sementara
+足踏[あしぶ]み | jalan di tempat tanpa kemajuan
+@kata Kerusakan
+地滑[じすべ]り | tanah longsor yang bergeser lambat
+損壊[そんかい] | rusak berat
+復興[ふっこう] | membangun kembali daerah
+支援物資[しえんぶっし] | barang bantuan
+打撃[だげき] | pukulan berat
+爪痕[つめあと] | bekas kerusakan bencana
+瓦礫[がれき] | puing reruntuhan
+給水車[きゅうすいしゃ] | mobil pembagi air
+仮設住宅[かせつじゅうたく] | rumah darurat
+先行[さきゆ]き | arah keadaan ke depan
+@kata Menyesuaikan diri
+方針転換[ほうしんてんかん] | perubahan arah kebijakan
+苦渋[くじゅう]の決断[けつだん] | keputusan yang sangat berat
+頓挫[とんざ] | rencana mandek mendadak
+再考[さいこう] | dipikirkan ulang
+撤収[てっしゅう] | membongkar lalu menarik diri
+短縮[たんしゅく] | dipersingkat
+応急措置[おうきゅうそち] | tindakan darurat sementara
+暫定[ざんてい] | ditetapkan untuk sementara
+不測[ふそく]の事態[じたい] | kejadian yang tidak terduga
+振[ふ]り替[か]え | dialihkan ke waktu lain
+@kalimat Terpaksa
+台風[たいふう]~で~大会[たいかい]~は~延期[えんき]~を 余儀[よぎ]なく されました 。 | Lomba terpaksa ditunda karena topan.
+大雪[おおゆき]~の ため、~列車[れっしゃ]~は~運休[うんきゅう]~を 余儀[よぎ]なく されました 。 | Karena salju lebat, kereta terpaksa tidak beroperasi.
+工事[こうじ]~で~図書館[としょかん]~は~移転[いてん]~を 余儀[よぎ]なく されました 。 | Perpustakaan terpaksa pindah karena pembangunan.
+道[みち]~が 通[とお]れない ので、~バス は 迂回[うかい]して います 。 | Karena jalan tidak bisa dilewati, bus mengambil jalan memutar.
+被災地[ひさいち]~に~支援物資[しえんぶっし]~が 届[とど]きました 。 | Barang bantuan sudah sampai di daerah bencana.
+しばらく の 間[あいだ]、~臨時[りんじ]~の~窓口[まどぐち]~を 使[つか]います 。 | Untuk sementara dipakai loket darurat.
+? Isi yang kosong: "Lomba terpaksa ditunda karena topan." | 大会[たいかい] は 延期[えんき] ＿ されました 。 | を 余儀[よぎ]なく | を ものともせず | を 皮切[かわき]り に
+@dialog Percakapan: Festival yang tertunda | Di depan papan pengumuman
+Andi: 学園祭[がくえんさい] は どう なる の でしょう か 。 | Festival sekolahnya bagaimana, ya?
+Sensei: 台風[たいふう]~で~延期[えんき]~を 余儀[よぎ]なく されました 。 | Terpaksa ditunda karena topan.
+Andi: 残念[ざんねん] です 。~いつ に なります か 。 | Sayang sekali. Jadinya kapan?
+Sensei: 来月[らいげつ]~の~予定[よてい] です 。 | Rencananya bulan depan.
+Andi: 準備[じゅんび]~した もの は どう します か 。 | Barang yang sudah disiapkan bagaimana?
+Sensei: しばらく は 倉庫[そうこ]~に 置[お]いて おきましょう 。 | Untuk sementara kita simpan di gudang.
+
+@bagian ja-s30 | Bagian 30 · Alasan dan keadaan khusus | 理由と立場 | Alasan yang istimewa dan keadaan yang berbeda dari biasanya | N1
+
+@unit ja-b194 | とあって | Karena momen istimewa
+@panduan とあって
+Bentuk biasa atau kata benda ditambah **とあって** berarti **karena** keadaannya istimewa: **連休とあって、どこも混んでいます** (karena libur panjang, di mana-mana penuh).
+@panduan Melihat dan menjelaskan
+Dipakai pembicara untuk menjelaskan pemandangan yang dilihatnya. Tidak dipakai untuk alasan perbuatan sendiri.
+@kata Tempat wisata
+行楽地[こうらくち] | tempat tujuan piknik
+人出[ひとで] | banyaknya orang yang keluar
+黒山[くろやま]の人[ひと]だかり | kerumunan orang yang sangat padat
+行楽客[こうらくきゃく] | orang yang sedang berpiknik
+客足[きゃくあし] | arus kedatangan pembeli
+穴場[あなば] | tempat bagus yang belum banyak diketahui
+絶好[ぜっこう]の | paling cocok untuk
+行楽日和[こうらくびより] | cuaca yang pas untuk piknik
+観光名所[かんこうめいしょ] | objek wisata terkenal
+見頃[みごろ] | saat paling bagus untuk dilihat
+@kata Musim dan perayaan
+大型連休[おおがたれんきゅう] | deretan hari libur panjang
+里帰[さとがえ]り | pulang ke rumah orang tua
+初詣[はつもうで] | kunjungan pertama ke kuil di awal tahun
+打[う]ち上[あ]げ花火[はなび] | kembang api yang diluncurkan tinggi
+夜店[よみせ] | kedai yang buka malam hari
+甚平[じんべい] | setelan santai musim panas
+紅葉狩[もみじが]り | pergi menikmati daun musim gugur
+年末年始[ねんまつねんし] | pergantian tahun
+風物詩[ふうぶつし] | hal yang menjadi ciri suatu musim
+夏休[なつやす]み最後[さいご] | penghabisan libur musim panas
+@kata Suasana ramai
+大[おお]にぎわい | sangat ramai
+ごった返[がえ]します | berjubel kacau
+ひっきりなしに | tanpa putus-putus
+軒並[のきな]み | hampir semuanya sama rata
+活気[かっき] | gairah yang hidup
+熱気[ねっき] | suasana yang menggelora
+人波[ひとなみ] | lautan manusia
+ぎゅうぎゅう詰[づ]め | berdesakan penuh
+特設[とくせつ] | dibuat khusus untuk acara
+心待[こころま]ち | menanti dengan gembira
+@kalimat Karena istimewa
+大型連休[おおがたれんきゅう] と あって、~駅[えき]~は 大[おお]にぎわい です 。 | Karena libur panjang, stasiun sangat ramai.
+花火大会[はなびたいかい] と あって、~浴衣[ゆかた]~の~人[ひと]~が 多[おお]い です 。 | Karena ada pesta kembang api, banyak orang ber-yukata.
+開店[かいてん]~初日[しょにち] と あって、~長[なが]い~列[れつ]~が できました 。 | Karena hari pertama buka, terbentuk antrean panjang.
+桜[さくら]~が~見頃[みごろ]~を 迎[むか]えました 。 | Bunga sakura sudah memasuki saat paling indah.
+屋台[やたい]~の~前[まえ]~は~人波[ひとなみ]~で ごった返[がえ]して います 。 | Depan kedai festival berjubel oleh lautan manusia.
+夏祭[なつまつ]り~は~町[まち]~の~風物詩[ふうぶつし] です 。 | Festival musim panas adalah ciri khas kota.
+? Isi yang kosong: "Karena libur panjang, stasiun sangat ramai." | 大型連休[おおがたれんきゅう] ＿ 、 駅[えき] は 大[おお]にぎわい です 。 | と あって | を もって | べく
+@dialog Percakapan: Ke festival | Di jalan yang ramai
+Yumi: すごい~人出[ひとで] です ね 。 | Orangnya banyak sekali, ya.
+Andi: お祭[まつ]り と あって 、~みんな 来[き]て いる ん です 。 | Karena ada festival, semua datang.
+Yumi: どこか 座[すわ]れる 所[ところ] は ありません か 。 | Ada tidak tempat untuk duduk?
+Andi: 神社[じんじゃ]~の 裏[うら] が 穴場[あなば] です よ 。 | Belakang kuil itu tempat yang belum banyak diketahui.
+Yumi: そこ から 花火[はなび]~は 見[み]えます か 。 | Dari sana kembang apinya kelihatan?
+Andi: よく 見[み]えます 。~行[い]きましょう 。 | Kelihatan jelas. Ayo ke sana.
