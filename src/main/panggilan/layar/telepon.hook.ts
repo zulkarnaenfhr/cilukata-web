@@ -1,0 +1,199 @@
+// Jalannya satu panggilan: berdering, tokoh bicara, giliran pelajar, jeda antar-babak, lalu selesai.
+// Aturannya sama dengan `CallView` di iOS; isi kalimatnya dari mesin percakapan di `@service`.
+import { languageInfo } from '@base/entity/app-language.model';
+import type { Giliran, Tokoh } from '@base/entity/panggilan.model';
+import type { SesiDengar } from '@base/entity/speech-port.model';
+import { useTunda } from '@base/hooks';
+import type { KunciPesan } from '@base/helper/message/id.message';
+import type { MuatanPanggilan, TopikTampil } from '@resolver/panggilan.resolver';
+import { JalanCerita } from '@service/cerita-panjang.service';
+import { NaskahPercakapan } from '@service/naskah-percakapan.service';
+import { buatMesin, JAWABAN_SELESAI } from '@service/panggilan.service';
+import type { Session } from '@service/session.service';
+import { SpeechGrader } from '@service/speech-grader.service';
+import { jawabanKosong, MAKS_JAWABAN } from '@service/teks-panggilan.service';
+import { useEffect, useRef, useState } from 'react';
+
+/** Lama nada dering (md). */
+export const LAMA_DERING = 1800;
+/** Jeda baca saat suara tidak dipakai (md). */
+const JEDA_TANPA_SUARA = 600;
+
+/** Keadaan layar telepon. */
+export type Fase = 'berdering' | 'bicara' | 'giliranmu' | 'jeda' | 'selesai';
+
+/** Bahan satu panggilan. */
+export interface BahanTelepon {
+  session: Session;
+  muatan: MuatanPanggilan;
+  tokoh: Tokoh;
+  topik: TopikTampil;
+  /** Babak awal cerita panjang (diabaikan untuk topik lain). */
+  babak: number;
+}
+
+/** Perkiraan lama bacaan (md), dipakai bila browser tidak memberi tahu bahwa suaranya selesai. */
+function perkiraanBaca(teks: string, inggris: boolean): number {
+  const isi = inggris ? teks.split(/\s+/).length * 0.45 : [...teks].length * 0.32;
+  return Math.round((4 + isi) * 1000);
+}
+
+/** Keadaan dan tindakan satu panggilan. */
+export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepon) {
+  const inggris = muatan.bahasa === 'english';
+  const bahasa = languageInfo(muatan.bahasa);
+  const [{ mesin, cerita }] = useState(() => {
+    const panjang = muatan.cerita[topik.id];
+    return {
+      mesin: buatMesin({
+        tokoh, topik, bahasa: muatan.bahasa, pelajar: muatan.pelajar, data: muatan.data, tabel: session.pinyinTable,
+        dibatasi: session.modes.restricted, cerita: panjang, babak,
+        kocok: <T,>(d: readonly T[]) => session.shuffle(d), acak: session.random,
+      }),
+      cerita: panjang ? new JalanCerita(panjang, babak) : null,
+    };
+  });
+  const [fase, setFase] = useState<Fase>('berdering');
+  const [giliran, setGiliran] = useState<Giliran | null>(null);
+  const [jawaban, setJawaban] = useState('');
+  const [galat, setGalat] = useState<KunciPesan | null>(null);
+  const [merekam, setMerekam] = useState(false);
+  const [sementara, setSementara] = useState('');
+  const [mikDitolak, setMikDitolak] = useState(false);
+  const [jumlah, setJumlah] = useState(0);
+  const tunda = useTunda();
+  /** Nomor giliran: pemberitahuan suara yang datang terlambat diabaikan. */
+  const ke = useRef(0);
+  const sesi = useRef<SesiDengar | null>(null);
+
+  /** Mematikan mikrofon dan membuang hasilnya. */
+  const batalkanMik = (): void => {
+    sesi.current?.cancel();
+    sesi.current = null;
+    setMerekam(false);
+  };
+
+  /** Dipanggil saat tokoh selesai bicara. */
+  const rampung = (g: Giliran): void => {
+    const babakSelesai = cerita?.selesai(g);
+    if (babakSelesai) session.progress.finishStoryChapter(topik.id, babakSelesai);
+    if (g.tamat) session.progress.finishCall(topik.id);
+    setFase(g.tamat ? 'selesai' : cerita?.menunggu ? 'jeda' : 'giliranmu');
+  };
+
+  /** Membaca satu giliran tokoh, lalu memberikan giliran ke pelajar. */
+  const ucapkan = (g: Giliran): void => {
+    setGiliran(g);
+    setFase('bicara');
+    const nomor = ++ke.current;
+    const usai = (): void => {
+      if (ke.current !== nomor) return;
+      ke.current++;
+      rampung(g);
+    };
+    if (session.listeningOff || !session.speech.supported) {
+      tunda(JEDA_TANPA_SUARA, usai);
+      return;
+    }
+    session.speech.speak(g.hz, { bahasa: bahasa.voiceLanguage, nada: tokoh.nada, selesai: usai });
+    tunda(perkiraanBaca(g.hz, inggris), usai);
+  };
+
+  useEffect(() => {
+    tunda(LAMA_DERING, () => ucapkan(mesin.mulai()));
+    // Pergi dari halaman: suara dan mikrofon berhenti.
+    return () => {
+      ke.current++;
+      sesi.current?.cancel();
+      sesi.current = null;
+      session.speech.stop();
+    };
+    // Panggilan dimulai sekali saat layar dipasang.
+  }, []);
+
+  /** Mengirim jawaban pelajar (diketik, dipilih, atau terdengar). */
+  const kirim = (teks: string): void => {
+    if (fase !== 'giliranmu') return;
+    if (jawabanKosong(teks)) {
+      setGalat('panggilan.kosong');
+      return;
+    }
+    batalkanMik();
+    const bersih = session.modes.restricted ? teks.trim().slice(0, MAKS_JAWABAN) : teks.trim();
+    setGalat(null);
+    setJawaban(bersih);
+    setJumlah((n) => n + 1);
+    session.progress.recordStudy();
+    ucapkan(mesin.balas(bersih));
+  };
+
+  /** Satu tombol mikrofon: mulai mendengarkan, atau selesai bicara. */
+  const ketukMik = (): void => {
+    if (sesi.current) {
+      sesi.current.stop();
+      return;
+    }
+    if (fase !== 'giliranmu' || session.speakingOff) return;
+    session.speech.stop();
+    setGalat(null);
+    setSementara('');
+    setMerekam(true);
+    const s = session.recognizer.listen(bahasa.speechLocale, (t) => { if (sesi.current === s) setSementara(t); });
+    sesi.current = s;
+    void s.hasil.then((h) => {
+      if (sesi.current !== s) return;
+      sesi.current = null;
+      setMerekam(false);
+      if (h.status === 'ok') {
+        const penilai = new SpeechGrader(session.pinyinTable);
+        const target = (giliran?.saran ?? []).map((x) => x.hz);
+        const utama = h.heard[0] ?? '';
+        // Ngobrol bebas tidak boleh "dibetulkan" jauh dari yang diucapkan.
+        kirim(mesin.jenis === 'obrolan' ? penilai.pick(utama, h.heard, target) : penilai.best(h.heard, target) ?? utama);
+      } else if (h.status === 'tidakAda') setGalat('panggilan.tidakAda');
+      else if (h.status === 'ditolak') {
+        setMikDitolak(true);
+        setGalat('panggilan.mikDitolak');
+      } else if (h.status === 'galat') setGalat('panggilan.mikGalat');
+    });
+  };
+
+  /** Mendengar lagi kalimat tokoh. */
+  const ulang = (): void => {
+    if (giliran) session.speech.speak(giliran.hz, { bahasa: bahasa.voiceLanguage, nada: tokoh.nada });
+  };
+
+  /** Lanjut ke babak berikutnya. */
+  const lanjut = (): void => {
+    if (!(mesin instanceof NaskahPercakapan) || !cerita?.lanjut()) return;
+    const g = mesin.babakBerikutnya();
+    if (!g) return;
+    setJawaban('');
+    ucapkan(g);
+  };
+
+  /** Berhenti di antara babak. */
+  const berhenti = (): void => {
+    if (cerita?.berhenti()) setFase('selesai');
+  };
+
+  /** Menutup telepon. `false` bila belum ada apa-apa untuk diringkas (langsung kembali ke daftar). */
+  const akhiri = (): boolean => {
+    ke.current++;
+    batalkanMik();
+    session.speech.stop();
+    if (fase === 'berdering' || jumlah === 0) return false;
+    if (jumlah >= JAWABAN_SELESAI) session.progress.finishCall(topik.id);
+    setFase('selesai');
+    return true;
+  };
+
+  return {
+    fase, giliran, jawaban, galat, merekam, sementara, jumlah, cerita, jenis: mesin.jenis,
+    mikAda: !session.speakingOff && !mikDitolak,
+    kirim, ketukMik, ulang, lanjut, berhenti, akhiri,
+  };
+}
+
+/** Semua yang dikembalikan `useTelepon`. */
+export type Telepon = ReturnType<typeof useTelepon>;

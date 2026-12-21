@@ -2,7 +2,9 @@
 // Dibuat sekali di `app.ts`; tes membuatnya dengan penyimpanan memori dan pengambil data palsu.
 import { languageInfo, type AppLanguage } from '@base/entity/app-language.model';
 import type { Course } from '@base/entity/course.model';
-import { speakerName } from '@base/entity/learner-name.model';
+import { speakerName, type LearnerName } from '@base/entity/learner-name.model';
+import type { DaftarCerita, DataPanggilan } from '@base/entity/panggilan.model';
+import { loadPanggilan } from '@resolver/panggilan-data.resolver';
 import { loadCourse, type DataFetcher } from '@resolver/course.resolver';
 import { isPersisted, MemoryStorage, requestPersistence, type KeyValueStore, type PersistentStorageApi } from '@base/security/storage.service';
 import { PemuatKamus } from '@resolver/kamus.resolver';
@@ -70,6 +72,8 @@ export class Session {
   private pinyin: PinyinTable | null = null;
   /** Kata kunci terakhir di Kamus, supaya kembali dari halaman detail tidak mengulang dari awal. */
   pencarian = '';
+  /** Teman bicara terakhir di Video Call, supaya pilihan tidak hilang setelah satu telepon. */
+  tokohPanggilan = '';
   /** Potongan kamus yang sudah diambil (dipakai bersama kedua mode). */
   private readonly pemuatKamus: PemuatKamus;
   private dbKamus: HanziDB | null = null;
@@ -155,6 +159,17 @@ export class Session {
   /** Penilai ucapan untuk soal bicara (`isCorrectHeard`). Memakai tabel pinyin yang sudah dimuat. */
   get judge(): SpeechJudge {
     return new SpeechGrader(this.pinyinTable).judge;
+  }
+
+  /** Data Video Call (tokoh, naskah, dan cerita panjang); diambil sekali lalu dipakai ulang. */
+  dataPanggilan(): Promise<{ data: DataPanggilan; cerita: DaftarCerita }> {
+    return loadPanggilan(this.fetcher);
+  }
+
+  /** Nama pelajar untuk naskah, dengan pinyin nama Mandarin. */
+  async pelajar(): Promise<LearnerName> {
+    await this.loadPinyin();
+    return this.progress.learnerName((hz) => this.pinyinTable.teks(hz));
   }
 
   /** Nama pembicara tokoh utama di dialog (Hanzi di kursus Mandarin, nama Latin di kursus Inggris). */

@@ -544,6 +544,8 @@ export const PESAN = {
   'panggilan.pilih.awal': 'Mulai dari awal',
   // ---- video call: layar telepon ----
   'panggilan.memanggil': 'Memanggil…',
+  'panggilan.judulTelepon': 'Panggilan {nama}',
+  'panggilan.ulang': 'Putar ulang',
   'panggilan.topik': 'Topik: {topik}',
   'panggilan.akhiri': 'Akhiri',
   'panggilan.jenis.skenario': 'Skenario',

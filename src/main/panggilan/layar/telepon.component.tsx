@@ -1,0 +1,232 @@
+// Layar telepon: berdering, percakapan (tokoh, teks ucapan, dan cara menjawab), jeda babak, dan ringkasan.
+// Tanpa kamera. Mikrofon hanya muncul bila pengenalan ucapan boleh dipakai (tidak pernah di Mode Anak).
+import { Ikon, TeksMarkdown, TokohPanggilan, Tombol } from '@base/components/atoms';
+import { TombolMik, TombolSuara } from '@base/components/molecules';
+import { BawahPelajaran, IsiPelajaran, TataLetakPelajaran } from '@base/components/templates';
+import { languageInfo } from '@base/entity/app-language.model';
+import { pesan } from '@base/helper/message/id.message';
+import { gayaVar } from '@base/helper/util/css.util';
+import { useHalaman, useRouter } from '@base/hooks';
+import { xpPanggilan } from '@service/panggilan.service';
+import { MAKS_JAWABAN } from '@service/teks-panggilan.service';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { JedaBabak } from './jeda-babak.component';
+import { KartuUcapan } from './kartu-ucapan.component';
+import { Ringkasan } from './ringkasan.component';
+import { useTelepon, type BahanTelepon, type Telepon } from './telepon.hook';
+
+/** Lama panggilan (detik) menjadi mm:ss. */
+function jamTelepon(detik: number): string {
+  const dua = (n: number) => String(n).padStart(2, '0');
+  return `${dua(Math.floor(detik / 60))}:${dua(detik % 60)}`;
+}
+
+/** Penghitung detik sejak layar dipasang; berhenti saat `jalan` false. */
+function useLama(jalan: boolean): number {
+  const [detik, setDetik] = useState(0);
+  useEffect(() => {
+    if (!jalan) return;
+    const id = window.setInterval(() => setDetik((d) => d + 1), 1000);
+    return () => window.clearInterval(id);
+  }, [jalan]);
+  return detik;
+}
+
+/** Satu panggilan dari dering sampai ringkasan. */
+export function LayarTelepon(bahan: BahanTelepon) {
+  const { session, muatan, tokoh, topik } = bahan;
+  const router = useRouter();
+  const t = useTelepon(bahan);
+  const lama = useLama(t.fase !== 'selesai');
+  const akar = useHalaman<HTMLElement>(pesan('panggilan.judulTelepon', { nama: tokoh.nama }));
+  const [teks, setTeks] = useState(true);
+  const [arti, setArti] = useState(true);
+  const sudahSelesai = useRef(false);
+  const bahasaSuara = languageInfo(muatan.bahasa).voiceLanguage;
+  const nama = tokoh.hz === tokoh.nama ? tokoh.nama : `${tokoh.nama} · ${tokoh.hz}`;
+  // Saat suara tidak dipakai, teks dan arti selalu tampil.
+  const tanpaSuara = session.listeningOff;
+
+  const keDaftar = (): void => router.go('/panggilan');
+
+  /** Menambahkan XP sekali, lalu kembali ke daftar. */
+  const selesai = (): void => {
+    if (sudahSelesai.current) return;
+    sudahSelesai.current = true;
+    const xp = xpPanggilan(t.jumlah);
+    if (xp > 0) session.progress.addXP(xp);
+    keDaftar();
+  };
+
+  const gambar = (ukuran: number) => (
+    <TokohPanggilan tokoh={tokoh} ukuran={ukuran} hiasan bicara={t.fase === 'bicara'} mendengar={t.merekam} />
+  );
+  const kartu = (children?: ReactNode) => t.giliran ? (
+    <KartuUcapan
+      giliran={t.giliran} label={pesan('panggilan.ucapan', { nama: tokoh.nama })} bahasa={bahasaSuara}
+      tampilTeks={teks || tanpaSuara} tampilPinyin={session.showPinyin} tampilArti={arti || tanpaSuara}
+    >
+      {children}
+    </KartuUcapan>
+  ) : null;
+
+  if (t.fase === 'berdering') {
+    return (
+      <TataLetakPelajaran akarRef={akar}>
+        <div className="telepon__dering" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
+          <span className="telepon__lingkar">{gambar(150)}</span>
+          <h1 className="judul judul--besar">{nama}</h1>
+          <p role="status">{pesan('panggilan.memanggil')}</p>
+          <p className="telepon__topik">{pesan('panggilan.topik', { topik: topik.judul })}</p>
+          <Tombol gaya="berbahaya" onKlik={() => { t.akhiri(); keDaftar(); }}>{pesan('panggilan.akhiri')}</Tombol>
+        </div>
+      </TataLetakPelajaran>
+    );
+  }
+
+  if (t.fase === 'jeda') {
+    return (
+      <TataLetakPelajaran akarRef={akar}>
+        <IsiPelajaran>
+          <JedaBabak babak={t.cerita!.babak} judulBerikut={t.cerita!.judulBerikut!} koreksi={t.giliran?.koreksi ?? ''} onLanjut={t.lanjut} onBerhenti={t.berhenti}>
+            {kartu()}
+          </JedaBabak>
+        </IsiPelajaran>
+      </TataLetakPelajaran>
+    );
+  }
+
+  if (t.fase === 'selesai') {
+    const g = t.giliran;
+    const belumTamat = t.cerita !== null && !t.cerita.tamat;
+    const penutup = g !== null && (g.tamat || g.akhirBabak);
+    return (
+      <TataLetakPelajaran akarRef={akar}>
+        <IsiPelajaran>
+          <Ringkasan
+            gambar={gambar(110)}
+            judul={pesan(t.cerita?.tamat ? 'panggilan.tamat' : 'panggilan.usai')}
+            catatan={belumTamat
+              ? pesan('panggilan.belumTamat', { n: session.progress.storyChapter(topik.id) ?? 1 })
+              : pesan(muatan.bahasa === 'english' ? 'panggilan.dadahInggris' : 'panggilan.dadah')}
+            koreksi={penutup ? g.koreksi : ''} penutup={penutup ? kartu() : null}
+            rangkuman={g?.rangkuman ?? []} lama={jamTelepon(lama)} jumlah={t.jumlah} onSelesai={selesai}
+          />
+        </IsiPelajaran>
+      </TataLetakPelajaran>
+    );
+  }
+
+  const giliranmu = t.fase === 'giliranmu';
+  return (
+    <TataLetakPelajaran akarRef={akar}>
+      <header className="telepon__kepala">
+        <div className="telepon__siapa">
+          <h1 className="judul">{nama}</h1>
+          <p className="teks-kedua"><span role="timer">{jamTelepon(lama)}</span> · {pesan(`panggilan.jenis.${t.jenis}`)}</p>
+        </div>
+        <button type="button" className="telepon__alih" aria-pressed={teks} onClick={() => setTeks(!teks)}>{pesan('panggilan.teks')}</button>
+        <button type="button" className="telepon__alih" aria-pressed={arti} onClick={() => setArti(!arti)}>{pesan('panggilan.arti')}</button>
+      </header>
+      <IsiPelajaran>
+        <div className="telepon__isi">
+          {t.cerita ? <p className="telepon__babak">{pesan('panggilan.babak', { n: t.cerita.babak, total: t.cerita.jumlah, judul: t.cerita.judul })}</p> : null}
+          <div className="telepon__panggung" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
+            <span className="telepon__lingkar">{gambar(140)}</span>
+          </div>
+          {t.giliran?.koreksi ? <p className="telepon__koreksi" role="status"><TeksMarkdown teks={t.giliran.koreksi} /></p> : null}
+          {t.jawaban ? (
+            <p className="telepon__jawabanmu"><span className="telepon__label">{pesan('panggilan.jawabanmu')}</span><span className="hanzi">{t.jawaban}</span></p>
+          ) : null}
+          {kartu(tanpaSuara ? null : (
+            <button type="button" className="telepon__ulang" disabled={!giliranmu} onClick={t.ulang}>
+              <Ikon nama="speaker" ukuran={18} />{pesan('panggilan.ulang')}
+            </button>
+          ))}
+        </div>
+      </IsiPelajaran>
+      <BawahPelajaran>
+        <Jawab telepon={t} bahasa={pesan(`suara.bahasa.${muatan.bahasa}`)} bahasaSuara={bahasaSuara} session={session} />
+        <Tombol gaya="berbahaya" onKlik={() => { if (!t.akhiri()) keDaftar(); }}>{pesan('panggilan.akhiri')}</Tombol>
+      </BawahPelajaran>
+    </TataLetakPelajaran>
+  );
+}
+
+/** Bagian bawah: contoh jawaban, mikrofon, dan kolom ketik. */
+function Jawab({ telepon: t, bahasa, bahasaSuara, session }: { telepon: Telepon; bahasa: string; bahasaSuara: string; session: BahanTelepon['session'] }) {
+  const [bantuan, setBantuan] = useState(false);
+  const [ketik, setKetik] = useState(false);
+  const [isi, setIsi] = useState('');
+  const giliranmu = t.fase === 'giliranmu';
+  const saran = t.giliran?.saran ?? [];
+  // Tanpa mikrofon, kolom ketik selalu terbuka.
+  const kolom = ketik || !t.mikAda;
+
+  // Giliran berganti: contoh ditutup lagi dan kolom dikosongkan.
+  useEffect(() => {
+    if (!giliranmu) {
+      setBantuan(false);
+      setIsi('');
+    }
+  }, [giliranmu]);
+
+  const kirim = (e: FormEvent): void => {
+    e.preventDefault();
+    t.kirim(isi);
+  };
+
+  return (
+    <>
+      {bantuan && giliranmu ? (
+        <section className="telepon__bantuan" aria-label={pesan('panggilan.bantuan.judul')}>
+          <h2 className="telepon__label">{pesan('panggilan.bantuan.judul')}</h2>
+          <ul>
+            {saran.map((s) => (
+              <li key={s.hz} className="telepon__contoh">
+                <span className="telepon__contoh-teks">
+                  <span className="hanzi" lang={bahasaSuara}>{s.hz}</span>
+                  {s.py && session.showPinyin ? <span className="teks-kedua">{s.py}</span> : null}
+                  <span className="teks-kedua">{s.id}</span>
+                </span>
+                {session.listeningOff ? null : <TombolSuara speech={session.speech} teks={s.hz} ukuran={44} bahasa={bahasaSuara} />}
+                <Tombol kelas="btn--kecil" gaya="kedua" label={pesan('panggilan.pakaiContoh', { teks: s.hz })} onKlik={() => t.kirim(s.hz)}>
+                  {pesan('panggilan.pakai')}
+                </Tombol>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {t.galat ? <p className="telepon__galat" role="alert">{pesan(t.galat)}</p> : null}
+      {t.merekam ? <p className="telepon__sementara hanzi" role="status">{t.sementara || pesan('bicara.mendengarkan')}</p> : null}
+      <div className="telepon__kendali">
+        <button type="button" className="telepon__tombol" aria-expanded={bantuan && giliranmu} disabled={!giliranmu || saran.length === 0} onClick={() => setBantuan(!bantuan)}>
+          <Ikon nama="lampu" ukuran={20} />{pesan('panggilan.bantuan')}
+        </button>
+        {t.mikAda ? (
+          <>
+            <TombolMik merekam={t.merekam} sudahBicara={false} disabled={!giliranmu} onKlik={t.ketukMik} />
+            <button type="button" className="telepon__tombol" aria-expanded={ketik} onClick={() => setKetik(!ketik)}>
+              <Ikon nama="papanKetik" ukuran={20} />{pesan('panggilan.ketik')}
+            </button>
+          </>
+        ) : null}
+      </div>
+      {kolom ? (
+        <form className="telepon__form" onSubmit={kirim}>
+          <input
+            className="telepon__kolom" type="text" value={isi} autoComplete="off"
+            maxLength={session.modes.restricted ? MAKS_JAWABAN : undefined}
+            aria-label={pesan('panggilan.kolom', { bahasa })} placeholder={pesan('panggilan.kolom', { bahasa })}
+            onChange={(e) => setIsi(e.target.value)}
+          />
+          <button type="submit" className="telepon__tombol" disabled={!giliranmu}>
+            <Ikon nama="kirim" ukuran={20} />{pesan('panggilan.kirim')}
+          </button>
+        </form>
+      ) : null}
+      {t.mikAda ? <p className="telepon__privasi">{pesan('bicara.privasi')}</p> : null}
+    </>
+  );
+}

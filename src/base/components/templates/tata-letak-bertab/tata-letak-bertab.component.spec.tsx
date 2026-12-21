@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import { TataLetakBertab } from './tata-letak-bertab.component';
 
 describe('TataLetakBertab', () => {
-  it('empat bagian utama; kursus tanpa menulis menyembunyikan tab Menulis', () => {
+  it('lima bagian utama; kursus tanpa menulis menyembunyikan tab Menulis', () => {
     const { rerender } = render(<TataLetakBertab aktif="kamus"><p>x</p></TataLetakBertab>);
-    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/peta', '#/kamus', '#/menulis', '#/profil']);
+    expect(screen.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/peta', '#/panggilan', '#/kamus', '#/menulis', '#/profil']);
     expect(screen.getByRole('link', { name: 'Kamus' }).getAttribute('aria-current')).toBe('page');
     rerender(<TataLetakBertab aktif="kamus" tanpaMenulis><p>x</p></TataLetakBertab>);
     expect(screen.queryByRole('link', { name: 'Menulis' })).toBeNull();

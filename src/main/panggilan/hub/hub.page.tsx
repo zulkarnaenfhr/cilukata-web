@@ -1,0 +1,123 @@
+// Tab Video Call: pilih teman bicara dan topik, lalu mulai panggilan. Padanan `CallHubView` di iOS, tanpa AI dan
+// tanpa kamera. Cerita panjang yang punya babak tersimpan menawarkan "Lanjut" atau "Mulai dari awal".
+import { Ikon, Kartu, PenandaMemuat } from '@base/components/atoms';
+import { BarisTopik, KartuTokoh } from '@base/components/molecules';
+import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
+import { JUMLAH_BABAK, type Tokoh } from '@base/entity/panggilan.model';
+import { pesan } from '@base/helper/message/id.message';
+import { warnaUnit } from '@base/helper/constants/tema.constants';
+import { useHalaman, useLangganan, usePemuat, useRouter, useSession } from '@base/hooks';
+import { resolvePanggilan, type MuatanPanggilan, type TopikTampil } from '@resolver/panggilan.resolver';
+import { pilihanBabak } from '@service/panggilan.service';
+import { useState } from 'react';
+import { PilihCerita } from './pilih-cerita.component';
+import './hub.page.css';
+
+/** Halaman hub Video Call. */
+export function HubPanggilanPage() {
+  const session = useSession();
+  useLangganan(session.progress);
+  const muatan = usePemuat(() => resolvePanggilan(session), [session, session.language, session.modes.mode]);
+  if (!muatan) return <TataLetakBertab aktif="panggilan"><PenandaMemuat /></TataLetakBertab>;
+  return <Hub muatan={muatan} />;
+}
+
+/** Keterangan suara dan mikrofon yang sedang tidak dipakai. */
+function peringatanMati(dengarMati: boolean, bicaraMati: boolean): string | null {
+  if (dengarMati && bicaraMati) return pesan('panggilan.mati.keduanya');
+  if (bicaraMati) return pesan('panggilan.mati.bicara');
+  return dengarMati ? pesan('panggilan.mati.dengar') : null;
+}
+
+/** Isi hub. */
+function Hub({ muatan }: { muatan: MuatanPanggilan }) {
+  const session = useSession();
+  const router = useRouter();
+  const akar = useHalaman<HTMLElement>(pesan('panggilan.judul'));
+  const [idTokoh, setIdTokoh] = useState(session.tokohPanggilan);
+  const [pilihan, setPilihan] = useState<TopikTampil | null>(null);
+  const tokoh: Tokoh = muatan.tokoh.find((t) => t.id === idTokoh) ?? muatan.tokoh[0]!;
+  const inggris = muatan.bahasa === 'english';
+  const anak = session.modes.restricted;
+  const progress = session.progress;
+  // Di Mode Anak mikrofon memang tidak dipakai dan sudah dijelaskan di kartu status.
+  const mati = peringatanMati(session.listeningOff, !anak && session.speakingOff);
+
+  /** Membuka layar telepon; `babak` hanya untuk cerita panjang. */
+  const telepon = (topik: TopikTampil, babak?: number): void => {
+    session.tokohPanggilan = tokoh.id;
+    router.go(`/panggilan/${encodeURIComponent(tokoh.id)}/${encodeURIComponent(topik.id)}${babak ? `/${babak}` : ''}`);
+  };
+
+  /** Memulai telepon, atau membuka lembar pilihan bila cerita punya babak tersimpan. */
+  const buka = (topik: TopikTampil): void => {
+    if (!muatan.cerita[topik.id]) { telepon(topik); return; }
+    const babak = pilihanBabak(progress.storyChapter(topik.id));
+    if (babak.length === 1) telepon(topik, babak[0]);
+    else setPilihan(topik);
+  };
+
+  /** Kemajuan cerita panjang di baris topik. */
+  const kemajuan = (id: string): string | undefined => {
+    if (!muatan.cerita[id]) return undefined;
+    const n = progress.storyChapter(id);
+    if (n !== null) return pesan('panggilan.lanjutBabak', { n, total: JUMLAH_BABAK });
+    return progress.storyFinished(id) ? pesan('panggilan.tamatCerita') : undefined;
+  };
+
+  /** Satu baris topik. */
+  const baris = (t: TopikTampil, urutan: number, ikon: string, kunci: string) => (
+    <li key={t.id}>
+      <BarisTopik
+        judul={t.judul} keterangan={t.terbuka ? t.keterangan : kunci} terkunci={!t.terbuka}
+        selesai={progress.callDone(t.id)} kemajuan={kemajuan(t.id)} ikon={ikon} warna={warnaUnit(urutan)}
+        onPilih={() => buka(t)}
+      />
+    </li>
+  );
+
+  return (
+    <TataLetakBertab aktif="panggilan" tanpaMenulis={inggris}>
+      <TataLetakSatuKolom akarRef={akar} kelas="hub">
+        <h1 className="judul judul--besar" tabIndex={-1}>{pesan('panggilan.judul')}</h1>
+        <div className="hub__kepala">
+          <Ikon nama="video" ukuran={32} />
+          <div>
+            <p className="hub__ajakan judul">{pesan('panggilan.kepala')}</p>
+            <p>{pesan('panggilan.ajakan', { bahasa: pesan(`suara.bahasa.${muatan.bahasa}`) })}</p>
+          </div>
+        </div>
+        <Kartu kelas="hub__status">
+          <h2 className="hub__status-judul">{pesan(anak ? 'panggilan.status.anak.judul' : 'panggilan.status.judul')}</h2>
+          <p className="teks-kedua">{pesan(anak ? 'panggilan.status.anak.isi' : inggris ? 'panggilan.status.isiInggris' : 'panggilan.status.isi')}</p>
+        </Kartu>
+        {mati ? <p className="hub__mati">{mati}</p> : null}
+
+        <h2 className="judul">{pesan('panggilan.pilihTokoh')}</h2>
+        <ul className="hub__tokoh">
+          {muatan.tokoh.map((t) => (
+            <li key={t.id}><KartuTokoh tokoh={t} terpilih={t.id === tokoh.id} onPilih={() => { session.tokohPanggilan = t.id; setIdTokoh(t.id); }} /></li>
+          ))}
+        </ul>
+
+        <h2 className="judul">{pesan('panggilan.pilihTopik')}</h2>
+        {muatan.bebas ? <ul className="hub__topik">{baris(muatan.bebas, 0, 'percakapan', '')}</ul> : null}
+        {muatan.bercerita.length > 0 ? (
+          <>
+            <h3 className="judul">{pesan('panggilan.bercerita.judul')}</h3>
+            <p className="teks-kedua">{pesan('panggilan.bercerita.isi')}</p>
+            <ul className="hub__topik">{muatan.bercerita.map((t, i) => baris(t, i, 'buku', pesan('panggilan.kunciCerita')))}</ul>
+          </>
+        ) : null}
+        <ul className="hub__topik">{muatan.unit.map((t, i) => baris(t, i, 'video', pesan('panggilan.kunciTopik')))}</ul>
+      </TataLetakSatuKolom>
+      {pilihan ? (
+        <PilihCerita
+          judul={muatan.cerita[pilihan.id]!.judul} nama={tokoh.nama} babak={progress.storyChapter(pilihan.id)!}
+          judulBabak={muatan.cerita[pilihan.id]!.babak[progress.storyChapter(pilihan.id)! - 1]!.judul}
+          onPilih={(n) => telepon(pilihan, n)} onTutup={() => setPilihan(null)}
+        />
+      ) : null}
+    </TataLetakBertab>
+  );
+}

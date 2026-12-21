@@ -3,6 +3,7 @@
 import { App } from '@app/app.component';
 import type { Course, Exercise } from '@base/entity/course.model';
 import { clearCourseCache } from '@resolver/course.resolver';
+import { clearPanggilanCache } from '@resolver/panggilan-data.resolver';
 import type { Session, SessionDeps } from '@service/session.service';
 import { act, cleanup, fireEvent, render, type RenderResult } from '@testing-library/react';
 import { vi } from 'vitest';
@@ -17,6 +18,7 @@ export async function tutupSemua(): Promise<void> {
   aktif = null;
   cleanup();
   clearCourseCache(); // materi buatan tes tidak boleh bocor ke tes berikutnya
+  clearPanggilanCache();
   window.location.hash = '';
   await tunggu(5);
 }

@@ -1,5 +1,7 @@
 // Daftar rute aplikasi. Rute yang tidak ada menampilkan halaman "tidak ketemu" (lihat `router.tsx`).
 import { KartuPage } from '@main/kartu-hafalan/kartu/kartu.page';
+import { HubPanggilanPage } from '@main/panggilan/hub/hub.page';
+import { LayarPanggilanPage } from '@main/panggilan/layar/layar.page';
 import { BukuPage } from '@main/buku-kesalahan/buku/buku.page';
 import { UjianPage } from '@main/ujian/ujian/ujian.page';
 import { TesPenempatanPage } from '@main/tes-penempatan/tes/tes.page';
@@ -19,9 +21,12 @@ import type { Rute } from './router';
 /** Alamat bawaan aplikasi. */
 export const RUTE_BAWAAN = '/peta';
 
-/** Daftar rute: peta belajar (Beranda), kamus, menulis, profil, panduan unit, dan pelajaran. */
+/** Daftar rute: peta belajar (Beranda), video call, kamus, menulis, profil, panduan unit, dan pelajaran. */
 export const RUTE_APLIKASI: readonly Rute[] = [
   { pola: '/peta', tampil: () => <PetaPage /> },
+  { pola: '/panggilan', tampil: () => <HubPanggilanPage /> },
+  { pola: '/panggilan/:tokoh/:topik', tampil: (param) => <LayarPanggilanPage tokoh={param.tokoh ?? ''} topik={param.topik ?? ''} /> },
+  { pola: '/panggilan/:tokoh/:topik/:babak', tampil: (param) => <LayarPanggilanPage tokoh={param.tokoh ?? ''} topik={param.topik ?? ''} babak={param.babak ?? ''} /> },
   { pola: '/kamus', tampil: () => <CariPage /> },
   { pola: '/kamus/kata/:kata/:id', tampil: (param) => <KataPage kata={param.kata ?? ''} id={param.id ?? ''} /> },
   { pola: '/kamus/huruf/:ch', tampil: (param) => <HurufPage ch={param.ch ?? ''} /> },
