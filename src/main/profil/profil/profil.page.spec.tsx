@@ -424,6 +424,10 @@ describe('Profil: atur ulang dan tentang', () => {
     const lagi = await bukaAlamat(sesi, '/profil');
     expect(lagi.akar.textContent).not.toContain('CC-CEDICT');
     expect(lagi.akar.textContent).toContain('Bahasa Inggris dari Nol');
+    sesi.progress.setLanguage('japanese');
+    const jepang = await bukaAlamat(sesi, '/profil');
+    expect(jepang.akar.textContent).toContain('JMdict (EDRDG, lisensi CC BY-SA 4.0)');
+    expect(jepang.akar.querySelector('a[href="./licenses/LISENSI-KAMUS-JEPANG.txt"]')).not.toBeNull();
   });
 });
 

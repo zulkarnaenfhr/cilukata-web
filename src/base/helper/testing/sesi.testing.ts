@@ -28,8 +28,11 @@ export class SuaraPalsu implements SpeechPort {
   private selesai: (() => void) | null = null;
   /** Nada ucapan terakhir yang diminta. */
   nada: number | undefined;
-  speak(teks: string, opsi?: { pelan?: boolean; nada?: number; selesai?: () => void }): void {
+  /** Bahasa ucapan terakhir yang diminta (kosong bila tidak diberikan). */
+  bahasaTerakhir: string | undefined;
+  speak(teks: string, opsi?: { pelan?: boolean; nada?: number; selesai?: () => void; bahasa?: string }): void {
     this.catatan.push(`${opsi?.pelan ? 'pelan' : 'speak'}:${teks}`);
+    this.bahasaTerakhir = opsi?.bahasa;
     this.nada = opsi?.nada;
     this.selesai = opsi?.selesai ?? null;
   }
@@ -88,6 +91,7 @@ export function berkasUji(url: string): unknown {
   if (url.includes('pinyin')) return pinyinNyataMentah();
   if (url.includes('panggilan')) return panggilanNyata();
   if (url.includes('cerita_vc')) return ceritaNyata();
+  if (url.includes('kamus_ja')) return berkasMateri('kamus_ja.json');
   // Berkas Jepang diberikan apa adanya (per tingkat); pemuat yang menggabungkannya.
   const jepang = /course_ja\w*\.json/.exec(url)?.[0];
   if (jepang) return berkasMateri(jepang);

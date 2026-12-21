@@ -1,0 +1,18 @@
+Sumber kamus bahasa Jepang di Cilukata Web
+===========================================
+
+1. JMdict (kamus Jepang-Inggris, versi 3.6.2)
+   Dipakai untuk: kata umum (tulisan kanji, bacaan kana) dan arti Inggrisnya, di public/data/kamus_ja.json.
+   Hak cipta: Electronic Dictionary Research and Development Group (EDRDG).
+   Lisensi: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+   Teks lisensi: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+   Ketentuan EDRDG: https://www.edrdg.org/edrdg/licence.html
+   Proyek JMdict: https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project
+
+2. Materi kursus bahasa Jepang Cilukata
+   Dipakai untuk: daftar kata pelajaran, arti bahasa Indonesia, dan bacaan romaji di public/data/kamus_ja.json.
+   Sumber: naskah konten/jepang di repo Cilukata, disusun untuk aplikasi ini.
+
+Catatan: berkas kamus dibangun dengan tools/bangun-kamus-ja.mjs. Bila data KANJIDIC2 atau KanjiVG ikut dipakai
+kelak (misalnya untuk latihan menulis), sumbernya dan lisensinya harus ditambahkan di berkas ini.
+KANJIDIC2 (EDRDG, CC BY-SA 4.0) dan KanjiVG (CC BY-SA 3.0) belum dipakai pada kamus ini.

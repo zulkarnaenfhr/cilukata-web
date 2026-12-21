@@ -1,7 +1,7 @@
-// Tes halaman Kamus (K10): mencari, keadaan kosong dan gagal, Mode Anak, kata kunci diingat, dan kamus Inggris.
+// Tes halaman Kamus (K10): mencari, keadaan kosong dan gagal, Mode Anak, kata kunci diingat, kamus Inggris, dan kamus Jepang.
 // Lewat aplikasi lengkap dengan potongan kamus nyata.
 import { bukaAlamat, ketuk, tutupSemua } from '@base/helper/testing/main-soal.testing';
-import { sesiUji } from '@base/helper/testing/sesi.testing';
+import { berkasUji, sesiUji } from '@base/helper/testing/sesi.testing';
 import { kamusNyata } from '@base/helper/testing/kamus.testing';
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -83,5 +83,79 @@ describe('Kamus Inggris', () => {
     expect(sesudah.length).toBeLessThan(semua);
     ketuk(sesudah[0]);
     expect(sesi.suara.catatan.at(-1)).toMatch(/^speak:.*[Hh]ello/);
+  });
+});
+
+describe('Kamus Jepang', () => {
+  /** Membuka kamus Jepang dengan sesi bahasa Jepang (Mode Anak bawaan). */
+  const bukaJepang = async (sesi = sesiUji()) => {
+    sesi.setLanguage('japanese');
+    return bukaAlamat(sesi, '/kamus');
+  };
+  /** Menunggu daftar hasil yang memuat tulisan `tulisan` (kata Jepang). */
+  const hasilJepang = async (tulisan: string): Promise<HTMLElement> => waitFor(() => {
+    const daftar = screen.getByRole('list', { name: 'Hasil pencarian' });
+    within(daftar).getAllByText(tulisan, { selector: '.kamus__kata' });
+    return daftar;
+  }, { timeout: 3000 });
+
+  it('halaman awal: judul Kamus, sumber data JMdict, dan tautan kartu hafalan; tanpa keterangan "belum ada"', async () => {
+    const { akar } = await bukaJepang();
+    expect(akar.querySelector('h1')!.textContent).toBe('Kamus');
+    expect(screen.queryByText(/belum ada/)).toBeNull();
+    expect(screen.getByText(/JMdict/)).toBeTruthy();
+    expect(document.querySelector('a[href="#/kartu"]')).not.toBeNull();
+  });
+
+  it('mencari kana, romaji, kanji, dan arti menemukan kata yang sama; hasil menampilkan kana dan arti Indonesia', async () => {
+    const sesi = sesiUji();
+    await bukaJepang(sesi);
+    for (const kunci of ['がくせい', 'gakusei', '学', 'pelajar']) {
+      ketik(kunci);
+      const daftar = await hasilJepang('学生');
+      expect(within(daftar).getByText('がくせい', { selector: '.kamus__baca' })).toBeTruthy();
+      expect(within(daftar).getByText('pelajar')).toBeTruthy();
+    }
+  });
+
+  it('ikon suara membacakan bacaan kana dengan bahasa Jepang (ja-JP)', async () => {
+    const sesi = sesiUji();
+    await bukaJepang(sesi);
+    ketik('gakusei');
+    const daftar = await hasilJepang('学生');
+    fireEvent.click(within(daftar).getAllByRole('button', { name: 'Putar audio' })[0]!);
+    expect(sesi.suara.catatan.at(-1)).toBe('speak:がくせい');
+    expect(sesi.suara.bahasaTerakhir).toBe('ja-JP');
+  });
+
+  it('Mode Anak menyembunyikan kata yang tidak pantas, Mode Dewasa menampilkannya', async () => {
+    const sesi = sesiUji();
+    await bukaJepang(sesi);
+    ketik('ビール');
+    await waitFor(() => expect(screen.queryByText('Mencari...')).toBeNull(), { timeout: 3000 });
+    expect(screen.queryByText('ビール', { selector: '.kamus__kata' })).toBeNull();
+    sesi.modes.chooseAdult();
+    await bukaAlamat(sesi, '/kamus');
+    await hasilJepang('ビール');
+  });
+
+  it('tanpa hasil menampilkan pesan kosong dan tombol cari kata lain', async () => {
+    await bukaJepang();
+    ketik('zzqxwv');
+    await waitFor(() => expect(screen.getByText('Belum ketemu. Coba ejaan lain.')).toBeTruthy(), { timeout: 3000 });
+    ketuk(screen.getByRole('button', { name: 'Cari kata lain' }));
+    expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('');
+  });
+
+  it('gagal memuat memberi keterangan dan bisa dicoba lagi', async () => {
+    let putus = true;
+    const sesi = sesiUji({ fetcher: (url) => (putus ? Promise.reject(new Error('putus')) : Promise.resolve(berkasUji(url))) });
+    await bukaJepang(sesi);
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('Kamus bahasa Jepang belum bisa dimuat'), { timeout: 3000 });
+    putus = false;
+    ketuk(screen.getByRole('button', { name: 'Coba lagi' }));
+    await waitFor(() => screen.getByRole('searchbox'), { timeout: 3000 });
+    ketik('gakusei');
+    await hasilJepang('学生');
   });
 });

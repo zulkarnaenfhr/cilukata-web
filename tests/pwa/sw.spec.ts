@@ -272,3 +272,36 @@ describe('service worker: materi tingkat lanjut', () => {
     expect(tersimpan(d)).toEqual([`${N4}?v=a`]);
   });
 });
+
+describe('service worker: kamus Jepang disimpan saat dipakai (bukan pra-simpan)', () => {
+  const KAMUS_JA = 'https://contoh.test/data/kamus_ja.json';
+  const ambil = async (d: Dunia, url: string): Promise<string> => (await (await d.kirim('fetch', { request: minta(url) }) as Promise<Response>)).text();
+  const putus = (d: Dunia): void => { d.jaringan.mockImplementation(async () => { throw new TypeError('Failed to fetch'); }); };
+
+  it('pemasangan tidak mengunduhnya; diambil dari jaringan lalu disimpan, dan tanpa jaringan dipakai salinannya', async () => {
+    const d = muat('v1', DAFTAR);
+    await d.kirim('install');
+    expect(d.jaringan.mock.calls.some(([r]) => r.url.includes('kamus_ja'))).toBe(false);
+    d.jaringan.mockImplementation(async () => new Response('baru'));
+    expect(await ambil(d, KAMUS_JA)).toBe('baru');
+    expect([...d.cache.get('kamus-cilukata')!.isi.keys()]).toEqual([KAMUS_JA]);
+    putus(d);
+    expect(await ambil(d, KAMUS_JA)).toBe('baru');
+  });
+
+  it('versi dari jaringan menggantikan salinan; galat server tidak menggantikannya', async () => {
+    const d = muat('v1', DAFTAR);
+    d.jaringan.mockImplementation(async () => new Response('lama'));
+    expect(await ambil(d, KAMUS_JA)).toBe('lama');
+    d.jaringan.mockImplementation(async () => new Response('rusak', { status: 500 }));
+    expect(await ambil(d, KAMUS_JA)).toBe('lama');
+    d.jaringan.mockImplementation(async () => new Response('baru'));
+    expect(await ambil(d, KAMUS_JA)).toBe('baru');
+  });
+
+  it('tanpa salinan dan tanpa jaringan jadi galat jaringan biasa', async () => {
+    const d = muat('v1', DAFTAR);
+    putus(d);
+    expect((await (await d.kirim('fetch', { request: minta(KAMUS_JA) }) as Promise<Response>)).type).toBe('error');
+  });
+});

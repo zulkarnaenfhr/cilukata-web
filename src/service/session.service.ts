@@ -8,6 +8,7 @@ import { loadPanggilan } from '@resolver/panggilan-data.resolver';
 import { loadCourse, materiLengkap, type DataFetcher } from '@resolver/course.resolver';
 import { isPersisted, MemoryStorage, requestPersistence, type KeyValueStore, type PersistentStorageApi } from '@base/security/storage.service';
 import { PemuatKamus } from '@resolver/kamus.resolver';
+import { PemuatKamusJepang } from '@resolver/kamus-jepang.resolver';
 import { HanziDB } from './hanzi-db.service';
 import { LibraryStore } from './library-store.service';
 import { filterForMode, ModeStore } from './mode-store.service';
@@ -76,6 +77,8 @@ export class Session {
   tokohPanggilan = '';
   /** Potongan kamus yang sudah diambil (dipakai bersama kedua mode). */
   private readonly pemuatKamus: PemuatKamus;
+  /** Kamus bahasa Jepang (`data/kamus_ja.json`), dimuat saat tab Kamus Jepang dibuka. */
+  readonly kamusJepang: PemuatKamusJepang;
   private dbKamus: HanziDB | null = null;
   /** Materi siap tampil menurut bahasa, mode, dan nama (diganti bila salah satunya berubah). */
   private prepared: { key: string; course: Course } | null = null;
@@ -92,6 +95,7 @@ export class Session {
     this.now = deps.now ?? (() => Date.now());
     this.fetcher = deps.fetcher;
     this.pemuatKamus = new PemuatKamus(deps.fetcher);
+    this.kamusJepang = new PemuatKamusJepang(deps.fetcher);
     this.penyimpananBrowser = deps.penyimpananBrowser;
     this.recognizer = deps.recognizer ?? PENGENAL_KOSONG;
     this.pwa = deps.pwa ?? PWA_KOSONG;

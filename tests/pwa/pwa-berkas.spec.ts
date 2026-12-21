@@ -68,11 +68,11 @@ describe('ikon dan index.html', () => {
 
 describe('isi public/ dan penyimpanan offline', () => {
   /** Berkas di public/ yang SENGAJA tidak disimpan offline (dokumen, asal salinan, atau milik fase berikutnya). */
-  const SENGAJA_TIDAK = new Set(['_headers', 'data/ASAL.json', 'data/05-daftar-saring-anak.txt', 'data/06-daftar-saring-kamus.txt', 'data/kamus_anak.json', 'cek-mikrofon.html']);
+  const SENGAJA_TIDAK = new Set(['_headers', 'data/ASAL.json', 'data/05-daftar-saring-anak.txt', 'data/06-daftar-saring-kamus.txt', 'data/kamus_anak.json', 'data/kamus_ja.json', 'cek-mikrofon.html']);
 
   it('setiap berkas di public/ sudah diputuskan: disimpan offline atau ada di daftar "sengaja tidak"', () => {
     // Berkas tersembunyi (.gitkeep) hanya penanda folder.
-    // Potongan kamus (data/kamus/) dan materi Jepang tingkat lanjut disimpan saat dipakai oleh service worker, bukan pra-simpan.
+    // Potongan kamus (data/kamus/), kamus Jepang (kamus_ja.json), dan materi Jepang tingkat lanjut disimpan saat dipakai oleh service worker, bukan pra-simpan.
     const belumDiputuskan = (daftarBerkas(PUBLIK) as string[]).filter((j) => !path.basename(j).startsWith('.') && !perluOffline(j) && !SENGAJA_TIDAK.has(j) && !j.startsWith('data/kamus/') && !/^data\/course_ja_\w+\.json$/.test(j));
     expect(belumDiputuskan).toEqual([]);
   });

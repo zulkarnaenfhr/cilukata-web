@@ -167,5 +167,18 @@ Aturan:
 - Soal ketik: menerima kana (hiragana/katakana) atau romaji (termasuk `si ti tu hu ou/ō`); bunyi panjang tetap dibedakan.
 - Soal bicara (Mode Dewasa, ja-JP): dibandingkan per bunyi kana dengan tulisan, bacaan, dan cara tulis lain. Keterbatasan: bila pengenal menulis kanji yang tidak ada di daftar itu, ucapan bisa dinilai belum cocok.
 
+## Kamus Jepang
+Tab Kamus untuk bahasa Jepang: daftar kata yang bisa dicari lewat kana, romaji, kanji, atau arti (Indonesia atau Inggris), dengan ikon suara ja-JP yang membacakan bacaan kana. Dibangun `tools/bangun-kamus-ja.mjs` (`npm run bangun-kamus-ja -- <jalur jmdict-eng-3.6.2.json>`) menjadi `public/data/kamus_ja.json`; `npm run check` memeriksanya (`--periksa`). JMdict tidak disimpan di repo.
+
+- **Isi**: semua kata pelajaran Dasar sampai N1 (6.039 kata, dari contoh "Kata baru"; arti Indonesia dari pelajaran) plus entri JMdict yang bertanda umum (common), 19.329 kata dengan arti Inggris. Total 25.368 kata, sekitar 2,5 MB (batas 3 MB, dijaga pemeriksa).
+- **Bacaan**: `kana` tanpa spasi (frasa seperti また あした menjadi またあした), `romaji` gaya Hepburn (dari kolom romaji pelajaran; untuk JMdict dari `kana.util.mjs`), `kanji` berisi kanji yang dipakai, sekali tiap aksara, sehingga satu kanji bisa dicari.
+- **Arti**: kata pelajaran memakai arti Indonesia dari pelajaran, kata lain memakai arti Inggris dari JMdict (paling banyak tiga makna, 120 karakter). Makna yang ditandai kasar, vulgar, merendahkan, sensitif, atau slang tidak dimuat sebagai arti Inggris. Kata pelajaran yang juga ada di JMdict tidak diulang.
+- **Urutan dan hasil**: kata pelajaran dulu menurut urutan materi, lalu JMdict menurut urutan asalnya. Pencarian: persis, lalu diawali, lalu memuat; paling banyak 50 hasil dengan jumlah total.
+- **Unduhan**: `public/data/kamus_ja.json` diambil saat tab Kamus Jepang dibuka (`PemuatKamusJepang`, diingat sesi ini). Tidak ikut pra-simpan offline. Service worker menyimpannya di cache `kamus-cilukata` dengan jaringan dulu: salinan terakhir dipakai saat putus atau galat server.
+- **Mode Anak**: kata disembunyikan bila (1) penanda JMdict menandainya kasar atau vulgar pada semua maknanya (`anak` = 0), (2) teksnya memuat pemicu daftar saring yang sudah ada (`teksTerlarang`, sama dengan saringan materi), atau (3) arti Inggrisnya memuat kata dewasa dari daftar khusus di `src/service/kamus-jepang.service.ts`. Daftar khusus itu ada karena daftar saring yang ada hanya berbahasa Indonesia dan Mandarin. Makna yang kasar dibuang dari arti; jadi kata biasa yang punya satu makna kasar tetap tampil tanpa makna itu.
+- **Kanji detail belum dimuat**: arti dan bacaan kanji (KANJIDIC2) dan goresan (KanjiVG) belum dipakai. Goresan akan diambil dari KanjiVG oleh tugas latihan menulis kanji, dan sumbernya ditambahkan ke `public/licenses/LISENSI-KAMUS-JEPANG.txt` saat itu.
+- **Sumber dan lisensi**: JMdict (EDRDG, CC BY-SA 4.0) disebut di halaman Tentang (bahasa Jepang) dan di `public/licenses/LISENSI-KAMUS-JEPANG.txt`.
+- **Perlu ditinjau**: arti Inggris dan daftar khusus Mode Anak belum dicek penutur asli atau orang tua. Kata seperti 性別 (sex, gender) atau 胸 (chest, breast) sengaja disembunyikan di Mode Anak; keputusan ini bisa diubah pemilik.
+
 ## Ditunda
-Kamus Jepang, latihan menulis kana/kanji, Video Call Jepang.
+Latihan menulis kana/kanji, Video Call Jepang.

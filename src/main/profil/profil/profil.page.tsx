@@ -148,9 +148,11 @@ function ProfilIsi({ course }: { course: Course }) {
             <p className="teks-kedua" aria-label={pesan('pwa.offline.judul')}>{pesan(pwa.status === 'siap-offline' ? 'pwa.offline.siap' : pwa.status === 'pembaruan' ? 'pwa.offline.pembaruan' : pwa.status === 'mendaftar' ? 'pwa.offline.mendaftar' : 'pwa.offline.tidakAktif')}</p>
             <p className="teks-kedua">{pesan(`tentang.${bahasa}`)}</p>
             {bahasa !== 'mandarin' ? null : <p className="teks-kedua">{pesan('tentang.atribusi')}</p>}
+            {bahasa !== 'japanese' ? null : <p className="teks-kedua">{pesan('tentang.jepang.atribusi')}</p>}
             {/* Salinan teks lisensi wajib ikut disertakan bersama data Make Me a Hanzi. */}
             <p><a href="./licenses/ARPHICPL.TXT">{pesan('tentang.lisensi.arphic')}</a></p>
             <p><a href="./licenses/LGPL.txt">{pesan('tentang.lisensi.lgpl')}</a></p>
+            {bahasa !== 'japanese' ? null : <p><a href="./licenses/LISENSI-KAMUS-JEPANG.txt">{pesan('tentang.lisensi.jepang')}</a></p>}
           </section>
 
           <div className="profil__reset">

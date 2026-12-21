@@ -24,6 +24,7 @@ npm run bangun-ikon   # buat ulang ikon PNG dari public/icons/ikon.svg (Chrome d
 npm run bangun-pinyin # buat ulang tabel pinyin dari repo iOS
 npm run bangun-kamus  # buat ulang potongan kamus di public/data/kamus dari repo iOS (Python 3)
 npm run bangun-jepang # bangun public/data/course_ja*.json dari konten/jepang/*.txt
+npm run bangun-kamus-ja -- <jmdict.json> # bangun public/data/kamus_ja.json dari materi Jepang dan JMdict (tanpa -- <jalur> hanya memeriksa)
 npm run salin-materi  # salin ulang materi dari repo iOS (hanya bila materi di iOS berubah)
 npm run ekstrak-panggilan # buat ulang data Video Call dari kode Swift repo iOS (macOS, swiftc)
 SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih lama)
@@ -59,7 +60,7 @@ Penjelasan lengkap, arti tiap tingkat komponen, dan langkah membuat komponen ata
 | `/panduan/:unit` | Panduan unit | `src/main/belajar/panduan-unit/panduan-unit.page.tsx` |
 | `/profil` | Profil: bahasa, mode Anak/Dewasa, pengaturan, cadangan, tentang | `src/main/profil/profil/profil.page.tsx` |
 | `/pelajaran/:id` | Pelajaran (soal, umpan balik, lalu hasil) | `src/main/belajar/pelajaran/pelajaran.page.tsx`, hasil di `hasil/hasil.page.tsx` |
-| `/kamus` | Cari kata (Hanzi, pinyin, Indonesia, Inggris) | `src/main/kamus/cari/cari.page.tsx` |
+| `/kamus` | Cari kata (Hanzi, pinyin, Indonesia, Inggris; kursus Inggris dan Jepang punya daftar sendiri) | `src/main/kamus/cari/cari.page.tsx` |
 | `/kamus/kata/:kata/:id` | Detail kata | `src/main/kamus/kata/kata.page.tsx` |
 | `/kamus/huruf/:ch` | Detail aksara dan urutan goresan | `src/main/kamus/huruf/huruf.page.tsx` |
 | `/menulis` | Aksara per unit dan penguasaannya (kursus Mandarin) | `src/main/menulis/daftar/daftar.page.tsx` |

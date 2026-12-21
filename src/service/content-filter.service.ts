@@ -64,6 +64,11 @@ function hasTrigger(text: string): boolean {
   return TRIGGERS.test(text);
 }
 
+/** Apakah teks (kata Jepang, arti, dan sebagainya) memuat pemicu daftar saring; dipakai kamus Jepang di Mode Anak. */
+export function teksTerlarang(text: string): boolean {
+  return hasTrigger(text);
+}
+
 /** Sama, untuk beberapa teks sekaligus; yang kosong (undefined) diabaikan. */
 function anyTrigger(texts: readonly (string | undefined)[]): boolean {
   return texts.some((t) => t !== undefined && hasTrigger(t));

@@ -140,7 +140,7 @@ describe('layar', () => {
   });
 
   it.each([
-    ['/kamus', 'kamus.jepang.belum'], ['/panggilan', 'panggilan.jepang.belum'], ['/panggilan/a/b', 'panggilan.jepang.belum'], ['/menulis', 'tulis.khususMandarin'],
+    ['/panggilan', 'panggilan.jepang.belum'], ['/panggilan/a/b', 'panggilan.jepang.belum'], ['/menulis', 'tulis.khususMandarin'],
   ] as const)('%s menjelaskan bahwa fiturnya belum ada', async (alamat, kunci) => {
     const { akar } = await bukaAlamat(sesiJepang(), alamat);
     expect(akar.textContent).toContain(pesan(kunci));

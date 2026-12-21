@@ -1,6 +1,6 @@
 // Halaman Kamus (tab Kamus). Kursus Mandarin: cari dengan Hanzi, pinyin, bahasa Indonesia, atau bahasa Inggris
 // (padanan `DictionaryView` di iOS). Kursus Inggris: kosakata dari materi (`kamus-inggris.component.tsx`).
-// Kursus Jepang: kamus belum ada, hanya keterangan dan tautan kartu hafalan.
+// Kursus Jepang: kamus kata Jepang (`kamus-jepang.component.tsx`, data `kamus_ja.json`).
 // Riwayat, tulisan tangan, dan pembaca teks belum ada di web; kartu hafalan punya halaman sendiri (`/kartu`).
 import { PenandaMemuat, Tombol } from '@base/components/atoms';
 import { BarisKata, KolomCari } from '@base/components/molecules';
