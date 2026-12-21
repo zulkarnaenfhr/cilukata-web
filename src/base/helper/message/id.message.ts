@@ -108,8 +108,8 @@ export const PESAN = {
   'pelajaran.lanjut': 'Lanjut',
   'pelajaran.lewati.dengar': 'Lagi tidak bisa dengar',
   'pelajaran.lewati.bicara': 'Lagi tidak bisa bicara',
-  'pelajaran.toast.dengar': 'Soal mendengar dimatikan sampai halaman ini ditutup. Pilih bahasa lagi untuk menyalakannya.',
-  'pelajaran.toast.bicara': 'Soal berbicara dimatikan sampai halaman ini ditutup. Pilih bahasa lagi untuk menyalakannya.',
+  'pelajaran.toast.dengar': 'Soal mendengar dimatikan 1 jam. Bisa dinyalakan lagi di Profil.',
+  'pelajaran.toast.bicara': 'Soal berbicara dimatikan 1 jam. Bisa dinyalakan lagi di Profil.',
 
   // ---- panel umpan balik ----
   'umpan.hampir': 'Hampir. Nanti kita coba lagi.',

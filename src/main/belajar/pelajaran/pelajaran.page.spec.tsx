@@ -241,7 +241,7 @@ describe('soal dengar', () => {
     const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
     klik(akar, 'Lagi tidak bisa dengar');
     expect(sesi.userListeningOff).toBe(true);
-    expect(akar.querySelector('.toast')?.textContent).toContain('Soal mendengar dimatikan');
+    expect(akar.querySelector('.toast')?.textContent).toContain('Soal mendengar dimatikan 1 jam');
     expect(sesi.suara.catatan).toContain('stop');
     expect(petunjukSekarang(akar)).toBe('Apa arti kalimat ini?');
     expect(akar.querySelector('.dengar')).toBeNull();

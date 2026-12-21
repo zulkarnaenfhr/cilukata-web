@@ -36,6 +36,13 @@ async function alamatUji(): Promise<{ alamat: string; sesi: ReturnType<typeof se
   const kursus = await sesi.course();
   const unitBerpanduan = kursus.sections.flatMap((b) => b.units).find((u) => u.guide && u.guide.length > 0)!;
   const pertama = kursus.sections[0]!.units[0]!.lessons[0]!;
+  // Sesi dengan data belajar, supaya halaman fase 2 tampil berisi (bukan hanya keadaan kosong).
+  const berisi = sesiUji();
+  const materi = await berisi.course();
+  const unit = materi.sections[0]!.units[0]!;
+  for (const l of unit.lessons) berisi.progress.finish(l, 10);
+  berisi.progress.noteAnswer(unit.lessons[0]!.exercises.find((e) => e.type === 'choice')!.key!, false);
+  berisi.library.toggleSave({ word: '人', py: 'rén', meaning: 'orang', asal: 'materi' });
   return [
     { alamat: '/peta', sesi },
     { alamat: '/profil', sesi },
@@ -46,6 +53,14 @@ async function alamatUji(): Promise<{ alamat: string; sesi: ReturnType<typeof se
     { alamat: '/menulis/latihan/%E5%A5%BD', sesi },
     { alamat: `/panduan/${unitBerpanduan.id}`, sesi },
     { alamat: `/pelajaran/${pertama.id}`, sesi },
+    { alamat: '/kartu', sesi },
+    { alamat: '/kartu', sesi: berisi },
+    { alamat: '/buku', sesi },
+    { alamat: '/buku', sesi: berisi },
+    { alamat: `/ujian/${unit.id}`, sesi: berisi },
+    { alamat: '/tes-penempatan', sesi },
+    { alamat: '/ulangan', sesi: berisi },
+    { alamat: '/peta', sesi: berisi },
     { alamat: '/tidak-ada-halaman-ini', sesi },
   ];
 }
