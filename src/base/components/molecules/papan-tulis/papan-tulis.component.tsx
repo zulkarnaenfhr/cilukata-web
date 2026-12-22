@@ -36,6 +36,8 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
   /** Penunjuk pemilik goresan itu; jari atau telapak lain diabaikan. */
   const penunjuk = useRef(0);
   const meleset = useRef({ beruntun: 0, semua: 0 });
+  /** Nomor tinta merah yang sedang tampil, supaya jadwal yang sudah basi diabaikan. */
+  const merah = useRef(0);
   const tunda = useTunda();
   const tamat = selesai >= jumlah;
 
@@ -46,8 +48,18 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
     return { x: (e.clientX - kotak.left) * k, y: (e.clientY - kotak.top) * k };
   };
 
+  /** Menghapus tinta merah, lalu menampilkan petunjuk bila sudah cukup sering meleset. */
+  const hapusMerah = (): void => {
+    merah.current++;
+    setGoresan([]);
+    setKeliru(false);
+    if (meleset.current.beruntun >= (mode === 'ingatan' ? 3 : 2)) setPetunjuk((n) => n + 1);
+  };
+
   const mulai = (e: PointerEvent<SVGSVGElement>): void => {
-    if (tamat || keliru || e.button > 0 || titik.current) return;
+    if (tamat || e.button > 0 || titik.current) return;
+    // Anak yang langsung mencoba lagi tidak perlu menunggu tinta merah hilang.
+    if (keliru) hapusMerah();
     e.currentTarget.setPointerCapture?.(e.pointerId);
     penunjuk.current = e.pointerId;
     titik.current = [posisi(e)];
@@ -80,11 +92,8 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
     }
     meleset.current = { beruntun: meleset.current.beruntun + 1, semua: meleset.current.semua + 1 };
     setKeliru(true);
-    tunda(LAMA_SALAH, () => {
-      setGoresan([]);
-      setKeliru(false);
-      if (meleset.current.beruntun >= (mode === 'ingatan' ? 3 : 2)) setPetunjuk((n) => n + 1);
-    });
+    const nomor = ++merah.current;
+    tunda(LAMA_SALAH, () => { if (nomor === merah.current) hapusMerah(); });
   };
 
   const keadaan = tamat ? pesan('tulis.tamat') : keliru ? pesan('tulis.meleset') : pesan('tulis.goresanKe', { ke: selesai + 1, n: jumlah });

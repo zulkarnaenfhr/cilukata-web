@@ -98,4 +98,25 @@ describe('PapanTulis', () => {
     gores(papan(), rusak.medians[0]!);
     expect(selesai).toHaveBeenCalledWith(0);
   });
+
+  it('goresan yang dimulai saat tinta merah masih tampil tetap dinilai, dan jadwal lama tidak mengganggu', () => {
+    const { container } = render(<PapanTulis ch="二" data={DATA} mode="jiplak" ukuran={300} onSelesai={vi.fn()} />);
+    const lewat = (md: number): void => { act(() => { vi.advanceTimersByTime(md); }); };
+    const merah = (): Element | null => container.querySelector('.papan__jari--salah');
+    gores(papan(), DATA.medians[1]!);
+    lewat(200);
+    gores(papan(), DATA.medians[1]!);
+    lewat(200);
+    expect(merah()).not.toBeNull();
+    // Goresan benar langsung sesudah salah: tinta merah hilang dan goresannya diterima.
+    gores(papan(), DATA.medians[0]!);
+    expect(merah()).toBeNull();
+    expect(container.querySelectorAll('.goresan--tinta')).toHaveLength(1);
+    // Jadwal lama tidak menghapus goresan yang sedang dibuat.
+    sentuh('pointerdown', 1, 100, 800);
+    sentuh('pointermove', 1, 400, 800);
+    lewat(500);
+    expect(container.querySelector('.papan__jari')).not.toBeNull();
+    expect(container.querySelector('.goresan__topeng')).toBeNull();
+  });
 });
