@@ -31,14 +31,28 @@ export function ambilUlang(p: readonly Titik[], n: number): Titik[] {
   return hasil;
 }
 
+/** Median di bawah panjang ini terlalu pendek untuk dibandingkan bentuk dan panjangnya. */
+const MEDIAN_PENDEK = 40;
+
+/** Sentuhan saja, bukan goresan (tidak dinilai). Batasnya mengecil bila median goresannya sendiri sangat pendek. */
+export function terlaluPendek(pelajar: readonly Titik[], median: readonly Titik[]): boolean {
+  return panjangGaris(pelajar) <= Math.min(20, panjangGaris(median) / 2);
+}
+
 /** Goresan dianggap benar bila bentuk, posisi, dan arahnya cukup dekat. */
 export function goresanCocok(pelajar: readonly Titik[], median: readonly Titik[]): boolean {
   if (pelajar.length < 2 || median.length < 2) return false;
   const lu = panjangGaris(pelajar);
   const lm = panjangGaris(median);
-  if (lu <= 20) return false;
+  if (terlaluPendek(pelajar, median)) return false;
   const n = 24;
   const u = ambilUlang(pelajar, n);
+  // Titik kecil, atau data rusak (黧 goresan 1, 瀝 goresan 6) yang bentuk di layarnya jauh lebih panjang daripada
+  // mediannya: cukup goresan yang tidak kepanjangan dan lewat di dekatnya, arah bebas.
+  if (lm < MEDIAN_PENDEK) {
+    const tengah = ambilUlang(median, 3)[1]!;
+    return lu < 400 && u.some((t) => jarak(t, tengah) < 100);
+  }
   const m = ambilUlang(median, n);
   const rata = u.reduce((j, a, i) => j + jarak(a, m[i]!), 0) / n;
   const awal = jarak(u[0]!, m[0]!);
@@ -47,8 +61,8 @@ export function goresanCocok(pelajar: readonly Titik[], median: readonly Titik[]
   const dm = { x: m[n - 1]!.x - m[0]!.x, y: m[n - 1]!.y - m[0]!.y };
   const cos = (du.x * dm.x + du.y * dm.y) / Math.max(1, Math.hypot(du.x, du.y) * Math.hypot(dm.x, dm.y));
   const banding = lu / Math.max(lm, 1);
-  // Arah tidak dinilai pada titik yang sangat pendek dan pada goresan tertutup (lingkaran ゜: awal bertemu akhir).
-  const bebasArah = lm < 40 || jarak(m[0]!, m[n - 1]!) < 0.2 * lm;
+  // Arah tidak dinilai pada goresan tertutup (lingkaran ゜: awal bertemu akhir).
+  const bebasArah = jarak(m[0]!, m[n - 1]!) < 0.2 * lm;
   // Goresan pendek gampang miring, jadi cukup tidak berlawanan arah.
   const searah = bebasArah || cos > (lm < 120 ? 0 : 0.35);
   return rata < 190 && awal < 260 && akhir < 280 && searah && banding > 0.3 && banding < 2.8;

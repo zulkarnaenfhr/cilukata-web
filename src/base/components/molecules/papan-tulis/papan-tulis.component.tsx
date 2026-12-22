@@ -4,9 +4,9 @@
 import { GoresanJalan, KisiHanzi } from '@base/components/atoms';
 import { SISI_GORESAN, TRANSFORM_GORESAN, type DataGoresan, type Titik } from '@base/entity/kamus.model';
 import { pesan } from '@base/helper/message/id.message';
-import { panjangGaris, pathGaris } from '@base/helper/util/goresan.util';
+import { pathGaris } from '@base/helper/util/goresan.util';
 import { useTunda } from '@base/hooks';
-import { goresanSesuai } from '@service/stroke-matcher.service';
+import { goresanSesuai, terlaluPendek } from '@service/stroke-matcher.service';
 import { useRef, useState, type PointerEvent } from 'react';
 import './papan-tulis.component.css';
 
@@ -69,7 +69,7 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
     if (e.pointerId !== penunjuk.current) return;
     const dibuat = titik.current;
     titik.current = null;
-    if (!dibuat || panjangGaris(dibuat) <= 20) { setGoresan([]); return; }
+    if (!dibuat || terlaluPendek(dibuat, data.medians[selesai]!)) { setGoresan([]); return; }
     if (goresanSesuai(dibuat, data.medians, selesai)) {
       setGoresan([]);
       setPetunjuk(0);

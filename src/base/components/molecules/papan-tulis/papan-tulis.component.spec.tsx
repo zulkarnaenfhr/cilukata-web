@@ -90,4 +90,12 @@ describe('PapanTulis', () => {
     sentuh('pointerup', 2, 800, 200);
     expect(container.querySelectorAll('.goresan--tinta')).toHaveLength(1);
   });
+
+  it('median yang rusak (sangat pendek) tidak dibuang sebagai sentuhan', () => {
+    const selesai = vi.fn();
+    const rusak = { outlines: ['M0 0Z'], medians: [[{ x: 453, y: 355 }, { x: 446, y: 360 }]] };
+    render(<PapanTulis ch="二" data={rusak} mode="jiplak" ukuran={300} onSelesai={selesai} />);
+    gores(papan(), rusak.medians[0]!);
+    expect(selesai).toHaveBeenCalledWith(0);
+  });
 });

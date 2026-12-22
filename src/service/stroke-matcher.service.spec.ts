@@ -5,7 +5,7 @@ import { aksaraJepang } from '@base/helper/testing/goresan.testing';
 import { kamusNyata } from '@base/helper/testing/kamus.testing';
 import { PemuatKamus } from '@resolver/kamus.resolver';
 import { HanziDB } from './hanzi-db.service';
-import { ambilUlang, goresanCocok, goresanSesuai } from './stroke-matcher.service';
+import { ambilUlang, goresanCocok, goresanSesuai, terlaluPendek } from './stroke-matcher.service';
 
 const t = (x: number, y: number): Titik => ({ x, y });
 /** Goresan mendatar dari kiri ke kanan. */
@@ -85,5 +85,26 @@ describe('goresanSesuai', () => {
     expect(goresanSesuai(geser(DATAR, 0, 120), tiga, 0)).toBe(false);
     expect(goresanSesuai(DATAR, [DATAR, DATAR], 0)).toBe(true);
     expect(goresanSesuai(DATAR, tiga, 2)).toBe(false);
+  });
+});
+
+describe('median rusak atau sangat pendek', () => {
+  it('黧 goresan 1 dan 瀝 goresan 6 bisa dilatih: persis median atau mengikuti bentuk yang terlihat', async () => {
+    const hanzi = new HanziDB(new PemuatKamus(kamusNyata), false);
+    // Garis yang mengikuti bentuk goresan di layar (jauh lebih panjang daripada mediannya).
+    for (const [ch, i, bentuk] of [['黧', 0, [t(490, 100), t(370, 140), t(245, 190)]], ['瀝', 5, [t(610, 270), t(530, 315), t(450, 357)]]] as const) {
+      const { medians } = (await hanzi.strokes(ch))!;
+      const m = medians[i]!;
+      expect(terlaluPendek(m, m), ch).toBe(false);
+      expect(goresanSesuai(m, medians, i), ch).toBe(true);
+      expect(goresanSesuai(bentuk, medians, i), ch).toBe(true);
+      expect(goresanSesuai([...bentuk].reverse(), medians, i), ch).toBe(true);
+      expect(goresanSesuai(geser(bentuk, 0, 500), medians, i), ch).toBe(false);
+    }
+  });
+
+  it('goresan sepanjang sentuhan tetap diabaikan pada median biasa', () => {
+    expect(terlaluPendek([t(200, 500), t(215, 500)], DATAR)).toBe(true);
+    expect(terlaluPendek([t(200, 500), t(221, 500)], DATAR)).toBe(false);
   });
 });
