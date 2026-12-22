@@ -16,19 +16,33 @@
 </head>
 <body>
 <h1>Cek mikrofon</h1>
-<p>Ketuk salah satu tombol, ucapkan <b>你好 (ni hao)</b>, tunggu 15 detik, lalu screenshot catatan di bawah. Coba keduanya.</p>
+<p id="petunjuk">Ketuk salah satu tombol, ucapkan <b>你好 (ni hao)</b>, tunggu 15 detik, lalu screenshot catatan di bawah. Coba keduanya.</p>
 <button id="biasa">Tes 1: langsung bicara</button>
 <button id="suara">Tes 2: sesudah suara tokoh</button>
 <button id="stop" class="kedua">Selesai bicara</button>
 <pre id="catatan"></pre>
-<h2>Catatan dari Video Call</h2>
-<p>Kalau Video Call nyangkut, buka halaman ini di tab biasa (bukan Pribadi) lalu screenshot bagian ini. Isi ucapanmu tidak dicatat.</p>
+<h2 id="judul-riwayat">Catatan dari Video Call</h2>
+<p id="ket-riwayat">Kalau Video Call nyangkut, buka halaman ini di tab biasa (bukan Pribadi) lalu screenshot bagian ini. Isi ucapanmu tidak dicatat.</p>
 <pre id="riwayat"></pre>
 <script>
+  // Tampilan Inggris mengikuti pilihan bahasa di aplikasi. Catatan teknisnya tetap seperti aslinya.
+  var inggris = false;
+  try { inggris = JSON.parse(localStorage.getItem('cilukata.tampilan.v1')).data.bahasa === 'en'; } catch (e) {}
+  if (inggris) {
+    document.documentElement.lang = 'en';
+    document.title = 'Microphone check - Cilukata';
+    document.querySelector('h1').textContent = 'Microphone check';
+    document.getElementById('petunjuk').innerHTML = 'Tap one of the buttons, say <b>你好 (ni hao)</b>, wait 15 seconds, then take a screenshot of the log below. Try both.';
+    document.getElementById('biasa').textContent = 'Test 1: speak straight away';
+    document.getElementById('suara').textContent = "Test 2: after the friend's voice";
+    document.getElementById('stop').textContent = "I'm done speaking";
+    document.getElementById('judul-riwayat').textContent = 'Log from Video Call';
+    document.getElementById('ket-riwayat').textContent = 'If Video Call gets stuck, open this page in a normal (not Private) tab and take a screenshot of this part. What you said is not recorded.';
+  }
   var kotak = document.getElementById('catatan');
   var riwayat = [];
   try { riwayat = JSON.parse(localStorage.getItem('cilukata.catatan-mik') || '[]'); } catch (e) {}
-  document.getElementById('riwayat').textContent = riwayat.length ? riwayat.join('\n') : '(belum ada)';
+  document.getElementById('riwayat').textContent = riwayat.length ? riwayat.join('\n') : (inggris ? '(nothing yet)' : '(belum ada)');
   var mulai = Date.now();
   var mesin = null;
   function catat(t) { kotak.textContent += ((Date.now() - mulai) / 1000).toFixed(1) + 's  ' + t + '\n'; }
