@@ -1,10 +1,17 @@
 /* Gaya komponen bilah-main. Warna hanya lewat variabel tema. */
 .main-bar { display: flex; flex-direction: column; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 2px solid var(--nonaktif); background: var(--latar); }
 .main-bar__baris { display: flex; gap: 10px; }
-.main-bar__main { flex: 1; flex-direction: column; gap: 1px; padding: 8px 12px; }
-.main-bar__main small { font-size: 13px; font-weight: 700; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.main-bar__main { flex: 1; min-width: 0; flex-direction: column; gap: 1px; padding: 8px 12px; }
+.main-bar__main small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 100%; overflow: hidden; font-size: 13px; font-weight: 700; line-height: 1.25; }
 .main-bar__lokasi { width: 56px; flex: none; padding: 0; }
 .main-bar__selesai { flex: 1; display: flex; align-items: center; gap: 12px; padding: 14px; font-weight: 600; }
 .main-bar__buku { width: 84px; flex: none; flex-direction: column; gap: 1px; padding: 6px; }
 .main-bar__buku small { font-size: 12px; font-weight: 700; }
 .main-bar__angka { display: inline-flex; align-items: center; gap: 4px; }
+/* Layar 320 px: tombol samping dan jarak dirapatkan supaya judul di tombol Main dapat tempat. */
+@media (max-width: 359px) {
+  .main-bar { padding-left: 12px; padding-right: 12px; }
+  .main-bar__baris { gap: 8px; }
+  .main-bar__buku { width: 78px; padding-left: 2px; padding-right: 2px; }
+  .main-bar__lokasi { width: 48px; }
+}

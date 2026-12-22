@@ -37,6 +37,11 @@ describe('aturan tata letak (CSS)', () => {
     expect(css).toMatch(/\.alih\s*\{[^}]*min-height:\s*44px/);
   });
 
+  it('judul pelajaran panjang tidak mendorong tombol bilah Main keluar layar', () => {
+    expect(css).toMatch(/\.main-bar__main\s*\{[^}]*min-width:\s*0/);
+    expect(css).toMatch(/\.main-bar__main small\s*\{[^}]*overflow:\s*hidden/);
+  });
+
   it('fokus papan tombol terlihat dan gerakan dikurangi bila diminta', () => {
     expect(css).toMatch(/:focus-visible\s*\{[^}]*outline:\s*3px/);
     expect(css).toContain('prefers-reduced-motion: reduce');

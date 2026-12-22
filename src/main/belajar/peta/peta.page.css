@@ -1,6 +1,8 @@
 /* Gaya halaman Peta belajar (sapaan dan pilihan bahasa). */
+/* Baris pilihan bahasa: di layar sempit seluruh tombol turun ke baris berikutnya, namanya tidak dipotong. */
+.bahasa__baris { flex-wrap: wrap; justify-content: space-between; }
 .bahasa { display: inline-flex; border: 2px solid var(--garis); border-radius: 999px; overflow: hidden; }
-.bahasa button { border: 0; background: var(--kartu); min-height: 36px; min-width: 44px; padding: 4px 10px; font-size: 14px; font-weight: 700; }
+.bahasa button { border: 0; background: var(--kartu); min-height: 36px; min-width: 44px; padding: 4px 10px; font-size: 14px; font-weight: 700; white-space: nowrap; }
 .bahasa button[aria-pressed="true"] { background: var(--pilihan); color: var(--putih); }
 .sapaan { display: flex; align-items: center; gap: 14px; padding: 16px 16px 0; }
 .sapaan .judul { font-size: 20px; }
