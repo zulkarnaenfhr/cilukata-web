@@ -1,5 +1,5 @@
 // Halaman Buku kesalahan: daftar soal yang pernah salah dan latihan untuk 10 teratas. Padanan `MistakeBookView` iOS.
-import { Ikon, Kartu, Lencana, Panda, PenandaMemuat, Tombol } from '@base/components/atoms';
+import { Ikon, Kartu, Lencana, Panda, PenandaMemuat, TeksMarkdown, Tombol } from '@base/components/atoms';
 import { TombolKembali } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course, Exercise } from '@base/entity/course.model';
@@ -37,9 +37,9 @@ function Baris({ entri }: { entri: EntriBuku }) {
   const soal = e.question ?? e.audio ?? '';
   return (
     <Kartu tag="article" kelas="buku__baris">
-      {e.prompt ? <p className="buku__petunjuk">{e.prompt}</p> : null}
-      {soal ? <p className={adaAksara(soal) ? 'buku__soal hanzi' : 'buku__soal'}>{soal}</p> : null}
-      <p className="buku__jawaban">{pesan('buku.jawaban', { jawaban: correctAnswerText(e) })}</p>
+      {e.prompt ? <p className="buku__petunjuk"><TeksMarkdown teks={e.prompt} /></p> : null}
+      {soal ? <p className={adaAksara(soal) ? 'buku__soal hanzi' : 'buku__soal'}><TeksMarkdown teks={soal} /></p> : null}
+      <p className="buku__jawaban"><TeksMarkdown teks={pesan('buku.jawaban', { jawaban: correctAnswerText(e) })} /></p>
       <Lencana><Ikon nama="silang" ukuran={12} />{pesan('buku.salah', { n: entri.mistake.wrong })}</Lencana>
     </Kartu>
   );

@@ -45,6 +45,15 @@ describe('Buku kesalahan', () => {
     expect(akar.textContent).toContain('Belum ada kesalahan.');
   });
 
+  it('markdown di petunjuk, soal, dan jawaban tampil sebagai penekanan, bukan tanda bintang', async () => {
+    const sesi = sesiKecil([{ type: 'choice', prompt: 'Huruf **c** dalam pinyin', question: 'Bunyi *c*?', options: ['seperti **ts**', 'k'], key: 'zh:md' }]);
+    sesi.progress.noteAnswer('zh:md', false);
+    const { akar } = await bukaAlamat(sesi, '/buku');
+    expect(akar.textContent).toContain('Huruf c dalam pinyin');
+    expect(akar.textContent).not.toContain('*');
+    expect([...akar.querySelectorAll('.buku__baris strong, .buku__baris em')].map((x) => x.textContent)).toEqual(['c', 'c', 'ts']);
+  });
+
   it('keluar di tengah latihan: konfirmasi dengan peringatan latihan', async () => {
     const sesi = sesiKecil(SOAL);
     sesi.progress.noteAnswer('zh:k1', false);
