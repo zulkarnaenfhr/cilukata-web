@@ -125,6 +125,17 @@ describe('naskah: data diri pelajar bebas diisi', () => {
     ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', '13歳です'],
     ['japanese', 'どこの国[くに]の人[ひと]ですか？', 'わたしはインドネシア人[じん]です。', '私は日本人です'],
     ['japanese', '趣味[しゅみ]は何[なん]ですか？', 'サッカーが好[す]きです。', '音楽が好きです'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'シンタです'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'はじめまして、ブディです'],
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', 'わたしはじゅうさんさいです'],
+    ['mandarin', '你是哪国人？', '我是印度尼西亚人。你呢？', '我是泗水人'],
+    ['mandarin', '你住在哪儿？', '我住在印尼。', '我住在万隆'],
+    ['mandarin', '你叫什么名字？', '我叫安迪。', '我叫Budi'],
+    ['english', "What's your name?", "I'm Andi.", "I'm Sinta"],
+    ['english', "What's your name?", "I'm Andi.", "I'm Budi Santoso"],
+    ['english', 'Where are you from?', "I'm Indonesian.", "I'm Japanese"],
+    ['english', 'Where do you live?', 'I live in Jakarta.', 'I live in Bandung'],
+    ['english', 'Where are you from?', "I'm from Indonesia.", "I'm from New Zealand"],
   ])('%s: %s -> %s menerima %s', (bahasa, tanya, jawab, ucap) => {
     expect(satuBaris(bahasa, tanya, jawab)(ucap)).toBe(true);
   });
@@ -139,6 +150,29 @@ describe('naskah: data diri pelajar bebas diisi', () => {
     ['english', 'What do you like doing?', 'I like listening to music.', "I don't like music"],
     ['japanese', 'あなたは学生[がくせい]ですか？', 'わたしは学生[がくせい]です。', '私は先生です'],
     ['japanese', '趣味[しゅみ]は何[なん]ですか？', 'サッカーが好[す]きです。', 'サッカーが嫌いです'],
+    // Kalimat lain sama sekali tidak boleh lolos lewat slot data diri.
+    ['japanese', 'どこの国[くに]の人[ひと]ですか？', 'わたしはインドネシア人[じん]です。', '家族は四人です'],
+    ['japanese', 'どこの国[くに]の人[ひと]ですか？', 'わたしはインドネシア人[じん]です。', 'わたしの家族は四人です'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'わたしは学生です'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', '私はインドネシア人です'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', '私はインドネシアです'],
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', '何歳ですか'],
+    ['japanese', '趣味[しゅみ]は何[なん]ですか？', 'サッカーが好[す]きです。', '何が好きですか'],
+    ['mandarin', '你叫什么名字？', '我叫安迪。', '我叫什么名字'],
+    ['mandarin', '你叫什么名字？', '你好！我叫安迪。', '你好，我叫什么名字'],
+    ['mandarin', '你叫什么名字？', '我叫安迪。', 'wo jiao shenme mingzi'],
+    ['mandarin', '你几岁？', '我也二十二岁。', '你的小侄子几岁？'],
+    ['mandarin', '你是哪国人？', '我是印度尼西亚人。你呢？', '他是中国人，是北京人。'],
+    ['mandarin', '你是哪国人？', '我是印度尼西亚人。', '我是好人'],
+    ['mandarin', '你有什么爱好？', '我喜欢踢足球。', '我喜欢什么'],
+    ['english', 'Where are you from?', "I'm Indonesian.", 'I am a student'],
+    ['english', 'Where are you from?', "I'm Indonesian.", "I'm a university student. I study engineering."],
+    ['english', 'This is Laura.', "Nice to meet you, Laura. I'm Andi. How do you know the host?", "Yes, I'm looking for a jacket."],
+    ['english', 'This is Emma.', "Hi, Emma. I'm Andi. Nice to meet you.", "I'm from Indonesia. And you?"],
+    ['english', 'This is Emma.', "Hi, Emma. I'm Andi. Nice to meet you.", "I'm fine, thank you. And you?"],
+    ['english', "What's your name?", "I'm Andi.", 'I am tired'],
+    ['english', "What's your name?", "I'm Andi.", "I'm a dentist"],
+    ['english', 'Where are you from?', "I'm from Indonesia.", "I'm from my office"],
   ])('%s: %s -> %s menolak %s', (bahasa, tanya, jawab, ucap) => {
     expect(satuBaris(bahasa, tanya, jawab)(ucap)).toBe(false);
   });

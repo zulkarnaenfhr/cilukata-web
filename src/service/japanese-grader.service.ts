@@ -5,6 +5,7 @@
 import { keRomaji } from '@base/helper/util/kana.util.mjs';
 import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
 import { isOriginalName, type LearnerName } from '@base/entity/learner-name.model';
+import { BUKAN_SUKA_JA, NAMA_JA, NEGARA_BUKAN_NAMA_JA, NEGARA_JA, UMUR_JA } from './data-diri.service';
 import { cukupDekat, selisih } from './kecocokan-jawaban.service';
 
 /** Bagian bunyi sasaran yang harus terdengar. */
@@ -112,18 +113,26 @@ function pilihanJepang(sasaran: string): string[] {
 
 /**
  * Data diri di kalimat sasaran (nama, umur, asal, kesukaan) yang boleh diisi milik pelajar: ucapan dikembalikan
- * dengan isian itu diganti isi contoh.
+ * dengan isian itu diganti isi contoh. Seluruh ucapan harus berbentuk kalimat slot itu dan isinya harus sesuai;
+ * kalimat lain dikembalikan apa adanya.
  */
 function isiSasaran(ucap: string, sasaran: string, nama: string): string {
-  const u = ucap.normalize('NFKC').replace(/[^\p{L}\p{N}ー]/gu, '').replace(/私/g, 'わたし');
-  const s = sasaran.replace(/[^\p{L}\p{N}ー]/gu, '').replace(/私/g, 'わたし');
-  if (s.includes(`わたしは${nama}です`)) return u.replace(/(わたしは).+?(?=です)/, (_, a: string) => a + nama);
-  const umur = /^(?:わたしは)?(.+?)(?:歳|さい)です$/.exec(s);
-  if (umur) return u.replace(/^.+?(?=(歳|才|さい)です$)/, umur[1]!);
-  const asal = /^わたしは(.+?)(?:人|じん)です$/.exec(s);
-  if (asal) return u.replace(/^.+?(?=(人|じん)です$)/, `わたしは${asal[1]!}`);
-  const suka = /^(.+?)が(?:好|す)きです$/.exec(s);
-  if (suka) return u.replace(/^.+?(?=が(好|す)きです$)/, suka[1]!);
+  const rapi = (t: string): string => t.normalize('NFKC').replace(/[^\p{L}\p{N}ー・]/gu, '').replace(/私/g, 'わたし');
+  const u = rapi(ucap);
+  const s = rapi(sasaran);
+  if (s.includes(`わたしは${nama}です`)) {
+    const m = new RegExp(`^(はじめまして)?(?:わたしは)?(${NAMA_JA})です$`, 'u').exec(u);
+    return m && !NEGARA_BUKAN_NAMA_JA.test(m[2]!) ? `${m[1] ?? ''}わたしは${nama}です` : u;
+  }
+  const umur = new RegExp(`^(?:わたしは)?(${UMUR_JA})(?:歳|さい)です$`, 'u').exec(s);
+  if (umur) return new RegExp(`^(?:わたしは)?${UMUR_JA}(?:歳|才|さい)です$`, 'u').test(u) ? `${umur[1]!}歳です` : u;
+  const asal = new RegExp(`^わたしは(${NEGARA_JA})(?:人|じん)です$`, 'u').exec(s);
+  if (asal) return new RegExp(`^(?:わたしは)?${NEGARA_JA}(?:人|じん)です$`, 'u').test(u) ? `わたしは${asal[1]!}人です` : u;
+  const suka = /^(?:わたしは)?(.+?)が(?:好|す)きです$/u.exec(s);
+  if (suka) {
+    const m = /^(?:わたしは)?(.{1,12})が(?:好|す)きです$/u.exec(u);
+    return m && !BUKAN_SUKA_JA.test(m[1]!) ? `${suka[1]!}が好きです` : u;
+  }
   return u;
 }
 

@@ -3,6 +3,7 @@
 // ditulis v atau u. Bacaan diambil dari tabel pinyin dan pinyin yang tertulis di naskah.
 import type { LearnerName } from '@base/entity/learner-name.model';
 import type { PinyinTable } from '@base/entity/pinyin-table.model';
+import { TEMPAT_ZH } from './data-diri.service';
 import { jawabanCocok } from './kecocokan-jawaban.service';
 import type { SpeechGrader } from './speech-grader.service';
 import { normalisasiPinyin } from './teks-panggilan.service';
@@ -204,6 +205,28 @@ function satukanNama(k: Ketikan, p: Potong[]): Potong[] {
   return p;
 }
 
+/**
+ * Kota dan negara sesudah "住在", "来自", atau "是" dikenali utuh, supaya "ya" di "Yajiada" tidak terbaca partikel 呀
+ * dan "mei" di "Meiguo" tidak terbaca negasi 没.
+ */
+function satukanTempat(k: Ketikan, p: Potong[], tabel: PinyinTable): Potong[] {
+  const tempat = [...TEMPAT_ZH].map((hz) => ({ hz, suku: [...hz].map((c) => tabel.polos(c) ?? c) }))
+    .sort((a, b) => b.suku.join('').length - a.suku.join('').length);
+  for (let i = 1; i < p.length; i++) {
+    const depan = p.slice(Math.max(0, i - 2), i).map((x) => x.hz ?? '').join('');
+    if (!/(住在|来自|是)$/.test(depan)) continue;
+    const awal = p[i]!.awal;
+    const cocok = tempat.find((t) => k.huruf.startsWith(t.suku.join(''), awal)
+      && p.some((x) => x.akhir === awal + t.suku.join('').length));
+    if (!cocok) continue;
+    const j = p.findIndex((x) => x.akhir === awal + cocok.suku.join('').length);
+    if (p.slice(i, j + 1).every((x) => x.jenis === 'sasaran')) continue;
+    let a = awal;
+    p.splice(i, j + 1 - i, ...cocok.suku.map((suku, u): Potong => ({ awal: a, akhir: (a += suku.length), suku, hz: [...cocok.hz][u]!, jenis: 'kata' })));
+  }
+  return p;
+}
+
 /** Potongan menjadi kalimat yang bisa dinilai. */
 function rangkai(p: readonly Potong[], tabel: PinyinTable): string {
   return p.map((x, i) => {
@@ -221,7 +244,7 @@ export function jawabanPinyinCocok(
   if (k.huruf === '') return false;
   // Cara baca dalam kurung, mis. "侬好"(nóng hǎo), tidak perlu diketik dua kali.
   const hz = baris.hz.replace(/[(（][\p{Script=Latin}\p{M}\s]+[)）]/gu, '');
-  const potong = satukanNama(k, sejajarkan(k, satuanDari(hz, baris.py ?? '', tabel), new Map(), tabel));
+  const potong = satukanTempat(k, satukanNama(k, sejajarkan(k, satuanDari(hz, baris.py ?? '', tabel), new Map(), tabel)), tabel);
   return jawabanCocok(penilai, rangkai(potong, tabel), hz, pelajar);
 }
 

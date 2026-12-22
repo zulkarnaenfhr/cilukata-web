@@ -2,6 +2,7 @@
 // harus sama, kata isi tidak boleh ditukar; homofon, tanda baca, partikel, dan angka berupa digit tetap diterima.
 // Penilai latihan (`SpeechGrader.score`) sengaja tidak diubah: ia tetap sama dengan versi iOS.
 import type { LearnerName } from '@base/entity/learner-name.model';
+import { BUKAN_HOBI_EN, BUKAN_HOBI_ZH, BUKAN_NAMA_EN, BUKAN_NAMA_ZH, KEBANGSAAN_EN, TEMPAT_EN, TEMPAT_ZH } from './data-diri.service';
 import { kataInggris, longgarInggris, longgarPinyin, punyaHanzi, type SpeechGrader } from './speech-grader.service';
 
 /** Banyaknya bunyi/kata yang ditukar, tidak terucap, dan ditambahkan. */
@@ -88,8 +89,10 @@ function uraiZh(teks: string): string[] {
     .replace(/(\d{1,2}):30/g, '$1点半').replace(/(\d{1,2}):00/g, '$1点').replace(/(\d{1,2}):(\d\d)/g, '$1点$2')
     .replace(/(\d+)\.(\d)度/g, '$1度$2').replace(/(\d),(\d)/g, '$1$2')
     .replace(/[^\p{L}\p{N}]/gu, '');
-  const potong = s.match(/\d+|[零〇一幺二两三四五六七八九十百千万亿]+|[a-z]+|./gu) ?? [];
+  // Nama kota yang memuat aksara angka (万隆, 三宝垄) bukan bilangan.
+  const potong = s.match(/万隆|三宝垄|\d+|[零〇一幺二两三四五六七八九十百千万亿]+|[a-z]+|./gu) ?? [];
   return potong.flatMap((p) => {
+    if (p === '万隆' || p === '三宝垄') return [...p];
     // "一" sendirian (一起, 一点, 一个) bukan angka yang dibandingkan.
     if (p === '1' || p === '一') return [];
     if (/^\d+$/.test(p)) return [...p].map((d) => `#${d}`);
@@ -222,6 +225,8 @@ interface Aturan {
   perGanti: number;
   /** Paling banyak bunyi/kata yang bisa mengisi satu data diri. */
   maksIsi: number;
+  /** Bunyi satu aksara atau kata. */
+  bunyi(t: string): string;
 }
 
 function aturanZh(penilai: SpeechGrader): Aturan {
@@ -236,6 +241,7 @@ function aturanZh(penilai: SpeechGrader): Aturan {
     sama: (a, b) => a === b || bunyi(a) === bunyi(b),
     perGanti: 12,
     maksIsi: 8,
+    bunyi,
   };
 }
 
@@ -252,6 +258,7 @@ const ATURAN_EN: Aturan = {
   sama: (a, b) => a === b || (!a.startsWith('#') && bentukEn(a) === bentukEn(b)),
   perGanti: 8,
   maksIsi: 6,
+  bunyi: bentukEn,
 };
 
 /** Membuang kata kecil, kecuali bila kalimatnya hanya berisi itu. */
@@ -303,6 +310,9 @@ function pilihanSasaran(penilai: SpeechGrader, harap: string): string[] {
 
 // --- Data diri pelajar ---
 
+/** Macam data diri yang boleh ada di satu slot. */
+type Slot = (nilai: readonly string[]) => boolean;
+
 /** Satu bagian kalimat sasaran yang boleh diisi bebas. */
 interface Isian {
   /** Kata-kata tepat sebelum isian (boleh kosong bila ada `jangkar`). */
@@ -311,7 +321,30 @@ interface Isian {
   jangkar?: string;
   /** Isi contoh dari naskah. */
   nilai: readonly string[];
+  /** Isi yang sesuai dengan slotnya; isi contoh dan isi pelajar harus sama-sama lolos. */
+  sah: Slot;
 }
+
+const angkaSaja: Slot = (n) => n.every((x) => x.startsWith('#'));
+
+/** Slot nama dan tempat Mandarin diperiksa juga dari bunyinya, karena ketikan pinyin memakai aksara lain. */
+function slotZh(bunyi: (t: string) => string): { namaZh: Slot; tempatZh: Slot } {
+  const lafal = (n: readonly string[]): string => n.map(bunyi).join(' ');
+  const tempat = new Set([...TEMPAT_ZH].map((t) => lafal([...t])));
+  return {
+    // Pertanyaan yang diketik pinyin: "shenme mingzi" (kata Latin) atau 身么名子 ("sen me", "min zi" bunyi longgar).
+    namaZh: (n) => n.length <= 6 && !n.some((x) => x.startsWith('#') || BUKAN_NAMA_ZH.test(x))
+      && !/shen ?me|ming ?zi|shei|sen me|min zi/.test(`${n.join(' ')}|${lafal(n)}`),
+    tempatZh: (n) => tempat.has(lafal(n)),
+  };
+}
+const hobiZh: Slot = (n) => !n.some((x) => BUKAN_HOBI_ZH.test(x));
+
+const namaEn: Slot = (n) => n.length <= 3
+  && !n.some((x) => x.startsWith('#') || BUKAN_NAMA_EN.has(x) || KEBANGSAAN_EN.has(x) || (x.length > 4 && x.endsWith('ing')));
+const tempatEn: Slot = (n) => TEMPAT_EN.has(n.join(' '));
+const bangsaEn: Slot = (n) => n.length === 1 && KEBANGSAAN_EN.has(n[0]!);
+const hobiEn: Slot = (n) => !['it', 'that', 'to', 'you'].includes(n[0]!) && !n.some((x) => BUKAN_HOBI_EN.has(x));
 
 /** Letak `cari` di dalam `kata`, mulai dari `dari`. */
 function letak(kata: readonly string[], cari: readonly string[], dari = 0): number {
@@ -320,27 +353,28 @@ function letak(kata: readonly string[], cari: readonly string[], dari = 0): numb
 }
 
 /** Data diri di satu anak kalimat Mandarin: nama, umur, asal, tempat tinggal, dan hobi pelajar sendiri. */
-function isianZh(k: readonly string[], nama: readonly string[]): Isian[] {
+function isianZh(k: readonly string[], nama: readonly string[], bunyi: (t: string) => string): Isian[] {
+  const { namaZh, tempatZh } = slotZh(bunyi);
   const hasil: Isian[] = [];
   const sisa = (depan: string): readonly string[] => {
     const i = letak(k, [...depan]);
     return i < 0 ? [] : k.slice(i + [...depan].length);
   };
   for (const depan of ['我叫', '我名字是']) {
-    if (letak(sisa(depan), nama) === 0) hasil.push({ depan: [...depan], nilai: nama });
+    if (letak(sisa(depan), nama) === 0) hasil.push({ depan: [...depan], nilai: nama, sah: namaZh });
   }
   const umur = k.indexOf('岁');
   let awal = umur;
   while (awal > 0 && k[awal - 1]!.startsWith('#')) awal--;
-  if (umur > awal) hasil.push({ depan: [], jangkar: '岁', nilai: k.slice(awal, umur) });
+  if (umur > awal) hasil.push({ depan: [], jangkar: '岁', nilai: k.slice(awal, umur), sah: angkaSaja });
   const asal = /^我?是$/.test(k.slice(0, k.indexOf('是') + 1).join('')) ? sisa('是') : [];
   const orang = asal.indexOf('人');
-  if (orang > 0 && !asal.slice(0, orang).some((x) => x.startsWith('#') || x === '一')) hasil.push({ depan: ['是'], jangkar: '人', nilai: asal.slice(0, orang) });
+  if (orang > 0) hasil.push({ depan: ['是'], jangkar: '人', nilai: asal.slice(0, orang), sah: tempatZh });
   // Kalimat tentang menyangkal ("不喜欢") tidak diberi isian.
   if (k.some((x) => NEGASI_ZH.has(x))) return hasil;
-  for (const depan of ['住在', '来自', '喜欢', '爱好是']) {
+  for (const [depan, sah] of [['住在', tempatZh], ['来自', tempatZh], ['喜欢', hobiZh], ['爱好是', hobiZh]] as const) {
     const nilai = sisa(depan);
-    if (nilai.length) hasil.push({ depan: [...depan], nilai });
+    if (nilai.length) hasil.push({ depan: [...depan], nilai, sah });
   }
   return hasil;
 }
@@ -358,25 +392,26 @@ function isianEn(k: readonly string[], nama: readonly string[]): Isian[] {
   };
   for (const depan of ['my name is', 'i am', 'this is']) {
     const c = cari(depan);
-    if (c && letak(c.nilai, nama) === 0) hasil.push(c);
+    if (c && letak(c.nilai, nama) === 0) hasil.push({ ...c, sah: namaEn });
   }
-  for (const depan of ['i am from', 'i live in', 'i like', 'i love', 'i enjoy']) {
+  for (const [depan, sah] of [['i am from', tempatEn], ['i live in', tempatEn], ['i like', hobiEn], ['i love', hobiEn], ['i enjoy', hobiEn]] as const) {
     const c = cari(depan);
-    if (c && c.nilai.length && !['it', 'that', 'to', 'you'].includes(c.nilai[0]!)) hasil.push(c);
+    if (c && c.nilai.length) hasil.push({ ...c, sah });
   }
   const bangsa = cari('i am');
-  if (bangsa?.nilai[0] === 'indonesian') hasil.push({ depan: bangsa.depan, nilai: ['indonesian'] });
+  if (bangsa?.nilai[0] === 'indonesian') hasil.push({ depan: bangsa.depan, nilai: ['indonesian'], sah: bangsaEn });
   const umur = k.findIndex((x, i) => x.startsWith('year') && k[i + 1] === 'old');
   let awal = umur;
   while (awal > 0 && k[awal - 1]!.startsWith('#')) awal--;
-  if (umur > awal) hasil.push({ depan: [], jangkar: k[umur]!, nilai: k.slice(awal, umur) });
+  if (umur > awal) hasil.push({ depan: [], jangkar: k[umur]!, nilai: k.slice(awal, umur), sah: angkaSaja });
   return hasil;
 }
 
 /** Ucapan apa adanya, ditambah versi yang isian bebasnya diganti isi contoh. */
 function gantiIsian(a: Aturan, ucap: readonly string[], isian: readonly Isian[]): readonly (readonly string[])[] {
   let semua: (readonly string[])[] = [ucap];
-  for (const { depan, jangkar, nilai } of isian) {
+  for (const { depan, jangkar, nilai, sah } of isian) {
+    if (!sah(nilai)) continue;
     const baru: (readonly string[])[] = [];
     for (const u of semua) {
       for (let i = 0; i < u.length; i++) {
@@ -384,7 +419,9 @@ function gantiIsian(a: Aturan, ucap: readonly string[], isian: readonly Isian[])
         const mulai = i + depan.length;
         for (let n = 1; n <= a.maksIsi && mulai + n <= u.length; n++) {
           if (jangkar !== undefined && u[mulai + n] !== jangkar) continue;
-          if (u.slice(mulai, mulai + n).some((x) => a.negasi.has(x))) break;
+          const isi = u.slice(mulai, mulai + n);
+          if (isi.some((x) => a.negasi.has(x))) break;
+          if (!sah(isi)) continue;
           baru.push([...u.slice(0, mulai), ...nilai, ...u.slice(mulai + n)]);
         }
       }
@@ -403,13 +440,19 @@ export function jawabanCocok(penilai: SpeechGrader, ucap: string, harap: string,
   const a = zh ? aturanZh(penilai) : ATURAN_EN;
   const didengar = saring(a.urai(ucap), a.ringan);
   const nama = pelajar ? saring(a.urai(zh ? pelajar.hz : pelajar.id), a.ringan) : [];
+  // "I am a ..." menyebut pekerjaan atau benda, bukan nama.
+  const berartikel = !zh && /\b(am|is|i['’]?m)\s+(a|an|the)\b/i.test(ucap);
+  // Kalimat tentang orang ketiga bukan data diri pelajar.
+  const ORANG_KETIGA = /[他她]|\b(he|she)\b/i;
+  const orangLain = ORANG_KETIGA.test(ucap) && !ORANG_KETIGA.test(harap);
   return pilihanSasaran(penilai, harap).some((teks) => {
     const sasaran = saring(a.urai(teks), a.ringan);
     if (sasaran.length === 0) return true;
-    const isian = pelajar === undefined ? [] : teks.split(/[，。！？；：,.!?;:…]+/)
+    const isian = pelajar === undefined || orangLain ? [] : teks.split(/[，。！？；：,.!?;:…]+/)
       // Data diri orang lain (dia, kamu) tidak bebas.
       .filter((k) => !/[他她你]|\b(he|she)\b/i.test(k))
-      .flatMap((k) => (zh ? isianZh : isianEn)(saring(a.urai(k), a.ringan), nama));
+      .flatMap((k) => (zh ? isianZh(saring(a.urai(k), a.ringan), nama, a.bunyi) : isianEn(saring(a.urai(k), a.ringan), nama)))
+      .filter((i) => !(berartikel && i.sah === namaEn));
     // Subjek "我" boleh tidak diucapkan ("很好", "不忙").
     const bentuk = sasaran[0] === '我' && sasaran.length > 1 ? [sasaran, sasaran.slice(1)] : [sasaran];
     return gantiIsian(a, didengar, isian).some((u) => bentuk.some((s) => dekat(a, s, a.tanpaSopan([...u], s))));
