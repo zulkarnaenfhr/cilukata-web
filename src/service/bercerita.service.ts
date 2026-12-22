@@ -3,7 +3,7 @@
 import type { CeritaInggris, DataPanggilan, DataPelatih, Giliran, Kalimat, LangkahCerita, MesinPercakapan } from '@base/entity/panggilan.model';
 import { pesan } from '@base/helper/message/id.message';
 import { adaHanzi } from '@base/helper/util/teks.util';
-import { jawabanCocok } from './naskah-percakapan.service';
+import { jawabanCocok } from './kecocokan-jawaban.service';
 import type { SpeechGrader } from './speech-grader.service';
 import { mintaUlang } from './teks-panggilan.service';
 

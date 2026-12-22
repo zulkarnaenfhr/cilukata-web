@@ -10,6 +10,7 @@ import { tulisanJepang } from '@base/helper/util/furigana.util';
 import { adaHanzi } from '@base/helper/util/teks.util';
 import { babakSah, barisBabak } from './cerita-panjang.service';
 import { cocokJepang } from './japanese-grader.service';
+import { jawabanCocok } from './kecocokan-jawaban.service';
 import { SpeechGrader } from './speech-grader.service';
 import { isPinyin, jawabanKosong, mintaUlang } from './teks-panggilan.service';
 
@@ -19,16 +20,6 @@ const GURU = new Set(['张老师', 'Mr. Brown']);
 /** Bagian kalimat yang cukup panjang untuk berdiri sendiri sebagai jawaban. */
 function bagian(penilai: SpeechGrader, kalimat: string): string[] {
   return kalimat.split(/[，。！？、；,.!?;]/).filter((k) => k !== '' && penilai.syllables(k).length >= 3);
-}
-
-/** Terima jawaban yang mirip, satu bagian kalimat yang utuh, atau pola yang sama dengan data diri pelajar. */
-export function jawabanCocok(penilai: SpeechGrader, ucap: string, harap: string): boolean {
-  const nilai = penilai.syllables(harap).length === 0 ? 1 : penilai.score(ucap, harap);
-  if (penilai.passes(nilai, harap)) return true;
-  if (bagian(penilai, harap).some((k) => penilai.score(ucap, k) >= 0.8)) return true;
-  const s = penilai.syllables(ucap);
-  const e = penilai.syllables(harap);
-  return nilai >= 0.4 && s.length >= 3 && e.length >= 3 && s[0] === e[0] && s[1] === e[1];
 }
 
 /** Dialog dua orang dengan tokoh bernama lain: namanya diganti tokoh yang ditelepon. */
@@ -171,8 +162,8 @@ export class NaskahPercakapan implements MesinPercakapan {
 
   /** Jawaban cocok dengan baris yang diharapkan. Jepang dinilai dari bunyinya, bahasa lain seperti biasa. */
   private cocok(teks: string, harap: DialogLine): boolean {
-    if (this.jepang) return cocokJepang(teks, harap.hz);
-    return jawabanCocok(this.penilai, teks, harap.hz);
+    if (this.jepang) return cocokJepang(teks, harap.hz, this.bahan.pelajar);
+    return jawabanCocok(this.penilai, teks, harap.hz, this.bahan.pelajar);
   }
 
   /** Di Mode Anak pinyin boleh diketik tanpa spasi, untuk seluruh kalimat atau satu bagiannya. */

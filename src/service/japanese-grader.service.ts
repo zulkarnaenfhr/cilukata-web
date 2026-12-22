@@ -4,6 +4,8 @@
 // dibaca, jadi dinilai belum cocok (keterbatasan yang dicatat di docs/06-jepang.md).
 import { keRomaji } from '@base/helper/util/kana.util.mjs';
 import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
+import { isOriginalName, type LearnerName } from '@base/entity/learner-name.model';
+import { cukupDekat, selisih } from './kecocokan-jawaban.service';
 
 /** Bagian bunyi sasaran yang harus terdengar. */
 const AMBANG = 0.7;
@@ -67,25 +69,45 @@ export function sasaranJepang(hz: string): string[] {
   return [...new Set([tulisanJepang(hz), bacaanJepang(hz)])];
 }
 
-/**
- * Kemiripan dua arah (0 sampai 1, seperti F1 atas bunyi): bunyi yang sama dihitung dua kali, jadi jawaban yang
- * jauh lebih panjang atau yang berbeda di bagian isinya (mis. jam lain) tidak lolos, sementara kata tambahan kecil masih boleh.
- */
-function kemiripan(didengar: string, sasaran: string): number {
-  const d = bunyi(didengar);
-  const s = bunyi(sasaran);
-  if (d.length + s.length === 0) return 0;
-  return (2 * sama(d, s)) / (d.length + s.length);
+/** Bunyi untuk perbandingan ketat: 私 dibaca わたし, lalu sapaan pembuka (はい, じゃあ) dan partikel akhir diabaikan. */
+function bunyiKetat(teks: string): { bunyi: string[]; negasi: number; angka: string } {
+  const bersih = teks.normalize('NFKC').replace(/[^\p{L}\p{N}ー]/gu, '').replace(/私/g, 'わたし')
+    .replace(/\d+/g, (d) => (d.length <= 8 ? angkaKanji(Number(d)) : d));
+  const inti = bersih.replace(/^(はい|じゃあ|ええ|hai|jaa)(?=.)/i, '').replace(/(?<=.)[ねよ]+$/, '');
+  const b = bunyi(inti);
+  return { bunyi: b, negasi: bersih.match(/ない|ません|なかった|nai|masen/gi)?.length ?? 0, angka: inti.match(/[一二三四五六七八九十百千万]/g)?.join('') ?? '' };
 }
 
-/** Batas kemiripan dua arah untuk Video Call (lebih ketat dari penilai ucapan biasa). */
-const AMBANG_KEMIRIPAN = 0.8;
+/** Satu bentuk sasaran cocok: negasi dan angka sama, dan bunyinya hanya meleset sedikit (dua arah, berurutan). */
+function dekatJepang(ucap: string, sasaran: string): boolean {
+  const u = bunyiKetat(ucap);
+  const s = bunyiKetat(sasaran);
+  if (s.bunyi.length === 0 || u.negasi !== s.negasi || (u.angka !== '' && s.angka !== '' && u.angka !== s.angka)) return false;
+  return cukupDekat(selisih(s.bunyi, u.bunyi, (a, b) => a === b), s.bunyi.length, 12);
+}
 
 /**
- * Jawaban Video Call (ucapan, atau ketikan dalam kanji, kana, atau romaji) cocok dengan kalimat sasaran:
- * penilai ucapan Jepang harus lulus, dan kemiripan dua arah dengan salah satu bentuk sasaran cukup.
+ * Data diri di kalimat sasaran (nama, umur, asal, kesukaan) yang boleh diisi milik pelajar: ucapan dikembalikan
+ * dengan isian itu diganti isi contoh.
  */
-export function cocokJepang(ucap: string, hz: string): boolean {
-  const sasaran = sasaranJepang(hz);
-  return nilaiJepang([ucap], sasaran).lulus && sasaran.some((s) => kemiripan(ucap, s) >= AMBANG_KEMIRIPAN);
+function isiSasaran(ucap: string, sasaran: string, nama: string): string {
+  const u = ucap.normalize('NFKC').replace(/[^\p{L}\p{N}ー]/gu, '').replace(/私/g, 'わたし');
+  const s = sasaran.replace(/[^\p{L}\p{N}ー]/gu, '').replace(/私/g, 'わたし');
+  if (s.includes(`わたしは${nama}です`)) return u.replace(/(わたしは).+?(?=です)/, (_, a: string) => a + nama);
+  const umur = /^(?:わたしは)?(.+?)(?:歳|さい)です$/.exec(s);
+  if (umur) return u.replace(/^.+?(?=(歳|才|さい)です$)/, umur[1]!);
+  const asal = /^わたしは(.+?)(?:人|じん)です$/.exec(s);
+  if (asal) return u.replace(/^.+?(?=(人|じん)です$)/, `わたしは${asal[1]!}`);
+  const suka = /^(.+?)が(?:好|す)きです$/.exec(s);
+  if (suka) return u.replace(/^.+?(?=が(好|す)きです$)/, suka[1]!);
+  return u;
+}
+
+/**
+ * Jawaban Video Call (ucapan, atau ketikan dalam kanji, kana, atau romaji) cocok dengan kalimat sasaran dalam salah
+ * satu bentuknya. Bila `pelajar` diberikan, data diri pelajar boleh diisi miliknya sendiri.
+ */
+export function cocokJepang(ucap: string, hz: string, pelajar?: LearnerName): boolean {
+  const nama = pelajar && (isOriginalName(pelajar) ? 'アンディ' : pelajar.id);
+  return sasaranJepang(hz).some((s) => dekatJepang(ucap, s) || (nama !== undefined && dekatJepang(isiSasaran(ucap, s, nama), s)));
 }

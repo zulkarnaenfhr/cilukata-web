@@ -10,7 +10,8 @@ import { StoryConversation } from './bercerita.service';
 import { barisBabak } from './cerita-panjang.service';
 import { ContentFilter } from './content-filter.service';
 import { jawabanObrolan, reaksiObrolan } from './obrolan-bebas.service';
-import { jawabanCocok, NaskahPercakapan } from './naskah-percakapan.service';
+import { jawabanCocok } from './kecocokan-jawaban.service';
+import { NaskahPercakapan } from './naskah-percakapan.service';
 import { topikBebas, topikDariKursus } from './panggilan.service';
 import { SpeechGrader } from './speech-grader.service';
 import { isPinyin, mintaUlang, sepertiTanya, jawabanKosong } from './teks-panggilan.service';
@@ -66,8 +67,14 @@ describe('cocok dengan iOS', () => {
     expect(acuan.skenario.some((a) => a.topik === TOPIK_BEBAS)).toBe(true);
   });
 
-  it('penilaian jawaban naskah', () => {
-    for (const a of acuan.terima) expect(jawabanCocok(penilai, a.ucap, a.harap), `${a.ucap} / ${a.harap}`).toBe(a.lulus);
+  it('penilaian jawaban naskah: sama dengan iOS, kecuali jawaban berisi lain yang sengaja ditolak di web', () => {
+    // iOS menerima ini karena hanya melihat bunyi yang sama. Web membandingkan angka dan kata isi; data diri
+    // (tempat tinggal, asal, nama, hobi) baru dibebaskan di naskah, saat data pelajar diberikan.
+    const lebihKetat = ['我今年三十岁', '我住在雅加达', "I'm from Jakarta", 'my name is Sinta', 'I like dogs'];
+    for (const a of acuan.terima) {
+      const harapan = lebihKetat.includes(a.ucap) ? false : a.lulus;
+      expect(jawabanCocok(penilai, a.ucap, a.harap), `${a.ucap} / ${a.harap}`).toBe(harapan);
+    }
   });
 
   it('reaksi dan jawaban balik obrolan bebas', () => {
