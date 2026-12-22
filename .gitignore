@@ -13,4 +13,4 @@ test-results/
 .env*
 
 # Video promosi dan tutorial hasil tools/video (besar, dibuat ulang kapan saja)
-promosi/*.mp4
+promosi/
