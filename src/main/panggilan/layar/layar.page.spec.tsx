@@ -277,6 +277,20 @@ describe('layar telepon: selesai', () => {
     expect(sesi.progress.xp).toBe(Math.min(30, jawaban * 3) + 3);
   });
 
+  it('Back saat kalimat penutup masih dibacakan: XP sudah masuk, tepat sekali', async () => {
+    const latihan = sesiUji();
+    const jumlah = sampaiSelesai(latihan, await telepon(latihan, '/panggilan/lina/b1'));
+
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    for (let i = 1; i < jumlah; i++) { pakaiContoh(akar); selesaiBicara(sesi); }
+    expect(sesi.progress.xp).toBe(0);
+    pakaiContoh(akar);
+    expect(akar.querySelector('.ringkasan')).toBeNull();
+    await bukaAlamat(sesi, '/panggilan');
+    expect(sesi.progress.xp).toBe(Math.min(30, jumlah * 3));
+  });
+
   it('aplikasi disembunyikan saat merekam: mikrofon dibatalkan dan suara dihentikan', async () => {
     const pengenal = new PengenalPalsu();
     const sesi = sesiUji({ recognizer: pengenal });
@@ -339,6 +353,27 @@ describe('layar telepon: cerita panjang', () => {
     ketuk(lanjut);
     ketuk(lanjut);
     expect(akar.querySelector('.telepon__babak')!.textContent).toContain('Babak 2 dari 5');
+  });
+
+  it('Back saat jeda antar-babak: XP babak itu sudah masuk', async () => {
+    const sesi = sesiCerita();
+    const akar = await telepon(sesi, '/panggilan/wangming/b2/1');
+    const jumlah = sampaiSelesai(sesi, akar);
+    expect(akar.querySelector('.jeda')).not.toBeNull();
+    await bukaAlamat(sesi, '/panggilan');
+    expect(sesi.progress.xp).toBe(Math.min(30, jumlah * 3));
+  });
+
+  it('XP beberapa babak dalam satu telepon tidak terhitung dua kali', async () => {
+    const sesi = sesiCerita();
+    const akar = await telepon(sesi, '/panggilan/wangming/b2/1');
+    const satu = sampaiSelesai(sesi, akar);
+    klik(akar, 'Lanjut');
+    selesaiBicara(sesi);
+    const dua = sampaiSelesai(sesi, akar);
+    klik(akar, 'Berhenti dulu');
+    expect(akar.querySelector('.ringkasan')!.textContent).toContain(`+${Math.min(30, (satu + dua) * 3)} XP`);
+    expect(sesi.progress.xp).toBe(Math.min(30, (satu + dua) * 3));
   });
 
   it('Berhenti dulu: ringkasan menyebut babak yang akan dilanjutkan', async () => {

@@ -77,14 +77,16 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   /** Kapan mikrofon terakhir dinyalakan. */
   const mulaiRekam = useRef(0);
 
-  // XP masuk begitu ringkasan tampil (bukan saat tombol Selesai), supaya tidak hilang bila ditinggal lewat Back.
-  const xpMasuk = useRef(false);
-  useEffect(() => {
-    if (fase !== 'selesai' || xpMasuk.current) return;
-    xpMasuk.current = true;
-    const xp = xpPanggilan(jumlah);
-    if (xp > 0) session.progress.addXP(xp);
-  }, [fase]);
+  // XP masuk begitu jawaban terakhir babak atau panggilan diterima (tidak menunggu kalimat penutup, supaya tidak hilang
+  // bila ditinggal lewat Back), atau saat panggilan diakhiri sendiri. Yang ditambahkan hanya selisih dari yang sudah masuk.
+  const xpMasuk = useRef(0);
+  const masukkanXP = (banyak: number): void => {
+    const xp = xpPanggilan(banyak);
+    if (xp <= xpMasuk.current) return;
+    session.progress.addXP(xp - xpMasuk.current);
+    xpMasuk.current = xp;
+  };
+  useEffect(() => { if (fase === 'selesai') masukkanXP(jumlah); }, [fase]);
 
   /** Mematikan mikrofon dan membuang hasilnya. */
   const batalkanMik = (): void => {
@@ -155,7 +157,9 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     setJawaban(bersih);
     setJumlah((n) => n + 1);
     session.progress.recordStudy();
-    ucapkan(mesin.balas(bersih));
+    const g = mesin.balas(bersih);
+    if (g.tamat || g.akhirBabak) masukkanXP(jumlah + 1);
+    ucapkan(g);
   };
 
   /** `kirim` terbaru: ketukan yang memotong tokoh terjadi sebelum layar tahu gilirannya sudah pindah. */
