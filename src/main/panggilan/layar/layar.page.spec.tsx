@@ -505,4 +505,14 @@ describe('layar telepon: ponsel dimiringkan', () => {
     expect(akar.querySelector('main')!.classList.contains('telepon')).toBe(true);
     expect(cssSemua()).toMatch(/@media \(orientation: landscape\) and \(max-height: 500px\)\s*\{\s*\.layar\.pelajaran-layar\.telepon\s*\{[^}]*grid-template-columns/);
   });
+
+  it('layar kecil mendatar (568x320): ikon tombol disembunyikan supaya "Bantuan" dan isi kolom ketik muat', async () => {
+    const kecil = cssMedia(cssSemua(), '(orientation: landscape) and (max-height: 500px) and (max-width: 700px)');
+    expect(kecil).toMatch(/\.telepon__kendali \.ikon, \.telepon__form \.ikon \{ display: none; \}/);
+    expect(kecil).toMatch(/\.telepon > \.pel__bawah \{[^}]*padding-left: 10px; padding-right: 10px;/);
+    expect(kecil).toMatch(/\.telepon__kolom \{[^}]*padding: 0 8px;/);
+    // Ikon hanya hiasan: nama tombol tetap dari tulisannya.
+    const akar = await telepon(sesiUji(), '/panggilan/lina/b1');
+    expect([...akar.querySelectorAll('.telepon__kendali .ikon, .telepon__form .ikon')].every((i) => i.getAttribute('aria-hidden') === 'true')).toBe(true);
+  });
 });

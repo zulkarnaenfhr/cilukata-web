@@ -62,3 +62,11 @@
   .telepon__dering .telepon__lingkar { width: 96px; height: 96px; }
   .telepon__dering .telepon__lingkar svg { width: 82px; height: auto; }
 }
+/* Ponsel kecil dimiringkan (mis. 568 x 320): kolom kanan sempit, jadi ikon hiasan disembunyikan dan jarak dirapatkan
+   supaya "Bantuan" tidak sesak dan tulisan contoh di kolom ketik tidak terpotong. */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
+  .telepon > .pel__bawah { padding-left: 10px; padding-right: 10px; }
+  .telepon__kendali .ikon, .telepon__form .ikon { display: none; }
+  .telepon__form > .telepon__tombol { padding: 0 10px; }
+  .telepon__kolom { padding: 0 8px; }
+}
