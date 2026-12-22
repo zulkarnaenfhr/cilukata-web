@@ -51,3 +51,24 @@ export function goresanCocok(pelajar: readonly Titik[], median: readonly Titik[]
   const tertutup = jarak(m[0]!, m[n - 1]!) < 0.2 * lm;
   return rata < 190 && awal < 260 && akhir < 280 && (tertutup || lm < 120 || cos > 0.35) && banding > 0.3 && banding < 2.8;
 }
+
+/** Rata-rata jarak antara titik-titik seurutan dua goresan. */
+function jarakRata(a: readonly Titik[], b: readonly Titik[]): number {
+  const n = 24;
+  const v = ambilUlang(b, n);
+  return ambilUlang(a, n).reduce((j, t, i) => j + jarak(t, v[i]!), 0) / n;
+}
+
+/**
+ * Goresan pada giliran ke-`ke`: cocok dengan mediannya, dan tidak jelas lebih cocok dengan goresan lain yang belum
+ * dibuat (urutan salah). "Jelas" = jaraknya kurang dari setengah, supaya goresan benar yang agak bergeser tetap lolos.
+ */
+export function goresanSesuai(pelajar: readonly Titik[], medians: readonly (readonly Titik[])[], ke: number): boolean {
+  const median = medians[ke];
+  if (!median || !goresanCocok(pelajar, median)) return false;
+  const kini = jarakRata(pelajar, median);
+  return !medians.slice(ke + 1).some((lain) => {
+    const r = jarakRata(pelajar, lain);
+    return r < kini * 0.5 && kini - r > 15 && goresanCocok(pelajar, lain);
+  });
+}

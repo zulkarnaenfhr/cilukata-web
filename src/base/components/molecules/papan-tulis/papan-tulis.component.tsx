@@ -6,7 +6,7 @@ import { SISI_GORESAN, TRANSFORM_GORESAN, type DataGoresan, type Titik } from '@
 import { pesan } from '@base/helper/message/id.message';
 import { panjangGaris, pathGaris } from '@base/helper/util/goresan.util';
 import { useTunda } from '@base/hooks';
-import { goresanCocok } from '@service/stroke-matcher.service';
+import { goresanSesuai } from '@service/stroke-matcher.service';
 import { useRef, useState, type PointerEvent } from 'react';
 import './papan-tulis.component.css';
 
@@ -60,7 +60,7 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
     const dibuat = titik.current;
     titik.current = null;
     if (!dibuat || panjangGaris(dibuat) <= 20) { setGoresan([]); return; }
-    if (goresanCocok(dibuat, data.medians[selesai]!)) {
+    if (goresanSesuai(dibuat, data.medians, selesai)) {
       setGoresan([]);
       setPetunjuk(0);
       meleset.current.beruntun = 0;

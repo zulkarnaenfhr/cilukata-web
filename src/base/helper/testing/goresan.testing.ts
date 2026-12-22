@@ -33,7 +33,7 @@ export async function hanziKurikulum(): Promise<Aksara[]> {
 }
 
 /** Angka acak tetap (mulberry32) dalam -1..1. */
-function acak(benih: number): () => number {
+export function acak(benih: number): () => number {
   let s = benih;
   return () => {
     s = (s + 0x6d2b79f5) | 0;

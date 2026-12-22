@@ -5,7 +5,7 @@ import { aksaraJepang } from '@base/helper/testing/goresan.testing';
 import { kamusNyata } from '@base/helper/testing/kamus.testing';
 import { PemuatKamus } from '@resolver/kamus.resolver';
 import { HanziDB } from './hanzi-db.service';
-import { ambilUlang, goresanCocok } from './stroke-matcher.service';
+import { ambilUlang, goresanCocok, goresanSesuai } from './stroke-matcher.service';
 
 const t = (x: number, y: number): Titik => ({ x, y });
 /** Goresan mendatar dari kiri ke kanan. */
@@ -52,5 +52,28 @@ describe('goresanCocok', () => {
       // Garis lurus di tempat lain tetap ditolak.
       expect(goresanCocok(DATAR, lingkaran), ch).toBe(false);
     }
+  });
+});
+
+describe('goresanSesuai', () => {
+  it('menolak goresan yang lebih cocok dengan goresan lain yang belum dibuat (urutan salah)', async () => {
+    const hanzi = new HanziDB(new PemuatKamus(kamusNyata), false);
+    const aksara = [
+      ...await Promise.all(['学', '国', '目'].map(async (ch) => ({ ch, medians: (await hanzi.strokes(ch))!.medians }))),
+      ...aksaraJepang().filter((a) => a.ch === 'き' || a.ch === 'ま'),
+    ];
+    expect(aksara).toHaveLength(5);
+    for (const { ch, medians } of aksara) {
+      medians.forEach((m, i) => expect(goresanSesuai(m, medians, i), `${ch}${i + 1}`).toBe(true));
+      medians.slice(1).forEach((m, i) => expect(goresanSesuai(m, medians, i), `${ch}: ${i + 2} dulu`).toBe(false));
+    }
+  });
+
+  it('goresan yang hampir sama dengan goresan sesudahnya, atau agak bergeser ke sana, tetap diterima', () => {
+    const tiga = [DATAR, geser(DATAR, 0, 150)];
+    expect(goresanSesuai(geser(DATAR, 0, 90), tiga, 0)).toBe(true);
+    expect(goresanSesuai(geser(DATAR, 0, 120), tiga, 0)).toBe(false);
+    expect(goresanSesuai(DATAR, [DATAR, DATAR], 0)).toBe(true);
+    expect(goresanSesuai(DATAR, tiga, 2)).toBe(false);
   });
 });
