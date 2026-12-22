@@ -1,6 +1,7 @@
 // Bahasa yang sedang dipelajari. Padanan `AppLanguage` di aplikasi iOS.
 // Tiap bahasa punya kursus dan kemajuan sendiri (id pelajaran Inggris berawalan "en-", Jepang "ja-"; bahasa Jepang
 // hanya ada di web, lihat docs/06-jepang.md).
+import { pesan } from '@base/helper/message/id.message';
 
 /** Bahasa yang tersedia. Nilai ini juga yang disimpan di penyimpanan browser. */
 export type AppLanguage = 'mandarin' | 'english' | 'japanese';
@@ -14,7 +15,7 @@ export type BahasaIos = (typeof BAHASA_IOS)[number];
 
 /** Keterangan tetap tiap bahasa. */
 export interface LanguageInfo {
-  /** Nama yang tampil di layar. */
+  /** Nama yang tampil di layar, dalam bahasa tampilan. */
   name: string;
   /** Berkas kursus di `public/data/`. */
   courseFile: string;
@@ -34,9 +35,9 @@ export interface LanguageInfo {
 }
 
 const INFO: Record<AppLanguage, LanguageInfo> = {
-  mandarin: { name: 'Mandarin', courseFile: 'course.json', keyPrefix: 'zh', voiceLanguage: 'zh-CN', speechLocale: 'zh-CN', readingLabel: 'Pinyin', isEnglish: false, simbol: '中', tanpaTab: [] },
-  english: { name: 'Inggris', courseFile: 'course_en.json', keyPrefix: 'en', voiceLanguage: 'en-US', speechLocale: 'en-US', readingLabel: 'Cara baca', isEnglish: true, simbol: 'En', tanpaTab: ['menulis'] },
-  japanese: { name: 'Jepang', courseFile: 'course_ja.json', keyPrefix: 'ja', voiceLanguage: 'ja-JP', speechLocale: 'ja-JP', readingLabel: 'Cara baca', isEnglish: false, simbol: 'あ', tanpaTab: [] },
+  mandarin: { get name() { return pesan('suara.bahasa.mandarin'); }, courseFile: 'course.json', keyPrefix: 'zh', voiceLanguage: 'zh-CN', speechLocale: 'zh-CN', readingLabel: 'Pinyin', isEnglish: false, simbol: '中', tanpaTab: [] },
+  english: { get name() { return pesan('suara.bahasa.english'); }, courseFile: 'course_en.json', keyPrefix: 'en', voiceLanguage: 'en-US', speechLocale: 'en-US', get readingLabel() { return pesan('bahasa.caraBaca'); }, isEnglish: true, simbol: 'En', tanpaTab: ['menulis'] },
+  japanese: { get name() { return pesan('suara.bahasa.japanese'); }, courseFile: 'course_ja.json', keyPrefix: 'ja', voiceLanguage: 'ja-JP', speechLocale: 'ja-JP', get readingLabel() { return pesan('bahasa.caraBaca'); }, isEnglish: false, simbol: 'あ', tanpaTab: [] },
 };
 
 /** Keterangan sebuah bahasa. */

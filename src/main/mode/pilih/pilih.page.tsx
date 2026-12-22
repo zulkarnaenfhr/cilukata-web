@@ -1,6 +1,7 @@
 // Layar pertama pada pemakaian pertama: "Siapa yang main?". Tidak bisa dilewati; aplikasi baru terbuka setelah mode
 // dipilih (lihat `app.component.tsx`). Padanan `ModePickerView` di iOS, tanpa PIN orang tua.
 import { Kartu, Panda } from '@base/components/atoms';
+import { PilihTampilan } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
 import { useHalaman, useSession } from '@base/hooks';
@@ -16,6 +17,7 @@ export function PilihModePage() {
   ];
   return (
     <TataLetakSatuKolom tengah akarRef={akar}>
+      <PilihTampilan bahasa={session.tampilan.bahasa} onPilih={(b) => session.tampilan.pilih(b)} />
       <Panda ukuran={110} />
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan('mode.judul')}</h1>
       {pilihan.map((p) => (

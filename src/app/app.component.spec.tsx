@@ -147,7 +147,7 @@ describe('pemakaian pertama: pilih mode', () => {
     const sesi = baru();
     const { akar } = await bukaAlamat(sesi, '/profil');
     expect(akar.querySelector('h1')!.textContent).toBe('Siapa yang main?');
-    expect(akar.querySelectorAll('button')).toHaveLength(2);
+    expect(akar.querySelectorAll('.pilih-mode__kartu')).toHaveLength(2);
     await act(async () => { window.location.hash = '#/kamus'; });
     await tunggu(20);
     expect(akar.querySelector('h1')!.textContent).toBe('Siapa yang main?');

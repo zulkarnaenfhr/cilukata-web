@@ -3,7 +3,7 @@
 // Padanan `ProfileView` di iOS, pengingat harian; tanpa PIN orang tua, akun online,
 // dan buku PDF.
 import { Kartu, BatangKemajuan, PenandaMemuat, SaklarGeser, Tombol } from '@base/components/atoms';
-import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya } from '@base/components/molecules';
+import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya, PilihTampilan } from '@base/components/molecules';
 import { PemberitahuanAplikasi } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { ALL_LANGUAGES, languageInfo, type AppLanguage } from '@base/entity/app-language.model';
@@ -88,6 +88,12 @@ function ProfilIsi({ course }: { course: Course }) {
             tingkat={pesan('profil.pelajar', { bahasa: languageInfo(bahasa).name, tingkat: pesan(kunciTingkat(bahasa, progress.completedInLanguage)) })}
             onSimpan={(nama) => progress.setUserName(nama)}
           />
+
+          <section className="profil__bagian" aria-labelledby="profil-tampilan">
+            <h2 id="profil-tampilan" className="judul">{pesan('tampilan.judul')}</h2>
+            <PilihTampilan bahasa={session.tampilan.bahasa} onPilih={(b) => session.tampilan.pilih(b)} />
+            <p className="teks-kedua profil__catatan">{pesan('tampilan.ket')}</p>
+          </section>
 
           <section className="profil__bagian" aria-labelledby="profil-bahasa">
             <h2 id="profil-bahasa" className="judul">{pesan('profil.bahasa.judul')}</h2>

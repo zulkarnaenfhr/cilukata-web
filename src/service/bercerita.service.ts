@@ -53,7 +53,7 @@ export function umpanCerita(ucap: string, langkah: Pick<LangkahCerita, 'lampau'>
   // Utamakan kata sambung khas cerita; so/but/when/because baru disebut bila tidak ada yang lain.
   const khas = semua.filter((k) => !['so', 'but', 'when', 'because'].includes(k));
   const dipakai = (khas.length ? khas : semua).slice(0, 2);
-  if (dipakai.length) hasil.push(pesan('cerita.sambung', { kata: dipakai.map((k) => `**${k}**`).join(' dan ') }));
+  if (dipakai.length) hasil.push(pesan('cerita.sambung', { kata: dipakai.map((k) => `**${k}**`).join(` ${pesan('umum.dan')} `) }));
   if (langkah.lampau && !cocokContoh) {
     const kerja = kerjaSekarang(ucap, p);
     if (kerja) hasil.push(pesan('cerita.tipsKata', { kini: kerja[0], lampau: kerja[1] }));

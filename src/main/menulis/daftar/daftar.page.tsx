@@ -1,5 +1,6 @@
 // Tab Menulis: aksara tiap unit kursus beserta tingkat penguasaannya, lanjutkan latihan, dan latihan dari aksara yang
 // diketik sendiri (Hanzi untuk Mandarin, kana dan kanji untuk Jepang). Padanan `WritingHubView` di iOS.
+import { label } from '@base/helper/message/label.message';
 import { BatangKemajuan, Ikon, PenandaMemuat, Tombol } from '@base/components/atoms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
@@ -118,12 +119,12 @@ function Unit({ unit }: { unit: UnitTulis }) {
     <section className="tulis__unit" style={gayaVar({ '--warna-unit': warnaUnit(unit.indeks) })}>
       <div className="tulis__kepala">
         <div>
-          <p className="tulis__label">{unit.title}</p>
-          <h2 className="tulis__sub">{unit.subtitle}</h2>
+          <p className="tulis__label">{label(unit.title)}</p>
+          <h2 className="tulis__sub">{label(unit.subtitle)}</h2>
         </div>
         <span className="tulis__hitung">{unit.chars.length - belum.length}/{unit.chars.length}</span>
         <button
-          type="button" className="tulis__main" aria-label={pesan('tulis.unit.latih', { unit: unit.title })} disabled={belum.length === 0}
+          type="button" className="tulis__main" aria-label={pesan('tulis.unit.latih', { unit: label(unit.title) })} disabled={belum.length === 0}
           onClick={() => router.go(alamatLatihan(belum.slice(0, SESI_UNIT).join('')))}
         >
           <Ikon nama="main" ukuran={16} />

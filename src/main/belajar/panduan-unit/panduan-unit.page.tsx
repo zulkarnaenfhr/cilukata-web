@@ -6,6 +6,7 @@ import { TataLetakSatuKolom } from '@base/components/templates';
 import type { CourseUnit, GuideEntry } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { gayaVar } from '@base/helper/util/css.util';
 import { adaAksara } from '@base/helper/util/teks.util';
 import { useHalaman, usePemuat, useRouter, useSession, useSimpanKata } from '@base/hooks';
@@ -45,7 +46,7 @@ function KartuPanduan({ g }: { g: GuideEntry }) {
   const simpan = useSimpanKata(session);
   return (
     <Kartu tag="article" kelas="kartu-panduan">
-      <h2>{g.title}</h2>
+      <h2>{label(g.title)}</h2>
       {g.body ? <p className="teks-isi"><TeksMarkdown teks={g.body} /></p> : null}
       {(g.examples ?? []).map((c, i) => (
         <BarisContoh key={i} contoh={c} speech={session.speech} showPinyin={session.showPinyin} kursusInggris={session.language === 'english'} simpan={simpan(c)} />
@@ -57,20 +58,22 @@ function KartuPanduan({ g }: { g: GuideEntry }) {
 /** Isi panduan untuk satu unit. */
 function PanduanIsi({ unit, indeks }: { unit: CourseUnit; indeks: number }) {
   const session = useSession();
-  const akar = useHalaman<HTMLElement>(pesan('panduan.judulTab', { unit: unit.title }));
+  const akar = useHalaman<HTMLElement>(pesan('panduan.judulTab', { unit: label(unit.title) }));
   // Bacaan yang masih jalan dihentikan saat halaman ditinggalkan.
   useEffect(() => () => session.speech.stop(), [session]);
   const hanzi = unit.zh && adaAksara(unit.zh) ? unit.zh : null;
   // Judul Inggris terlalu panjang untuk hiasan besar, jadi ikut di baris label.
-  const label = pesan('panduan.label', { unit: unit.title }) + (!hanzi && unit.zh ? ` · ${unit.zh}` : '');
+  const judul = label(unit.subtitle);
+  // Di tampilan Inggris judulnya bisa sama dengan nama Inggris di data; tidak ditulis dua kali.
+  const baris = pesan('panduan.label', { unit: label(unit.title) }) + (!hanzi && unit.zh && unit.zh !== judul ? ` · ${unit.zh}` : '');
   return (
     <TataLetakSatuKolom kelas="panduan" akarRef={akar}>
       <div className="panduan__bar"><TombolTutup /></div>
       <div className="panduan__isi">
         <div className="panduan__spanduk" style={gayaVar({ '--warna-unit': warnaUnit(indeks) })}>
           <div>
-            <div className="panduan__label">{label}</div>
-            <h1 className="judul" tabIndex={-1}>{unit.subtitle}</h1>
+            <div className="panduan__label">{baris}</div>
+            <h1 className="judul" tabIndex={-1}>{judul}</h1>
           </div>
           {hanzi ? <span className="panduan__hiasan hanzi" aria-hidden="true">{hanzi}</span> : null}
         </div>

@@ -1,4 +1,5 @@
 // Kartu satu pelajaran di peta: judul, status, dan kata intipan atau ikon. Mengetuknya membuka panel mulai.
+import { label } from '@base/helper/message/label.message';
 import { Ikon, Kartu, Lencana, Panda, type GayaLencana } from '@base/components/atoms';
 import type { Lesson } from '@base/entity/course.model';
 import { ikonDariMateri } from '@base/helper/constants/ikon.constants';
@@ -30,17 +31,18 @@ export interface PropsKartuPelajaran {
 /** Kartu pelajaran. */
 export function KartuPelajaran({ lesson, status, kata, pelajarBaru, onPilih }: PropsKartuPelajaran) {
   const info = STATUS[status];
-  const label = pesan(info.label);
+  const teksStatus = pesan(info.label);
+  const judul = label(lesson.title);
   const nama = status === 'selesai' && kata
-    ? pesan('peta.kartu.namaKata', { judul: lesson.title, status: label.toLowerCase(), kata })
-    : pesan('peta.kartu.nama', { judul: lesson.title, status: label.toLowerCase() });
+    ? pesan('peta.kartu.namaKata', { judul, status: teksStatus.toLowerCase(), kata })
+    : pesan('peta.kartu.nama', { judul, status: teksStatus.toLowerCase() });
   return (
     <Kartu tag="button" kelas="kartu-pelajaran" sekarang={status === 'sekarang'} data-pelajaran={lesson.id} data-status={status} aria-label={nama} onClick={onPilih}>
       {/* Panda hanya satu di peta: di sapaan untuk pelajar baru, selain itu di kartu "sekarang". */}
       {status === 'sekarang' && !pelajarBaru ? <Panda ukuran={54} /> : null}
       <span className="kartu-pelajaran__teks">
-        <span className="kartu-pelajaran__judul">{lesson.title}</span>
-        <Lencana gaya={info.gaya}><Ikon nama={info.ikon} ukuran={14} />{label}</Lencana>
+        <span className="kartu-pelajaran__judul">{judul}</span>
+        <Lencana gaya={info.gaya}><Ikon nama={info.ikon} ukuran={14} />{teksStatus}</Lencana>
       </span>
       <span className="kartu-pelajaran__kanan">
         {kata ? (

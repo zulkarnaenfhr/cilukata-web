@@ -4,6 +4,7 @@ import { PenandaMemuat, Tombol } from '@base/components/atoms';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course, Lesson } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
 import { resolvePelajaran } from '@resolver/pelajaran.resolver';
 import { pemanasanUntuk } from '@service/review.service';
@@ -32,7 +33,7 @@ function AlurPelajaran({ lesson, course }: { lesson: Lesson; course: Course }) {
     const lanjut = (): void => setPemanasan([]);
     return <SesiSoal key="pemanasan" kind="warmup" soal={pemanasan} judul={pesan('pemanasan.judul')} onTutup={lanjut} onSelesai={lanjut} />;
   }
-  return <SesiSoal key="pelajaran" kind="lesson" lesson={lesson} soal={lesson.exercises} judul={lesson.title} onTutup={keluar} />;
+  return <SesiSoal key="pelajaran" kind="lesson" lesson={lesson} soal={lesson.exercises} judul={label(lesson.title)} onTutup={keluar} />;
 }
 
 /** Layar sederhana dengan satu pesan dan tombol kembali ke peta. */

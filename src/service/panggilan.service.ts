@@ -6,6 +6,7 @@ import type { LearnerName } from '@base/entity/learner-name.model';
 import { TOPIK_BEBAS, type CeritaInggris, type CeritaPanjang, type DataPanggilan, type MesinPercakapan, type Tokoh, type Topik } from '@base/entity/panggilan.model';
 import type { PinyinTable } from '@base/entity/pinyin-table.model';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { StoryConversation } from './bercerita.service';
 import { NaskahPercakapan } from './naskah-percakapan.service';
 import { ObrolanBebas } from './obrolan-bebas.service';
@@ -34,13 +35,13 @@ export function topikDariKursus(course: Course): Topik[] {
       .filter((e) => e.type === 'dialog' && (e.lines?.length ?? 0) >= 2)
       .map((e) => e.lines!);
     if (percakapan.length === 0) return [];
-    return [{ id: u.id, judul: u.subtitle, keterangan: `${u.title} · ${s.title}`, unitId: u.id, percakapan }];
+    return [{ id: u.id, judul: label(u.subtitle), keterangan: `${label(u.title)} · ${label(s.title)}`, unitId: u.id, percakapan }];
   }));
 }
 
 /** Topik latihan bercerita. */
 export function topikBercerita(c: CeritaInggris): Topik {
-  return { id: c.id, judul: c.judul, keterangan: pesan('panggilan.bercerita.keterangan', { kemampuan: c.kemampuan }), unitId: null, percakapan: [] };
+  return { id: c.id, judul: label(c.judul), keterangan: pesan('panggilan.bercerita.keterangan', { kemampuan: label(c.kemampuan) }), unitId: null, percakapan: [] };
 }
 
 /** Pilihan babak untuk topik bercerita panjang, urut dari yang utama. Satu pilihan berarti tanpa lembar pilihan. */
