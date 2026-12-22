@@ -361,7 +361,7 @@ function pasangLabel(l, bingkai) {
   const cx = l.kotak.x + l.kotak.w / 2;
   const lebar = el.offsetWidth, tinggi = el.offsetHeight;
   const x = jepit(cx - lebar / 2, 72, 928 - lebar);
-  const diAtas = l.kotak.y - tinggi - 36 >= bingkai.y + 8;
+  const diAtas = !l.bawah && l.kotak.y - tinggi - 36 >= bingkai.y + 8;
   const y = diAtas ? l.kotak.y - tinggi - 30 : Math.min(l.kotak.y + l.kotak.h + 30, 1590 - tinggi);
   el.className = `label penting ${diAtas ? 'atas' : 'bawah'}`;
   el.style.setProperty('--ekor', `${jepit(cx - x, 40, lebar - 40)}px`);

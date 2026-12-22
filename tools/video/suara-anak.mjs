@@ -52,6 +52,24 @@ export function bacaSuara(berkas) {
   return hasil;
 }
 
+/**
+ * Memeriksa satu WAV narasi terhadap kalimatnya: tidak hening, tidak terlalu pendek untuk jumlah katanya, dan
+ * ujungnya sudah reda (tidak terpotong di tengah bunyi). `salah` kosong berarti lolos.
+ */
+export function periksaSuara(berkas, teks) {
+  const data = bacaSuara(berkas);
+  const lama = data.length / LAJU;
+  let puncak = 0;
+  for (const v of data) puncak = Math.max(puncak, Math.abs(v));
+  const ujung = data.subarray(Math.max(0, data.length - Math.round(0.03 * LAJU)));
+  const rmsUjung = Math.sqrt(ujung.reduce((j, v) => j + v * v, 0) / ujung.length);
+  const salah = [];
+  if (!(puncak > 0.05)) salah.push('hening');
+  if (lama < Math.max(0.6, teks.trim().split(/\s+/).length * 0.2)) salah.push(`terlalu pendek (${lama.toFixed(1)} dtk)`);
+  if (rmsUjung > puncak * 0.05) salah.push('terpotong (ujungnya masih berbunyi)');
+  return { lama, puncak, salah };
+}
+
 /** Suara yang tersedia di `folder`: Map id adegan -> data mono 44,1 kHz. */
 export function muatSuara(folder, ids) {
   const hasil = new Map();

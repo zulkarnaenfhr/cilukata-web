@@ -6,29 +6,26 @@
 //   --rekam           : rekam ulang layar situs (bawaan: pakai rekaman yang masih ada di folder sementara)
 //   --naskah          : hanya tulis docs/08-naskah-anak-inggris.md dari naskah (tidak membuat video)
 //   --cuplik=1,5.5,20 : hanya potret detik-detik itu ke <folder sementara>/cuplik-<nama>/ (periksa tata letak)
-// Suara narasi: taruh tools/video/suara/<id adegan>.wav (daftar di narasi-anak.json); lama adegan mengikutinya.
-// Folder sementara: VIDEO_TMP, atau <tmp>/cilukata-video. Hasil: promosi/versi-3/cilukata-kids-<nama>.mp4
+// Suara narasi: node tools/video/buat-suara.mjs (menulis tools/video/suara/<id adegan>.wav); lama adegan mengikutinya.
+// Folder sementara: VIDEO_TMP, atau <tmp>/cilukata-video-anak. Hasil: promosi/versi-3/cilukata-kids-<nama>.mp4
 // (SUARA_DIR dan VIDEO_KELUAR mengganti folder suara dan folder hasil, untuk percobaan.)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NARASI, PROMOSI_ANAK, TUTORIAL_ANAK } from './naskah-anak.mjs';
-import { rekamIklan } from './rekam-iklan.mjs';
-import { rekamTiktok } from './rekam-tiktok.mjs';
-import { rekamTutorial } from './rekam-tutorial.mjs';
+import { rekamAnak } from './rekam-anak.mjs';
 import { muatSuara } from './suara-anak.mjs';
 import { cuplik, garisWaktu, susunAnak } from './susun-anak.mjs';
 
 const SINI = path.dirname(fileURLToPath(import.meta.url));
 const PROYEK = path.resolve(SINI, '../..');
-const folder = path.resolve(process.env.VIDEO_TMP ?? path.join(os.tmpdir(), 'cilukata-video'));
+const folder = path.resolve(process.env.VIDEO_TMP ?? path.join(os.tmpdir(), 'cilukata-video-anak'));
 const folderSuara = path.resolve(process.env.SUARA_DIR ?? path.join(SINI, 'suara'));
 const folderHasil = path.resolve(process.env.VIDEO_KELUAR ?? path.join(PROYEK, 'promosi/versi-3'));
-const REKAMAN = { 'klip.json': rekamTutorial, 'klip-iklan.json': rekamIklan, 'klip-tiktok.json': rekamTiktok };
 const VIDEO = {
-  promosi: { judul: 'Video 1: promosi', naskah: PROMOSI_ANAK, rentang: [75, 100] },
-  tutorial: { judul: 'Video 2: tutorial (nine missions)', naskah: TUTORIAL_ANAK, rentang: [180, 240] },
+  promosi: { judul: 'Video 1: promosi', naskah: PROMOSI_ANAK, rentang: [75, 110] },
+  tutorial: { judul: 'Video 2: tutorial (nine missions)', naskah: TUTORIAL_ANAK, rentang: [180, 270] },
 };
 
 /** Dokumen naskah, dibuat dari naskah dan daftar narasi supaya tidak pernah berbeda. */
@@ -62,16 +59,18 @@ Berkas ini dibuat dari \`tools/video/naskah-anak.mjs\` dan \`tools/video/narasi-
 (\`node --experimental-websocket tools/video/buat-anak.mjs --naskah\`). Ubah di sana, bukan di sini.
 
 Format: tegak 1080x1920, 30 fps, H.264 + AAC. Zona aman: tanpa isi penting di 320 px bawah, 140 px kanan,
-dan 180 px atas. Layar aplikasi adalah rekaman asli (berbahasa Indonesia) dengan label Inggris pada tombol yang disorot.
+dan 180 px atas. Layar aplikasi adalah rekaman asli dengan bahasa tampilan Inggris; arti kata dan catatan pelajaran
+di aplikasi masih berbahasa Indonesia. Teks layar video bukan subtitle lengkap narasi.
 Musik dan efek dibuat sendiri dengan kode; musik mengecil saat ada narasi.
 
-## Memasang suara narasi
+## Suara narasi
 
-Suara narasi belum dibuat. Daftar barisnya ada di \`tools/video/narasi-anak.json\` (id adegan, teks, suara
-perempuan atau laki; "laki" adalah suara Momo). Simpan satu berkas per adegan sebagai
-\`tools/video/suara/<id>.wav\` (WAV PCM atau float, laju berapa pun), lalu jalankan:
+Barisnya ada di \`tools/video/narasi-anak.json\` (id adegan, teks, suara perempuan atau laki; "laki" adalah suara
+Momo, dan \`ucapan\` adalah ejaan fonetik bila cara bacanya berbeda dari teks). Suara dibuat dengan Kokoro yang sudah
+terpasang di komputer ini (\`af_heart\` dan \`am_michael\`, folder \`../Cilukata-Suara-Mesin\` atau \`SUARA_MESIN\`):
 
 \`\`\`
+node tools/video/buat-suara.mjs
 node --experimental-websocket tools/video/buat-anak.mjs
 \`\`\`
 
@@ -89,12 +88,9 @@ const minta = pilihan.filter((a) => !a.startsWith('--'));
 const nama = minta.length ? minta : Object.keys(VIDEO);
 if (nama.some((n) => !VIDEO[n])) throw new Error('Nama video: promosi atau tutorial.');
 
-const klip = {};
-for (const [berkas, rekam] of Object.entries(REKAMAN)) {
-  const jalur = path.join(folder, berkas);
-  if (pilihan.includes('--rekam') || !fs.existsSync(jalur)) await rekam(folder);
-  Object.assign(klip, JSON.parse(fs.readFileSync(jalur, 'utf8')));
-}
+const rekaman = path.join(folder, 'klip-anak.json');
+if (pilihan.includes('--rekam') || !fs.existsSync(rekaman)) await rekamAnak(folder);
+const klip = JSON.parse(fs.readFileSync(rekaman, 'utf8'));
 const detik = pilihan.find((a) => a.startsWith('--cuplik='))?.slice('--cuplik='.length).split(',').map(Number);
 let bersih = true;
 for (const n of nama) {

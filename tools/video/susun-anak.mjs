@@ -124,7 +124,7 @@ export function isiLayar(a, t, folder) {
     const x1 = Math.min(ox + w + 4, ox + (daerah.x + daerah.w) * s - geserX + lebih), y1 = Math.min(oy + h + 4, oy + (daerah.y + daerah.h) * s - geserY + lebih);
     if (x1 - x0 > 30 && y1 - y0 > 30) {
       lingkar = { x: x0, y: y0, w: x1 - x0, h: y1 - y0, k: jepit((d - 0.25) / 0.45) };
-      if (p.label) label = { teks: p.label, kotak: lingkar, masuk: jepit((d - 0.4) / 0.35) };
+      if (p.label) label = { teks: p.label, bawah: p.bawah, kotak: lingkar, masuk: jepit((d - 0.4) / 0.35) };
     }
   }
   const ketuk = p.k.ketuk.find((x) => !x.tanpaKlik && waktu >= x.t && waktu < x.t + 0.4 && x.t >= p.dari - 0.1);
@@ -159,13 +159,27 @@ export function keadaan(garis, T, folder, klip) {
   };
 }
 
-/** Lagu (mengecil saat narasi), efek, bunyi aplikasi, dan narasi menjadi satu WAV. */
+/** Kekerasan narasi yang dituju (RMS bagian yang berbunyi); tiap baris disamakan ke angka ini. */
+const RMS_NARASI = 0.16;
+const db = (rms) => 20 * Math.log10(rms || 1e-9);
+
+/** RMS sampel yang berbunyi saja (hening di awal, ujung, dan antar kalimat tidak dihitung). */
+function rmsBunyi(data) {
+  let jumlah = 0, n = 0;
+  for (const v of data) if (Math.abs(v) > 0.01) { jumlah += v * v; n += 1; }
+  return Math.sqrt(jumlah / Math.max(1, n));
+}
+
+/**
+ * Lagu (mengecil saat narasi), efek, bunyi aplikasi, dan narasi menjadi satu WAV. Mengembalikan ukuran tiap baris
+ * narasi: kekerasannya (`narasiDb`) dan selisihnya terhadap musik dan efek di waktu yang sama (`selisihDb`).
+ */
 export function tulisSuara(garis, durasi, berkas) {
   const lagu = buatLagu(durasi, garis.bagian);
   let puncak = 0;
   for (const kanal of lagu) for (const v of kanal) puncak = Math.max(puncak, Math.abs(v));
   const n = lagu[0].length;
-  const kecilLagu = amplopMusik(n, garis.narasi, 0.28);
+  const kecilLagu = amplopMusik(n, garis.narasi, 0.2);
   const kecilEfek = amplopMusik(n, garis.narasi, 0.55);
   const efek = [new Float32Array(n), new Float32Array(n)];
   for (const s of garis.bunyi) {
@@ -179,18 +193,23 @@ export function tulisSuara(garis, durasi, berkas) {
     }
   }
   const campur = [0, 1].map((c) => lagu[c].map((v, i) => v * (0.5 / puncak) * kecilLagu[i] + efek[c][i] * 0.6 * kecilEfek[i]));
-  for (const { t, data } of garis.narasi) {
-    let maks = 0;
-    for (const v of data) maks = Math.max(maks, Math.abs(v));
-    const awal = Math.round(t * LAJU), kali = maks ? 0.8 / maks : 0;
+  const ukur = garis.narasi.map(({ id, t, data }) => {
+    const rms = rmsBunyi(data);
+    const awal = Math.round(t * LAJU), kali = rms ? RMS_NARASI / rms : 0;
+    let latar = 0;
+    const akhir = Math.min(n, awal + data.length);
+    for (let i = awal; i < akhir; i += 1) latar += (campur[0][i] ** 2 + campur[1][i] ** 2) / 2;
+    latar = Math.sqrt(latar / Math.max(1, akhir - awal));
     for (let i = 0; i < data.length && awal + i < n; i += 1) {
       campur[0][awal + i] += data[i] * kali;
       campur[1][awal + i] += data[i] * kali;
     }
-  }
+    return { id, t, narasiDb: db(rms * kali), selisihDb: db(rms * kali) - db(latar) };
+  });
   // Puncak dibulatkan lembut supaya tidak pernah pecah.
   for (const kanal of campur) for (let i = 0; i < n; i += 1) kanal[i] = Math.tanh(kanal[i]);
   fs.writeFileSync(berkas, keWav(campur, 0.89));
+  return ukur;
 }
 
 const bukaPanggung = async () => {
@@ -254,7 +273,11 @@ export async function susunAnak(nama, garis, klip, folder, keluar) {
   await Promise.all(Array.from({ length: PEKERJA }, potret));
 
   const suara = path.join(folder, `anak-${nama}.wav`);
-  tulisSuara(garis, total / FPS, suara);
+  const ukur = tulisSuara(garis, total / FPS, suara);
+  if (ukur.length) {
+    const lemah = ukur.reduce((a, b) => (b.selisihDb < a.selisihDb ? b : a));
+    console.log(`narasi di atas musik dan efek: paling kecil ${lemah.selisihDb.toFixed(1)} dB (${lemah.id})`);
+  }
   const daftar = path.join(folder, `anak-${nama}.json`);
   fs.mkdirSync(path.dirname(keluar), { recursive: true });
   fs.writeFileSync(daftar, JSON.stringify({ fps: FPS, lebar: 1080, tinggi: 1920, bingkai, suara, keluar, kanal: 2, bitrate: 4_000_000 }));

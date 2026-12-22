@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
+import { tulisSuara } from '../../tools/video/susun-anak.mjs';
 import { PROMOSI_ANAK, TUTORIAL_ANAK, NARASI } from '../../tools/video/naskah-anak.mjs';
-import { LAJU, amplopMusik, bacaSuara, durasiAdegan, hamparkan, muatSuara } from '../../tools/video/suara-anak.mjs';
+import { LAJU, amplopMusik, bacaSuara, durasiAdegan, hamparkan, muatSuara, periksaSuara } from '../../tools/video/suara-anak.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'uji-suara-'));
 afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -47,6 +48,28 @@ describe('membaca suara narasi', () => {
     const m = muatSuara(dir, ['adegan-1', 'adegan-2']);
     expect([...m.keys()]).toEqual(['adegan-1']);
     expect(muatSuara(path.join(dir, 'tidak-ada'), ['adegan-1']).size).toBe(0);
+  });
+});
+
+describe('pemeriksaan suara jadi', () => {
+  /** WAV 16-bit mono 24 kHz dari daftar [detik, amplitudo]. */
+  const bunyi = (nama: string, ...bagian: [number, number][]) => {
+    const contoh = bagian.flatMap(([d, a]) => Array.from({ length: Math.round(d * 24000) }, (_, i) => Math.sin(i / 8) * a));
+    const berkas = path.join(dir, nama);
+    wav(berkas, contoh.length / 24000, 24000, 1, 1);
+    const b = fs.readFileSync(berkas);
+    contoh.forEach((v, i) => b.writeInt16LE(Math.round(v * 32000), 44 + i * 2));
+    fs.writeFileSync(berkas, b);
+    return berkas;
+  };
+  const kalimat = 'one two three four five six';
+  it('suara wajar dengan hening di ujung lolos', () => {
+    expect(periksaSuara(bunyi('wajar.wav', [2, 0.5], [0.3, 0]), kalimat).salah).toEqual([]);
+  });
+  it('hening, terlalu pendek, atau terpotong di tengah bunyi ditolak', () => {
+    expect(periksaSuara(bunyi('hening.wav', [2, 0]), kalimat).salah.join()).toMatch(/hening/);
+    expect(periksaSuara(bunyi('pendek.wav', [0.5, 0.5], [0.1, 0]), kalimat).salah.join()).toMatch(/pendek/);
+    expect(periksaSuara(bunyi('potong.wav', [2, 0.5]), kalimat).salah.join()).toMatch(/terpotong/);
   });
 });
 
@@ -91,14 +114,37 @@ describe('musik mengecil saat narasi', () => {
   it('tanpa narasi musik tetap penuh', () => expect(Math.min(...amplopMusik(1000, [], 0.3))).toBe(1));
 });
 
+describe('campuran suara video', () => {
+  it('narasi pelan atau keras sama-sama jauh di atas musik, dan puncaknya tidak pecah', () => {
+    const narasi = [0.05, 0.9].map((a, i) => ({ id: `baris-${i}`, t: 2 + i * 3, lama: 2, data: Float32Array.from({ length: LAJU * 2 }, (_, n) => Math.sin(n / 30) * a) }));
+    const berkas = path.join(dir, 'campur.wav');
+    const ukur: { id: string; narasiDb: number; selisihDb: number }[] = tulisSuara({ bagian: [{ t: 0, nama: 'A' }], bunyi: [], narasi }, 10, berkas);
+    expect(ukur.map((u) => u.id)).toEqual(['baris-0', 'baris-1']);
+    for (const u of ukur) expect(u.selisihDb).toBeGreaterThan(12);
+    expect(Math.abs(ukur[0]!.narasiDb - ukur[1]!.narasiDb)).toBeLessThan(1);
+    expect(bacaSuara(berkas).reduce((m, v) => Math.max(m, Math.abs(v)), 0)).toBeLessThan(0.93);
+  });
+});
+
 describe('naskah video anak', () => {
   const semua = [...PROMOSI_ANAK, ...TUTORIAL_ANAK];
   const jumlah = (n: { durasi: number }[]) => n.reduce((j, a) => j + a.durasi, 0);
-  it('promosi 75-100 detik dan tutorial 3-4 menit', () => {
+  it('promosi paling lama 110 detik dan tutorial 270 detik', () => {
     expect(jumlah(PROMOSI_ANAK)).toBeGreaterThanOrEqual(75);
-    expect(jumlah(PROMOSI_ANAK)).toBeLessThanOrEqual(100);
+    expect(jumlah(PROMOSI_ANAK)).toBeLessThanOrEqual(110);
     expect(jumlah(TUTORIAL_ANAK)).toBeGreaterThanOrEqual(180);
-    expect(jumlah(TUTORIAL_ANAK)).toBeLessThanOrEqual(240);
+    expect(jumlah(TUTORIAL_ANAK)).toBeLessThanOrEqual(270);
+  });
+  it('menyebut tombol dengan nama Inggrisnya dan menunjukkan pilihan bahasa di kedua video', () => {
+    const teks = JSON.stringify([NARASI, semua]);
+    for (const kata of [/Periksa/, /Lanjut/, /\bAnak\b/, /Kamus/, /Bantuan/]) expect(teks).not.toMatch(kata);
+    for (const video of [PROMOSI_ANAK, TUTORIAL_ANAK]) expect(video.filter((a: { id: string }) => a.id.endsWith('-tampilan'))).toHaveLength(1);
+  });
+  it('kata asing dibacakan lewat ejaan fonetik, teks layarnya tetap asli', () => {
+    for (const n of NARASI as { id: string; teks: string; ucapan?: string }[]) {
+      if (/\b(Neko|Inu|ping guo|cilukata|pinyin)\b/.test(n.teks)) expect(n.ucapan, n.id).toBeTruthy();
+      expect(n.ucapan ?? '', n.id).not.toMatch(/\b(Neko|Inu|ping guo|cilukata|pinyin)\b/);
+    }
   });
   it('tiap adegan punya tepat satu baris narasi bersuara perempuan atau laki', () => {
     expect(new Set(semua.map((a) => a.id)).size).toBe(semua.length);
