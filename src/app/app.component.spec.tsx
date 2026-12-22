@@ -67,6 +67,14 @@ describe('aturan tata letak (CSS)', () => {
     expect(pendek).toMatch(/\.layar\.pelajaran-layar:not\(\.telepon\) > \.pel__bawah\s*\{[^}]*flex-direction:\s*row/);
   });
 
+  it('papan tulis mengikuti tinggi layar, dan di ponsel miring berada di samping keterangannya', () => {
+    expect(css).toMatch(/\.latih__papan \.kisi\s*\{[^}]*width:\s*min\(300px,[^;]*100dvh/);
+    const miring = cssMedia(css, '(orientation: landscape) and (max-height: 500px)');
+    expect(miring).toMatch(/\.latih__papan \.kisi\s*\{[^}]*width:\s*min\(300px,[^;]*100dvh/);
+    expect(miring).toMatch(/\.bertab \.latih\s*\{[^}]*display:\s*grid/);
+    expect(miring).toMatch(/\.layar\.latihan\s*\{[^}]*display:\s*grid/);
+  });
+
   it('fokus papan tombol terlihat dan gerakan dikurangi bila diminta', () => {
     expect(css).toMatch(/:focus-visible\s*\{[^}]*outline:\s*3px/);
     expect(css).toContain('prefers-reduced-motion: reduce');

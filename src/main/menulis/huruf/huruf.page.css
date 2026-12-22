@@ -14,4 +14,14 @@
 /* Lipatan dimasukkan ke dalam tombol supaya tidak menjorok keluar (tidak ada gulir samping 2 px). */
 .latih__tahap .grup-pilihan__butir::after { right: 0; }
 .latih__papan { display: flex; justify-content: center; }
+/* Sisi papan (lihat, jiplak, ingatan; juga di sesi latihan) mengikuti tinggi layar supaya papan selalu utuh.
+   Goresan tetap dipetakan benar karena papan membaca ukurannya sendiri. */
+.latih__papan .kisi { width: min(300px, max(200px, calc(100dvh - 300px))); }
 .latih__petunjuk { text-align: center; }
+/* Ponsel dimiringkan: papan di kiri setinggi layar, keterangan dan tombol di kanan. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .latih__papan .kisi { width: min(300px, calc(var(--tinggi-isi, 100dvh - env(safe-area-inset-bottom)) - 44px)); }
+  .bertab .latih { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; align-content: start; gap: 0 16px; padding: 8px 16px; }
+  .latih > * { grid-column: 2; margin-bottom: 8px; }
+  .latih > .latih__papan { grid-column: 1; grid-row: 1 / -1; align-self: start; margin-bottom: 0; }
+}

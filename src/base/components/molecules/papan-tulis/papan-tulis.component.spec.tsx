@@ -66,6 +66,14 @@ describe('PapanTulis', () => {
     expect(container.querySelector('.goresan__topeng')).not.toBeNull();
   });
 
+  it('papan yang diperkecil dan bergeser (ponsel miring) tetap memetakan goresan dengan benar', () => {
+    vi.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({ left: 40, top: 60, width: 232, height: 232, right: 272, bottom: 292, x: 40, y: 60, toJSON: () => ({}) });
+    const selesai = vi.fn();
+    render(<PapanTulis ch="二" data={DATA} mode="ingatan" ukuran={300} onSelesai={selesai} />);
+    for (const garis of DATA.medians) gores(papan(), garis.map((t) => ({ x: 40 + t.x * 232 / 1024, y: 60 + t.y * 232 / 1024 })));
+    expect(selesai).toHaveBeenCalledWith(0);
+  });
+
   it('jari atau telapak kedua diabaikan selama satu goresan', () => {
     const { container } = render(<PapanTulis ch="二" data={DATA} mode="jiplak" ukuran={300} onSelesai={vi.fn()} />);
     sentuh('pointerdown', 1, 100, 200);

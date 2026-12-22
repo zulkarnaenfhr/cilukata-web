@@ -6,3 +6,10 @@
 .latihan__bawah { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
 .latihan__tamat { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
 .latihan__aksara { font-size: 40px; font-weight: 500; }
+/* Ponsel dimiringkan: papan di kiri, sisanya di kanan (ukuran papan diatur di huruf.page.css). */
+@media (orientation: landscape) and (max-height: 500px) {
+  .layar.latihan { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; align-content: start; gap: 0 16px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); }
+  .latihan > * { grid-column: 2; margin-bottom: 8px; }
+  .latihan > .latih__papan { grid-column: 1; grid-row: 1 / -1; align-self: start; margin-bottom: 0; }
+  .latihan > .latihan__tamat { grid-column: 1 / -1; grid-row: 1 / -1; }
+}
