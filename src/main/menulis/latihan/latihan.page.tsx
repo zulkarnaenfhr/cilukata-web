@@ -7,6 +7,8 @@ import { artiSingkat } from '@base/entity/kamus.model';
 import { pesan } from '@base/helper/message/id.message';
 import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
 import { resolveLatihan, type BahanTulis } from '@resolver/menulis.resolver';
+import { hurufTulis } from '@base/helper/util/teks.util';
+import { ContentFilter } from '@service/content-filter.service';
 import { useEffect, useState } from 'react';
 import '../huruf/huruf.page.css';
 import './latihan.page.css';
@@ -21,11 +23,14 @@ export function LatihanPage({ huruf }: { huruf: string }) {
   const session = useSession();
   const data = usePemuat(() => resolveLatihan(session, huruf), [session, huruf]);
   if (!data) return <PenandaMemuat />;
-  return <Sesi bahan={data} />;
+  // Huruf yang diminta tetapi tidak punya data goresan. Aksara yang disembunyikan di Mode Anak tidak disebut ulang.
+  const dilewati = [...new Set(hurufTulis(huruf))]
+    .filter((c) => !data.some((b) => b.ch === c) && !(session.modes.restricted && ContentFilter.hasTrigger(c)));
+  return <Sesi bahan={data} dilewati={dilewati} />;
 }
 
 /** Jalannya sesi. */
-function Sesi({ bahan }: { bahan: BahanTulis[] }) {
+function Sesi({ bahan, dilewati }: { bahan: BahanTulis[]; dilewati: readonly string[] }) {
   const session = useSession();
   const router = useRouter();
   const akar = useHalaman<HTMLElement>(pesan('tulis.sesi.judul'));
@@ -64,11 +69,14 @@ function Sesi({ bahan }: { bahan: BahanTulis[] }) {
     setTamat(true);
   };
 
+  const catatan = dilewati.length ? <p className="teks-kedua latihan__dilewati" role="status">{pesan('tulis.sesi.dilewati', { huruf: dilewati.join(' ') })}</p> : null;
+
   if (!kini) {
     return (
       <TataLetakSatuKolom tengah akarRef={akar}>
         <h1 tabIndex={-1}>{pesan('tulis.sesi.judul')}</h1>
         <p>{pesan('tulis.sesi.kosong')}</p>
+        {catatan}
         <Tombol gaya="kedua" onKlik={tutup}>{pesan('umum.tutup')}</Tombol>
       </TataLetakSatuKolom>
     );
@@ -82,6 +90,7 @@ function Sesi({ bahan }: { bahan: BahanTulis[] }) {
         <button type="button" className="latihan__tutup" aria-label={pesan('tulis.sesi.tutup')} onClick={tutup}><Ikon nama="silang" ukuran={20} /></button>
         <BatangKemajuan nilai={nilai} label={pesan('tulis.sesi.judul')} />
       </div>
+      {catatan}
       {tamat ? (
         <div className="latihan__tamat">
           <Panda ukuran={120} suasana="senang" />

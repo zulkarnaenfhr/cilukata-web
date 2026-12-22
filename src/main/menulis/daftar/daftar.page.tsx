@@ -6,7 +6,7 @@ import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { alamatLatihan, alamatTulis } from '@base/helper/util/alamat-kamus.util';
 import { gayaVar } from '@base/helper/util/css.util';
-import { adaAksara, adaHanzi } from '@base/helper/util/teks.util';
+import { adaAksara, adaHanzi, hurufTulis } from '@base/helper/util/teks.util';
 import { useHalaman, useLangganan, usePemuat, useRouter, useSession } from '@base/hooks';
 import { resolveMenulis, type DataMenulis } from '@resolver/menulis.resolver';
 import { bisaDilatih, type UnitTulis } from '@service/writing-curriculum.service';
@@ -88,7 +88,8 @@ function LatihBebas({ berdata }: { berdata: ReadonlySet<string> }) {
     if (!ada(teks)) return;
     const aksara = bisaDilatih(teks, berdata, ada);
     if (aksara.length === 0) { setDitolak(true); return; }
-    router.go(alamatLatihan(aksara.join('')));
+    // Semua huruf ikut dikirim supaya sesinya bisa memberi tahu mana yang dilewati (mis. ー).
+    router.go(alamatLatihan(hurufTulis(teks)));
   };
 
   return (

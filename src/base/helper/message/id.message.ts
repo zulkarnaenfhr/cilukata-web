@@ -530,6 +530,7 @@ export const PESAN = {
   'tulis.sesi.tamat': 'Latihan selesai.',
   'tulis.sesi.semuaTepat': 'Semua goresan tepat.',
   'tulis.sesi.meleset': '{n} goresan meleset. Coba lagi besok, yuk.',
+  'tulis.sesi.dilewati': 'Dilewati, belum bisa dilatih di sini: {huruf}',
   'tulis.sesi.kosong': 'Tidak ada aksara yang bisa dilatih di sini.',
 
   // ---- jenis kata ----

@@ -3,7 +3,7 @@ import { gores, pasangUkuranKisi } from '@base/helper/testing/gores.testing';
 import { bukaAlamat, ketuk, klik, tombolBerteks, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { alamatLatihan } from '@base/helper/util/alamat-kamus.util';
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 afterEach(async () => { vi.restoreAllMocks(); await tutupSemua(); });
@@ -41,5 +41,23 @@ describe('sesi latihan menulis', () => {
   it('tanpa aksara yang bisa dilatih memberi keterangan', async () => {
     const { akar } = await bukaAlamat(sesiUji(), alamatLatihan('abc'));
     await waitFor(() => expect(akar.textContent).toContain('Tidak ada aksara yang bisa dilatih'), { timeout: 3000 });
+  });
+
+  it('latihan bebas memberi tahu huruf yang dilewati karena tidak punya data goresan', async () => {
+    const sesi = sesiUji();
+    sesi.progress.setLanguage('japanese');
+    const { akar } = await bukaAlamat(sesi, '/menulis');
+    await waitFor(() => expect(document.querySelector('.tulis__unit')).not.toBeNull(), { timeout: 4000 });
+    fireEvent.change(screen.getByRole('textbox', { name: 'Kana atau kanji yang mau dilatih' }), { target: { value: 'コーヒー、々ぁ' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Latih' }));
+    await waitFor(() => screen.getByRole('button', { name: 'Saya siap' }), { timeout: 4000 });
+    expect(screen.getByText('Dilewati, belum bisa dilatih di sini: ー 々 ぁ')).toBeTruthy();
+    expect(akar.querySelector('.latih__jumlah')!.textContent).toBe('1/2');
+  });
+
+  it('tanpa huruf yang dilewati tidak ada pemberitahuan', async () => {
+    const { akar } = await bukaAlamat(sesiUji(), alamatLatihan('一, 人!'));
+    await waitFor(() => screen.getByRole('button', { name: 'Saya siap' }), { timeout: 3000 });
+    expect(akar.textContent).not.toContain('Dilewati');
   });
 });

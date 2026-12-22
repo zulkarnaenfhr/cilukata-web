@@ -17,6 +17,11 @@ export function adaAksara(teks: string): boolean {
   return adaHanzi(teks) || adaKana(teks);
 }
 
+/** Hanya huruf tulisan Mandarin atau Jepang (termasuk ー dan 々), tanpa spasi, tanda baca, angka, dan huruf latin. */
+export function hurufTulis(teks: string): string {
+  return [...teks].filter((c) => /\p{L}/u.test(c) && /[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]/u.test(c)).join('');
+}
+
 /** Teks bahasa yang dipelajari yang layak dibacakan: Hanzi, kana, atau kalimat berhuruf di kursus Inggris. */
 export function bisaDiucapkan(teks: string, kursusInggris: boolean): boolean {
   return adaAksara(teks) || (kursusInggris && /\p{L}/u.test(teks));
