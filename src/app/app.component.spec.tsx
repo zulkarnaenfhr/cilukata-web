@@ -53,6 +53,14 @@ describe('aturan tata letak (CSS)', () => {
     expect(css).toMatch(/\.main-bar__main small\s*\{[^}]*overflow:\s*hidden/);
   });
 
+  it('ponsel miring: lekukan layar (kiri-kanan) tidak menutupi Video Call, peta, dan navigasi', () => {
+    for (const aturan of ['\\.layar\\.pelajaran-layar\\.telepon', '\\.peta', '\\.navigasi']) {
+      for (const sisi of ['left', 'right']) {
+        expect(css, `${aturan} ${sisi}`).toMatch(new RegExp(`(^|\\n)\\s*${aturan} \\{[^}]*safe-area-inset-${sisi}`));
+      }
+    }
+  });
+
   it('fokus papan tombol terlihat dan gerakan dikurangi bila diminta', () => {
     expect(css).toMatch(/:focus-visible\s*\{[^}]*outline:\s*3px/);
     expect(css).toContain('prefers-reduced-motion: reduce');
