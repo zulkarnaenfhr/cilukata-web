@@ -1,6 +1,6 @@
 // Tes pengenalan ucapan browser dengan mesin palsu: hasil, alternatif, izin ditolak, galat, dan pembatalan.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, kumpulkanUcapan, pembuatMesinBrowser, type MesinPengenal, type PeristiwaHasil } from './recognition.service';
+import { JEDA_DIAM, MAKS_REKAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, kumpulkanUcapan, pembuatMesinBrowser, type MesinPengenal, type PeristiwaHasil } from './recognition.service';
 
 /** Mesin palsu yang bisa digerakkan tes. */
 class MesinPalsu implements MesinPengenal {
@@ -266,5 +266,34 @@ describe('RecognitionService: ucapan yang sudah terdengar tidak hilang', () => {
     mesin.onend?.();
     expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['我很喜欢吃米饭'] });
     expect(sementara).toEqual(['我很喜欢吃米饭']);
+  });
+});
+
+describe('RecognitionService: batas lama merekam', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('teks yang terus tumbuh tidak membuat mikrofon menyala tanpa batas', async () => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    let teks = '';
+    // Teks bertambah tiap 1,5 detik, lebih cepat daripada jeda diam, selama 30 detik.
+    for (let i = 0; i < 20; i++) { teks += '好'; mesin.hasil([teks]); vi.advanceTimersByTime(1500); }
+    expect(mesin.dihentikan).toBe(1);
+    const hasil = await sesi.hasil;
+    expect(hasil.status).toBe('ok');
+    // Yang dikirim adalah yang sudah terdengar sampai batas (20 detik + tenggang selesai).
+    expect(hasil.status === 'ok' && hasil.heard[0]!.length).toBeGreaterThanOrEqual(13);
+  });
+
+  it('batas lama merekam sekitar 20 detik, dan timernya ikut dibersihkan sesudah sesi selesai', async () => {
+    expect(MAKS_REKAM).toBe(20000);
+    const mesin = new MesinPalsu();
+    // Tanpa catatan perangkat: penyimpanan jsdom punya pewaktu sendiri yang mengganggu hitungan.
+    const layanan = new RecognitionService(() => mesin, () => {});
+    const sesi = layanan.listen('zh-CN');
+    mesin.onend?.();
+    await sesi.hasil;
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

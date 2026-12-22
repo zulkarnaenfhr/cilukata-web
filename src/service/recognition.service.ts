@@ -49,6 +49,9 @@ export const JEDA_DIAM = 2000;
 /** Lama menunggu `onend` sesudah mesin diminta berhenti (md). */
 export const TUNGGU_SELESAI = 2000;
 
+/** Paling lama satu kali merekam (md), walaupun teksnya terus bertambah. Sesudah itu yang sudah terdengar dikirim. */
+export const MAKS_REKAM = 20000;
+
 /** Kunci catatan kejadian mikrofon di perangkat (dibaca `public/cek-mikrofon.html`). */
 export const KUNCI_CATATAN = 'cilukata.catatan-mik';
 const MAKS_CATATAN = 60;
@@ -106,6 +109,8 @@ export class RecognitionService implements RecognitionPort {
     // Safari (terutama di iPhone) kadang tidak pernah berhenti sendiri dan tidak mengirim `onend`.
     // Tanpa penjaga waktu di bawah, layar terus "mendengarkan" dan pelajar tidak mendapat jawaban.
     let jaga: ReturnType<typeof setTimeout> | undefined;
+    /** Batas total, tidak ikut diulang oleh hasil baru. */
+    let batas: ReturnType<typeof setTimeout> | undefined;
     let tamat = false;
     const jadwalkan = (md: number, fn: () => void): void => {
       clearTimeout(jaga);
@@ -115,6 +120,7 @@ export class RecognitionService implements RecognitionPort {
       tamat = true;
       this.buang = null;
       clearTimeout(jaga);
+      clearTimeout(batas);
       mesin.onresult = null;
       mesin.onerror = null;
       mesin.onend = null;
@@ -176,6 +182,7 @@ export class RecognitionService implements RecognitionPort {
     };
     this.buang = batalkan;
     jadwalkan(TUNGGU_BICARA, hentikan);
+    batas = setTimeout(hentikan, MAKS_REKAM);
     const suaraMasihJalan = typeof speechSynthesis !== 'undefined' && (speechSynthesis.speaking || speechSynthesis.pending);
     this.catat(`mulai ${bahasa}${suaraMasihJalan ? ' (suara tokoh masih jalan)' : ''}`);
     try { mesin.start(); } catch (e) {
