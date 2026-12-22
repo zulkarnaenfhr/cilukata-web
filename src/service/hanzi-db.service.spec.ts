@@ -61,6 +61,12 @@ describe('cari dengan pinyin, Indonesia, dan Inggris', () => {
     expect((await kata(penuh, 'to eat')).slice(0, 10)).toContain('吃');
   });
 
+  it('kata Inggris pendek yang persis, seperti cat, menemukan 猫 paling atas (bukan hanya kata yang mirip)', async () => {
+    const hasil = await penuh.search('cat');
+    expect(hasil[0]!.simp).toBe('猫');
+    expect(hasil.every((e) => /\bcat\b/i.test(e.en))).toBe(true);
+  });
+
   it('isian kosong atau tidak ada yang cocok memberi daftar kosong', async () => {
     expect(await penuh.search('   ')).toEqual([]);
     expect(await penuh.search('qqqqzzzz')).toEqual([]);
