@@ -254,3 +254,17 @@ describe('RecognitionService: mesin yang diam (Safari dan iPhone)', () => {
     expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好'] });
   });
 });
+
+describe('RecognitionService: ucapan yang sudah terdengar tidak hilang', () => {
+  it('hasil kosong sesudah teks sementara tidak menghapus apa yang sudah didengar', async () => {
+    const { layanan, mesin } = buat();
+    const sementara: string[] = [];
+    const sesi = layanan.listen('zh-CN', (t) => sementara.push(t));
+    mesin.hasil(['我很喜欢吃米饭']);
+    mesin.hasil(['']);
+    mesin.hasil();
+    mesin.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['我很喜欢吃米饭'] });
+    expect(sementara).toEqual(['我很喜欢吃米饭']);
+  });
+});

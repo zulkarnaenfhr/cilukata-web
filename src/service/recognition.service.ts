@@ -148,8 +148,10 @@ export class RecognitionService implements RecognitionPort {
 
     mesin.onresult = (e) => {
       const sebelum = didengar[0];
-      didengar = kumpulkanUcapan(e.results);
-      if (!didengar[0]) return;
+      const baru = kumpulkanUcapan(e.results);
+      // Safari kadang mengirim hasil kosong di akhir: ucapan yang sudah terdengar tidak boleh terhapus.
+      if (!baru[0]) return;
+      didengar = baru;
       if (!sebelum) this.catat('ada ucapan');
       // Safari bisa mengirim teks yang sama berulang kali; hanya teks yang berubah yang berarti masih bicara.
       if (!berhenti && didengar[0] !== sebelum) jadwalkan(JEDA_DIAM, hentikan);
