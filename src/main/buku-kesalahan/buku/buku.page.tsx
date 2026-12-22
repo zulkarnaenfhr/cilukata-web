@@ -4,6 +4,7 @@ import { TombolKembali } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course, Exercise } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { adaAksara } from '@base/helper/util/teks.util';
 import { useHalaman, useLangganan, usePemuat, useRouter, useSession } from '@base/hooks';
 import { correctAnswerText } from '@service/grading.service';
@@ -37,7 +38,7 @@ function Baris({ entri }: { entri: EntriBuku }) {
   const soal = e.question ?? e.audio ?? '';
   return (
     <Kartu tag="article" kelas="buku__baris">
-      {e.prompt ? <p className="buku__petunjuk"><TeksMarkdown teks={e.prompt} /></p> : null}
+      {e.prompt ? <p className="buku__petunjuk"><TeksMarkdown teks={label(e.prompt)} /></p> : null}
       {soal ? <p className={adaAksara(soal) ? 'buku__soal hanzi' : 'buku__soal'}><TeksMarkdown teks={soal} /></p> : null}
       <p className="buku__jawaban"><TeksMarkdown teks={pesan('buku.jawaban', { jawaban: correctAnswerText(e) })} /></p>
       <Lencana><Ikon nama="silang" ukuran={12} />{pesan('buku.salah', { n: entri.mistake.wrong })}</Lencana>

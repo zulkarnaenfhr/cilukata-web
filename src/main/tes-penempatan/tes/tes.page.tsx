@@ -5,6 +5,7 @@ import { LayarPesan } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course, CourseSection, Exercise } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
 import {
   BAGIAN_PERTAMA, bagianBerikut, bagianSaran, lulusBagian, mulaiDiBagian, pilihSoalTes, tesTersedia,
@@ -80,7 +81,7 @@ function Keterangan({ tersedia, onMulai, onNanti }: { tersedia: boolean; onMulai
 /** Saran tempat mulai: pelajar yang memilih. */
 function Saran({ bagian, onTutup }: { bagian: CourseSection; onTutup: () => void }) {
   const session = useSession();
-  const judul = pesan('tes.saran', { bagian: bagian.title });
+  const judul = pesan('tes.saran', { bagian: label(bagian.title) });
   const akar = useHalaman<HTMLElement>(judul);
 
   /** Menutup ajakan di peta, lalu (bila dipilih) melewati pelajaran sebelum bagian itu. */
@@ -92,7 +93,7 @@ function Saran({ bagian, onTutup }: { bagian: CourseSection; onTutup: () => void
 
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="tes">
-      <LayarPesan judul={judul} isi={bagian.subtitle}>
+      <LayarPesan judul={judul} isi={label(bagian.subtitle)}>
         <Tombol onKlik={() => selesai(true)}>{pesan('tes.mulaiDiSini')}</Tombol>
         <Tombol gaya="kedua" onKlik={() => selesai(false)}>{pesan('tes.tetap')}</Tombol>
       </LayarPesan>

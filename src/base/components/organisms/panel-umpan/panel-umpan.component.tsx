@@ -1,6 +1,6 @@
 // Panel benar/salah di bawah layar pelajaran. Padanan `FeedbackPanel` di iOS.
 import { Ikon, Panda, SrSaja, TeksMarkdown, Tombol } from '@base/components/atoms';
-import { PUJIAN, judulUmpan, pesan } from '@base/helper/message/id.message';
+import { daftarPujian, judulUmpan, pesan } from '@base/helper/message/id.message';
 import { adaAksara } from '@base/helper/util/teks.util';
 import { useState } from 'react';
 import './panel-umpan.component.css';
@@ -21,7 +21,9 @@ export interface PropsPanelUmpan {
 /** Panel umpan balik. Judulnya (`data-fokus`) menerima fokus agar pembaca layar langsung membacakan hasilnya. */
 export function PanelUmpan({ benar, akanUlang, jawaban, penjelasan, acak, onLanjut }: PropsPanelUmpan) {
   // Pujian dipilih sekali saat panel muncul; gambar ulang tidak boleh mengganti kalimatnya.
-  const [pujian] = useState(() => PUJIAN[Math.floor(acak() * PUJIAN.length) % PUJIAN.length]!);
+  // Yang disimpan nomornya, bukan kalimatnya, supaya pujian ikut bahasa tampilan.
+  const [nomor] = useState(() => Math.floor(acak() * daftarPujian().length) % daftarPujian().length);
+  const pujian = daftarPujian()[nomor]!;
   return (
     <section className={`umpan umpan--${benar ? 'benar' : 'salah'}`} aria-label={pesan(benar ? 'umpan.benar' : 'umpan.salah')}>
       <div className="umpan__baris">

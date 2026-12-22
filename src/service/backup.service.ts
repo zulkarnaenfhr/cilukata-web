@@ -1,7 +1,9 @@
 // Berkas cadangan kemajuan: ekspor ke berkas JSON dan impor kembali dengan pemeriksaan. Karena data hanya ada di
 // browser (tanpa akun), berkas ini satu-satunya cara memindahkan kemajuan ke perangkat lain atau menyelamatkannya
-// bila data browser terhapus. Yang dicadangkan kemajuan, kartu hafalan, dan catatan latihan menulis; pilihan Mode Anak/Dewasa tidak ikut supaya cadangan
+// bila data browser terhapus. Yang dicadangkan kemajuan, kartu hafalan, catatan latihan menulis, dan bahasa tampilan; pilihan Mode Anak/Dewasa tidak ikut supaya cadangan
 // dari perangkat lain tidak mengubah pengaturan mode di perangkat ini.
+import { pesan } from '@base/helper/message/id.message';
+import { isBahasaTampilan, type BahasaTampilan } from '@base/helper/message/tampilan.message';
 import { validateTulisan, type LibraryCadangan } from './library-store.service';
 import { validateProgress, type ProgressData } from './progress-store.service';
 
@@ -21,6 +23,8 @@ export interface Cadangan {
   kemajuan: ProgressData;
   /** Catatan latihan menulis dan kartu hafalan. Tidak ada di cadangan lama (kartu juga belum ada sebelum T23). */
   pustaka?: LibraryCadangan;
+  /** Bahasa tampilan. Tidak ada di cadangan lama. */
+  tampilan?: BahasaTampilan;
 }
 
 /** Alasan berkas cadangan ditolak (teksnya di `id.message.ts`, kunci `cadangan.galat.*`). */
@@ -30,8 +34,8 @@ export type AlasanGalat = 'terlalu-besar' | 'bukan-json' | 'bukan-cadangan' | 'l
 export type HasilPeriksa = { ok: true; cadangan: Cadangan } | { ok: false; alasan: AlasanGalat };
 
 /** Membuat isi cadangan dari kemajuan sekarang. */
-export function buatCadangan(kemajuan: ProgressData, sekarang: Date = new Date(), pustaka?: LibraryCadangan): Cadangan {
-  return { aplikasi: PENANDA_CADANGAN, format: FORMAT_CADANGAN, dibuat: sekarang.toISOString(), kemajuan, ...(pustaka ? { pustaka } : {}) };
+export function buatCadangan(kemajuan: ProgressData, sekarang: Date = new Date(), pustaka?: LibraryCadangan, tampilan?: BahasaTampilan): Cadangan {
+  return { aplikasi: PENANDA_CADANGAN, format: FORMAT_CADANGAN, dibuat: sekarang.toISOString(), kemajuan, ...(pustaka ? { pustaka } : {}), ...(tampilan ? { tampilan } : {}) };
 }
 
 /** Teks JSON berkas cadangan (rapi, supaya bisa dibaca orang). */
@@ -42,7 +46,7 @@ export function teksCadangan(cadangan: Cadangan): string {
 /** Nama berkas cadangan menurut tanggal lokal, mis. `cilukata-cadangan-2026-12-21.json`. */
 export function namaBerkasCadangan(sekarang: Date = new Date()): string {
   const dua = (n: number): string => String(n).padStart(2, '0');
-  return `cilukata-cadangan-${sekarang.getFullYear()}-${dua(sekarang.getMonth() + 1)}-${dua(sekarang.getDate())}.json`;
+  return pesan('cadangan.namaBerkas', { tanggal: `${sekarang.getFullYear()}-${dua(sekarang.getMonth() + 1)}-${dua(sekarang.getDate())}` });
 }
 
 /**
@@ -68,5 +72,7 @@ export function periksaCadangan(teks: string, ukuranByte: number = teks.length):
   // Cadangan lama tanpa kartu dibiarkan tanpa `cards`, supaya pemulihan tidak menghapus kartu yang ada.
   const tanpaKartu = pustaka !== undefined && (b.pustaka as Record<string, unknown>).cards === undefined;
   const isiPustaka: LibraryCadangan | undefined = tanpaKartu ? { writing: pustaka.writing } : pustaka;
-  return { ok: true, cadangan: { aplikasi: PENANDA_CADANGAN, format: b.format, dibuat, kemajuan, ...(isiPustaka ? { pustaka: isiPustaka } : {}) } };
+  // Kode yang tidak dikenal diabaikan: hanya soal tampilan, tidak perlu menolak seluruh cadangan.
+  const tampilan = isBahasaTampilan(b.tampilan) ? { tampilan: b.tampilan } : {};
+  return { ok: true, cadangan: { aplikasi: PENANDA_CADANGAN, format: b.format, dibuat, kemajuan, ...(isiPustaka ? { pustaka: isiPustaka } : {}), ...tampilan } };
 }

@@ -16,6 +16,7 @@ export * from './kotak-angka';
 export * from './kotak-tanya';
 export * from './opsi-jawaban';
 export * from './papan-tulis';
+export * from './pilih-tampilan';
 export * from './sakelar';
 export * from './spanduk-unit';
 export * from './tombol-kembali';

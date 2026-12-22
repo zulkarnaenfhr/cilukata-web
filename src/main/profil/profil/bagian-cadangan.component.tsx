@@ -2,6 +2,7 @@
 // dan status penjagaan data oleh browser (`navigator.storage.persist()`). Khusus halaman Profil.
 import { Kartu, Peringatan, Tombol } from '@base/components/atoms';
 import { pesan } from '@base/helper/message/id.message';
+import { lokalTampilan } from '@base/helper/message/tampilan.message';
 import { bacaBerkasTeks } from '@base/helper/util/berkas.util';
 import { unduhBerkas } from '@base/helper/util/unduh.util';
 import { angka } from '@base/helper/util/teks.util';
@@ -28,7 +29,7 @@ interface Kabar {
 /** Tanggal cadangan untuk kalimat konfirmasi, mis. "21 Desember 2026"; kosong bila tidak diketahui. */
 function tanggalCadangan(iso: string): string {
   if (iso === '') return '';
-  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
+  return new Intl.DateTimeFormat(lokalTampilan(), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso));
 }
 
 /** Bagian cadangan dan penjagaan data. */
@@ -50,7 +51,7 @@ export function BagianCadangan({ session, tanya, onDipulihkan }: PropsBagianCada
   const ekspor = (): void => {
     const sekarang = new Date();
     const nama = namaBerkasCadangan(sekarang);
-    unduhBerkas(nama, teksCadangan(buatCadangan(session.progress.snapshot(), sekarang, session.library.snapshot())));
+    unduhBerkas(nama, teksCadangan(buatCadangan(session.progress.snapshot(), sekarang, session.library.snapshot(), session.tampilan.bahasa)));
     setKabar({ galat: false, teks: pesan('cadangan.diekspor', { nama }) });
   };
 
@@ -77,6 +78,8 @@ export function BagianCadangan({ session, tanya, onDipulihkan }: PropsBagianCada
     session.progress.replaceAll(kemajuan);
     // Cadangan lama tanpa catatan menulis tidak menghapus catatan yang ada.
     if (hasil.cadangan.pustaka) session.library.replaceAll(hasil.cadangan.pustaka);
+    // Sebelum pesan berhasil, supaya pesannya sudah dalam bahasa cadangan.
+    if (hasil.cadangan.tampilan) session.tampilan.pilih(hasil.cadangan.tampilan);
     setKabar({ galat: false, teks: pesan('cadangan.berhasil') });
     onDipulihkan();
   };

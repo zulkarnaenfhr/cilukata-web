@@ -60,6 +60,7 @@ Penjelasan lengkap, arti tiap tingkat komponen, dan langkah membuat komponen ata
 
 ## Catatan
 - Hal yang dipakai bersama (global) ada di `base`; pemuat data awal di `resolver`; **teks dan label layar hanya di `base/helper/message`** (dipanggil lewat `pesan('kunci')`), jangan menulis teks layar langsung di komponen.
+- Tampilan punya dua bahasa: Indonesia (`id.message.ts`, bawaan) dan Inggris (`en.message.ts`, kunci wajib sama). Label dari data materi (nama bagian/unit, petunjuk soal, tokoh dan topik Video Call) diterjemahkan saat tampil lewat `label()` (`label-en.message.ts`); arti kata, penjelasan, dan naskah percakapan tetap Indonesia. Pilihan pemakai disimpan di `localStorage` kunci `cilukata.tampilan.v1` (`{"v":1,"data":{"bahasa":"en"}}`) dan ikut cadangan.
 - Komponen mengikuti atomic design: `atoms` -> `molecules` -> `organisms` -> `templates` -> halaman di `src/main`. Impor hanya boleh ke tingkat di bawahnya, tidak boleh terbalik, dan komponen tidak mengimpor dari `src/main`. Aturan ini dijaga tes `src/base/components/arsitektur.spec.ts`.
 - Satu komponen = satu folder: `nama.component.tsx`, `nama.component.css`, `nama.component.spec.tsx`, `index.ts`. Satu halaman = satu folder: `nama.page.tsx`, `nama.page.css`, `nama.page.spec.tsx`.
 - Hook dan service tidak mengimpor komponen atau halaman. Warna hanya lewat variabel tema (`tema.constants.ts`), tidak ada kode warna di CSS.

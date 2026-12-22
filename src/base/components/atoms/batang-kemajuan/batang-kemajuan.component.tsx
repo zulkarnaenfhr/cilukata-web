@@ -15,7 +15,7 @@ export interface PropsBatang {
 export function BatangKemajuan({ nilai, warna = 'benar', label = pesan('umum.kemajuan') }: PropsBatang) {
   const persen = Math.round(Math.min(1, Math.max(0, nilai)) * 100);
   return (
-    <div className={`batang batang--${warna}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={persen} aria-valuetext={`${persen} persen`}>
+    <div className={`batang batang--${warna}`} role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={persen} aria-valuetext={pesan('umum.persen', { n: persen })}>
       <div className="batang__isi" style={{ width: `${Math.max(persen, 4)}%` }} />
     </div>
   );

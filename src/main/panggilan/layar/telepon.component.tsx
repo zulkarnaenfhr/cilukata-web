@@ -5,6 +5,7 @@ import { TombolMik, TombolSuara } from '@base/components/molecules';
 import { BawahPelajaran, IsiPelajaran, TataLetakPelajaran } from '@base/components/templates';
 import { languageInfo } from '@base/entity/app-language.model';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
 import { gayaVar } from '@base/helper/util/css.util';
 import { useHalaman, useRouter } from '@base/hooks';
@@ -41,11 +42,11 @@ export function LayarTelepon(bahan: BahanTelepon) {
   const router = useRouter();
   const t = useTelepon(bahan);
   const lama = useLama(t.fase !== 'selesai');
-  const akar = useHalaman<HTMLElement>(pesan('panggilan.judulTelepon', { nama: tokoh.nama }));
+  const akar = useHalaman<HTMLElement>(pesan('panggilan.judulTelepon', { nama: label(tokoh.nama) }));
   const [teks, setTeks] = useState(true);
   const [arti, setArti] = useState(true);
   const bahasaSuara = languageInfo(muatan.bahasa).voiceLanguage;
-  const nama = tokoh.hz === tokoh.nama ? tokoh.nama : `${tokoh.nama} · ${tokoh.hz}`;
+  const nama = tokoh.hz === tokoh.nama ? label(tokoh.nama) : `${label(tokoh.nama)} · ${tokoh.hz}`;
   // Saat suara tidak dipakai, teks dan arti selalu tampil.
   const tanpaSuara = session.listeningOff;
 
@@ -68,7 +69,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
   );
   const kartu = (children?: ReactNode) => t.giliran ? (
     <KartuUcapan
-      giliran={t.giliran} label={pesan('panggilan.ucapan', { nama: tokoh.nama })} bahasa={bahasaSuara}
+      giliran={t.giliran} label={pesan('panggilan.ucapan', { nama: label(tokoh.nama) })} bahasa={bahasaSuara}
       tampilTeks={teks || tanpaSuara} tampilPinyin={session.showPinyin} tampilArti={arti || tanpaSuara}
     >
       {children}
@@ -93,7 +94,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
     return (
       <TataLetakPelajaran akarRef={akar}>
         <IsiPelajaran>
-          <JedaBabak babak={t.cerita!.babak} judulBerikut={t.cerita!.judulBerikut!} koreksi={t.giliran?.koreksi ?? ''} onLanjut={t.lanjut} onBerhenti={t.berhenti}>
+          <JedaBabak babak={t.cerita!.babak} judulBerikut={label(t.cerita!.judulBerikut!)} koreksi={t.giliran?.koreksi ?? ''} onLanjut={t.lanjut} onBerhenti={t.berhenti}>
             {kartu()}
           </JedaBabak>
         </IsiPelajaran>
@@ -135,7 +136,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
       </header>
       <IsiPelajaran>
         <div className="telepon__isi">
-          {t.cerita ? <p className="telepon__babak">{pesan('panggilan.babak', { n: t.cerita.babak, total: t.cerita.jumlah, judul: t.cerita.judul })}</p> : null}
+          {t.cerita ? <p className="telepon__babak">{pesan('panggilan.babak', { n: t.cerita.babak, total: t.cerita.jumlah, judul: label(t.cerita.judul) })}</p> : null}
           <div className="telepon__panggung" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
             <span className="telepon__lingkar">{gambar(92)}</span>
           </div>

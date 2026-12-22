@@ -15,6 +15,7 @@ import { GoresanJepang } from './goresan-jepang.service';
 import { LibraryStore } from './library-store.service';
 import { filterForMode, ModeStore } from './mode-store.service';
 import { ProgressStore } from './progress-store.service';
+import { TampilanStore } from './tampilan-store.service';
 import { speakingOff } from './speech-policy.service';
 import { SpeechGrader } from './speech-grader.service';
 import { PinyinTable } from '@base/entity/pinyin-table.model';
@@ -54,6 +55,8 @@ export interface SessionDeps {
 export class Session {
   readonly progress: ProgressStore;
   readonly modes: ModeStore;
+  /** Bahasa tampilan aplikasi (Indonesia atau Inggris); bukan bahasa yang dipelajari. */
+  readonly tampilan: TampilanStore;
   /** Kartu hafalan dan catatan latihan menulis. */
   readonly library: LibraryStore;
   readonly speech: SpeechPort;
@@ -89,6 +92,8 @@ export class Session {
 
   constructor(deps: SessionDeps = {}) {
     const storage = deps.storage ?? new MemoryStorage();
+    // Paling dulu: teks yang dibuat sesudahnya sudah memakai bahasa pilihan.
+    this.tampilan = new TampilanStore(storage);
     this.progress = new ProgressStore({ storage });
     this.modes = new ModeStore(storage);
     // Jamnya mengikuti jam kemajuan, supaya tes cukup mengganti satu jam.
@@ -237,6 +242,7 @@ export class Session {
     this.progress.segarkan();
     this.library.segarkan();
     this.modes.segarkan();
+    this.tampilan.segarkan();
     if (this.language === bahasa && (dibatasi || !this.modes.restricted)) return;
     this.nomorHalaman += 1;
     for (const l of [...this.pendengarHalaman]) l();

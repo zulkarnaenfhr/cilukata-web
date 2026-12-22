@@ -4,6 +4,7 @@ import { LayarPesan } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { CourseUnit, Exercise } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { cariUnit } from '@base/helper/util/unit.util';
 import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
 import { jumlahSoalUjian, lulusUjian, PERSEN_LULUS, pilihSoalUjian, selesaikanUjian, ujianTersedia, type HasilUjian } from '@service/exam.service';
@@ -84,7 +85,7 @@ function Keterangan({ unit, onMulai, onNanti }: { unit: CourseUnit; onMulai: () 
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="ujian">
       <LayarPesan judul={pesan('ujian.judul')} isi={jumlah === 0 ? pesan('ujian.kosong') : pesan('ujian.ket', { n: jumlah, persen: PERSEN_LULUS })}>
-        <p className="ujian__unit">{`${unit.title} · ${unit.subtitle}`}</p>
+        <p className="ujian__unit">{`${label(unit.title)} · ${label(unit.subtitle)}`}</p>
         {jumlah > 0 ? <Tombol onKlik={onMulai}>{pesan('ujian.mulai')}</Tombol> : null}
         <Tombol gaya="kedua" onKlik={onNanti}>{pesan('ujian.nanti')}</Tombol>
       </LayarPesan>
@@ -105,7 +106,7 @@ function Hasil({ hasil, onSelesai, onUlangi }: { hasil: HasilUjian; onSelesai: (
         {weak.length > 0 ? (
           <Kartu kelas="ujian__lemah">
             <h2>{pesan('ujian.lemah')}</h2>
-            <ul>{weak.map((w) => <li key={w.title}>{pesan('ujian.lemah.butir', { judul: w.title, n: w.count })}</li>)}</ul>
+            <ul>{weak.map((w) => <li key={w.title}>{pesan('ujian.lemah.butir', { judul: label(w.title), n: w.count })}</li>)}</ul>
           </Kartu>
         ) : null}
         <Tombol onKlik={onSelesai}>{pesan('ujian.selesai')}</Tombol>

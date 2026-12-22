@@ -1,5 +1,6 @@
 // Kamus Inggris - Indonesia untuk kursus bahasa Inggris: semua kosakata dari kartu "Kata baru" di materi,
 // padanan `EnglishDictionaryView` di iOS. Tanpa data tambahan.
+import { label } from '@base/helper/message/label.message';
 import { allLessons, type Course } from '@base/entity/course.model';
 
 /** Satu kata Inggris dari materi. */
@@ -25,7 +26,7 @@ export function daftarKataInggris(course: Course): KataInggris[] {
           const kunci = x.hz.toLowerCase();
           if (sudah.has(kunci)) continue;
           sudah.add(kunci);
-          hasil.push({ word: x.hz, reading: x.py ?? '', meaning: x.id ?? '', unit: `${u.title} · ${u.zh ?? u.subtitle}` });
+          hasil.push({ word: x.hz, reading: x.py ?? '', meaning: x.id ?? '', unit: `${label(u.title)} · ${u.zh ?? u.subtitle}` });
         }
       }
     }

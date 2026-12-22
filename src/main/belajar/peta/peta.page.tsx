@@ -10,6 +10,7 @@ import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templat
 import { allLessons, isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
 import { tingkatBeta } from '@base/helper/util/tingkat.util';
 import { kataIntip } from '@base/helper/util/unit.util';
@@ -97,7 +98,7 @@ function PetaIsi({ course }: { course: Course }) {
   /** Pelajar melompat ke sebuah pelajaran: tanya dulu, lalu tandai yang sebelumnya dilewati. Mengembalikan true bila jadi. */
   const lompat = async (lesson: Lesson): Promise<boolean> => {
     const jumlah = progress.lessonsToSkip(lesson).length;
-    const setuju = await tanya({ judul: pesan('peta.lompat.judul'), pesan: pesan('peta.lompat.isi', { jumlah, judul: lesson.title }), ya: pesan('peta.lompat.ya'), batal: pesan('umum.batal') });
+    const setuju = await tanya({ judul: pesan('peta.lompat.judul'), pesan: pesan('peta.lompat.isi', { jumlah, judul: label(lesson.title) }), ya: pesan('peta.lompat.ya'), batal: pesan('umum.batal') });
     if (!setuju) return false;
     progress.jump(lesson);
     return true;
@@ -137,17 +138,17 @@ function PetaIsi({ course }: { course: Course }) {
           return (
             <Fragment key={bagian.id}>
               <KartuBagian
-                judul={bagian.title} tingkat={bagian.level} beta={tingkatBeta(bagian.level)} subjudul={bagian.subtitle}
+                judul={label(bagian.title)} tingkat={bagian.level && label(bagian.level)} beta={tingkatBeta(bagian.level)} subjudul={label(bagian.subtitle)}
                 selesai={semua.filter((l) => progress.isCompleted(l)).length} total={semua.length}
                 hiasan={bagian.zh && session.language !== 'english' ? bagian.zh : undefined}
-                onMulaiDariSini={terkunci && bagian.level && pertama ? () => { void mulaiDariBagian(bagian.title, bagian.level!, pertama); } : undefined}
+                onMulaiDariSini={terkunci && bagian.level && pertama ? () => { void mulaiDariBagian(label(bagian.title), label(bagian.level!), pertama); } : undefined}
               />
               {bagian.units.map((unit) => {
                 const warna = warnaUnit(nomorUnit++);
                 const butir: ButirPelajaran[] = unit.lessons.map((lesson) => ({ lesson, status: progress.status(lesson), kata: kataIntip(lesson) }));
                 return (
                   <DaftarUnit
-                    key={unit.id} nama={unit.title} zh={unit.zh} judul={unit.subtitle} warna={warna}
+                    key={unit.id} nama={label(unit.title)} zh={unit.zh === label(unit.subtitle) ? undefined : unit.zh} judul={label(unit.subtitle)} warna={warna}
                     selesai={progress.completedCount(unit)} butir={butir} pelajarBaru={pelajarBaru}
                     onPilih={(lesson) => pilih({ lesson, unit, warna })}
                     ujian={ujianTersedia(unit, progress) ? {
@@ -165,7 +166,7 @@ function PetaIsi({ course }: { course: Course }) {
       </>
     );
     // `versi` berubah tiap kemajuan berubah; `progress` dibaca langsung di atas.
-  }, [course, versi, session, router, pilih, mulaiDariBagian, pelajarBaru, progress]);
+  }, [course, versi, session, router, pilih, mulaiDariBagian, pelajarBaru, progress, session.tampilan.bahasa]);
 
   const sekarang = progress.currentLesson();
   const sempit = window.matchMedia?.('(max-width: 899px)').matches ?? true;
@@ -184,11 +185,11 @@ function PetaIsi({ course }: { course: Course }) {
           </>
         )}
         daftar={daftar}
-        bawah={<BilahMain ulang={{ jumlah: jumlahUlang, onBuka: () => router.go('/ulangan') }} buku={{ jumlah: jumlahSalah, onBuka: () => router.go('/buku') }} judulSekarang={sekarang?.title ?? null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
+        bawah={<BilahMain ulang={{ jumlah: jumlahUlang, onBuka: () => router.go('/ulangan') }} buku={{ jumlah: jumlahSalah, onBuka: () => router.go('/buku') }} judulSekarang={sekarang ? label(sekarang.title) : null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
         rincian={dipilih ? (
           <PanelMulai
-            judul={dipilih.lesson.title} subjudul={dipilih.lesson.subtitle} ikon={dipilih.lesson.icon}
-            unit={`${dipilih.unit.title} · ${dipilih.unit.subtitle}`} warna={dipilih.warna}
+            judul={label(dipilih.lesson.title)} subjudul={dipilih.lesson.subtitle} ikon={dipilih.lesson.icon}
+            unit={`${label(dipilih.unit.title)} · ${label(dipilih.unit.subtitle)}`} warna={dipilih.warna}
             jumlahSoal={dipilih.lesson.exercises.filter(isGraded).length}
             terbuka={progress.isUnlocked(dipilih.lesson)} selesai={progress.isCompleted(dipilih.lesson)} kali={progress.timesCompleted(dipilih.lesson)}
             dilewati={progress.isUnlocked(dipilih.lesson) ? 0 : progress.lessonsToSkip(dipilih.lesson).length}

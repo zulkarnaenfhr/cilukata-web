@@ -1,4 +1,5 @@
 // Data layar Video Call: naskah, materi sesuai mode, nama pelajar, dan daftar topik beserta status terbukanya.
+import { label } from '@base/helper/message/label.message';
 import { applyLearnerName, type LearnerName } from '@base/entity/learner-name.model';
 import type { AppLanguage } from '@base/entity/app-language.model';
 import type { DaftarCerita, DataPanggilan, Tokoh, Topik } from '@base/entity/panggilan.model';
@@ -31,6 +32,8 @@ function topikJepangUntuk(data: DataPanggilan, pelajar: LearnerName): Topik[] {
   const ganti = (teks: string) => applyLearnerName(pelajar, teks);
   return data.topikJepang.map((t) => ({
     ...t,
+    judul: label(t.judul),
+    keterangan: label(t.keterangan),
     percakapan: t.percakapan.map((dialog) => dialog.map((l) => ({ speaker: ganti(l.speaker), hz: ganti(l.hz), py: ganti(l.py), id: ganti(l.id) }))),
   }));
 }

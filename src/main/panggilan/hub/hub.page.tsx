@@ -5,6 +5,7 @@ import { BarisTopik, KartuTokoh } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { JUMLAH_BABAK, type Tokoh } from '@base/entity/panggilan.model';
 import { pesan } from '@base/helper/message/id.message';
+import { label } from '@base/helper/message/label.message';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { useHalaman, useLangganan, usePemuat, useRouter, useSession } from '@base/hooks';
 import { resolvePanggilan, type MuatanPanggilan, type TopikTampil } from '@resolver/panggilan.resolver';
@@ -119,8 +120,8 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
       </TataLetakSatuKolom>
       {pilihan ? (
         <PilihCerita
-          judul={muatan.cerita[pilihan.id]!.judul} nama={tokoh.nama} babak={progress.storyChapter(pilihan.id)!}
-          judulBabak={muatan.cerita[pilihan.id]!.babak[progress.storyChapter(pilihan.id)! - 1]!.judul}
+          judul={label(muatan.cerita[pilihan.id]!.judul)} nama={label(tokoh.nama)} babak={progress.storyChapter(pilihan.id)!}
+          judulBabak={label(muatan.cerita[pilihan.id]!.babak[progress.storyChapter(pilihan.id)! - 1]!.judul)}
           onPilih={(n) => telepon(pilihan, n)} onTutup={() => setPilihan(null)}
         />
       ) : null}

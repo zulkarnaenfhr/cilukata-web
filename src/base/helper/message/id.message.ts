@@ -1,6 +1,9 @@
-// SEMUA teks layar dan label berbahasa Indonesia ada di berkas ini dan dipanggil lewat `pesan()`.
-// Aturan: komponen dan halaman tidak boleh menulis teks tampilan sendiri; tambahkan kuncinya di sini.
+// SEMUA teks layar ada di berkas ini (bahasa Indonesia) dan `en.message.ts` (bahasa Inggris), dipanggil lewat `pesan()`
+// yang memilih menurut bahasa tampilan. Label yang berasal dari data materi lewat `label()` di `label.message.ts`.
+// Aturan: komponen dan halaman tidak boleh menulis teks tampilan sendiri; tambahkan kuncinya di kedua berkas.
 // Bagian yang berubah ditulis `{nama}` dan diisi lewat parameter, mis. `pesan('peta.unit.jumlah', { selesai: 2, total: 5 })`.
+import { PESAN_EN } from './en.message';
+import { bahasaTampilan } from './tampilan.message';
 
 /** Semua teks, dikelompokkan dengan awalan nama halaman atau komponen. */
 export const PESAN = {
@@ -11,8 +14,15 @@ export const PESAN = {
   'umum.batal': 'Batal',
   'umum.kembali': 'Kembali',
   'umum.kemajuan': 'Kemajuan',
+  'umum.persen': '{n} persen',
+  'umum.dan': 'dan',
+
+  // ---- bahasa tampilan ----
+  'tampilan.judul': 'Bahasa tampilan · App language',
+  'tampilan.ket': 'Mengganti teks tombol dan petunjuk aplikasi, bukan bahasa yang kamu pelajari. Arti kata dan penjelasan materi untuk saat ini tetap bahasa Indonesia.',
 
   // ---- kerangka: alamat tidak dikenal dan galat ----
+  'app.deskripsi': 'Belajar bahasa Mandarin, Inggris, dan Jepang dengan pelajaran singkat, suara, dan peta belajar.',
   'router.tidakAda.judulTab': 'Tidak ketemu',
   'router.tidakAda.judul': 'Halaman ini ngumpet',
   'router.tidakAda.isi': 'Alamatnya tidak ada. Balik ke peta belajar, yuk.',
@@ -21,6 +31,8 @@ export const PESAN = {
   'galat.isi': 'Periksa sambunganmu, lalu coba lagi.',
   'galat.cobaLagi': 'Coba lagi',
   'galat.jaringan': 'Halaman ini belum tersimpan di perangkat. Sambungkan internet sebentar, lalu coba lagi.',
+  'galat.gagalMuat': 'Data tidak bisa dimuat (kode {status}).',
+  'galat.dataRusak': 'Ada data aplikasi yang rusak.',
 
   // ---- komponen bersama ----
   'suara.putar': 'Putar audio',
@@ -34,6 +46,7 @@ export const PESAN = {
   'suara.bahasa.mandarin': 'Mandarin',
   'suara.bahasa.english': 'Inggris',
   'suara.bahasa.japanese': 'Jepang',
+  'bahasa.caraBaca': 'Cara baca',
 
   // ---- peta belajar ----
   'peta.judul': 'Peta belajar',
@@ -185,6 +198,7 @@ export const PESAN = {
   'profil.ubahNama': 'Ubah nama',
   'profil.simpanNama': 'Simpan nama',
   'profil.namaKamu': 'Nama kamu',
+  'profil.namaBawaan': 'Pelajar',
   'profil.bahasa.judul': 'Bahasa yang dipelajari',
   'profil.bahasa.pilih': 'Belajar {bahasa}',
   'profil.bahasa.ket': 'Pelajaran dan suara mengikuti bahasa yang dipilih. Kemajuan tiap bahasa tersimpan sendiri-sendiri.',
@@ -287,6 +301,7 @@ export const PESAN = {
   'cadangan.ekspor': 'Simpan berkas cadangan',
   'cadangan.impor': 'Pulihkan dari berkas',
   'cadangan.pilihBerkas': 'Pilih berkas cadangan',
+  'cadangan.namaBerkas': 'cilukata-cadangan-{tanggal}.json',
   'cadangan.diekspor': 'Berkas cadangan disimpan sebagai {nama}.',
   'cadangan.tanya.judul': 'Ganti kemajuan sekarang?',
   'cadangan.tanya.isi': 'Berkas ini berisi {xp} XP dan {pelajaran} pelajaran selesai{tanggal}. Kemajuan di browser ini diganti seluruhnya. Simpan berkas cadangan dulu bila perlu.',
@@ -648,14 +663,20 @@ export type KunciPesan = keyof typeof PESAN;
 /** Nilai yang bisa mengisi `{nama}` di sebuah teks. */
 export type ParamPesan = Record<string, string | number>;
 
-/** Mengambil teks berdasarkan kunci dan mengisi bagian `{nama}` dari `param`. */
+/** Mengambil teks berdasarkan kunci dalam bahasa tampilan, lalu mengisi bagian `{nama}` dari `param`. */
 export function pesan(kunci: KunciPesan, param: ParamPesan = {}): string {
-  return PESAN[kunci].replace(/\{(\w+)\}/g, (asli, nama: string) => (nama in param ? String(param[nama]) : asli));
+  const teks: string = bahasaTampilan() === 'en' ? PESAN_EN[kunci] : PESAN[kunci];
+  return teks.replace(/\{(\w+)\}/g, (asli, nama: string) => (nama in param ? String(param[nama]) : asli));
 }
 
-/** Kalimat pujian bila jawaban benar (dipilih acak oleh panel umpan balik). */
+/** Kalimat pujian bila jawaban benar (dipilih acak oleh panel umpan balik). Urutan dan jumlah tiap bahasa sama. */
 export const PUJIAN = ['Nah, ketahuan!', 'Kena!', 'Tepat.', 'Pas.'] as const;
+export const PUJIAN_EN: readonly string[] = ['Found it!', 'Got it!', 'Correct.', 'Spot on.'];
 
+/** Pujian dalam bahasa tampilan. */
+export function daftarPujian(): readonly string[] {
+  return bahasaTampilan() === 'en' ? PUJIAN_EN : PUJIAN;
+}
 /** Judul layar hasil menurut kesempurnaan dan jenis sesi. */
 export function judulHasil(sempurna: boolean, latihan = false): string {
   if (sempurna) return pesan('hasil.sempurna');
