@@ -17,3 +17,4 @@ promosi/
 
 # Suara narasi video anak (dibuat terpisah, lihat docs/08-naskah-anak-inggris.md)
 tools/video/suara/*.wav
+tools/video/suara-story/*.wav

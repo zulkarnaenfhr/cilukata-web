@@ -2,6 +2,7 @@
 // (kokoro-js) yang SUDAH terpasang di komputer ini. Tidak mengunduh apa pun: model hanya dibaca dari folder lokal.
 //
 // Pemakaian:  node tools/video/buat-suara.mjs [id ...]     (tanpa id: semua baris)
+// Berkas narasi lain: NARASI=narasi-story.json (beserta SUARA_DIR sendiri).
 // Folder mesin: SUARA_MESIN, atau ../Cilukata-Suara-Mesin/mesin di sebelah folder proyek; model di ../model darinya.
 // Kolom `ucapan` (bila ada) adalah ejaan fonetik yang dibacakan; `teks` tetap yang tampil di naskah.
 import fs from 'node:fs';
@@ -16,10 +17,10 @@ const KELUAR = path.resolve(process.env.SUARA_DIR ?? path.join(SINI, 'suara'));
 /** "laki" adalah suara Momo. */
 const SUARA = { perempuan: 'af_heart', laki: 'am_michael' };
 
-const narasi = JSON.parse(fs.readFileSync(path.join(SINI, 'narasi-anak.json'), 'utf8'));
+const narasi = JSON.parse(fs.readFileSync(path.join(SINI, process.env.NARASI ?? 'narasi-anak.json'), 'utf8'));
 const minta = process.argv.slice(2);
 const baris = minta.length ? narasi.filter((n) => minta.includes(n.id)) : narasi;
-if (baris.length !== (minta.length || narasi.length)) throw new Error('Ada id yang tidak ada di narasi-anak.json.');
+if (baris.length !== (minta.length || narasi.length)) throw new Error('Ada id yang tidak ada di berkas narasi.');
 
 // Kedua paket diambil lewat jalur ESM yang sama, supaya pengaturan `env` berlaku pada pustaka yang dipakai Kokoro.
 const butuh = createRequire(path.join(MESIN, 'package.json'));

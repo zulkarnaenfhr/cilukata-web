@@ -1,0 +1,11 @@
+[
+  { "id": "story-01-teka", "suara": "perempuan", "teks": "Psst! Can you guess this word?" },
+  { "id": "story-02-jawab", "suara": "perempuan", "teks": "It's a fish! In Mandarin, we say yu." },
+  { "id": "story-03-momo", "suara": "laki", "teks": "I am Momo! Pick Mandarin, English, or Japanese." },
+  { "id": "story-04-main", "suara": "perempuan", "teks": "Listen, then tap your answer. Word meanings are in Indonesian for now." },
+  { "id": "story-05-tulis", "suara": "laki", "teks": "Draw letters with your finger!" },
+  { "id": "story-06-ngobrol", "suara": "perempuan", "teks": "Chat with Momo, a scripted buddy, not a real person." },
+  { "id": "story-07-orangtua", "suara": "perempuan", "teks": "Grown-ups, Kid mode Video Call has no microphone." },
+  { "id": "story-08-perangkat", "suara": "perempuan", "teks": "Play in a web browser. Phone, tablet, or laptop!" },
+  { "id": "story-09-ajakan", "suara": "laki", "teks": "Come find hidden words with me! Tap the link!" }
+]

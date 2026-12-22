@@ -212,17 +212,19 @@ export function tulisSuara(garis, durasi, berkas) {
   return ukur;
 }
 
-const bukaPanggung = async () => {
+/** `tambahan`: skrip yang dijalankan sesudah panggung siap (dipakai versi Story untuk menata ulang zona aman). */
+const bukaPanggung = async (tambahan) => {
   const chrome = await bukaChrome({ lebar: 1080, tinggi: 1920, skala: 1 });
   await chrome.kirim('Page.navigate', { url: pathToFileURL(path.join(SINI, 'panggung-anak.html')).href });
   await tunggu('panggung siap', () => chrome.jalankan('typeof gambar === "function" && typeof LATAR === "object"'));
+  if (tambahan) await chrome.jalankan(tambahan);
   return chrome;
 };
 
 /** Memotret bingkai pada detik-detik tertentu saja (PNG), untuk memeriksa tata letak tanpa merakit video. */
-export async function cuplik(garis, detik, klip, folder, tujuan) {
+export async function cuplik(garis, detik, klip, folder, tujuan, tambahan) {
   fs.mkdirSync(tujuan, { recursive: true });
-  const chrome = await bukaPanggung();
+  const chrome = await bukaPanggung(tambahan);
   const temuan = [];
   try {
     for (const T of detik) {
@@ -238,7 +240,7 @@ export async function cuplik(garis, detik, klip, folder, tujuan) {
 }
 
 /** Membuat satu MP4. Mengembalikan temuan pemeriksaan zona aman (daftar kosong = bersih). */
-export async function susunAnak(nama, garis, klip, folder, keluar) {
+export async function susunAnak(nama, garis, klip, folder, keluar, tambahan) {
   const total = Math.round(garis.durasi * FPS);
   const dirBingkai = path.join(folder, `bingkai-anak-${nama}`);
   fs.rmSync(dirBingkai, { recursive: true, force: true });
@@ -249,7 +251,7 @@ export async function susunAnak(nama, garis, klip, folder, keluar) {
   const temuan = new Map();
   let berikut = 0;
   const potret = async () => {
-    const chrome = await bukaPanggung();
+    const chrome = await bukaPanggung(tambahan);
     try {
       while (berikut < total) {
         const n = berikut++;
