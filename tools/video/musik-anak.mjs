@@ -162,5 +162,7 @@ export const EFEK_ANAK = {
   ...EFEK,
   bintang: (c, t) => [84, 88, 91, 96, 100].forEach((m, i) => lonceng(c, t + i * 0.065, m, 0.17, i % 2 ? 0.5 : -0.5)),
   naik: (c, t) => tambah(c, t, 0.45, 0.2, (u) => Math.sin(TAU * (380 * u + 900 * u * u)) * Math.min(1, u / 0.03) * Math.min(1, (0.45 - u) / 0.12)),
+  // Nada dering: dua kali "tril-tril" bernada lonceng.
+  dering: (c, t) => [0, 0.55].forEach((d) => [0, 1, 2, 3, 4, 5].forEach((i) => lonceng(c, t + d + i * 0.06, i % 2 ? 88 : 84, 0.13, i % 2 ? 0.4 : -0.4))),
   lompat: (c, t) => tambah(c, t, 0.22, 0.24, (u) => Math.sin(TAU * (220 * u + 700 * u * u)) * Math.exp(-u / 0.09)),
 };

@@ -90,7 +90,7 @@ function waktuPotongan(p, d) {
   return p.dari + Math.min(d * p.laju, Math.max(0, p.sampai - p.dari - 0.001));
 }
 
-const kamera = (p) => (!p.kamera || p.kamera === 'penuh' ? PENUH
+const kamera = (p, penuh) => (!p.kamera || p.kamera === 'penuh' ? penuh
   : { s: p.kamera.s, fx: p.kamera.fx ?? p.tombol?.x ?? CSS.lebar / 2, fy: p.kamera.fy ?? p.tombol.y });
 
 /** Layar rekaman pada detik naskah `t` sebuah adegan: foto, zoom, lingkaran tombol, label Inggris, dan riak sentuhan. */
@@ -103,16 +103,19 @@ export function isiLayar(a, t, folder) {
   const waktu = waktuPotongan(p, d);
 
   // Zoom berpindah halus dari potongan sebelumnya, lalu terus mendekat pelan.
-  const tujuan = kamera(p);
-  const asal = i ? kamera(a.potongan[i - 1]) : { ...tujuan, s: tujuan.s * 0.92 };
+  const jendela = a.jendela ?? JENDELA; // adegan boleh memakai jendela layar sendiri
+  const css = p.k.ukuran ?? CSS; // klip boleh direkam dengan tinggi layar lain
+  const penuh = { ...PENUH, s: jendela.tinggi / CSS.tinggi };
+  const tujuan = kamera(p, penuh);
+  const asal = i ? kamera(a.potongan[i - 1], penuh) : { ...tujuan, s: tujuan.s * 0.92 };
   const u = lembut(jepit(d / 0.4));
   const campur = (kunci) => asal[kunci] + (tujuan[kunci] - asal[kunci]) * u;
   const s = campur('s') * (1 + 0.02 * jepit(d / p.durasi));
-  const w = Math.min(JENDELA.lebar, CSS.lebar * s), h = Math.min(JENDELA.tinggi, CSS.tinggi * s);
-  const geserX = jepit(campur('fx') * s - w / 2, 0, CSS.lebar * s - w);
-  const geserY = jepit(campur('fy') * s - h / 2, 0, CSS.tinggi * s - h);
-  const ox = JENDELA.cx - w / 2, oy = JENDELA.cy - h / 2;
-  const T = JENDELA.tepi;
+  const w = Math.min(jendela.lebar, css.lebar * s), h = Math.min(jendela.tinggi, css.tinggi * s);
+  const geserX = jepit(campur('fx') * s - w / 2, 0, css.lebar * s - w);
+  const geserY = jepit(campur('fy') * s - h / 2, 0, css.tinggi * s - h);
+  const ox = jendela.cx - w / 2, oy = jendela.cy - h / 2;
+  const T = jendela.tepi;
 
   // Yang disorot: tombol yang akan diketuk, atau daerah yang ditunjuk naskah (`sorot`, piksel layar HP).
   const tombol = p.sorot ? null : p.k.ketuk.find((x) => x.kotak && waktu >= x.mulai && waktu < x.t - 0.04);
@@ -136,7 +139,7 @@ export function isiLayar(a, t, folder) {
   return {
     src: fotoPada(p.k, waktu, folder),
     bingkai: { x: ox - T, y: oy - T, w: w + 2 * T, h: h + 2 * T },
-    foto: { x: -geserX, y: -geserY, w: CSS.lebar * s, h: CSS.tinggi * s },
+    foto: { x: -geserX, y: -geserY, w: css.lebar * s, h: css.tinggi * s },
     lingkar, label, sentuh,
   };
 }

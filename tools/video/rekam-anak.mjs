@@ -16,15 +16,15 @@ const TABLET = { lebar: 1024, tinggi: 768, skala: 1.5, hp: true };
 const LAPTOP = { lebar: 1280, tinggi: 800, skala: 1.5, hp: false };
 const UA_IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 /** Bahasa tampilan Inggris dipasang sebelum halaman memuat apa pun. */
-const TAMPILAN = `try { localStorage.setItem('cilukata.tampilan.v1', '{"v":1,"data":{"bahasa":"en"}}'); } catch {}`;
+export const TAMPILAN = `try { localStorage.setItem('cilukata.tampilan.v1', '{"v":1,"data":{"bahasa":"en"}}'); } catch {}`;
 /** Lama tombol disorot sebelum diketuk (detik). */
 const JEDA_KETUK = 1.1;
 
 const PETA = `!!document.querySelector('[data-pelajaran]')`;
 const BAHASA = (urutan) => `document.querySelectorAll('.bahasa button')[${urutan}]`;
 const TAMPIL = (nama) => `[...document.querySelectorAll('.pilih-tampilan button')].find((b) => b.textContent.trim() === ${JSON.stringify(nama)})`;
-const MOMO = `[...document.querySelectorAll('.kartu-tokoh')].find((e) => e.textContent.includes('Momo')).closest('button')`;
-const TOPIK = `(document.querySelector('.baris-topik button') ?? document.querySelector('.baris-topik').closest('button') ?? document.querySelector('.baris-topik'))`;
+export const MOMO = `[...document.querySelectorAll('.kartu-tokoh')].find((e) => e.textContent.includes('Momo')).closest('button')`;
+export const TOPIK = `(document.querySelector('.baris-topik button') ?? document.querySelector('.baris-topik').closest('button') ?? document.querySelector('.baris-topik'))`;
 const KOLOM = 'input.telepon__kolom';
 const BANTUAN = `!!${tombolAwal('Help')}`;
 const OPSI = (teks) => `[...document.querySelectorAll('.opsi-daftar button')].find((b) => b.querySelector('.opsi__teks').textContent.trim() === ${JSON.stringify(teks)})`;
@@ -43,7 +43,7 @@ async function klik(p, ekspresi, jeda = 0.45) {
 }
 
 /** Ke peta lalu pindah bahasa yang dipelajari, tanpa direkam. */
-async function pilihBahasa(p, kode) {
+export async function pilihBahasa(p, kode) {
   await p.pergi('#/peta');
   await klik(p, BAHASA(URUTAN[kode]), 1.2);
   await p.tunggu('peta', PETA);
@@ -134,7 +134,7 @@ async function keluarPelajaran(p) {
 }
 
 /** Titik goresan kana dalam piksel layar. */
-async function goresanKana(p, ch) {
+export async function goresanKana(p, ch) {
   const data = JSON.parse(fs.readFileSync(path.join(PROYEK, 'public/data/goresan_ja.json'), 'utf8'));
   const k = await p.jalankan(`(() => { const b = document.querySelector('.papan__kisi').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width }; })()`);
   return data.huruf[ch].map((g) => Array.from({ length: g.length / 2 }, (_, i) => ({ x: k.x + g[2 * i] * k.w / 1024, y: k.y + g[2 * i + 1] * k.w / 1024 })));
@@ -151,7 +151,7 @@ async function tulis(p, tahap, garis, ch) {
 }
 
 /** Membuka halaman latihan menulis sebuah aksara dari atas, tanpa direkam. */
-async function bukaAksara(p, ch) {
+export async function bukaAksara(p, ch) {
   await p.pergi(`#/menulis/huruf/${encodeURIComponent(ch)}`);
   await p.tunggu('animasi', `!!document.querySelector('.animasi')`, 30000);
   await p.jalankan('scrollTo(0, 0)');

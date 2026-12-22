@@ -119,7 +119,7 @@ export function buatPerekam(chrome, folder, { jedaKetuk = 0 } = {}) {
       }
     },
     /** Menggores satu garis di layar mengikuti titik-titik (piksel CSS). */
-    async gores(titik) {
+    async gores(titik, langkah = 34) {
       // Foto layar yang berjalan bersamaan menggeser koordinat tetikus, jadi selama menggores foto diambil bergantian.
       klip.manual = true;
       await klip.sedang;
@@ -127,7 +127,7 @@ export function buatPerekam(chrome, folder, { jedaKetuk = 0 } = {}) {
       await tetikus('mousePressed', titik[0]);
       for (let i = 1; i < titik.length; i += 1) {
         const a = titik[i - 1], b = titik[i];
-        const n = Math.max(1, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 34));
+        const n = Math.max(1, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / langkah));
         for (let j = 1; j <= n; j += 1) { await tetikus('mouseMoved', { x: a.x + (b.x - a.x) * j / n, y: a.y + (b.y - a.y) * j / n }); await foto(); }
       }
       await tetikus('mouseReleased', titik.at(-1));
