@@ -1,5 +1,7 @@
 /* Gaya layar hasil pelajaran dan konfeti. */
-.hasil { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; padding: 24px 16px 16px; position: relative; overflow: hidden; }
+.hasil { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 24px; min-height: 0; text-align: center; padding: 24px 16px 16px; position: relative; overflow-x: hidden; overflow-y: auto; }
+/* Isi tidak diperas saat layar pendek; yang tidak muat digulir. */
+.hasil > :not(.konfeti) { flex-shrink: 0; }
 .hasil__panda { display: grid; place-items: center; width: 220px; height: 220px; border-radius: 50%; background: var(--pilihan-muda); }
 .hasil__statistik { display: flex; gap: 10px; width: 100%; padding: 0 0; }
 .hasil__kotak { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 14px; }
@@ -13,6 +15,14 @@
 .konfeti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .konfeti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; background: var(--warna-konfeti); animation: jatuh 2.4s ease-in forwards; }
 @keyframes jatuh { to { transform: translateY(105dvh) rotate(540deg); opacity: 0.8; } }
+/* Layar pendek (HP mendatar): panda dan jarak diperkecil supaya tombol Lanjut cepat terlihat. */
+@media (max-height: 500px) {
+  .hasil { gap: 12px; padding-top: 12px; }
+  .hasil__panda { width: 110px; height: 110px; }
+  .hasil__panda svg, .hasil__panda img { width: 90px; height: 90px; }
+  /* Tombol menempel di bawah layar, jadi terlihat tanpa menggulir. */
+  .hasil .btn { position: sticky; bottom: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .konfeti { display: none; }
 }
