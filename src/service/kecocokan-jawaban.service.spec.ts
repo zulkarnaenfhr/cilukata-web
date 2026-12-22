@@ -9,6 +9,7 @@ import { ceritaNyata, panggilanNyata, pinyinNyata } from '@base/helper/testing/p
 import { barisBabak } from './cerita-panjang.service';
 import { cocokJepang } from './japanese-grader.service';
 import { jawabanCocok } from './kecocokan-jawaban.service';
+import { kumpulkanUcapan } from './recognition.service';
 import { NaskahPercakapan } from './naskah-percakapan.service';
 import { topikDariKursus } from './panggilan.service';
 import { SpeechGrader } from './speech-grader.service';
@@ -165,6 +166,11 @@ describe('semua jawaban contoh tetap diterima', () => {
     expect(semua.length).toBeGreaterThan(20);
     expect(semua.filter((h) => !cocokJepang(tulisanJepang(h), h))).toEqual([]);
     expect(semua.filter((h) => !cocokJepang(tanpaTanda(bacaanJepang(h)), h))).toEqual([]);
+  });
+
+  it('pembersih gagap tidak mengubah jawaban contoh mana pun', () => {
+    const semua = (['mandarin', 'english', 'japanese'] as const).flatMap(jawabanContoh).map((h) => h.trim());
+    expect(semua.filter((h) => kumpulkanUcapan([[{ transcript: h }]])[0] !== h)).toEqual([]);
   });
 
   it('setiap topik bisa dimainkan sampai habis tanpa koreksi', () => {

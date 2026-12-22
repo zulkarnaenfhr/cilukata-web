@@ -38,6 +38,41 @@ describe('kumpulkanUcapan', () => {
   it('kosong tetap kosong', () => {
     expect(kumpulkanUcapan([])).toEqual([]);
   });
+
+  /** Tiap teks menjadi satu potong dengan satu alternatif. */
+  const potong = (...teks: string[]) => teks.map((transcript) => [{ transcript }]);
+
+  it.each([
+    [['你', '你好', '你好吗'], '你好吗'],
+    [['你好', '你好'], '你好'],
+    [['你好', '，', '你好吗'], '你好吗'],
+    [['你', '好', '你好吗'], '你好吗'],
+    [['I', ' I like', ' I like dogs'], 'I like dogs'],
+    [["I'm from Indo", " I'm from Indonesia"], "I'm from Indonesia"],
+    [['こん', 'こんにちは'], 'こんにちは'],
+    [['你好', '吗'], '你好吗'],
+    [['a', ' apple'], 'a apple'],
+  ])('potongan yang memanjang diganti, bukan disambung: %j', (teks, hasil) => {
+    expect(kumpulkanUcapan(potong(...teks))).toEqual([hasil]);
+  });
+
+  it('sesudah potongan awalan dibuang, alternatif potongan terakhir tetap dipakai', () => {
+    expect(kumpulkanUcapan([[{ transcript: '你' }], [{ transcript: '你好' }, { transcript: '泥好' }]])).toEqual(['你好', '泥好']);
+  });
+
+  it.each([
+    ['好好好', '好好'], ['我我我叫安迪', '我我叫安迪'], ['你好你好你好', '你好'], ['你好，你好，你好', '你好'], ['谢谢谢谢谢谢', '谢谢'],
+    ['I I I like dogs', 'I like dogs'], ['thank you thank you thank you', 'thank you'], ['いろいろいろいろいろいろ', 'いろいろ'],
+  ])('ulangan tiga kali atau lebih dibuang: %s', (teks, hasil) => {
+    expect(kumpulkanUcapan(potong(teks))).toEqual([hasil]);
+  });
+
+  it.each([
+    '谢谢', '爸爸妈妈', '天天', 'いろいろ', '不行不行', '哈哈哈哈', '一一一二二二', '我的电话是13900001111', 'no no', 'it is one one one two', 'P R A A A',
+    'bookkeeper', 'hahaha', '一、二、三！',
+  ])('yang bukan gagap dibiarkan: %s', (teks) => {
+    expect(kumpulkanUcapan(potong(teks))).toEqual([teks]);
+  });
 });
 
 describe('RecognitionService', () => {
@@ -276,9 +311,9 @@ describe('RecognitionService: batas lama merekam', () => {
   it('teks yang terus tumbuh tidak membuat mikrofon menyala tanpa batas', async () => {
     const { layanan, mesin } = buat();
     const sesi = layanan.listen('zh-CN');
-    let teks = '';
+    const kalimat = '我叫安迪今年十二岁住在雅加达喜欢看书画画';
     // Teks bertambah tiap 1,5 detik, lebih cepat daripada jeda diam, selama 30 detik.
-    for (let i = 0; i < 20; i++) { teks += '好'; mesin.hasil([teks]); vi.advanceTimersByTime(1500); }
+    for (let i = 1; i <= 20; i++) { mesin.hasil([kalimat.slice(0, i)]); vi.advanceTimersByTime(1500); }
     expect(mesin.dihentikan).toBe(1);
     const hasil = await sesi.hasil;
     expect(hasil.status).toBe('ok');

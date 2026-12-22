@@ -65,12 +65,50 @@ function catatDiPerangkat(baris: string): void {
   } catch { /* penyimpanan penuh atau dimatikan: catatan tidak penting */ }
 }
 
+/** Satuan pembanding potongan: tiap aksara Han atau kana, dan tiap kata Latin. Tanda baca diabaikan. */
+const SATUAN_UCAPAN = /[\p{sc=Han}\p{sc=Hira}\p{sc=Kana}ー々]|(?:(?![\p{sc=Han}\p{sc=Hira}\p{sc=Kana}ー々])[\p{L}\p{N}'’])+/gu;
+const satuan = (teks: string): string[] => teks.toLowerCase().match(SATUAN_UCAPAN) ?? [];
+
+/** True bila `baru` adalah `lama` yang diteruskan. Kata terakhir `lama` boleh belum utuh bila didahului kata lain. */
+function lanjutanDari(baru: string[], lama: string[]): boolean {
+  return lama.length > 0 && lama.every((s, i) => baru[i] === s || (i > 0 && i === lama.length - 1 && !!baru[i]?.startsWith(s)));
+}
+
+/** Kata bilangan dan aksara angka boleh berulang (nomor telepon), begitu juga tawa. */
+const BOLEH_ULANG = /^(?:[零〇一二两三四五六七八九十百千万亿幺哈\d\s]+|(?:zero|oh|one|two|three|four|five|six|seven|eight|nine)(?:\s+(?:zero|oh|one|two|three|four|five|six|seven|eight|nine))*)$/i;
+/** Pemisah yang kadang disisipkan pengenal di antara ulangan. */
+const SELA = '[\\s，、。,.!?！？]*';
+/** Satu aksara tiga kali beruntun atau lebih; dua dibiarkan (谢谢, 爸爸, 天天). */
+const AKSARA_ULANG = /([\p{sc=Han}\p{sc=Hira}\p{sc=Kana}])\1{2,}/gu;
+/** Kata dua aksara atau lebih yang diulang tiga kali atau lebih. */
+const KATA_CJK_ULANG = new RegExp(`([\\p{sc=Han}\\p{sc=Hira}\\p{sc=Kana}ー]{2,8}?)(?:${SELA}\\1){2,}`, 'gu');
+/** Satu sampai empat kata Latin yang diulang tiga kali atau lebih. */
+const KATA_LATIN_ULANG = /(?<![\p{L}\p{N}'])([\p{sc=Latin}']{2,}|I)((?:\s+[\p{sc=Latin}']+){0,3}?)(?:[\s,.!?]+\1\2(?![\p{L}\p{N}'])){2,}/giu;
+
+/** Membuang gagap pengenal suara: ulangan yang sama tiga kali beruntun atau lebih. */
+function buangUlang(teks: string): string {
+  return teks
+    .replace(AKSARA_ULANG, (semua, a: string) => (BOLEH_ULANG.test(a) ? semua : a + a))
+    // Kata ulang kana (いろいろ) memang dua kali.
+    .replace(KATA_CJK_ULANG, (semua, k: string) => (BOLEH_ULANG.test(k) ? semua : /^[\p{sc=Hira}\p{sc=Kana}ー]+$/u.test(k) ? k + k : k))
+    .replace(KATA_LATIN_ULANG, (semua, a: string, b: string) => (BOLEH_ULANG.test(a + b) ? semua : a + b));
+}
+
 /** Teks terbaik dan alternatifnya dari daftar hasil mesin, tanpa yang kosong atau kembar. */
 export function kumpulkanUcapan(hasil: ArrayLike<HasilPotong>): string[] {
-  const potong = Array.from(hasil);
-  const terbaik = potong.map((p) => p[0]?.transcript ?? '').join('').trim();
+  // Sebagian perangkat (iPhone) mengirim potongan yang isinya terus memanjang: potongan lama diganti, bukan disambung.
+  let dipakai: HasilPotong[] = [];
+  const teks = (p: HasilPotong): string => p[0]?.transcript ?? '';
+  for (const p of Array.from(hasil)) {
+    const baru = satuan(teks(p));
+    const i = dipakai.findIndex((_, j) => lanjutanDari(baru, satuan(dipakai.slice(j).map(teks).join(''))));
+    if (i >= 0) dipakai = dipakai.slice(0, i);
+    dipakai.push(p);
+  }
+  const rapi = (t: string): string => buangUlang(t.trim());
+  const terbaik = rapi(dipakai.map(teks).join(''));
   // Alternatif hanya berarti bila ucapan satu potong; potongan ganda sudah disambung di `terbaik`.
-  const alternatif = potong.length === 1 ? Array.from(potong[0]!).map((a) => a.transcript.trim()) : [];
+  const alternatif = dipakai.length === 1 ? Array.from(dipakai[0]!).map((a) => rapi(a.transcript)) : [];
   return [...new Set([terbaik, ...alternatif].filter((t) => t !== ''))];
 }
 
@@ -155,13 +193,14 @@ export class RecognitionService implements RecognitionPort {
     mesin.onresult = (e) => {
       const sebelum = didengar[0];
       const baru = kumpulkanUcapan(e.results);
+      const utama = baru[0];
       // Safari kadang mengirim hasil kosong di akhir: ucapan yang sudah terdengar tidak boleh terhapus.
-      if (!baru[0]) return;
+      if (!utama) return;
       didengar = baru;
       if (!sebelum) this.catat('ada ucapan');
       // Safari bisa mengirim teks yang sama berulang kali; hanya teks yang berubah yang berarti masih bicara.
-      if (!berhenti && didengar[0] !== sebelum) jadwalkan(JEDA_DIAM, hentikan);
-      onSementara?.(didengar[0]);
+      if (!berhenti && utama !== sebelum) jadwalkan(JEDA_DIAM, hentikan);
+      onSementara?.(utama);
     };
     mesin.onerror = (e) => {
       this.catat(`galat ${e.error}`);
