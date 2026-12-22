@@ -67,6 +67,24 @@ describe('tab Menulis untuk bahasa Jepang', () => {
     expect(akar.querySelectorAll('.tulis__unit').length).toBeGreaterThan(20);
   });
 
+  // Placeholder harus muat di kolom 320 px (kolom isian sekitar 157 px setelah padding, huruf 18 px): dipotong bila terlalu panjang.
+  it('placeholder kolom latihan bebas pendek supaya tidak terpotong di layar 320 px', async () => {
+    const sesi = sesiUji();
+    sesi.progress.setLanguage('japanese');
+    await bukaAlamat(sesi, '/menulis');
+    await waitFor(() => expect(document.querySelector('.tulis__unit')).not.toBeNull(), { timeout: 4000 });
+    const jepang = screen.getByRole('textbox', { name: 'Kana atau kanji yang mau dilatih' }).getAttribute('placeholder') ?? '';
+    expect(jepang).toBe('Kana atau kanji');
+    expect([...jepang].length).toBeLessThanOrEqual(16);
+  });
+
+  it('tab Menulis Mandarin: placeholder pendek, dengan contoh Hanzi', async () => {
+    await buka();
+    const mandarin = screen.getByRole('textbox', { name: 'Hanzi yang mau dilatih' }).getAttribute('placeholder') ?? '';
+    expect(mandarin).toBe('Hanzi, mis. 爱');
+    expect([...mandarin].length).toBeLessThanOrEqual(16);
+  });
+
   it('latihan bebas menerima kana dan kanji yang punya data; huruf Mandarin atau tanpa data ditolak', async () => {
     const sesi = sesiUji();
     sesi.progress.setLanguage('japanese');

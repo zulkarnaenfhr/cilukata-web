@@ -4,6 +4,8 @@ import { bukaAlamat, ketuk, tutupSemua } from '@base/helper/testing/main-soal.te
 import { sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { alamatTulis } from '@base/helper/util/alamat-kamus.util';
 import { screen, waitFor } from '@testing-library/react';
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 afterEach(async () => { vi.restoreAllMocks(); await tutupSemua(); });
@@ -76,3 +78,45 @@ describe('latihan satu aksara Jepang (data goresan nyata)', () => {
   });
 });
 
+/** Isi blok aturan CSS untuk satu selektor di berkas latihan satu aksara (tanpa tanda kurung kurawal). */
+function aturanCss(selektor: string): string {
+  const css = fs.readFileSync(path.join(process.cwd(), 'src/main/menulis/huruf/huruf.page.css'), 'utf8');
+  const cocok = css.match(new RegExp(`(^|\\n)${selektor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`));
+  if (!cocok) throw new Error(`aturan ${selektor} tidak ada`);
+  return cocok[2]!;
+}
+
+describe('tombol tahap (Lihat, Jiplak, Dari ingatan) tidak terpotong di layar sempit', () => {
+  // Lebar 320 sampai 1920 px: tiga kolom sama lebar, teks dibungkus, dan tidak tertimpa ujung lipatan kartu (22 px).
+  it('tiga kolom sama lebar dan kolom tidak melar mengikuti isi teks', () => {
+    expect(aturanCss('.latih__tahap .grup-pilihan')).toMatch(/grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
+  });
+
+  it('ruang di atas teks melewati ujung lipatan (22 px) dan tombol tidak lebih kecil dari 56 px', () => {
+    const butir = aturanCss('.latih__tahap .grup-pilihan__butir');
+    const atas = Number(/padding:\s*(\d+)px/.exec(butir)?.[1]);
+    expect(atas).toBeGreaterThanOrEqual(22);
+    expect(Number(/min-height:\s*(\d+)px/.exec(butir)?.[1])).toBeGreaterThanOrEqual(56);
+  });
+
+  it('lipatan kartu tidak menjorok keluar tombol (tidak ada gulir samping)', () => {
+    expect(aturanCss('.latih__tahap .grup-pilihan__butir::after')).toMatch(/right:\s*0\b/);
+  });
+
+  it('teks tombol dibungkus, tidak dipotong dengan elipsis atau disembunyikan', () => {
+    const judul = aturanCss('.latih__tahap .grup-pilihan__judul');
+    expect(judul).not.toMatch(/white-space:\s*nowrap/);
+    expect(judul).not.toMatch(/text-overflow/);
+    expect(judul).not.toMatch(/overflow:\s*hidden/);
+    expect(judul).toMatch(/overflow-wrap:\s*anywhere/);
+    expect(Number(/font-size:\s*(\d+)px/.exec(judul)?.[1])).toBeLessThanOrEqual(16);
+  });
+
+  it('tombol tahap tetap bertuliskan teks yang sama di halaman', async () => {
+    pasangUkuranKisi();
+    await bukaAlamat(sesiUji(), alamatTulis('人'));
+    await waitFor(() => screen.getByRole('radio', { name: 'Dari ingatan' }), { timeout: 3000 });
+    const tahap = screen.getAllByRole('radio').map((r) => r.querySelector('.grup-pilihan__judul')?.textContent);
+    expect(tahap).toEqual(['Lihat', 'Jiplak', 'Dari ingatan']);
+  });
+});
