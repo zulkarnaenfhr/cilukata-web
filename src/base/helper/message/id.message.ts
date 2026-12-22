@@ -162,6 +162,7 @@ export const PESAN = {
   'bicara.selesai': 'Selesai bicara',
   'bicara.ulangi': 'Ulangi',
   'bicara.mendengarkan': 'Mendengarkan...',
+  'bicara.tunggu': 'Tunggu...',
   'bicara.terdengar': 'Terdengar: {teks}',
   'bicara.tidakAda': 'Belum ada suara yang tertangkap. Coba lagi, lebih dekat ke mikrofon.',
   'bicara.galat': 'Pengenalan suara belum bisa dipakai sekarang. Coba lagi, atau ketuk "Lagi tidak bisa bicara".',

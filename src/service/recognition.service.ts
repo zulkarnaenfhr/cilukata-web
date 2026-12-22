@@ -45,6 +45,8 @@ export const TUNGGU_BICARA = 10000;
 export const JEDA_DIAM = 2000;
 /** Lama menunggu `onend` sesudah mesin diminta berhenti (md). */
 export const TUNGGU_SELESAI = 2000;
+/** Sesudah `onstart`, selama ini menunggu `onaudiostart` sebelum mesin dianggap siap juga (md). */
+export const CADANGAN_SIAP = 1000;
 
 /** Paling lama satu kali merekam (md), walaupun teksnya terus bertambah. Sesudah itu yang sudah terdengar dikirim. */
 export const MAKS_REKAM = 20000;
@@ -125,7 +127,7 @@ export class RecognitionService implements RecognitionPort {
   get supported(): boolean { return this.buat !== null; }
   get available(): boolean { return this.supported && !this.ditolak; }
 
-  listen(bahasa: string, onSementara?: (teks: string) => void): SesiDengar {
+  listen(bahasa: string, onSementara?: (teks: string) => void, onSiap?: () => void): SesiDengar {
     if (!this.buat || this.ditolak) {
       return { stop() {}, cancel() {}, hasil: Promise.resolve({ status: this.ditolak ? 'ditolak' : 'galat' } as HasilDengar) };
     }
@@ -147,6 +149,15 @@ export class RecognitionService implements RecognitionPort {
     /** Batas total, tidak ikut diulang oleh hasil baru. */
     let batas: ReturnType<typeof setTimeout> | undefined;
     let tamat = false;
+    let siap = false;
+    let cadanganSiap: ReturnType<typeof setTimeout> | undefined;
+    /** Mikrofon sudah benar-benar mendengar; layar diberi tahu sekali. */
+    const tandaiSiap = (): void => {
+      if (siap) return;
+      siap = true;
+      clearTimeout(cadanganSiap);
+      onSiap?.();
+    };
     const jadwalkan = (md: number, fn: () => void): void => {
       clearTimeout(jaga);
       jaga = setTimeout(fn, md);
@@ -156,6 +167,9 @@ export class RecognitionService implements RecognitionPort {
       this.buang = null;
       clearTimeout(jaga);
       clearTimeout(batas);
+      clearTimeout(cadanganSiap);
+      mesin.onstart = null;
+      mesin.onaudiostart = null;
       mesin.onresult = null;
       mesin.onerror = null;
       mesin.onend = null;
@@ -194,6 +208,7 @@ export class RecognitionService implements RecognitionPort {
       // Safari kadang mengirim hasil kosong di akhir: ucapan yang sudah terdengar tidak boleh terhapus.
       if (!utama) return;
       didengar = baru;
+      tandaiSiap();
       if (!sebelum) this.catat('ada ucapan');
       // Safari bisa mengirim teks yang sama berulang kali; hanya teks yang berubah yang berarti masih bicara.
       if (!berhenti && utama !== sebelum) jadwalkan(JEDA_DIAM, hentikan);
@@ -207,8 +222,14 @@ export class RecognitionService implements RecognitionPort {
       else if (e.error === 'aborted') galat = { status: 'batal' };
       else galat = { status: 'galat' };
     };
-    mesin.onstart = () => this.catat('pengenal menyala');
-    mesin.onaudiostart = () => this.catat('suara masuk');
+    mesin.onstart = () => {
+      this.catat('pengenal menyala');
+      if (!siap) cadanganSiap = setTimeout(tandaiSiap, CADANGAN_SIAP);
+    };
+    mesin.onaudiostart = () => {
+      this.catat('suara masuk');
+      tandaiSiap();
+    };
     mesin.onend = tutup;
     const batalkan = (): void => {
       if (tamat) return;

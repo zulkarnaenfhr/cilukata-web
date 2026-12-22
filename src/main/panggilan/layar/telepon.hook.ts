@@ -66,6 +66,8 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   const [galat, setGalat] = useState<KunciPesan | null>(null);
   const [merekam, setMerekam] = useState(false);
   const [sementara, setSementara] = useState('');
+  /** Mikrofon sudah benar-benar mendengar (sebelumnya pelajar diminta menunggu). */
+  const [siap, setSiap] = useState(false);
   const [mikDitolak, setMikDitolak] = useState(false);
   const [jumlah, setJumlah] = useState(0);
   const tunda = useTunda();
@@ -157,8 +159,13 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     }
     setGalat(null);
     setSementara('');
+    setSiap(false);
     setMerekam(true);
-    const s = session.recognizer.listen(bahasa.speechLocale, (t) => { if (sesi.current === s) setSementara(t); });
+    const s = session.recognizer.listen(
+      bahasa.speechLocale,
+      (t) => { if (sesi.current === s) setSementara(t); },
+      () => { if (sesi.current === s) setSiap(true); },
+    );
     sesi.current = s;
     mulaiRekam.current = Date.now();
     void s.hasil.then((h) => {
@@ -216,7 +223,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   };
 
   return {
-    fase, giliran, jawaban, galat, merekam, sementara, jumlah, cerita, jenis: mesin.jenis,
+    fase, giliran, jawaban, galat, merekam, sementara, siap, jumlah, cerita, jenis: mesin.jenis,
     mikAda: !session.speakingOff && !mikDitolak,
     bisaBicara,
     kirim, ketukMik, batalkanMik, ulang, lanjut, berhenti, akhiri,

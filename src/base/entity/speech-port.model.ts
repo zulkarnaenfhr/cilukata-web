@@ -70,8 +70,11 @@ export interface RecognitionPort {
   readonly supported: boolean;
   /** Bisa dipakai sekarang: didukung dan izin belum ditolak. */
   readonly available: boolean;
-  /** Mulai mendengarkan dalam `bahasa` ("zh-CN"); `onSementara` menerima teks sementara. Harus dari ketukan pengguna. */
-  listen(bahasa: string, onSementara?: (teks: string) => void): SesiDengar;
+  /**
+   * Mulai mendengarkan dalam `bahasa` ("zh-CN"); `onSementara` menerima teks sementara, `onSiap` dipanggil
+   * sekali saat mikrofon benar-benar sudah mendengar. Harus dari ketukan pengguna.
+   */
+  listen(bahasa: string, onSementara?: (teks: string) => void, onSiap?: () => void): SesiDengar;
 }
 
 /** Pengenalan kosong: tidak didukung (bawaan sebelum yang nyata dipasang, dan untuk tes). */

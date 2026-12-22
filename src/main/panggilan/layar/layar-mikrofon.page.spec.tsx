@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from '@testing-library/react';
 import { bukaAlamat, ketuk, klik, majuWaktu, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { sesiUji } from '@base/helper/testing/sesi.testing';
-import { JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
+import { CADANGAN_SIAP, JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
 
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(async () => { vi.useRealTimers(); vi.unstubAllGlobals(); await tutupSemua(); });
@@ -20,6 +20,8 @@ class MesinSafari implements MesinPengenal {
   onresult: ((e: PeristiwaHasil) => void) | null = null;
   onerror: ((e: { error: string }) => void) | null = null;
   onend: (() => void) | null = null;
+  onstart: (() => void) | null = null;
+  onaudiostart: (() => void) | null = null;
   /** Berapa kali mikrofon dinyalakan, diminta berhenti, dan dilepas. */
   dimulai = 0;
   dihentikan = 0;
@@ -176,5 +178,37 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     ketuk(akar.querySelector('.tombol-mik'));
     expect(mesin[0]!.dihentikan).toBe(1);
     expect(mesin).toHaveLength(1);
+  });
+
+  /** Membuka panggilan, menunggu giliran pelajar, lalu menyalakan mikrofon. */
+  async function mulaiRekam(): Promise<HTMLElement> {
+    const sesi = sesiUji({ recognizer: pengenal() });
+    sesi.modes.chooseAdult();
+    const { akar } = await bukaAlamat(sesi, '/panggilan/lina/b1');
+    majuWaktu(1800);
+    act(() => { sesi.suara.selesaiBicara(); });
+    ketuk(akar.querySelector('.tombol-mik'));
+    return akar;
+  }
+  const status = (akar: HTMLElement): string => akar.querySelector('.telepon__sementara')!.textContent!;
+
+  it('"Tunggu..." sampai suara masuk, baru "Mendengarkan..."', async () => {
+    const akar = await mulaiRekam();
+    expect(status(akar)).toBe('Tunggu...');
+    act(() => { mesin[0]!.onaudiostart?.(); });
+    expect(status(akar)).toBe('Mendengarkan...');
+    // Giliran berikutnya menunggu lagi.
+    act(() => { mesin[0]!.onend?.(); });
+    await mikrotask();
+    ketuk(akar.querySelector('.tombol-mik'));
+    expect(status(akar)).toBe('Tunggu...');
+  });
+
+  it('mesin tanpa onaudiostart: "Mendengarkan..." menyusul sesudah onstart', async () => {
+    const akar = await mulaiRekam();
+    act(() => { mesin[0]!.onstart?.(); });
+    expect(status(akar)).toBe('Tunggu...');
+    majuWaktu(CADANGAN_SIAP);
+    expect(status(akar)).toBe('Mendengarkan...');
   });
 });
