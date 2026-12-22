@@ -7,6 +7,9 @@ import type { HasilDengar, NamaEfek, RecognitionPort, SesiDengar, SoundPort, Spe
 import { kamusNyata } from './kamus.testing';
 import { berkasMateri, materiNyata, pinyinNyataMentah } from './materi.testing';
 import { ceritaNyata, jepangNyata, panggilanDasarNyata } from './panggilan.testing';
+// Tabel judul Jepang dimuat lebih dulu: impor dinamis di pemuat materi lalu selesai tanpa menunggu berkas, sehingga
+// helper tes yang hanya menunggu microtask tetap melihat halaman yang sudah jadi.
+import '@base/helper/message/label-en-jepang.message';
 
 /** Pengacak tetap (LCG) supaya urutan opsi di tes selalu sama. */
 export function acakTetap(benih = 7): () => number {

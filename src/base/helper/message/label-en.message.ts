@@ -1,7 +1,7 @@
 // Padanan Inggris untuk label singkat yang datang dari DATA materi (nama bagian dan unit, judul pelajaran umum,
 // petunjuk soal yang berulang, tokoh dan topik Video Call). Kuncinya teks Indonesia persis seperti di `public/data/`.
 // Isi belajar (arti kata, penjelasan, naskah percakapan) sengaja tidak ada di sini. Kelengkapannya dijaga
-// `tests/data/label-en.spec.ts`. Dipakai lewat `label()`.
+// `tests/data/label-en.spec.ts`. Dipakai lewat `label()`. Judul materi Jepang ada di `label-en-jepang.message.ts`.
 
 export const LABEL_EN: Readonly<Record<string, string>> = {
   // ---- Judul bagian ----

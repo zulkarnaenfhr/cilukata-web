@@ -11,6 +11,7 @@
 //   3. Nama diganti paling akhir.
 import { languageInfo, type AppLanguage } from '@base/entity/app-language.model';
 import type { Course } from '@base/entity/course.model';
+import { muatLabelJepang } from '@base/helper/message/label.message';
 import { environment } from '@env/environment';
 import { applyLearnerName, isOriginalName, ORIGINAL_NAME, type LearnerName } from '@base/entity/learner-name.model';
 
@@ -110,7 +111,11 @@ async function gabungLanjutan(awal: Course, fetcher: DataFetcher): Promise<{ cou
 export async function loadRawCourse(language: AppLanguage, fetcher: DataFetcher = fetchJson): Promise<Course> {
   const cached = cache.get(language);
   if (cached) return cached;
+  // Judul Inggris kursus Jepang ikut dimuat apa pun bahasa tampilannya: bahasa bisa diganti saat materi sudah tersimpan.
+  // Diambil berbarengan dengan materi; `muatLabelJepang` tidak pernah gagal.
+  const judul = language === 'japanese' ? muatLabelJepang() : undefined;
   const { course, utuh } = await gabungLanjutan(parseCourse(await fetcher(courseUrl(language))), fetcher);
+  await judul;
   if (utuh) cache.set(language, course);
   return course;
 }

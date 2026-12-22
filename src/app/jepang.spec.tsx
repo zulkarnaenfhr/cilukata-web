@@ -139,6 +139,23 @@ describe('layar', () => {
     expect(document.documentElement.dataset.bahasa).toBe('japanese');
   });
 
+  it('tampilan Inggris: judul pelajaran di peta dan panel mulai ikut Inggris, tampilan Indonesia tetap', async () => {
+    for (const [bahasa, judul, percakapan] of [['en', ['Vowels', 'K row'], 'Off to school'], ['id', ['Vokal', 'Baris K'], 'Berangkat sekolah']] as const) {
+      clearCourseCache();
+      const sesi = sesiJepang(null);
+      sesi.tampilan.pilih(bahasa);
+      const { akar } = await bukaAlamat(sesi, '/peta');
+      const teks = [...akar.querySelectorAll('.kartu-pelajaran__judul')].map((e) => e.textContent);
+      expect(teks.slice(0, 2)).toEqual(judul);
+      const dialog = allLessons(materiNyata('japanese')).find((l) => l.subtitle === 'Berangkat sekolah')!;
+      fireEvent.click(akar.querySelector(`[data-pelajaran="${dialog.id}"]`)!);
+      expect(document.body.textContent).toContain(percakapan);
+      if (bahasa === 'en') expect(document.body.textContent).not.toContain('Berangkat sekolah');
+      sesi.tampilan.pilih('id');
+      await tutupSemua();
+    }
+  });
+
   it('/panggilan di bahasa Jepang menampilkan topik Video Call Jepang (tidak ada keterangan belum ada)', async () => {
     const { akar } = await bukaAlamat(sesiJepang(), '/panggilan');
     expect(akar.textContent).toContain('Perkenalan');

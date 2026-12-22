@@ -188,7 +188,7 @@ function PetaIsi({ course }: { course: Course }) {
         bawah={<BilahMain ulang={{ jumlah: jumlahUlang, onBuka: () => router.go('/ulangan') }} buku={{ jumlah: jumlahSalah, onBuka: () => router.go('/buku') }} judulSekarang={sekarang ? label(sekarang.title) : null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
         rincian={dipilih ? (
           <PanelMulai
-            judul={label(dipilih.lesson.title)} subjudul={dipilih.lesson.subtitle} ikon={dipilih.lesson.icon}
+            judul={label(dipilih.lesson.title)} subjudul={label(dipilih.lesson.subtitle)} ikon={dipilih.lesson.icon}
             unit={`${label(dipilih.unit.title)} · ${label(dipilih.unit.subtitle)}`} warna={dipilih.warna}
             jumlahSoal={dipilih.lesson.exercises.filter(isGraded).length}
             terbuka={progress.isUnlocked(dipilih.lesson)} selesai={progress.isCompleted(dipilih.lesson)} kali={progress.timesCompleted(dipilih.lesson)}

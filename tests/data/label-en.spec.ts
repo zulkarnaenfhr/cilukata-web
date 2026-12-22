@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LABEL_EN } from '@base/helper/message/label-en.message';
+import { LABEL_EN_JEPANG } from '@base/helper/message/label-en-jepang.message';
 import type { Course, Exercise } from '@base/entity/course.model';
 
 const baca = <T>(nama: string): T => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data', nama), 'utf8')) as T;
@@ -44,5 +45,30 @@ describe('padanan Inggris label data', () => {
     const semua = BERKAS.concat('panggilan.json', 'panggilan_ja.json', 'cerita_vc.json').map((b) => fs.readFileSync(path.join(process.cwd(), 'public/data', b), 'utf8')).join('\n');
     expect(Object.keys(LABEL_EN).filter((k) => !semua.includes(JSON.stringify(k).slice(1, -1)))).toEqual([]);
     expect(Object.keys(LABEL_EN).length).toBeLessThan(600);
+  });
+});
+
+// Judul materi Jepang ada di tabel tersendiri (`label-en-jepang.message.ts`) yang dimuat bersama kursus Jepang.
+describe('padanan Inggris judul materi Jepang', () => {
+  const pelajaran = kursus.filter(([b]) => b.startsWith('course_ja')).flatMap(([, k]) => k.sections.flatMap((s) => s.units.flatMap((u) => u.lessons)));
+  const adaKanaKanji = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+  const wajib: Record<string, string[]> = {
+    'judul pelajaran': pelajaran.map((l) => l.title),
+    // Anak judul berupa daftar kana tidak diterjemahkan; yang berupa kalimat Indonesia wajib.
+    'anak judul': pelajaran.map((l) => l.subtitle).filter((t) => !adaKanaKanji.test(t)),
+    'judul kartu': pelajaran.flatMap((l) => l.exercises.flatMap((e) => (e.title ? [e.title] : []))),
+  };
+  const ada = (t: string): boolean => Object.hasOwn(LABEL_EN, t) || Object.hasOwn(LABEL_EN_JEPANG, t);
+
+  it.each(Object.entries(wajib))('semua %s punya padanan', (_, daftar) => {
+    expect(daftar.length).toBeGreaterThan(0);
+    expect([...new Set(daftar)].filter((t) => !ada(t))).toEqual([]);
+  });
+
+  it('tidak ada kunci basi, kunci ganda dengan tabel umum, atau nilai kosong', () => {
+    const dipakai = new Set(Object.values(wajib).flat());
+    expect(Object.keys(LABEL_EN_JEPANG).filter((k) => !dipakai.has(k))).toEqual([]);
+    expect(Object.keys(LABEL_EN_JEPANG).filter((k) => Object.hasOwn(LABEL_EN, k))).toEqual([]);
+    expect(Object.values(LABEL_EN_JEPANG).filter((v) => !v.trim())).toEqual([]);
   });
 });
