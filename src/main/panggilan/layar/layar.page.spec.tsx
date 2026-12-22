@@ -172,7 +172,6 @@ describe('layar telepon: menjawab', () => {
     const contoh = akar.querySelector('.telepon__contoh .hanzi')!.textContent!;
     ketuk(akar.querySelector('.tombol-mik'));
     expect(pengenal.mulai).toEqual(['zh-CN']);
-    expect(sesi.suara.catatan.at(-1)).toBe('stop');
     act(() => { pengenal.teksSementara('ni'); });
     expect(akar.textContent).toContain('ni');
     await act(async () => { pengenal.selesaikan({ status: 'ok', heard: [contoh] }); });

@@ -9,7 +9,7 @@ import { sesiUji } from '@base/helper/testing/sesi.testing';
 import { JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
 
 beforeEach(() => { vi.useFakeTimers(); });
-afterEach(async () => { vi.useRealTimers(); await tutupSemua(); });
+afterEach(async () => { vi.useRealTimers(); vi.unstubAllGlobals(); await tutupSemua(); });
 
 /** Mesin peramban palsu. `stop` tidak mengirim `onend`, seperti yang terjadi di Safari (iPhone). */
 class MesinSafari implements MesinPengenal {
@@ -117,5 +117,47 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     expect(akar.textContent).toContain('Mikrofon belum bisa dipakai');
     ketuk(akar.querySelector('.tombol-mik'));
     expect(mesin).toHaveLength(2);
+  });
+
+  it('suara tokoh yang tidak pernah mengirim selesai: ketukan memotong suara lalu mendengarkan', async () => {
+    const suara = { speaking: true, pending: false, cancel: vi.fn(() => { suara.speaking = false; }) };
+    vi.stubGlobal('speechSynthesis', suara);
+    const sesi = sesiUji({ recognizer: pengenal() });
+    sesi.modes.chooseAdult();
+    const { akar } = await bukaAlamat(sesi, '/panggilan/lina/b1');
+    majuWaktu(1800);
+    // `selesaiBicara` sengaja tidak dipanggil: tokoh masih dianggap bicara.
+    const contoh = '我很好';
+    expect(akar.querySelector<HTMLButtonElement>('.tombol-mik')!.disabled).toBe(false);
+    ketuk(akar.querySelector('.tombol-mik'));
+    expect(suara.cancel).toHaveBeenCalledTimes(1);
+    expect(mesin[0]!.dimulai).toBe(1);
+    expect(akar.querySelector('.tokoh')!.getAttribute('data-bicara')).toBe('tidak');
+
+    // Pemberitahuan suara yang datang terlambat (dan perkiraan lama bacaan) tidak mengganggu giliran ini.
+    act(() => { sesi.suara.selesaiBicara(); });
+    act(() => { mesin[0]!.bicara(contoh); });
+    majuWaktu(JEDA_DIAM);
+    majuWaktu(TUNGGU_SELESAI);
+    await mikrotask();
+    expect(akar.querySelector('.telepon__jawabanmu')!.textContent).toContain(contoh);
+  });
+
+  it('kalimat penutup panggilan tidak bisa dipotong dengan mikrofon', async () => {
+    const sesi = sesiUji({ recognizer: pengenal() });
+    sesi.modes.chooseAdult();
+    const { akar } = await bukaAlamat(sesi, '/panggilan/lina/b1');
+    majuWaktu(1800);
+    act(() => { sesi.suara.selesaiBicara(); });
+    let mati = false;
+    for (let i = 0; i < 10 && !mati; i++) {
+      klik(akar, 'Bantuan');
+      klik(akar.querySelector('.telepon__contoh')!, 'Pakai');
+      mati = akar.querySelector<HTMLButtonElement>('.tombol-mik')!.disabled;
+      if (!mati) act(() => { sesi.suara.selesaiBicara(); });
+    }
+    expect(mati).toBe(true);
+    act(() => { sesi.suara.selesaiBicara(); });
+    expect(akar.textContent).toContain('Panggilan selesai');
   });
 });

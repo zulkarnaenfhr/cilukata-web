@@ -132,14 +132,25 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     ucapkan(mesin.balas(bersih));
   };
 
+  /** `kirim` terbaru: ketukan yang memotong tokoh terjadi sebelum layar tahu gilirannya sudah pindah. */
+  const kirimKini = useRef(kirim);
+  kirimKini.current = kirim;
+
+  /** Giliran pelajar, atau tokoh masih bicara dan boleh dipotong (bukan kalimat penutup babak atau panggilan). */
+  const bisaBicara = fase === 'giliranmu' || (fase === 'bicara' && giliran !== null && !giliran.tamat && !giliran.akhirBabak);
+
   /** Satu tombol mikrofon: mulai mendengarkan, atau selesai bicara. */
   const ketukMik = (): void => {
     if (sesi.current) {
       sesi.current.stop();
       return;
     }
-    if (fase !== 'giliranmu' || session.speakingOff) return;
-    session.speech.stop();
+    if (!bisaBicara || session.speakingOff) return;
+    // Pemberitahuan suara selesai bisa tidak pernah datang: ketukan sendiri yang mengakhiri giliran tokoh.
+    if (fase === 'bicara') {
+      ke.current++;
+      rampung(giliran!);
+    }
     setGalat(null);
     setSementara('');
     setMerekam(true);
@@ -153,12 +164,12 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
         const target = (giliran?.saran ?? []).map((x) => x.hz);
         if (jepang) {
           // Jepang: transkripsi yang paling mirip dengan kalimat sasaran (tulisan atau kana) yang dikirim.
-          kirim(nilaiJepang(h.heard, target.flatMap(sasaranJepang)).terbaik);
+          kirimKini.current(nilaiJepang(h.heard, target.flatMap(sasaranJepang)).terbaik);
         } else {
           const penilai = new SpeechGrader(session.pinyinTable);
           const utama = h.heard[0] ?? '';
           // Ngobrol bebas tidak boleh "dibetulkan" jauh dari yang diucapkan.
-          kirim(mesin.jenis === 'obrolan' ? penilai.pick(utama, h.heard, target) : penilai.best(h.heard, target) ?? utama);
+          kirimKini.current(mesin.jenis === 'obrolan' ? penilai.pick(utama, h.heard, target) : penilai.best(h.heard, target) ?? utama);
         }
       } else if (h.status === 'tidakAda') setGalat('panggilan.tidakAda');
       else if (h.status === 'ditolak') {
@@ -202,6 +213,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   return {
     fase, giliran, jawaban, galat, merekam, sementara, jumlah, cerita, jenis: mesin.jenis,
     mikAda: !session.speakingOff && !mikDitolak,
+    bisaBicara,
     kirim, ketukMik, batalkanMik, ulang, lanjut, berhenti, akhiri,
   };
 }

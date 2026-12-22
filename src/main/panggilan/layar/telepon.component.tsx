@@ -217,7 +217,7 @@ function Jawab({ telepon: t, bahasa, bahasaSuara, session, jepang, onAkhiri }: {
       ) : null}
       {t.galat ? <p className="telepon__galat" role="alert">{pesan(t.galat)}</p> : null}
       {t.merekam ? <p className="telepon__sementara hanzi" role="status">{t.sementara || pesan('bicara.mendengarkan')}</p> : null}
-      {t.mikAda ? <TombolMik merekam={t.merekam} sudahBicara={false} disabled={!giliranmu} onKlik={t.ketukMik} /> : null}
+      {t.mikAda ? <TombolMik merekam={t.merekam} sudahBicara={false} disabled={!t.bisaBicara} onKlik={t.ketukMik} /> : null}
       <div className="telepon__kendali">
         <button type="button" className="telepon__tombol" aria-expanded={bantuan && giliranmu} disabled={!giliranmu || saran.length === 0} onClick={() => setBantuan(!bantuan)}>
           <Ikon nama="lampu" ukuran={20} />{pesan('panggilan.bantuan')}

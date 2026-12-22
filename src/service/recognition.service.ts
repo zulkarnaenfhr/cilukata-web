@@ -220,8 +220,12 @@ export class RecognitionService implements RecognitionPort {
     this.buang = batalkan;
     jadwalkan(TUNGGU_BICARA, hentikan);
     batas = setTimeout(hentikan, MAKS_REKAM);
-    const suaraMasihJalan = typeof speechSynthesis !== 'undefined' && (speechSynthesis.speaking || speechSynthesis.pending);
-    this.catat(`mulai ${bahasa}${suaraMasihJalan ? ' (suara tokoh masih jalan)' : ''}`);
+    this.catat(`mulai ${bahasa}`);
+    // Suara tokoh yang masih jalan (atau macet di iPhone) dipotong; `cancel` hanya bila memang sedang bicara.
+    if (typeof speechSynthesis !== 'undefined' && (speechSynthesis.speaking || speechSynthesis.pending)) {
+      speechSynthesis.cancel();
+      this.catat('suara tokoh dipotong');
+    }
     try { mesin.start(); } catch (e) {
       this.catat(`gagal mulai ${e instanceof Error ? e.name : ''}`);
       lepas();

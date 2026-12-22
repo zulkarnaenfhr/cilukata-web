@@ -341,3 +341,22 @@ describe('RecognitionService: batas lama merekam', () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 });
+
+describe('RecognitionService: suara tokoh yang masih jalan', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it.each([
+    [{ speaking: true, pending: false }, ['cancel', 'start']],
+    [{ speaking: false, pending: true }, ['cancel', 'start']],
+    [{ speaking: false, pending: false }, ['start']],
+  ])('%j: dipotong sebelum start hanya bila memang sedang bicara, dan dicatat', (keadaan, urutan) => {
+    const jejak: string[] = [];
+    const catatan: string[] = [];
+    vi.stubGlobal('speechSynthesis', { ...keadaan, cancel: () => jejak.push('cancel') });
+    const mesin = new MesinPalsu();
+    mesin.start = () => { jejak.push('start'); };
+    new RecognitionService(() => mesin, (t) => catatan.push(t)).listen('zh-CN');
+    expect(jejak).toEqual(urutan);
+    expect(catatan.includes('suara tokoh dipotong')).toBe(urutan.length === 2);
+  });
+});
