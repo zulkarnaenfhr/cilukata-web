@@ -199,9 +199,20 @@ function satukanEjaan(kata: readonly string[]): string[] {
   return hasil;
 }
 
+/**
+ * Singkatan yang diketik tanpa apostrof ("im", "lets", "dont"). "ill", "well", "were", "id", "shell", dan "wed"
+ * tidak ikut karena juga kata biasa.
+ */
+const TANPA_APOSTROF = /\b(?:(i)(m|ve)|(let|he|she|that|what|where|how|who|there|here)(s)|(you|they)(re|ve)|(we)(ve)|(do|does|did|is|are|was|were|could|would|should|has|have|ca|wo)(nt))\b/g;
+
 /** Kata-kata kalimat Inggris, masih dengan kata kecilnya. */
 function uraiEn(teks: string): string[] {
-  let s = teks.toLowerCase().replace(/(\d),(?=\d{3})/g, '$1');
+  let s = teks.toLowerCase().replace(/(\d),(?=\d{3})/g, '$1')
+    .replace(TANPA_APOSTROF, (_semua, ...g: (string | undefined)[]) => {
+      const [depan, akhir] = g.slice(0, 10).filter((x): x is string => typeof x === 'string');
+      // "cant" = ca + n't, "dont" = do + n't.
+      return akhir === 'nt' ? `${depan}n't` : `${depan}'${akhir}`;
+    });
   s = s.replace(/\bit['’]?s\b/g, 'it is');
   if (s.includes('@')) s = s.replace(/@/g, ' at ').replace(/(\p{L})\.(?=\p{L})/gu, '$1 dot ');
   s = s.replace(/([$£])\s?(\d+)(\s(?:million|thousand))?/g, (_, m: string, n: string, b?: string) => `${n}${b ?? ''} ${m === '$' ? 'dollars' : 'pounds'}`)

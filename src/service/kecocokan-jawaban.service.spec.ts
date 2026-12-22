@@ -43,7 +43,10 @@ const TERIMA: [string, string][] = [
   ["I'm from Indonesia. And you?", 'I am from Indonesia'],
   // Klausa sopan santun di sasaran boleh dilewati.
   ['我很好，谢谢！你呢？', '我很好你呢'], ['我很好，谢谢你。你呢？', '我很好你呢'], ['I am fine, thank you. And you?', 'I am fine, and you?'],
-  ['好的，再见！', '再见'], ['好的，再见！', '好的再见'], ['Thank you. I am fine. And you?', 'I am fine and you'],
+  ['好的，再见！', '再见'], ['好的，再见！', '好的再见'],
+  // Ketikan Inggris tanpa apostrof.
+  ["I'm from Indonesia.", 'im from indonesia'], ["Let's go.", 'lets go'], ["No, I don't.", 'no i dont'],
+  ["I can't swim.", 'i cant swim'], ["What's your name?", 'whats your name'], ["It isn't mine.", 'it isnt mine'], ['Thank you. I am fine. And you?', 'I am fine and you'],
 ];
 
 /** [sasaran, ucapan] yang harus ditolak. */
@@ -133,6 +136,7 @@ describe('naskah: data diri pelajar bebas diisi', () => {
     ['mandarin', '你叫什么名字？', '我叫安迪。', '我叫Budi'],
     ['english', "What's your name?", "I'm Andi.", "I'm Sinta"],
     ['english', "What's your name?", "I'm Andi.", "I'm Budi Santoso"],
+    ['english', "What's your name?", "I'm Andi.", 'im budi'],
     ['english', 'Where are you from?', "I'm Indonesian.", "I'm Japanese"],
     ['english', 'Where do you live?', 'I live in Jakarta.', 'I live in Bandung'],
     ['english', 'Where are you from?', "I'm from Indonesia.", "I'm from New Zealand"],
