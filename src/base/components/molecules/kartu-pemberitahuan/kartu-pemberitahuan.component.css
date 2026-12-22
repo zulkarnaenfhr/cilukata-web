@@ -5,3 +5,9 @@
 .pemberitahuan__isi { font-size: 14px; }
 .pemberitahuan__tutup { display: inline-grid; flex: none; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px 0; padding: 0; border: 0; background: transparent; color: var(--teks-kedua); }
 .pemberitahuan .btn--kecil { align-self: flex-start; }
+/* Layar 320 px: kartu dirapatkan supaya daftar di bawahnya masih terlihat. */
+@media (max-width: 359px) {
+  .pemberitahuan { gap: 2px; margin: 6px 12px; padding: 8px 10px; }
+  .pemberitahuan__judul { font-size: 15px; }
+  .pemberitahuan__isi { font-size: 13px; line-height: 1.35; }
+}

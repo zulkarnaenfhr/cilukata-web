@@ -311,7 +311,7 @@ export const PESAN = {
   'pwa.pembaruan.isi': 'Perbarui sekarang supaya memakai versi terbaru. Kemajuanmu tetap aman.',
   'pwa.pembaruan.tombol': 'Perbarui sekarang',
   'pwa.pasang.judul': 'Pasang di layar utama',
-  'pwa.pasang.isi': 'Supaya mudah dibuka dan bisa dipakai tanpa internet: ketuk tombol Bagikan (kotak dengan panah ke atas) di browser, lalu pilih "Tambah ke Layar Utama".',
+  'pwa.pasang.isi': 'Agar bisa dipakai tanpa internet: ketuk tombol Bagikan (kotak berpanah ke atas), lalu "Tambah ke Layar Utama". Punya kemajuan? Bisa jadi tidak ikut: simpan cadangan di Profil dulu, lalu pulihkan di aplikasi terpasang.',
   'pwa.pasang.tutup': 'Tutup petunjuk pasang',
   'pwa.offline.judul': 'Pemakaian tanpa internet',
   'pwa.offline.siap': 'Sudah bisa dipakai tanpa internet: kerangka aplikasi, materi, dan suara efek sudah tersimpan di perangkat ini.',

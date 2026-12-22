@@ -27,6 +27,13 @@ describe('PemberitahuanAplikasi', () => {
     expect(tutup).toHaveBeenCalledTimes(1);
   });
 
+  it('petunjuk pasang: memperingatkan kemajuan bisa jadi tidak ikut, jadi simpan cadangan dulu lalu pulihkan', () => {
+    render(<PemberitahuanAplikasi pembaruan={false} petunjukPasang {...AKSI} />);
+    const isi = screen.getByRole('region', { name: 'Pasang di layar utama' }).textContent;
+    expect(isi).toMatch(/kemajuan.*bisa jadi tidak ikut/i);
+    expect(isi).toMatch(/simpan cadangan di Profil.*pulihkan di aplikasi terpasang/i);
+  });
+
   it('wadah status selalu ada supaya kartu yang muncul belakangan diumumkan', () => {
     render(<PemberitahuanAplikasi pembaruan={false} petunjukPasang={false} {...AKSI} />);
     expect(screen.getByRole('status')).toBeTruthy();
