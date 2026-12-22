@@ -1,4 +1,5 @@
 // Pembantu teks untuk tampilan: mengenali Hanzi, kana, dan teks yang layak dibacakan suara.
+import { bahasaTampilan } from '@base/helper/message/tampilan.message';
 import { adaKana } from './kana.util.mjs';
 
 export { adaKana };
@@ -27,7 +28,7 @@ export function bisaDiucapkan(teks: string, kursusInggris: boolean): boolean {
   return adaAksara(teks) || (kursusInggris && /\p{L}/u.test(teks));
 }
 
-/** Angka dengan pemisah ribuan Indonesia (titik). */
+/** Angka dengan pemisah ribuan menurut bahasa tampilan: titik (Indonesia) atau koma (Inggris). */
 export function angka(n: number): string {
-  return Math.trunc(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return Math.trunc(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, bahasaTampilan() === 'en' ? ',' : '.');
 }
