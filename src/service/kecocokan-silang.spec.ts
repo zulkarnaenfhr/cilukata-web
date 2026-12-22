@@ -53,7 +53,7 @@ function artiBerbeda(a: DialogLine, b: DialogLine): boolean {
   return arti(a) !== arti(b) && !x.every((k) => y.includes(k)) && !y.every((k) => x.includes(k));
 }
 
-function silang(bahasa: AppLanguage): { pasangan: number; lolos: string[] } {
+function silang(bahasa: AppLanguage, tulis = (l: DialogLine) => tulisanJepang(l.hz)): { pasangan: number; lolos: string[] } {
   let pasangan = 0;
   const lolos = new Set<string>();
   const sudah = new Set<string>();
@@ -64,7 +64,7 @@ function silang(bahasa: AppLanguage): { pasangan: number; lolos: string[] } {
         if (sudah.has(kunci) || !artiBerbeda(sasaran, lain)) continue;
         sudah.add(kunci);
         pasangan++;
-        const ucap = tulisanJepang(lain.hz);
+        const ucap = tulis(lain);
         const cocok = bahasa === 'japanese' ? cocokJepang(ucap, sasaran.hz, ORIGINAL_NAME)
           : jawabanCocok(penilai, ucap, sasaran.hz, ORIGINAL_NAME);
         if (cocok) lolos.add(kunci);
@@ -75,6 +75,12 @@ function silang(bahasa: AppLanguage): { pasangan: number; lolos: string[] } {
 }
 
 describe('tes silang: jawaban baris lain di topik yang sama ditolak', () => {
+  it('japanese diketik romaji', () => {
+    const { pasangan, lolos } = silang('japanese', (l) => l.py ?? '');
+    expect(pasangan).toBeGreaterThan(30);
+    expect(lolos).toEqual([]);
+  });
+
   it.each<[AppLanguage, number]>([['mandarin', 3000], ['english', 700], ['japanese', 30]])('%s', (bahasa, minimal) => {
     const { pasangan, lolos } = silang(bahasa);
     console.info(`silang ${bahasa}: ${lolos.length}/${pasangan} lolos (${((lolos.length / pasangan) * 100).toFixed(2)}%)`);

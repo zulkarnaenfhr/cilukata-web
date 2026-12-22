@@ -61,8 +61,75 @@ export const NAMA_JA = '(?:[ァ-ヶー・]+|[A-Za-z]+)';
 /** Negara berkatakana yang tidak boleh dianggap nama ("私はインドネシアです"). */
 export const NEGARA_BUKAN_NAMA_JA = /^(インドネシア|アメリカ|イギリス|オーストラリア|インド|マレーシア|シンガポール|タイ|ベトナム|フィリピン|フランス|ドイツ|カナダ|ブラジル)/u;
 
+/** Umur dalam romaji (sudah tanpa spasi): angka, atau bacaannya ("juusan", "jus" pada "jussai"). */
+export const UMUR_ROMAJI_JA = '(?:[0-9]+|(?:jyu|ju|juu|ichi|ni|san|yon|shi|go|roku|nana|shichi|hachi|kyuu|kyu|ku|is|has|hat|jus|jis)+)';
+
 /** Umur: angka, angka kanji, atau bacaannya. */
 export const UMUR_JA = '(?:[0-9一二三四五六七八九十百]+|(?:じゅう|いち|に|さん|よん|し|ご|ろく|なな|しち|はち|はっ|きゅう|く|いっ)+)';
 
 /** Tanda bahwa isian kesukaan ternyata kalimat lain atau pertanyaan. */
 export const BUKAN_SUKA_JA = /わたし|あなた|です|ます|何|なに|誰|だれ|を/u;
+
+/**
+ * Kata bahasa Jepang dalam romaji yang bukan nama orang ("gakusee desu", "sou desu"): kosakata materi N5 ditambah
+ * beberapa kata umum. Bunyi panjang sudah dirapatkan (ou menjadi o, ee dan ei menjadi e).
+ */
+export const BUKAN_NAMA_ROMAJI_JA = kumpulan(
+  'i,abunai,ai,aida,aimasho,aimasu,aisu,akai,akemasu,akete,aki,akusesu,amai,amari,ame,amerika,anata,ane,ani,anime,'
+  + 'ano,ao,aoi,apato,araimasu,are,arigato,arigatogozaimasu,arimasen,arimasu,aruite,arukimasu,asa,asagohan,ashi,'
+  + 'ashita,asobimasho,asobimasu,asoko,atama,atarashi,atatakai,atsui,atsumemasu,ba,badominton,bali,banana,bandung,'
+  + 'bango,bangohan,basu,be,beddo,benkyo,benkyoshimashita,benkyoshimasu,benri,betsuni,bi,bijutsukan,bo,boru,boshi,'
+  + 'bu,butaniku,byoin,byoki,cha,chan,chi,chichi,chigaimasu,chikaku,chikatetsu,chisai,chizu,cho,chokoreto,chotto,'
+  + 'chu,chugakuse,chumon,da,daidokoro,daigakuse,daijobu,daisuki,dakara,dame,dansu,dare,dareno,dayo,de,dekakemasu,'
+  + 'demasu,demo,denki,densha,denwa,denwabango,deshita,desho,desu,dewa,di,do,doa,dobutsuen,dochira,'
+  + 'doitashimashite,doko,dokusho,domo,donna,dono,donokurai,dore,doshimashita,doshite,doyobi,dozo,ega,ego,eki,eko,'
+  + 'en,enpitsu,eto,fa,fairu,fe,fi,fo,foku,fu,fuben,fude,fukimasu,fuku,fune,furimasen,furimasu,furui,futari,'
+  + 'futatsu,futon,futsuka,fuyu,ga,gakki,gakko,gakuse,ge,gemu,genkan,genki,getsuyobi,gi,ginko,gita,go,'
+  + 'gochisosamadeshita,gofun,gogatsu,gogo,gohan,gohyakuen,goji,goju,gomen,gomennasai,gozaimasu,gozen,gu,gurai,'
+  + 'gyuniku,gyunyu,ha,hachi,hachigatsu,hachiji,haha,hai,hairimasu,haisha,haitemasu,haitte,hajimemashite,'
+  + 'hajimemasu,hakimasu,hako,hana,hanashimasu,hanashite,hankachi,happyaku,hare,haru,hashi,hashirimasu,hashitte,'
+  + 'hassai,hataraitemasu,hatarakimasu,hatsuka,hayai,he,hebi,heta,heya,hi,hidari,hihi,hikimasu,hikoki,hikui,hima,'
+  + 'hiroi,hirokunai,hiru,hirugohan,hito,hitori,hitotsu,ho,hochikisu,hokenshitsu,hon,hon\'ya,hondana,hone,honto,'
+  + 'hoshi,hotate,hoteru,hyaku,ichi,ichiba,ichiban,ichidai,ichido,ichigatsu,ichiji,ichijikan,ichimai,ichiman,ie,'
+  + 'ika,ike,ikemasen,ikimasen,ikimasho,ikimasu,ikitai,ikkai,ikko,ikura,ikutsu,ima,imasen,imasu,imi,imoto,'
+  + 'indoneshia,indoneshiago,indoneshiajin,inu,ippai,ippiki,ippon,irasshaimase,isha,isogashi,isogimasu,issatsu,'
+  + 'issho,isu,itachi,itadakimasu,itai,itaria,itsu,itsuka,itsumo,itsutsu,itte,ittekimasu,itterasshai,ja,jakarta,'
+  + 'jakaruta,jamu,janai,ji,jikan,jisho,jitensha,jo,jozu,ju,jugo,jugyo,jugyochu,juichi,juku,junigatsu,junisai,'
+  + 'juppun,jusu,jyanai,ka,kaba,kaban,kabe,kaburimasu,kabuttemasu,kaerimasu,kafe,kagami,kagi,kaidan,kaimono,'
+  + 'kaisha,kaishain,kaitai,kaite,kakao,kakarimasu,kakemasu,kaketemasu,kakimasu,kakkoi,kamera,kami,kangoshi,kanji,'
+  + 'kanki,kao,kara,karada,karai,kare,karimasu,karui,kasa,kashimasu,kashu,kata,kau,kawa,kawai,kayobi,kaze,kazoku,'
+  + 'ke,kedo,keki,keshigomu,ketai,ki,kikimasu,kimasu,kimuchi,kin\'yobi,kingyo,kino,kinoko,kion,kippu,kirai,kire,'
+  + 'kisetsu,kite,kitemasu,kitsune,kitte,kiui,ko,koban,kocha,kodomo,koen,kohi,koi,koko,kokoa,kokose,kome,konbanwa,'
+  + 'konbini,kondo,konnichiwa,kono,konshu,koppu,kore,kori,kosuto,kotae,kotoba,kotoshi,ku,kuchi,kudamono,kudasai,'
+  + 'kuji,kuko,kuma,kumori,kun,kuni,kurabu,kurasu,kurisumasu,kuroi,kuruma,kusuri,kutsu,kutsushita,kya,kyandi,'
+  + 'kyanpu,kyo,kyodai,kyonen,kyoshitsu,kyoto,kyu,ma,machi,machimasu,mada,made,mado,mae,maiasa,maiban,maiku,'
+  + 'mainichi,majime,manga,massugu,mata,matte,me,medan,megane,memo,menyu,meron,mi,michi,midori,migi,mijikai,mikan,'
+  + 'mikka,mimasen,mimasu,mimi,miruku,mise,misemasu,misete,misoshiru,mitai,mittsu,mizu,mo,mochiron,mokuyobi,momo,'
+  + 'mono,moshi,motto,mu,mukai,muri,mushi,mushiatsui,muzukashi,muzukashikunai,na,nabe,nagai,nai,naifu,naka,namae,'
+  + 'nan,nan\'yobi,nana,nanasai,nanban,nandesu,nangai,nangatsu,nani,nanji,nankai,nannichi,nannin,nanpun,nansai,'
+  + 'naritai,nasu,natsu,natsuyasumi,ne,neko,nekutai,nemasu,nemui,netsu,ni,nichiyobi,nidai,nigiyaka,nihon,nihongo,'
+  + 'nihonjin,niji,niju,nijuppun,nikai,nikki,niku,nimai,nisatsu,niwa,no,nodo,nomimasu,nomimono,nomitai,nonde,'
+  + 'norimasu,noto,nu,nugimasu,nuide,nuno,nya,nyo,nyu,nyusu,oashisu,obasan,obento,oboemashita,oboemasu,ocha,'
+  + 'odaiji,odorimasu,ofuro,ohayo,ohayogozaimasu,oi,oishi,ojisan,okaerinasai,okaike,okane,okasan,okashi,oki,'
+  + 'okimasu,omedeto,omedetogozaimasu,omiyage,omocha,omoi,omoshiroi,omoshirokunai,onaji,onaka,onamae,'
+  + 'onegaishimasu,onesan,ongaku,onisan,onomimono,onsen,orimasu,osaka,osara,oshiemasu,oshiete,osoi,oto,otosan,'
+  + 'ototo,oyasuminasai,oyogimasu,oyu,pa,pairotto,pan,pati,pe,pen,pi,piano,po,pu,puru,ra,rainen,raion,raishu,'
+  + 'rajio,ramen,re,rekishi,remon,resutoran,rezoko,ri,ringo,riyu,ro,roka,roku,rokuji,roppyaku,roshia,ru,rya,ryo,'
+  + 'ryoko,ryori,ryorinin,ryoshin,ryu,sa,sai,saifu,sakana,sakka,sakki,sakura,sama,same,samui,san,sanbai,sanbiki,'
+  + 'sanbon,sanbyaku,sanbyakuen,sangai,sanji,sanjihan,sanju,sanjudo,sanko,sannin,sanpo,sanposhimasu,sanzen,'
+  + 'sawarimasu,sawatte,sayonara,se,sefuku,sekai,seki,sekken,semai,sen,sengetsu,sense,senshu,sentaku,'
+  + 'sentakushimasu,seto,sha,shashin,shatsu,shi,shichiji,shigatsu,shigoto,shika,shiken,shimashita,shimasu,'
+  + 'shimemasu,shimete,shinbun,shinsetsu,shio,shippo,shiranai,shiroi,shita,shitai,shitsumon,shizuka,sho,shogakuse,'
+  + 'shokudo,shotai,shu,shukudai,shumatsu,shumi,so,sobo,sodesu,sofa,sofu,sofuto,sojishimasu,soko,sono,sora,sore,'
+  + 'soreni,soshite,soto,su,sugoi,suie,suika,suiyobi,sukato,suki,sukoshi,sukunai,sumimasen,sumimasu,sundemasu,'
+  + 'supa,supotsu,surabaya,sushi,suwarimasu,suwatte,suzushi,ta,tabemasen,tabemashita,tabemasho,tabemasu,tabemono,'
+  + 'tabetai,tabun,tachimasu,tadaima,tai,taisetsu,taiya,takai,tako,takusan,takushi,tamago,tanjobi,tanoshi,'
+  + 'tanoshimi,tanpopo,tanuki,taoru,tatte,te,teburu,tegami,tekisuto,ten\'in,tene,tenisu,tenki,tera,terebi,tesuto,'
+  + 'ti,tisshu,to,toire,toka,toke,tokidoki,toku,tokyo,tomato,tomodachi,tonari,tori,torimasu,toriniku,toshokan,'
+  + 'totemo,totte,tsu,tsugi,tsugo,tsuitachi,tsukaimasu,tsukareta,tsukatte,tsuki,tsukimasu,tsukue,tsukurimasu,'
+  + 'tsumetai,tsuna,udon,ue,uki,umi,undoshimasu,usagi,ushi,ushiro,uta,utaimasu,wa,wakaranai,wakarimashita,wani,'
+  + 'warui,wasuremashita,wasuremasu,watashi,watashino,wo,ya,yakusoku,yakyu,yama,yasai,yasashi,yashi,yasui,yasumi,'
+  + 'yasumimasho,yasumimasu,yatta,yo,yoji,yojihan,yomimasu,yon,yonde,yondemasu,yonin,yori,yoroshiku,'
+  + 'yoroshikuonegaishimasu,yoru,yote,yottsu,yu,yubi,yubinkyoku,yugata,yuki,yukkuri,yume,yumi,za,zannen,zasshi,ze,'
+  + 'zehi,zenbu,zero,zo,zu,zubon',
+);

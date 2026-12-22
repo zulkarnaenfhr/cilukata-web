@@ -4,7 +4,7 @@ import type { AppLanguage } from '@base/entity/app-language.model';
 import { ORIGINAL_NAME, type LearnerName } from '@base/entity/learner-name.model';
 import type { Giliran, Topik } from '@base/entity/panggilan.model';
 import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
-import { materiNyata } from '@base/helper/testing/materi.testing';
+import { berkasMateri, materiNyata } from '@base/helper/testing/materi.testing';
 import { ceritaNyata, panggilanNyata, pinyinNyata } from '@base/helper/testing/panggilan.testing';
 import { barisBabak } from './cerita-panjang.service';
 import { cocokJepang } from './japanese-grader.service';
@@ -131,6 +131,14 @@ describe('naskah: data diri pelajar bebas diisi', () => {
     ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'シンタです'],
     ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'はじめまして、ブディです'],
     ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', 'わたしはじゅうさんさいです'],
+    // Data diri dalam romaji (ketikan).
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', 'juusan sai desu'],
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', '13 sai desu'],
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', 'Watashi wa jū-san-sai desu.'],
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', 'jussai desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'watashi wa budi desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'budi desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'Hajimemashite, watashiwa Budi Santoso desu.'],
     ['mandarin', '你是哪国人？', '我是印度尼西亚人。你呢？', '我是泗水人'],
     ['mandarin', '你住在哪儿？', '我住在印尼。', '我住在万隆'],
     ['mandarin', '你叫什么名字？', '我叫安迪。', '我叫Budi'],
@@ -162,6 +170,17 @@ describe('naskah: data diri pelajar bebas diisi', () => {
     ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', '私はインドネシアです'],
     ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', '何歳ですか'],
     ['japanese', '趣味[しゅみ]は何[なん]ですか？', 'サッカーが好[す]きです。', '何が好きですか'],
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', 'nan sai desu ka'],
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', '13 en desu'],
+    ['japanese', '何歳[なんさい]ですか？', '十二歳[じゅうにさい]です。', 'juusan sai desu ka'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'watashi wa gakusei desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'gakusee desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'watashi wa indoneshiajin desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'juusan sai desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'sou desu ne'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'suki janai desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'kore wa hon desu'],
+    ['japanese', 'はじめまして。', 'はじめまして。わたしはアンディです。', 'watashi wa budi desu ka'],
     ['mandarin', '你叫什么名字？', '我叫安迪。', '我叫什么名字'],
     ['mandarin', '你叫什么名字？', '你好！我叫安迪。', '你好，我叫什么名字'],
     ['mandarin', '你叫什么名字？', '我叫安迪。', 'wo jiao shenme mingzi'],
@@ -179,6 +198,25 @@ describe('naskah: data diri pelajar bebas diisi', () => {
     ['english', 'Where are you from?', "I'm from Indonesia.", "I'm from my office"],
   ])('%s: %s -> %s menolak %s', (bahasa, tanya, jawab, ucap) => {
     expect(satuBaris(bahasa, tanya, jawab)(ucap)).toBe(false);
+  });
+});
+
+describe('naskah Jepang: kosakata materi N5 bukan nama', () => {
+  it('"<kata> desu" tidak lolos lewat slot nama', () => {
+    const kata = new Set<string>();
+    const jelajah = (o: unknown): void => {
+      if (!o || typeof o !== 'object') return;
+      const py = (o as { py?: unknown }).py;
+      if (typeof py === 'string') for (const k of py.toLowerCase().split(/[^a-zāīūēō']+/)) if (k) kata.add(k);
+      Object.values(o).forEach(jelajah);
+    };
+    jelajah(berkasMateri('course_ja.json'));
+    expect(kata.size).toBeGreaterThan(700);
+    const hz = 'はじめまして。わたしはアンディです。';
+    // Hanya yang lolos karena slot nama: tanpa data pelajar pun sudah mirip kalimatnya ("kyandii desu") tidak dihitung.
+    const lolos = [...kata].flatMap((k) => [`${k} desu`, `watashi wa ${k} desu`])
+      .filter((u) => cocokJepang(u, hz, ORIGINAL_NAME) && !cocokJepang(u, hz));
+    expect(lolos).toEqual([]);
   });
 });
 

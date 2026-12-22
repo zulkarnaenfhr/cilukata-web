@@ -5,7 +5,7 @@
 import { keRomaji } from '@base/helper/util/kana.util.mjs';
 import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
 import { isOriginalName, type LearnerName } from '@base/entity/learner-name.model';
-import { BUKAN_SUKA_JA, NAMA_JA, NEGARA_BUKAN_NAMA_JA, NEGARA_JA, UMUR_JA } from './data-diri.service';
+import { BUKAN_NAMA_ROMAJI_JA, BUKAN_SUKA_JA, NAMA_JA, NEGARA_BUKAN_NAMA_JA, NEGARA_JA, UMUR_JA, UMUR_ROMAJI_JA } from './data-diri.service';
 import { cukupDekat, selisih } from './kecocokan-jawaban.service';
 
 /** Bagian bunyi sasaran yang harus terdengar. */
@@ -111,6 +111,18 @@ function pilihanJepang(sasaran: string): string[] {
   return isi.length && isi.length < klausa.length ? [sasaran, `${isi.join('、')}。`] : [sasaran];
 }
 
+/** Ketikan romaji: huruf kecil, bunyi panjang bermakron dieja, tanda baca menjadi spasi. Kosong bila memuat huruf Jepang. */
+function romajiKetik(ucap: string): string {
+  const t = ucap.normalize('NFKC').toLowerCase().replace(/ō/g, 'ou').replace(/ū/g, 'uu').replace(/ā/g, 'aa').replace(/ē/g, 'ee').replace(/ī/g, 'ii');
+  return /[^\P{L}a-z]/u.test(t) ? '' : t.replace(/[^a-z0-9']+/g, ' ').trim();
+}
+
+/** Kata romaji yang boleh dianggap nama: bukan kosakata Jepang, bukan kebangsaan, dan bukan bentuk kata kerja atau sangkalan. */
+function namaRomaji(kata: string): boolean {
+  const rapat = kata.replace(/ou|oo/g, 'o').replace(/uu/g, 'u').replace(/aa/g, 'a').replace(/ii/g, 'i').replace(/ee|ei/g, 'e');
+  return !BUKAN_NAMA_ROMAJI_JA.has(rapat) && !/(jin|mas[eu]n?|mashita|nai|katta)$/.test(rapat);
+}
+
 /**
  * Data diri di kalimat sasaran (nama, umur, asal, kesukaan) yang boleh diisi milik pelajar: ucapan dikembalikan
  * dengan isian itu diganti isi contoh. Seluruh ucapan harus berbentuk kalimat slot itu dan isinya harus sesuai;
@@ -120,12 +132,19 @@ function isiSasaran(ucap: string, sasaran: string, nama: string): string {
   const rapi = (t: string): string => t.normalize('NFKC').replace(/[^\p{L}\p{N}ー・]/gu, '').replace(/私/g, 'わたし');
   const u = rapi(ucap);
   const s = rapi(sasaran);
+  const r = romajiKetik(ucap);
   if (s.includes(`わたしは${nama}です`)) {
+    const latin = /^(hajimemashite )?(?:watashi ?(?:wa|ha) )?([a-z']{2,}(?: [a-z']{2,})?) desu$/.exec(r);
+    if (latin && latin[2]!.split(' ').every(namaRomaji)) return `${latin[1] ? 'はじめまして' : ''}わたしは${nama}です`;
     const m = new RegExp(`^(はじめまして)?(?:わたしは)?(${NAMA_JA})です$`, 'u').exec(u);
     return m && !NEGARA_BUKAN_NAMA_JA.test(m[2]!) ? `${m[1] ?? ''}わたしは${nama}です` : u;
   }
   const umur = new RegExp(`^(?:わたしは)?(${UMUR_JA})(?:歳|さい)です$`, 'u').exec(s);
-  if (umur) return new RegExp(`^(?:わたしは)?${UMUR_JA}(?:歳|才|さい)です$`, 'u').test(u) ? `${umur[1]!}歳です` : u;
+  if (umur) {
+    const cocok = new RegExp(`^(?:わたしは)?${UMUR_JA}(?:歳|才|さい)です$`, 'u').test(u)
+      || new RegExp(`^(?:watashi(?:wa|ha))?${UMUR_ROMAJI_JA}saidesu$`).test(r.replace(/ /g, ''));
+    return cocok ? `${umur[1]!}歳です` : u;
+  }
   const asal = new RegExp(`^わたしは(${NEGARA_JA})(?:人|じん)です$`, 'u').exec(s);
   if (asal) return new RegExp(`^(?:わたしは)?${NEGARA_JA}(?:人|じん)です$`, 'u').test(u) ? `わたしは${asal[1]!}人です` : u;
   const suka = /^(?:わたしは)?(.+?)が(?:好|す)きです$/u.exec(s);
