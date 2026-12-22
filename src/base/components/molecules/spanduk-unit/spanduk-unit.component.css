@@ -6,3 +6,8 @@
 .unit__judul { font-size: 17px; font-weight: 800; line-height: 1.25; }
 .unit__jumlah { font-size: 13px; font-weight: 700; }
 .unit__panduan { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 76px; border: 0; border-left: 2px solid rgba(255, 255, 255, 0.4); border-radius: 0 16px 16px 0; background: transparent; color: var(--putih); font-size: 12px; font-weight: 700; }
+/* Layar sangat pendek: spanduk dirapatkan supaya tidak menutupi kartu pelajaran. */
+@media (max-height: 400px) {
+  .unit__spanduk { padding-top: 4px; padding-bottom: 4px; }
+  .unit__teks { padding-top: 6px; padding-bottom: 6px; }
+}

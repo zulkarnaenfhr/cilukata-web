@@ -29,3 +29,11 @@
   .main-bar__selesai { padding: 4px 12px; }
   .main-bar__selesai svg { width: auto; height: 32px; }
 }
+/* Layar sangat pendek dan cukup lebar (mis. 568x320): semua tombol satu baris, termasuk Ulangan kosakata,
+   supaya satu kartu pelajaran utuh masih muat di atas bilah. */
+@media (max-height: 400px) and (min-width: 480px) and (max-width: 899px) {
+  .main-bar { flex-wrap: nowrap; padding-left: 12px; padding-right: 12px; }
+  .main-bar__baris { flex: 1 1 0; }
+  .main-bar > .btn--kecil { flex: 0 0 160px; padding: 2px 6px; font-size: 13px; line-height: 1.2; }
+  .main-bar > .btn--kecil svg { display: none; }
+}
