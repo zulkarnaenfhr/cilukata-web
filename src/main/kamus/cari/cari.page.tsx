@@ -8,6 +8,7 @@ import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates'
 import type { EntriKamus } from '@base/entity/kamus.model';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { useHalaman, useLangganan, useSession } from '@base/hooks';
+import { dariHash } from '@base/helper/util/rute.util';
 import { useEffect, useState } from 'react';
 import { TautanKartu } from '../../kartu-hafalan/tautan-kartu.component';
 import { KamusInggris } from './kamus-inggris.component';
@@ -21,6 +22,13 @@ export const JEDA_CARI = 250;
 export function CariPage() {
   const session = useSession();
   useLangganan(session.progress);
+  // Kata kunci sengaja diingat hanya selama pindah ke kata atau aksara (lalu kembali dengan tombol kembali, hasilnya
+  // masih ada). Bila pindah ke halaman lain di luar Kamus, kata kunci dilupakan supaya Kamus berikutnya mulai kosong.
+  // Alamat dibaca dari hash karena saat halaman ini dilepas, hash sudah menuju halaman tujuan.
+  useEffect(() => () => {
+    const alamat = dariHash(window.location.hash);
+    if (alamat !== '/kamus' && !alamat.startsWith('/kamus/')) session.pencarian = '';
+  }, [session]);
   if (session.language === 'japanese') return <KamusJepang />;
   return session.language === 'english' ? <KamusInggris /> : <CariMandarin />;
 }

@@ -38,6 +38,19 @@ describe('Kamus Mandarin', () => {
     expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('xuesheng');
   });
 
+  it('pindah ke halaman lain lalu kembali ke Kamus: kolom kosong, tidak menyimpan teks lama', async () => {
+    const sesi = sesiUji();
+    await bukaAlamat(sesi, '/kamus');
+    ketik('猫');
+    await hasil('猫');
+    ketuk(screen.getByRole('link', { name: 'Profil' }));
+    await waitFor(() => expect(screen.queryByRole('searchbox')).toBeNull());
+    await bukaAlamat(sesi, '/kamus');
+    expect((screen.getByRole('searchbox') as HTMLInputElement).value).toBe('');
+    ketik('猫');
+    await hasil('猫');
+  });
+
   it('tanpa hasil menawarkan mencari kata lain', async () => {
     await bukaAlamat(sesiUji(), '/kamus');
     ketik('qqqqzzzz');
