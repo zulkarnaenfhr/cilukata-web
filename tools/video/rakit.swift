@@ -6,7 +6,7 @@ import Foundation
 import ImageIO
 
 struct Bingkai: Decodable { let file: String; let n: Int }
-struct Daftar: Decodable { let fps: Int32; let lebar: Int; let tinggi: Int; let bingkai: [Bingkai]; let suara: String; let keluar: String }
+struct Daftar: Decodable { let fps: Int32; let lebar: Int; let tinggi: Int; let bingkai: [Bingkai]; let suara: String; let keluar: String; let kanal: Int?; let bitrate: Int? }
 
 func gagal(_ pesan: String) -> Never {
     FileHandle.standardError.write("GAGAL: \(pesan)\n".data(using: .utf8)!)
@@ -31,7 +31,7 @@ let video = AVAssetWriterInput(mediaType: .video, outputSettings: [
         AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
     ],
     AVVideoCompressionPropertiesKey: [
-        AVVideoAverageBitRateKey: 4_500_000,
+        AVVideoAverageBitRateKey: d.bitrate ?? 4_500_000,
         AVVideoProfileLevelKey: AVVideoProfileLevelH264HighAutoLevel,
         AVVideoMaxKeyFrameIntervalKey: 60,
         AVVideoExpectedSourceFrameRateKey: d.fps,
@@ -43,7 +43,7 @@ let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: video, sour
     kCVPixelBufferHeightKey as String: d.tinggi,
 ])
 let audio = AVAssetWriterInput(mediaType: .audio, outputSettings: [
-    AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 44100, AVNumberOfChannelsKey: 1, AVEncoderBitRateKey: 96000,
+    AVFormatIDKey: kAudioFormatMPEG4AAC, AVSampleRateKey: 44100, AVNumberOfChannelsKey: d.kanal ?? 1, AVEncoderBitRateKey: 96000 * (d.kanal ?? 1),
 ])
 video.expectsMediaDataInRealTime = false
 audio.expectsMediaDataInRealTime = false

@@ -1,29 +1,66 @@
-// Naskah dua video. Tiap adegan bertipe "kartu" (gambar buatan, lihat panggung.html) atau layar HP hasil rekaman.
-// `dari`/`sampai` berupa detik di dalam klip atau "penanda+detik" (lihat rekam.mjs). `durasi` = lamanya di video;
-// bila lebih pendek dari potongan rekaman, rekamannya dipercepat sedikit.
+// Naskah dua video.
+//
+// PROMOSI (lanskap 1920x1080, panggung iklan.html): tiap adegan punya `id` (letak perangkatnya ada di iklan.html),
+// teks, dan isi layar tiap perangkat. Klipnya dari rekam-iklan.mjs. `dari`/`sampai` berupa detik di dalam klip atau
+// "penanda+detik"; `durasi` = lamanya di video (bawaan: sampai adegan habis); rekaman yang lebih panjang dipercepat
+// sedikit, yang lebih pendek ditahan di gambar terakhir. `suara: true` = efek suara aplikasi dari klip itu dipakai.
+//
+// TUTORIAL (tegak 1080x1920, panggung panggung.html): tiap adegan bertipe "kartu" atau layar HP hasil rekaman
+// (klip dari rekam.mjs).
 
-/** Promosi (target 30-45 detik). */
+/** Promosi (target 40-60 detik). */
 export const PROMOSI = [
-  { kartu: 'pembuka', durasi: 3.2 },
-  { judul: 'Pelajaran Mandarin', bagian: [{ klip: 'pelajaran', dari: 0.3, sampai: 'materi+2.2', durasi: 3.2, ket: 'Pendek-pendek, ikut peta belajar' }] },
-  { judul: 'Soal dan suara', bagian: [{ klip: 'pelajaran', dari: 'dengar+0.2', sampai: 'dengar2-0.6', durasi: 4.2, ket: 'Dengar, pilih, langsung ketahuan benarnya' }] },
-  { judul: 'Selesai, panen XP', bagian: [
-    { klip: 'pelajaran', dari: 'pasang+0.4', sampai: 'pasang+4.4', durasi: 2.4, ket: 'Ada juga soal memasangkan' },
-    { klip: 'pelajaran', dari: 'hasil', sampai: 'hasil+2', durasi: 1.8, ket: 'Ada juga soal memasangkan' },
-  ] },
-  { judul: 'Bisa Inggris juga', bagian: [
-    { klip: 'inggris', dari: 'ganti-0.4', sampai: 'ganti+1.6', durasi: 1.7, ket: 'Ganti bahasa sekali ketuk' },
-    { klip: 'inggris', dari: 'soal+0.4', sampai: 'soal+4', durasi: 2.8, ket: 'Ganti bahasa sekali ketuk' },
-  ] },
-  { judul: 'Menulis Hanzi', bagian: [
-    { klip: 'menulis', dari: 'lihat+0.2', sampai: 'lihat+3.6', durasi: 2.2, ket: 'Lihat urutan goresannya...' },
-    { klip: 'menulis', dari: 'jiplak+0.5', sampai: 'jiplak+8.7', durasi: 3.6, ket: '...lalu tulis pakai jari' },
-  ] },
-  { judul: 'Kamus di saku', bagian: [{ klip: 'kamus', dari: 'ketik-0.3', sampai: 'detail+2.4', durasi: 4.2, ket: 'Cari pakai Hanzi, pinyin, atau bahasa Indonesia' }] },
-  { judul: 'Video Call', bagian: [{ klip: 'panggilan', dari: 'dering+0.2', sampai: 'bantuan0+3.4', durasi: 4.8, ket: 'Latihan jawab teman bicara, pakai skenario. Tanpa kamera.' }] },
-  { judul: 'Ada Mode Anak', bagian: [{ klip: 'mode', dari: 0.2, sampai: 3.2, durasi: 3, ket: 'Usia 11–13: isi disaring, mikrofon tidak dipakai' }] },
-  { kartu: 'offline', durasi: 3.2, bunyi: 'match' },
-  { kartu: 'penutup', durasi: 3.4, bunyi: 'complete' },
+  { id: 'pembuka', durasi: 4.4, teks: { sapa: 'Hai, aku Momo!', isi: 'Ada kata yang ngumpet. Yuk, intip!', chips: ['Aplikasi belajar bahasa', 'Untuk usia 11–13 dan dewasa'] } },
+  { id: 'perangkat', durasi: 5.6,
+    teks: { posisi: 'atas', kicker: 'Satu aplikasi web', judul: 'Belajar di layar mana pun', isi: 'Buka di browser HP, tablet, atau laptop' },
+    layar: {
+      laptop: [{ klip: 'lpPeta', dari: 'buka-1.4' }],
+      tablet: [{ klip: 'tbPeta', dari: 'buka-1.9' }],
+      hp1: [{ klip: 'hpPeta', dari: 0.8 }],
+    } },
+  { id: 'bahasa', durasi: 6.4,
+    teks: { posisi: 'atas', kicker: 'Pilih bahasamu', judul: 'Tiga bahasa, satu aplikasi', label: ['Mandarin', 'Inggris', 'Jepang<small>Hiragana sampai N1</small>'], catatan: 'N2 dan N1 masih beta' },
+    layar: {
+      hp1: [{ klip: 'hpMandarin', dari: 'soal+0.2', suara: true }],
+      hp2: [{ klip: 'hpInggris', dari: 'soal-0.4' }],
+      hp3: [{ klip: 'hpJepang', dari: 'soal-1' }],
+    } },
+  { id: 'pelajaran', durasi: 7.6,
+    teks: { posisi: 'kiri', kicker: 'Pelajaran', judul: 'Pendek, seru,<br>langsung tahu hasilnya', lebar: true, isi: 'Dengarkan, pilih, pasangkan, lalu kumpulkan XP.', chips: ['Suara', 'Pasangkan', 'XP'] },
+    layar: { hp1: [
+      { klip: 'hpPelajaran', dari: 'dengar+0.5', sampai: 'dengar2-0.6', durasi: 3.4, suara: true },
+      { klip: 'hpPelajaran', dari: 'pasang+0.6', sampai: 'pasang+4.6', durasi: 2.2, suara: true },
+      { klip: 'hpPelajaran', dari: 'hasil', sampai: 'hasil+2', suara: true },
+    ] } },
+  { id: 'kamus', durasi: 5,
+    teks: { posisi: 'kiri', kicker: 'Kamus', judul: 'Ketemu kata baru?<br>Cari di sini', isi: 'Kamus Mandarin: cari pakai Hanzi, pinyin, atau bahasa Indonesia.' },
+    layar: { tablet: [{ klip: 'tbKamus', dari: 'ketik-0.5', sampai: 'detail+2' }] } },
+  { id: 'menulis', durasi: 6.4,
+    teks: { posisi: 'kanan', kicker: 'Menulis aksara', judul: 'Lihat goresannya,<br>lalu tulis sendiri', isi: 'Ikuti urutan goresan pakai jari atau tetikus.' },
+    layar: { tablet: [
+      { klip: 'tbMenulis', dari: 'lihat+0.3', sampai: 'lihat+3.6', durasi: 2.2 },
+      { klip: 'tbMenulis', dari: 'jiplak+0.5', sampai: 15.8, suara: true },
+    ] } },
+  { id: 'panggilan', durasi: 8.6,
+    teks: { posisi: 'kiri', kicker: 'Video Call', judul: 'Latihan ngobrol<br>bareng Momo', isi: 'Jawab dengan mengetik. Teman bicaranya berskenario, bukan orang sungguhan.', chips: ['Tanpa kamera'] },
+    layar: { laptop: [
+      { klip: 'lpPanggilan', dari: 'hub+0.3', sampai: 'hub+1.7', durasi: 1.4 },
+      { klip: 'lpPanggilan', dari: 'giliran+0.6', sampai: 'kirim0+2', durasi: 4.2, suara: true },
+      { klip: 'lpPanggilan', dari: 'ketik1', sampai: 'kirim1+2', suara: true },
+    ] } },
+  { id: 'anak', durasi: 4.2,
+    teks: { posisi: 'kiri', kicker: 'Mode Anak', judul: 'Dibuat ramah<br>untuk usia 11–13', lebar: true, isi: 'Isi dipilihkan, dan mikrofon tidak pernah dipakai.' },
+    layar: { hp1: [{ klip: 'hpMode', dari: 'pilih-1.5', sampai: 'peta+2' }] } },
+  { id: 'pasang', durasi: 5.4,
+    teks: { posisi: 'kiri', judul: 'Siap diajak belajar<br>kapan saja', lebar: true, baris: ['Bisa dipasang ke layar utama', 'Kemajuan tersimpan di perangkatmu, tanpa akun', 'Sesudah dibuka sekali, pelajaran utama bisa tanpa internet'], catatan: 'Kamus dan Jepang N4–N1 tersimpan sesudah pernah dibuka.', ikonLayar: true },
+    layar: { hp1: [{ klip: 'hpPeta', dari: 0.5 }] } },
+  { id: 'penutup', durasi: 5.4,
+    teks: { judul: 'Yuk, intip bareng Momo!', alamat: 'cilukata-web.vercel.app', isi: 'Buka di browser HP, tablet, atau laptop' },
+    layar: {
+      laptop: [{ klip: 'lpPeta', dari: 'buka+1.5' }],
+      tablet: [{ klip: 'tbMenulis', dari: 'lihat+4' }],
+      hp1: [{ klip: 'hpMode', dari: 'peta+0.5', sampai: 'peta+1.5' }],
+    } },
 ];
 
 /** Tutorial (target 90-120 detik). `nomor` = nomor langkah. */

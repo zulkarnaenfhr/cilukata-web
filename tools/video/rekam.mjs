@@ -13,7 +13,7 @@ const PROYEK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..
 export const SITUS = 'https://cilukata-web.vercel.app/';
 
 /** Membuat perekam untuk satu sesi Chrome. */
-function buatPerekam(chrome, folder) {
+export function buatPerekam(chrome, folder) {
   const { kirim, jalankan } = chrome;
   let klip = null;
 
@@ -121,18 +121,18 @@ function buatPerekam(chrome, folder) {
 }
 
 // ---- potongan ekspresi untuk mencari tombol ----
-const tombol = (teks) => `[...document.querySelectorAll('button')].find((b) => !b.disabled && b.textContent.trim() === ${JSON.stringify(teks)})`;
-const tombolAwal = (teks) => `[...document.querySelectorAll('button')].find((b) => !b.disabled && b.textContent.trim().startsWith(${JSON.stringify(teks)}))`;
+export const tombol = (teks) => `[...document.querySelectorAll('button')].find((b) => !b.disabled && b.textContent.trim() === ${JSON.stringify(teks)})`;
+export const tombolAwal = (teks) => `[...document.querySelectorAll('button')].find((b) => !b.disabled && b.textContent.trim().startsWith(${JSON.stringify(teks)}))`;
 const tab = (teks) => `[...document.querySelectorAll('nav a, nav button')].find((b) => b.textContent.trim() === ${JSON.stringify(teks)})`;
 
 // ---- kunci jawaban dari materi ----
 /** Semua soal sebuah berkas materi, dipakai mencari jawaban benar (opsi pertama). */
-function bacaSoal(berkas) {
+export function bacaSoal(berkas) {
   const materi = JSON.parse(fs.readFileSync(path.join(PROYEK, 'public/data', berkas), 'utf8'));
   return materi.sections.flatMap((s) => s.units).flatMap((u) => u.lessons);
 }
 
-const sudah = new Set();
+export const sudah = new Set();
 
 /** Menjawab soal yang sedang tampil dengan benar. Mengembalikan jenisnya. */
 async function jawab(p, pelajaran) {
@@ -176,7 +176,7 @@ async function jawab(p, pelajaran) {
 }
 
 /** Menjawab, memeriksa, dan lanjut satu soal. */
-async function satuSoal(p, pelajaran, { diamUmpan = 1.4, diamSoal = 1 } = {}) {
+export async function satuSoal(p, pelajaran, { diamUmpan = 1.4, diamSoal = 1 } = {}) {
   await p.diam(diamSoal);
   const jenis = await jawab(p, pelajaran);
   if (jenis === 'info' || jenis === 'match') {
@@ -193,7 +193,7 @@ async function satuSoal(p, pelajaran, { diamUmpan = 1.4, diamSoal = 1 } = {}) {
 }
 
 /** Membuka pelajaran lewat peta: ketuk kartu pelajaran pertama lalu "Mulai". */
-async function bukaPelajaran(p) {
+export async function bukaPelajaran(p) {
   await p.ketuk(`document.querySelector('[data-pelajaran]')`);
   await p.diam(0.9);
   await p.ketuk(tombol('Mulai'));
@@ -201,7 +201,7 @@ async function bukaPelajaran(p) {
 }
 
 /** Keluar dari pelajaran yang sedang berjalan. */
-async function keluarPelajaran(p) {
+export async function keluarPelajaran(p) {
   await p.jalankan(`document.querySelector('[aria-label="Tutup pelajaran"]')?.click()`);
   await tidur(300);
   await p.jalankan(`[...document.querySelectorAll('[role=alertdialog] button')].find((b) => b.textContent === 'Keluar')?.click()`);
@@ -223,7 +223,7 @@ async function goresanAksara(p, ch) {
 const zh = bacaSoal('course.json');
 const en = bacaSoal('course_en.json');
 
-const KLIP = {
+export const KLIP = {
   // Pemakaian pertama: pilih mode, lalu peta belajar.
   async mode(p) {
     await p.diam(3.2);

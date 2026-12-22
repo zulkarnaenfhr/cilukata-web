@@ -19,7 +19,7 @@ npm run build         # bangun ke folder dist/ (environment.prod.ts)
 npm run build:dev     # bangun dengan environment.dev.ts
 npm run preview       # menjalankan hasil bangun
 npm run uji:offline   # uji offline dan pembaruan di Chrome sungguhan (setelah npm run build)
-npm run bangun-video  # buat video promosi dan tutorial ke promosi/ (macOS, Chrome, swift; tambah -- --rekam untuk rekam ulang situs)
+npm run bangun-video  # buat video promosi dan tutorial ke promosi/ (lihat bagian Video; -- promosi atau -- tutorial untuk salah satu)
 npm run bangun-ikon   # buat ulang ikon PNG dari public/icons/ikon.svg (Chrome dan sips)
 npm run bangun-pinyin # buat ulang tabel pinyin dari repo iOS
 npm run bangun-kamus  # buat ulang potongan kamus di public/data/kamus dari repo iOS (Python 3)
@@ -30,6 +30,16 @@ npm run salin-materi  # salin ulang materi dari repo iOS (hanya bila materi di i
 npm run ekstrak-panggilan # buat ulang data Video Call dari kode Swift repo iOS (macOS, swiftc)
 SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih lama)
 ```
+
+## Video
+`npm run bangun-video` (butuh macOS, Google Chrome, swift; tidak mengunduh apa pun) membuat dua berkas di `promosi/` (tidak masuk repositori). Tambah `-- --rekam` untuk merekam ulang situs terbit; tanpa itu rekaman di folder sementara (`VIDEO_TMP`) dipakai lagi.
+
+| Video | Bentuk | Berkas pembuat di `tools/video/` |
+|---|---|---|
+| `cilukata-promosi.mp4` | lanskap 1920x1080, sekitar 1 menit, bingkai HP/tablet/laptop generik, lagu latar buatan sendiri | `naskah.mjs` (teks dan urutan), `rekam-iklan.mjs`, `iklan.html` (letak), `iklan.mjs`, `musik.mjs` |
+| `cilukata-tutorial.mp4` | tegak 1080x1920, layar HP, efek suara aplikasi | `naskah.mjs`, `rekam.mjs`, `panggung.html`, `susun.mjs` |
+
+Keduanya dirakit `rakit.swift`; `intip.swift` mengeluarkan bingkai dari MP4 untuk diperiksa. Klaim di teks video (pasang ke layar utama, offline, Mode Anak, Video Call) harus tetap cocok dengan aplikasi.
 
 ## Struktur
 ```

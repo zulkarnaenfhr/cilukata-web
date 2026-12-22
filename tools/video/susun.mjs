@@ -14,7 +14,7 @@ const jepit = (x) => Math.min(1, Math.max(0, x));
 const bulat = (x) => Math.round(x * 1000) / 1000;
 
 /** Mengubah 'penanda+1.2' atau angka menjadi detik di dalam klip. */
-function waktuKlip(klip, nilai) {
+export function waktuKlip(klip, nilai) {
   if (typeof nilai === 'number') return nilai;
   const [, nama, geser] = nilai.match(/^([a-zA-Z]+\d?)([+-][\d.]+)?$/);
   if (!(nama in klip.tanda)) throw new Error(`Penanda tidak ada: ${nama}`);
@@ -49,7 +49,7 @@ function garisWaktu(naskah, klip) {
 }
 
 /** Foto layar klip pada detik `t`. */
-function fotoPada(klip, t, folder) {
+export function fotoPada(klip, t, folder) {
   let pilih = klip.bingkai[0];
   for (const b of klip.bingkai) { if (b.t > t) break; pilih = b; }
   return pathToFileURL(path.join(folder, pilih.file)).href;
@@ -94,7 +94,7 @@ function keadaan({ potongan }, t, folder) {
 }
 
 /** Membaca WAV PCM 16-bit mono 44,1 kHz (format efek suara aplikasi). */
-function bacaWav(berkas) {
+export function bacaWav(berkas) {
   const b = fs.readFileSync(berkas);
   let i = 12;
   while (i < b.length) {

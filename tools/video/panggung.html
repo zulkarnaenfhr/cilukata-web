@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Panggung video 1080x1920: judul dan keterangan di atas, layar HP di bawahnya, plus kartu buatan (pembuka,
+<!-- Panggung video tutorial 1080x1920: judul dan keterangan di atas, layar HP di bawahnya, plus kartu buatan (judul,
      petunjuk pasang, penutup). susun.mjs memanggil gambar(keadaan) untuk tiap bingkai lalu memfotonya.
      Warna mengikuti tema aplikasi (src/base/helper/constants/tema.constants.ts). -->
 <html lang="id">
@@ -69,9 +69,6 @@ const layarUtama = (t, a) => `<div class="utama" ${muncul(t, a)}><div></div><div
 
 /** Isi tiap kartu menurut waktu `t` (detik sejak kartu tampil). */
 const KARTU = {
-  pembuka: (t) => `<img class="ikon" src="${IKON}" alt="" ${muncul(t, 0)}><div class="besar" ${muncul(t, 0.25)}>Cilukata</div>
-    <div class="sedang" ${muncul(t, 0.6)}>Belajar Mandarin &amp; Inggris<br>sambil intip-intip</div>
-    <div class="deret" ${muncul(t, 1.1)}><div class="chip">Langsung di browser</div><div class="chip">Tanpa akun</div></div>`,
   judulTutorial: (t) => `<img class="ikon" src="${IKON}" alt="" ${muncul(t, 0)}><div class="sedang" ${muncul(t, 0.25)}>Cara pakai Cilukata</div>
     <div class="kecil" ${muncul(t, 0.7)}>9 langkah, dari buka alamat sampai simpan cadangan</div>`,
   alamat: (t) => `<div class="nomor">Langkah 1 dari 9</div><div class="sedang">Buka alamatnya</div>
@@ -89,9 +86,6 @@ const KARTU = {
     ${baris(t, 3.3, 3, 'Ketuk “Instal” atau “Tambahkan”', 'centang')}
     ${layarUtama(t, 4.7)}
     <div class="catatan">Ilustrasi. Tampilan di HP-mu bisa sedikit beda.</div>`,
-  offline: (t) => `<div class="sedang" ${muncul(t, 0)}>Pasang di layar utama</div>${layarUtama(t, 0.3)}
-    <div class="sedang" ${muncul(t, 1.1)}>Bisa dipakai offline</div>
-    <div class="kecil" ${muncul(t, 1.5)}>Sesudah dibuka sekali, pelajaran tetap jalan tanpa internet</div>`,
   penutup: (t) => `<img class="ikon" src="${IKON}" alt="" ${muncul(t, 0)}><div class="besar" ${muncul(t, 0.2)}>Cilukata</div>
     <div class="sedang" ${muncul(t, 0.5)}>Yuk, cobain!</div><div class="url" ${muncul(t, 0.9)}>${URL_APP}</div>
     <div class="kecil" ${muncul(t, 1.4)}>Buka di HP, tablet, atau laptop</div>`,
