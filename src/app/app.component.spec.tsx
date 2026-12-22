@@ -61,6 +61,12 @@ describe('aturan tata letak (CSS)', () => {
     }
   });
 
+  it('ponsel miring: panel umpan dua kolom dan bilah bawah soal dirapatkan', () => {
+    expect(pendek).toMatch(/\.umpan\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*minmax\(0, 1fr\) auto/);
+    expect(pendek).toMatch(/\.umpan > \.btn\s*\{[^}]*grid-column:\s*2/);
+    expect(pendek).toMatch(/\.layar\.pelajaran-layar:not\(\.telepon\) > \.pel__bawah\s*\{[^}]*flex-direction:\s*row/);
+  });
+
   it('fokus papan tombol terlihat dan gerakan dikurangi bila diminta', () => {
     expect(css).toMatch(/:focus-visible\s*\{[^}]*outline:\s*3px/);
     expect(css).toContain('prefers-reduced-motion: reduce');

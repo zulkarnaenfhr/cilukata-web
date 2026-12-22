@@ -7,3 +7,10 @@
 @media (min-width: 900px) {
   .layar.pelajaran-layar { box-shadow: 0 0 0 2px var(--nonaktif); }
 }
+/* Layar pendek (ponsel dimiringkan): jarak dirapatkan, dan tombol bawah soal berjajar satu baris. */
+@media (max-height: 500px) {
+  .pel__isi { padding-top: 8px; padding-bottom: 12px; }
+  .pel__bawah { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .layar.pelajaran-layar:not(.telepon) > .pel__bawah { flex-direction: row; align-items: center; }
+  .layar.pelajaran-layar:not(.telepon) > .pel__bawah > .btn { flex: 1; min-height: 44px; }
+}
