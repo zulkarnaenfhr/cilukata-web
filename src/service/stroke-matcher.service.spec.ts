@@ -1,6 +1,7 @@
 // Tes penilai goresan (port `StrokeMatcher` iOS): bentuk, posisi, arah, dan panjang harus cukup dekat.
 import { describe, expect, it } from 'vitest';
 import type { Titik } from '@base/entity/kamus.model';
+import { aksaraJepang } from '@base/helper/testing/goresan.testing';
 import { kamusNyata } from '@base/helper/testing/kamus.testing';
 import { PemuatKamus } from '@resolver/kamus.resolver';
 import { HanziDB } from './hanzi-db.service';
@@ -39,5 +40,17 @@ describe('goresanCocok', () => {
     const data = (await new HanziDB(new PemuatKamus(kamusNyata), false).strokes('永'))!;
     for (const g of data.medians) expect(goresanCocok(g, g)).toBe(true);
     expect(goresanCocok(data.medians[0]!, data.medians[data.medians.length - 1]!)).toBe(false);
+  });
+
+  it('goresan lingkaran (handakuten) lolos walau awal dan akhirnya bertemu', () => {
+    const bulat = aksaraJepang().filter((a) => 'ぱぴぷぺぽパピプペポ'.includes(a.ch));
+    expect(bulat).toHaveLength(10);
+    for (const { ch, medians } of bulat) {
+      const lingkaran = medians[medians.length - 1]!;
+      expect(goresanCocok(lingkaran, lingkaran), ch).toBe(true);
+      expect(goresanCocok(geser(lingkaran, 30, -30), lingkaran), ch).toBe(true);
+      // Garis lurus di tempat lain tetap ditolak.
+      expect(goresanCocok(DATAR, lingkaran), ch).toBe(false);
+    }
   });
 });
