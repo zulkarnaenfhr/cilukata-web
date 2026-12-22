@@ -25,10 +25,11 @@ export async function tunggu(nama, fungsi, batasMs = 20000) {
 /** Menjalankan Chrome dan menyambung ke satu halaman. Panggil `tutup()` sesudah selesai. */
 export async function bukaChrome({ lebar, tinggi, skala, hp = false }) {
   const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'cilukata-video-profil-'));
-  const port = 9300 + Math.floor(Math.random() * 600);
   const proses = spawn(CHROME, ['--headless=new', '--no-first-run', '--hide-scrollbars', '--allow-file-access-from-files',
-    `--user-data-dir=${profil}`, `--remote-debugging-port=${port}`, 'about:blank'], { stdio: 'ignore' });
+    `--user-data-dir=${profil}`, '--remote-debugging-port=0', 'about:blank'], { stdio: 'ignore' });
+  // Port dipilih Chrome sendiri dan dibaca dari profilnya, supaya tidak pernah menyambung ke Chrome lain yang sedang jalan.
   const daftar = await tunggu('Chrome siap', async () => {
+    const [port] = fs.readFileSync(path.join(profil, 'DevToolsActivePort'), 'utf8').split('\n');
     const d = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     return d.some((t) => t.type === 'page') && d;
   });

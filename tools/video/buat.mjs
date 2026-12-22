@@ -1,6 +1,6 @@
 // Pembuat video Cilukata Web (30 fps, H.264 + AAC):
 //   promosi  : lanskap 1920x1080, tiga perangkat, lagu latar buatan sendiri (iklan.mjs)
-//   tutorial : tegak 1080x1920, layar HP, efek suara aplikasi (susun.mjs)
+//   tutorial : tegak 1080x1920, layar HP berlangkah, lagu latar pelan dan efek suara (susun.mjs)
 // Butuh: macOS, Google Chrome terpasang, /usr/bin/swift, Node 20. Tidak mengunduh apa pun.
 //
 // Pemakaian:  node --experimental-websocket tools/video/buat.mjs [promosi|tutorial ...] [--rekam]
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { susunIklan } from './iklan.mjs';
 import { PROMOSI, TUTORIAL } from './naskah.mjs';
 import { rekamIklan } from './rekam-iklan.mjs';
-import { rekamSemua } from './rekam.mjs';
+import { rekamTutorial } from './rekam-tutorial.mjs';
 import { susun } from './susun.mjs';
 
 const PROYEK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -22,7 +22,7 @@ const folder = path.resolve(process.env.VIDEO_TMP ?? path.join(os.tmpdir(), 'cil
 /** Tiap video punya perekam, berkas klip, dan penyusunnya sendiri. */
 const VIDEO = {
   promosi: { naskah: PROMOSI, klip: 'klip-iklan.json', rekam: rekamIklan, susun: (keluar) => susunIklan(PROMOSI, folder, keluar) },
-  tutorial: { naskah: TUTORIAL, klip: 'klip.json', rekam: rekamSemua, susun: (keluar) => susun('tutorial', TUTORIAL, folder, keluar) },
+  tutorial: { naskah: TUTORIAL, klip: 'klip.json', rekam: rekamTutorial, susun: (keluar) => susun('tutorial', TUTORIAL, folder, keluar) },
 };
 const minta = process.argv.slice(2).filter((a) => a !== '--rekam');
 const nama = minta.length ? minta : Object.keys(VIDEO);

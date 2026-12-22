@@ -1,15 +1,18 @@
-// Menyusun bingkai video: naskah + klip rekaman -> foto panggung.html per bingkai (30 fps) + trek efek suara
-// -> dirakit jadi MP4 oleh rakit.swift. Bingkai yang sama persis hanya difoto sekali.
+// Menyusun video tutorial: naskah TUTORIAL + klip rekaman -> foto panggung.html per bingkai (30 fps) + lagu latar
+// buatan sendiri (pelan) dan efek suara aplikasi -> dirakit jadi MP4 oleh rakit.swift. Bingkai yang sama persis
+// hanya difoto sekali. Juga berisi alat yang dipakai bersama penyusun promosi (iklan.mjs).
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { bukaChrome, tunggu } from './chrome.mjs';
+import { LAJU, buatMusik, keWav, wus } from './musik.mjs';
 
 const SINI = path.dirname(fileURLToPath(import.meta.url));
 const PROYEK = path.resolve(SINI, '../..');
 const FPS = 30;
 const PINDAH = 0.35; // lama transisi (detik)
+const CEPAT = 1.4; // rekaman diputar paling lambat secepat ini bila naskah tidak menentukan lamanya
 const jepit = (x) => Math.min(1, Math.max(0, x));
 const bulat = (x) => Math.round(x * 1000) / 1000;
 
@@ -21,31 +24,46 @@ export function waktuKlip(klip, nilai) {
   return klip.tanda[nama] + Number(geser ?? 0);
 }
 
-/** Menghamparkan naskah ke garis waktu: daftar potongan bertanda waktu mulai dan akhir. */
-function garisWaktu(naskah, klip) {
+/** Lama paling singkat sebuah keterangan tampil (detik), menurut banyaknya kata. */
+const lamaBaca = (teks) => Math.max(3.6, 1.2 + 0.33 * teks.split(/\s+/).length);
+
+/** Akhir bawaan sebuah potongan: penanda berikutnya di klip itu, atau ujung klip. */
+const akhirBawaan = (klip, dari) => Math.min(klip.durasi, ...Object.values(klip.tanda).filter((t) => t > dari + 0.01));
+
+/**
+ * Menghamparkan naskah ke garis waktu: daftar potongan bertanda waktu mulai dan akhir. Rekaman dipercepat `CEPAT`
+ * kali (atau sampai pas dengan `durasi` di naskah), tidak pernah diperlambat; bila keterangannya butuh waktu lebih
+ * lama, gambar terakhirnya ditahan.
+ */
+export function garisWaktu(naskah, klip) {
   let t = 0;
   const potongan = [];
   const bunyi = [];
+  const ganti = []; // waktu pergantian langkah, untuk bunyi "wus"
   for (const [urutan, adegan] of naskah.entries()) {
     if (adegan.bunyi) bunyi.push({ t: t + 0.05, nama: adegan.bunyi });
     const mulaiAdegan = t;
+    if (urutan > 0) ganti.push(t);
     const daftar = adegan.kartu ? [{ durasi: adegan.durasi }] : adegan.bagian;
     for (const [i, b] of daftar.entries()) {
-      const p = { urutan, adegan, mulaiAdegan, mulai: t, akhir: t + b.durasi, awalAdegan: i === 0, ket: b.ket };
+      const p = { urutan, adegan, mulaiAdegan, mulai: t, awalAdegan: i === 0, ket: b.ket };
+      let durasi = b.durasi;
       if (!adegan.kartu) {
         const k = klip[b.klip];
         if (!k) throw new Error(`Klip belum direkam: ${b.klip}`);
         p.klip = k;
         p.dari = waktuKlip(k, b.dari);
-        p.sampai = waktuKlip(k, b.sampai);
-        p.laju = (p.sampai - p.dari) / b.durasi;
+        p.sampai = b.sampai === undefined ? akhirBawaan(k, p.dari) : waktuKlip(k, b.sampai);
+        durasi ??= Math.max((p.sampai - p.dari) / CEPAT, lamaBaca(b.ket));
+        p.laju = Math.max(1, (p.sampai - p.dari) / durasi);
         for (const s of k.suara) if (s.t >= p.dari && s.t < p.sampai) bunyi.push({ t: t + (s.t - p.dari) / p.laju, nama: s.nama });
       }
+      p.akhir = t + durasi;
       potongan.push(p);
       t = p.akhir;
     }
   }
-  return { potongan, bunyi, durasi: t };
+  return { potongan, bunyi, ganti, durasi: t, jumlah: Math.max(...naskah.map((a) => a.nomor ?? 0)) };
 }
 
 /** Foto layar klip pada detik `t`. */
@@ -56,18 +74,25 @@ export function fotoPada(klip, t, folder) {
 }
 
 /** Keadaan panggung pada detik `t` video. */
-function keadaan({ potongan }, t, folder) {
+function keadaan({ potongan, jumlah }, t, folder) {
   const i = potongan.findIndex((p) => t < p.akhir);
   const p = potongan[i < 0 ? potongan.length - 1 : i];
   const sebelum = potongan[(i < 0 ? potongan.length - 1 : i) - 1];
   const sejak = t - p.mulai;
   const sejakAdegan = t - p.mulaiAdegan;
 
-  /** Layar HP sebuah potongan pada detik ke-`d` di dalamnya. */
+  /** Layar HP sebuah potongan pada detik ke-`d` di dalamnya, dengan sorotan tombol dan bulatan sentuhnya. */
   const hp = (q, d) => {
     const waktu = q.dari + Math.min(d * q.laju, q.sampai - q.dari - 0.001);
-    const ketuk = q.klip.ketuk.find((k) => waktu >= k.t && waktu < k.t + 0.5 && k.t >= q.dari - 0.3);
-    return { layar: fotoPada(q.klip, waktu, folder), ketuk: ketuk ? { x: ketuk.x, y: ketuk.y, k: bulat((waktu - ketuk.t) / 0.5) } : null };
+    const milik = q.klip.ketuk.filter((k) => k.t >= q.dari - 0.3);
+    const ketuk = milik.find((k) => !k.tanpaKlik && waktu >= k.t && waktu < k.t + 0.5);
+    // Sorotan hilang sesaat sebelum klik: foto terakhir sebelum klik bisa sudah memuat layar berikutnya.
+    const sorot = milik.find((k) => k.kotak && waktu >= k.mulai && waktu < k.t - 0.05);
+    return {
+      layar: fotoPada(q.klip, waktu, folder),
+      ketuk: ketuk ? { x: ketuk.x, y: ketuk.y, k: bulat((waktu - ketuk.t) / 0.5) } : null,
+      sorot: sorot ? { ...sorot.kotak, masuk: bulat(jepit((waktu - sorot.mulai) / 0.2)), t: bulat(waktu - sorot.mulai) } : null,
+    };
   };
   const diam = (q) => ({ judul: q.adegan.judul, ket: q.ket, nomor: q.adegan.nomor ?? 0, teksA: 1, ketA: 1, campur: 1, ...hp(q, q.akhir - q.mulai) });
 
@@ -76,7 +101,7 @@ function keadaan({ potongan }, t, folder) {
     const alpha = sebelum ? bulat(jepit(sejak / PINDAH)) : 1;
     const bawah = alpha < 1 && sebelum && !sebelum.adegan.kartu ? diam(sebelum) : null;
     const tKartu = bulat(Math.min(sejak, 6.5));
-    return { hp: bawah, kartu: { id: p.adegan.kartu, t: tKartu, alpha } };
+    return { jumlah, hp: bawah, kartu: { id: p.adegan.kartu, t: tKartu, alpha } };
   }
   const isi = hp(p, sejak);
   const sambung = sebelum && !sebelum.adegan.kartu;
@@ -90,7 +115,7 @@ function keadaan({ potongan }, t, folder) {
   // Kartu sebelumnya memudar keluar.
   const kartu = sebelum?.adegan.kartu && sejak < PINDAH
     ? { id: sebelum.adegan.kartu, t: bulat(Math.min(sebelum.akhir - sebelum.mulai, 6.5)), alpha: bulat(1 - sejak / PINDAH) } : null;
-  return { hp: h, kartu };
+  return { jumlah, hp: h, kartu };
 }
 
 /** Membaca WAV PCM 16-bit mono 44,1 kHz (format efek suara aplikasi). */
@@ -106,21 +131,32 @@ export function bacaWav(berkas) {
   throw new Error(`Data suara tidak ketemu: ${berkas}`);
 }
 
-/** Mencampur efek suara ke satu WAV sepanjang video. */
-function tulisSuara(bunyi, durasi, berkas) {
-  const laju = 44100;
-  const n = Math.round(durasi * laju);
-  const campur = new Int16Array(n);
-  for (const s of bunyi) {
+/** Lagu latar yang pelan, bunyi pergantian langkah, dan efek suara aplikasi menjadi satu WAV. */
+function tulisSuara(garis, durasi, berkas) {
+  const campur = buatMusik(durasi, { ramaiSampai: durasi - 6 });
+  let maks = 0;
+  for (const kanal of campur) for (const v of kanal) maks = Math.max(maks, Math.abs(v));
+  // Musik jauh lebih pelan daripada di promosi (puncak 0,7) supaya teks enak dibaca.
+  for (const kanal of campur) for (let i = 0; i < kanal.length; i += 1) kanal[i] *= 0.22 / maks;
+  for (const t of garis.ganti) wus(campur, t - 0.15, 0.035);
+  for (const s of garis.bunyi) {
     const data = bacaWav(path.join(PROYEK, 'public/sounds', `${s.nama}.wav`));
-    const awal = Math.round(s.t * laju);
-    for (let i = 0; i < data.length && awal + i < n; i += 1) campur[awal + i] = Math.max(-32768, Math.min(32767, campur[awal + i] + data[i] * 0.7));
+    const awal = Math.round(s.t * LAJU);
+    for (let i = 0; i < data.length && awal + i < campur[0].length; i += 1) {
+      const v = data[i] / 32768 * 0.42;
+      campur[0][awal + i] += v;
+      campur[1][awal + i] += v;
+    }
   }
-  const kepala = Buffer.alloc(44);
-  kepala.write('RIFF'); kepala.writeUInt32LE(36 + n * 2, 4); kepala.write('WAVEfmt ', 8); kepala.writeUInt32LE(16, 16);
-  kepala.writeUInt16LE(1, 20); kepala.writeUInt16LE(1, 22); kepala.writeUInt32LE(laju, 24); kepala.writeUInt32LE(laju * 2, 28);
-  kepala.writeUInt16LE(2, 32); kepala.writeUInt16LE(16, 34); kepala.write('data', 36); kepala.writeUInt32LE(n * 2, 40);
-  fs.writeFileSync(berkas, Buffer.concat([kepala, Buffer.from(campur.buffer)]));
+  maks = 0;
+  for (const kanal of campur) for (const v of kanal) maks = Math.max(maks, Math.abs(v));
+  fs.writeFileSync(berkas, keWav(campur, Math.min(0.9, maks)));
+}
+
+/** Panda maskot (sama dengan ikon aplikasi), tanpa latar kotaknya. */
+export function panda() {
+  const svg = fs.readFileSync(path.join(PROYEK, 'public/icons/ikon.svg'), 'utf8');
+  return `<svg viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg">${svg.match(/<g[^>]*>([\s\S]*)<\/g>/)[1].replace(/^/, '<g transform="translate(0 2)">')}</g></svg>`;
 }
 
 /** Membuat satu MP4 dari naskah. */
@@ -138,6 +174,7 @@ export async function susun(nama, naskah, folder, keluar) {
   try {
     await chrome.kirim('Page.navigate', { url: pathToFileURL(path.join(SINI, 'panggung.html')).href });
     await tunggu('panggung siap', () => chrome.jalankan('typeof gambar === "function"'));
+    await chrome.jalankan(`siapkan(${JSON.stringify({ panda: panda() })})`);
     let sidik = '';
     for (let n = 0; n < total; n += 1) {
       const k = JSON.stringify(keadaan(garis, n / FPS, folder));
@@ -153,9 +190,9 @@ export async function susun(nama, naskah, folder, keluar) {
     await chrome.tutup();
   }
   const suara = path.join(folder, `${nama}.wav`);
-  tulisSuara(garis.bunyi, total / FPS, suara);
+  tulisSuara(garis, total / FPS, suara);
   const daftar = path.join(folder, `${nama}.json`);
   fs.mkdirSync(path.dirname(keluar), { recursive: true });
-  fs.writeFileSync(daftar, JSON.stringify({ fps: FPS, lebar: 1080, tinggi: 1920, bingkai, suara, keluar }));
+  fs.writeFileSync(daftar, JSON.stringify({ fps: FPS, lebar: 1080, tinggi: 1920, bingkai, suara, keluar, kanal: 2, bitrate: 3_000_000 }));
   execFileSync('/usr/bin/swift', ['-suppress-warnings', path.join(SINI, 'rakit.swift'), daftar], { stdio: 'inherit' });
 }

@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { bukaChrome, tunggu } from './chrome.mjs';
 import { LAJU, buatMusik, keWav, wus } from './musik.mjs';
 import { PERANGKAT } from './rekam-iklan.mjs';
-import { bacaWav, fotoPada, waktuKlip } from './susun.mjs';
+import { bacaWav, fotoPada, panda, waktuKlip } from './susun.mjs';
 
 const SINI = path.dirname(fileURLToPath(import.meta.url));
 const PROYEK = path.resolve(SINI, '../..');
@@ -91,12 +91,6 @@ function tulisSuara(garis, durasi, berkas) {
     }
   }
   fs.writeFileSync(berkas, keWav(campur));
-}
-
-/** Panda maskot (sama dengan ikon aplikasi), tanpa latar kotaknya. */
-function panda() {
-  const svg = fs.readFileSync(path.join(PROYEK, 'public/icons/ikon.svg'), 'utf8');
-  return `<svg viewBox="0 0 100 92" xmlns="http://www.w3.org/2000/svg">${svg.match(/<g[^>]*>([\s\S]*)<\/g>/)[1].replace(/^/, '<g transform="translate(0 2)">')}</g></svg>`;
 }
 
 /** Membuat MP4 promosi. */

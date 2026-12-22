@@ -37,9 +37,9 @@ SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih
 | Video | Bentuk | Berkas pembuat di `tools/video/` |
 |---|---|---|
 | `cilukata-promosi.mp4` | lanskap 1920x1080, sekitar 1 menit, bingkai HP/tablet/laptop generik, lagu latar buatan sendiri | `naskah.mjs` (teks dan urutan), `rekam-iklan.mjs`, `iklan.html` (letak), `iklan.mjs`, `musik.mjs` |
-| `cilukata-tutorial.mp4` | tegak 1080x1920, layar HP, efek suara aplikasi | `naskah.mjs`, `rekam.mjs`, `panggung.html`, `susun.mjs` |
+| `cilukata-tutorial.mp4` | tegak 1080x1920, sekitar 3,5 menit, 11 langkah bernomor, layar HP dengan sorotan tombol, lagu latar pelan | `naskah.mjs`, `rekam-tutorial.mjs` (alat rekam di `rekam.mjs`), `panggung.html`, `susun.mjs` |
 
-Keduanya dirakit `rakit.swift`; `intip.swift` mengeluarkan bingkai dari MP4 untuk diperiksa. Klaim di teks video (pasang ke layar utama, offline, Mode Anak, Video Call) harus tetap cocok dengan aplikasi.
+Keduanya dirakit `rakit.swift`; `intip.swift` mengeluarkan bingkai dari MP4 untuk diperiksa. Klaim di teks video (pasang ke layar utama, offline, Mode Anak, Video Call) harus tetap cocok dengan aplikasi. Saat merekam tutorial, hanya mesin pengenal suara browser yang ditiru (Chrome tanpa tampilan tidak punya mikrofon).
 
 ## Struktur
 ```

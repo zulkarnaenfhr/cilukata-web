@@ -63,46 +63,74 @@ export const PROMOSI = [
     } },
 ];
 
-/** Tutorial (target 90-120 detik). `nomor` = nomor langkah. */
+/** Tutorial (target 2-3,5 menit). `nomor` = nomor langkah; `ket` = teks yang dibaca selama potongan itu. */
 export const TUTORIAL = [
-  { kartu: 'judulTutorial', durasi: 3.5 },
-  { kartu: 'alamat', nomor: 1, durasi: 5.5, bunyi: 'match' },
-  { nomor: 2, judul: 'Pilih mode', bunyi: 'match', bagian: [
-    { klip: 'mode', dari: 0.4, sampai: 'peta', durasi: 3.8, ket: 'Anak (11–13) atau Dewasa. Bisa diganti di Profil.' },
-    { klip: 'mode', dari: 'peta', sampai: 9.6, durasi: 3.8, ket: 'Ini peta belajarmu' },
+  { kartu: 'judulTutorial', durasi: 4 },
+  { kartu: 'alamat', nomor: 1, durasi: 7, bunyi: 'match' },
+
+  { nomor: 2, judul: 'Pilih mode', bagian: [
+    { klip: 'mode', dari: 'layar', durasi: 3.8, ket: 'Siapa yang main? Ada mode Anak (11–13) dan Dewasa.' },
+    { klip: 'mode', dari: 'pilih', ket: 'Kita coba Anak: mikrofon tidak dipakai. Bisa diganti di Profil.' },
   ] },
-  { kartu: 'pasangIphone', nomor: 3, durasi: 7.5, bunyi: 'match' },
-  { kartu: 'pasangAndroid', nomor: 3, durasi: 7.5 },
-  { nomor: 4, judul: 'Pilih bahasa', bunyi: 'match', bagian: [
-    { klip: 'inggris', dari: 0.2, sampai: 'ganti', durasi: 2.2, ket: 'Di atas peta: Mandarin atau Inggris' },
-    { klip: 'inggris', dari: 'ganti', sampai: 'buka-0.3', durasi: 3.6, ket: 'Kemajuan tiap bahasa tersimpan sendiri' },
+
+  { nomor: 3, judul: 'Pilih bahasa', bagian: [
+    { klip: 'bahasa', dari: 'inggris', sampai: 'mandarin', ket: 'Di atas peta: Mandarin, Inggris, atau Jepang (Dasar sampai N3; N2, N1 beta).' },
+    { klip: 'bahasa', dari: 'mandarin', ket: 'Kemajuan tiap bahasa tersimpan sendiri. Kita lanjut Mandarin.' },
   ] },
-  { nomor: 5, judul: 'Kerjakan pelajaran', bunyi: 'match', bagian: [
-    { klip: 'pelajaran', dari: 0.3, sampai: 'materi', durasi: 3.4, ket: 'Ketuk pelajaran, lalu ketuk Mulai' },
-    { klip: 'pelajaran', dari: 'materi', sampai: 'dengar', durasi: 4, ket: 'Baca materinya, dengar contohnya' },
-    { klip: 'pelajaran', dari: 'dengar', sampai: 'dengar2', durasi: 5.6, ket: 'Pilih jawaban, ketuk Periksa, lalu Lanjut' },
-    { klip: 'pelajaran', dari: 'pasang', sampai: 'hasil', durasi: 4.6, ket: 'Pasangkan yang cocok' },
-    { klip: 'pelajaran', dari: 'hasil', sampai: 'hasil+2.8', durasi: 3.2, ket: 'Selesai! XP dan akurasimu muncul' },
+
+  { nomor: 4, judul: 'Mulai pelajaran', bagian: [
+    { klip: 'pelajaran', dari: 'peta', sampai: 'materi', ket: 'Di peta belajar, ketuk pelajaran pertama, lalu Mulai.' },
+    { klip: 'pelajaran', dari: 'materi', ket: 'Baca materinya, lalu ketuk Lanjut.' },
   ] },
-  { nomor: 6, judul: 'Pakai kamus', bunyi: 'match', bagian: [
-    { klip: 'kamus', dari: 0.4, sampai: 'detail-0.4', durasi: 4.6, ket: 'Buka tab Kamus, ketik kata yang dicari' },
-    { klip: 'kamus', dari: 'detail-0.4', sampai: 'huruf', durasi: 4.4, ket: 'Ketuk hasilnya: arti, suara, contoh' },
-    { klip: 'kamus', dari: 'huruf', sampai: 'huruf+6', durasi: 3.8, ket: 'Tiap aksara punya urutan goresan' },
+
+  { nomor: 5, judul: 'Jawab soal', bagian: [
+    { klip: 'pelajaran', dari: 'dengar', ket: 'Dengarkan, pilih jawaban, ketuk Periksa, lalu Lanjut.' },
+    { klip: 'pelajaran', dari: 'salah', ket: 'Salah tidak apa-apa: jawaban benar ditunjukkan, soalnya muncul lagi nanti.' },
+    { klip: 'pelajaran', dari: 'pasang', ket: 'Soal memasangkan: ketuk kiri, lalu pasangannya di kanan.' },
+    { klip: 'pelajaran', dari: 'hasil', durasi: 4.5, ket: 'Selesai! Lihat XP, akurasi, dan waktumu.' },
   ] },
-  { nomor: 7, judul: 'Menulis Hanzi', bunyi: 'match', bagian: [
-    { klip: 'menulis', dari: 'daftar', sampai: 'lihat', durasi: 2.6, ket: 'Tab Menulis (kursus Mandarin): pilih aksara' },
-    { klip: 'menulis', dari: 'lihat', sampai: 'jiplak', durasi: 4.4, ket: 'Lihat: perhatikan urutan goresan' },
-    { klip: 'menulis', dari: 'jiplak', sampai: 16.6, durasi: 6.4, ket: 'Jiplak: ikuti bayangannya pakai jari' },
+
+  { nomor: 6, judul: 'Ulang yang sulit', bagian: [
+    { klip: 'ulang', dari: 'buku', sampai: 'ulangan', ket: 'Tombol Kesalahan menyimpan soal yang pernah salah. Ketuk Latihan untuk mengulang.' },
+    { klip: 'ulang', dari: 'ulangan', sampai: 'kartu+7.2', durasi: 6.8, ket: 'Ulangan kosakata: ingat katanya, lalu pilih Lupa, Sulit, atau Ingat.' },
   ] },
-  { nomor: 8, judul: 'Video Call', bunyi: 'match', bagian: [
-    { klip: 'panggilan', dari: 0.4, sampai: 'dering', durasi: 4.6, ket: 'Pilih teman bicara, lalu pilih topik' },
-    { klip: 'panggilan', dari: 'dering', sampai: 'bantuan0-0.4', durasi: 3.6, ket: 'Tunggu tersambung, baca kalimatnya' },
-    { klip: 'panggilan', dari: 'bantuan0-0.4', sampai: 'bantuan1+3.6', durasi: 7, ket: 'Bingung? Ketuk Bantuan, lalu Pakai. Bisa juga diketik.' },
+
+  { nomor: 7, judul: 'Pakai kamus', bagian: [
+    { klip: 'kamus', dari: 0.6, sampai: 'detail', ket: 'Tab Kamus: cari pakai Hanzi, pinyin, atau bahasa Indonesia.' },
+    { klip: 'kamus', dari: 'detail', sampai: 'huruf', ket: 'Ketuk hasilnya: ada arti, suara, dan contoh kalimat.' },
+    { klip: 'kamus', dari: 'huruf', durasi: 4, ket: 'Tiap aksara punya urutan goresannya.' },
   ] },
-  { nomor: 9, judul: 'Profil dan cadangan', bunyi: 'match', bagian: [
-    { klip: 'profil', dari: 0.4, sampai: 'cadangan', durasi: 4.2, ket: 'Lihat statistik dan atur belajarmu' },
-    { klip: 'profil', dari: 'cadangan', sampai: 'offline', durasi: 4.5, ket: 'Simpan berkas cadangan: kemajuan cuma ada di browser ini' },
-    { klip: 'profil', dari: 'offline', sampai: 16.3, durasi: 3.6, ket: 'Cek di sini: sudah bisa tanpa internet' },
+
+  { nomor: 8, judul: 'Latihan menulis', bagian: [
+    { klip: 'menulis', dari: 'daftar', sampai: 'lihat', ket: 'Tab Menulis: ketuk aksara yang mau dilatih.' },
+    { klip: 'menulis', dari: 'lihat', durasi: 3.6, ket: 'Lihat: perhatikan urutan goresannya.' },
+    { klip: 'menulis', dari: 'jiplak', durasi: 4.4, ket: 'Jiplak: ikuti bayangannya dengan jari.' },
+    { klip: 'menulis', dari: 'ingatan', durasi: 4.6, ket: 'Dari ingatan: tulis tanpa bayangan.' },
+    { klip: 'kana', dari: 'daftar', sampai: 'jiplak+11.6', durasi: 9, ket: 'Di kursus Jepang, latihan kana dan kanji juga bertahap seperti ini.' },
   ] },
-  { kartu: 'penutup', durasi: 4, bunyi: 'complete' },
+
+  { nomor: 9, judul: 'Video Call', bagian: [
+    { klip: 'panggilan', dari: 'hub', sampai: 'tokoh', durasi: 4.4, ket: 'Ngobrol dengan tokoh berskenario, bukan orang sungguhan. Tanpa kamera.' },
+    { klip: 'panggilan', dari: 'tokoh', sampai: 'giliran', ket: 'Pilih teman bicara, lalu topiknya. Teleponnya berdering.' },
+    { klip: 'panggilan', dari: 'giliran', sampai: 'ketik', ket: 'Dengarkan temanmu. Bingung? Ketuk Bantuan, lalu Pakai.' },
+    { klip: 'panggilan', dari: 'ketik', ket: 'Bisa juga diketik. Pinyin tanpa tanda nada pun diterima.' },
+    { klip: 'panggilanJa', dari: 'ketik', ket: 'Bahasa Jepang juga bisa: ketik pakai romaji, lalu Kirim.' },
+    { klip: 'mikrofon', dari: 'mode', sampai: 'mik', durasi: 5.6, ket: 'Mikrofon hanya ada di Mode Dewasa. Ganti modenya di Profil.' },
+    { klip: 'mikrofon', dari: 'mik', sampai: 'tunggu', ket: 'Suaramu bisa dikirim ke server browser. Kalau setuju, ketuk mikrofon.' },
+    { klip: 'mikrofon', dari: 'tunggu', sampai: 'dengar', durasi: 4.6, ket: 'Kalau browser minta izin mikrofon, izinkan. Lalu tunggu...' },
+    { klip: 'mikrofon', dari: 'dengar', sampai: 'terkirim+2', ket: 'Muncul "Mendengarkan"? Bicaralah. Jawabanmu terkirim sendiri.' },
+  ] },
+
+  { nomor: 10, judul: 'Profil dan cadangan', bagian: [
+    { klip: 'profil', dari: 'atas', sampai: 'simpan', ket: 'Di Profil ada bahasa, statistik, mode, dan pengaturan.' },
+    { klip: 'profil', dari: 'simpan', sampai: 'pulih', ket: 'Kemajuan hanya ada di browser ini. Simpan berkas cadangan.' },
+    { klip: 'profil', dari: 'pulih', sampai: 'pengingat', ket: 'Memulihkan: ketuk Pulihkan dari berkas, pilih berkasnya, lalu setujui.' },
+    { klip: 'profil', dari: 'pengingat', durasi: 5, ket: 'Pengingat harian hanya muncul selama halaman Cilukata masih terbuka.' },
+  ] },
+
+  { nomor: 11, judul: 'Pasang di layar utama', bagian: [
+    { klip: 'pasang', dari: 'petunjuk', durasi: 4.6, ket: 'Di iPhone atau iPad, petunjuk pasang muncul di atas peta.' },
+  ] },
+  { kartu: 'pasangIphone', nomor: 11, durasi: 7.2 },
+  { kartu: 'penutup', durasi: 4.2, bunyi: 'complete' },
 ];

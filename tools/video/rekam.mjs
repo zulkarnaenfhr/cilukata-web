@@ -1,19 +1,20 @@
-// Merekam layar ASLI situs Cilukata (viewport HP 390x844, skala 3) menjadi beberapa "klip": deretan foto layar
-// bertanda waktu, ditambah letak ketukan, waktu efek suara, dan penanda bagian. Hasil: <folder>/klip.json.
-// Profil Chrome sementara dan baru, jadi tidak ada data pribadi (nama bawaan aplikasi).
-//
-// Pemakaian:  node --experimental-websocket tools/video/rekam.mjs <folder-sementara> [namaKlip ...]
+// Alat perekam layar ASLI situs Cilukata (deretan foto layar bertanda waktu, letak ketukan, waktu efek suara, dan
+// penanda bagian) beserta klip yang dipakai rekaman video promosi (rekam-iklan.mjs). Klip video tutorial ada di
+// rekam-tutorial.mjs.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { bukaChrome, tidur, tunggu } from './chrome.mjs';
+import { tidur, tunggu } from './chrome.mjs';
 
 const PROYEK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const SITUS = 'https://cilukata-web.vercel.app/';
 
-/** Membuat perekam untuk satu sesi Chrome. */
-export function buatPerekam(chrome, folder) {
+/**
+ * Membuat perekam untuk satu sesi Chrome. `jedaKetuk` (detik) > 0: tombol disorot selama itu sebelum diketuk
+ * (dipakai video tutorial); 0: hanya bulatan sentuh.
+ */
+export function buatPerekam(chrome, folder, { jedaKetuk = 0 } = {}) {
   const { kirim, jalankan } = chrome;
   let klip = null;
 
@@ -32,6 +33,9 @@ export function buatPerekam(chrome, folder) {
     fs.writeFileSync(path.join(folder, nama), Buffer.from(data, 'base64'));
     klip.bingkai.push({ t, file: nama });
   }
+
+  /** Letak elemen di layar (piksel CSS). */
+  const kotak = (ekspresi) => jalankan(`(() => { const b = (${ekspresi}).getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; })()`);
 
   const p = {
     jalankan,
@@ -60,17 +64,34 @@ export function buatPerekam(chrome, folder) {
     },
     diam: (detik) => tidur(detik * 1000),
     tunggu: (nama, ekspresi, batas) => tunggu(nama, () => jalankan(ekspresi), batas),
-    /** Ketuk elemen hasil ekspresi JS, dengan bulatan sentuh di video. */
+    /** Ketuk elemen hasil ekspresi JS, dengan sorotan dan bulatan sentuh di video. */
     async ketuk(ekspresi, { cepat = false } = {}) {
       await tunggu(`elemen ${ekspresi}`, () => jalankan(`!!(${ekspresi})`));
       await jalankan(`(${ekspresi}).scrollIntoView({ block: 'nearest', behavior: 'instant' })`);
-      const r = await jalankan(`(() => { const b = (${ekspresi}).getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`);
+      // Tombol yang tertutup bilah menempel digulir ke tengah supaya sorotannya terlihat.
+      if (jedaKetuk) {
+        await jalankan(`(() => { const e = ${ekspresi}; const b = e.getBoundingClientRect();
+          const di = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
+          if (!e.contains(di)) e.scrollIntoView({ block: 'center', behavior: 'instant' }); })()`);
+        await tidur(80);
+      }
+      const r = await kotak(ekspresi);
+      const jeda = jedaKetuk ? (cepat ? 0.3 : jedaKetuk) : cepat ? 0.2 : 0.42;
       if (klip && !klip.jeda) {
-        klip.ketuk.push({ t: waktu() + 0.15, x: r.x, y: r.y });
-        await tidur(cepat ? 200 : 420);
+        const mulai = waktu();
+        klip.ketuk.push({ mulai, t: mulai + (jedaKetuk ? jeda : 0.15), x: r.x + r.w / 2, y: r.y + r.h / 2, kotak: jedaKetuk ? r : undefined });
+        await tidur(jeda * 1000);
       }
       await jalankan(`(${ekspresi}).click()`);
       await tidur(cepat ? 60 : 250);
+    },
+    /** Menyorot elemen tanpa mengetuknya selama `detik`. */
+    async sorot(ekspresi, detik) {
+      await tunggu(`elemen ${ekspresi}`, () => jalankan(`!!(${ekspresi})`));
+      const r = await kotak(ekspresi);
+      const mulai = waktu();
+      klip.ketuk.push({ mulai, t: mulai + detik, kotak: r, tanpaKlik: true });
+      await tidur(detik * 1000);
     },
     /** Menggulir halaman (atau wadah gulir terbesar) dengan halus sejauh `jarak` piksel. */
     async gulir(jarak, detik = 1) {
@@ -123,7 +144,7 @@ export function buatPerekam(chrome, folder) {
 // ---- potongan ekspresi untuk mencari tombol ----
 export const tombol = (teks) => `[...document.querySelectorAll('button')].find((b) => !b.disabled && b.textContent.trim() === ${JSON.stringify(teks)})`;
 export const tombolAwal = (teks) => `[...document.querySelectorAll('button')].find((b) => !b.disabled && b.textContent.trim().startsWith(${JSON.stringify(teks)}))`;
-const tab = (teks) => `[...document.querySelectorAll('nav a, nav button')].find((b) => b.textContent.trim() === ${JSON.stringify(teks)})`;
+export const tab = (teks) => `[...document.querySelectorAll('nav a, nav button')].find((b) => b.textContent.trim() === ${JSON.stringify(teks)})`;
 
 // ---- kunci jawaban dari materi ----
 /** Semua soal sebuah berkas materi, dipakai mencari jawaban benar (opsi pertama). */
@@ -209,7 +230,7 @@ export async function keluarPelajaran(p) {
 }
 
 /** Titik goresan sebuah aksara dalam piksel layar, mengikuti garis tengah data kamus. */
-async function goresanAksara(p, ch) {
+export async function goresanAksara(p, ch) {
   const folder = path.join(PROYEK, 'public/data/kamus/huruf');
   const baris = fs.readdirSync(folder).map((f) => JSON.parse(fs.readFileSync(path.join(folder, f), 'utf8'))).find((d) => d[ch])[ch];
   const k = await p.jalankan(`(() => { const b = document.querySelector('.papan__kisi').getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width }; })()`);
@@ -221,7 +242,6 @@ async function goresanAksara(p, ch) {
 
 // ---- daftar klip; urutannya penting karena keadaan aplikasi terbawa ----
 const zh = bacaSoal('course.json');
-const en = bacaSoal('course_en.json');
 
 export const KLIP = {
   // Pemakaian pertama: pilih mode, lalu peta belajar.
@@ -275,31 +295,6 @@ export const KLIP = {
     await p.diam(2.8);
     await p.ketuk(tombol('Lanjut'));
     await p.diam(1);
-  },
-  // Ganti ke bahasa Inggris dan coba satu pelajaran.
-  async inggris(p) {
-    // Peta digulir ke atas di luar rekaman supaya tombol pilih bahasa langsung terlihat.
-    await p.lompati(() => p.gulir(-20000, 0.2));
-    await p.diam(1.2);
-    p.tanda('ganti');
-    await p.ketuk(`[...document.querySelectorAll('.bahasa button')][1]`);
-    await p.tunggu('peta Inggris', `!!document.querySelector('[data-pelajaran]')`);
-    await p.diam(2);
-    p.tanda('buka');
-    await bukaPelajaran(p);
-    const judul = en[0];
-    for (let i = 0; i < 6; i += 1) {
-      if (await p.jalankan(`!!document.querySelector('.opsi-daftar, .susun__bank')`)) break;
-      await p.diam(0.8);
-      await p.ketuk(tombol('Lanjut'));
-    }
-    p.tanda('soal');
-    await satuSoal(p, judul, { diamSoal: 1.6, diamUmpan: 2 });
-    await p.diam(1);
-    await p.lompati(async () => {
-      await keluarPelajaran(p);
-      await p.jalankan(`[...document.querySelectorAll('.bahasa button')][0].click()`);
-    });
   },
   // Kamus: cari lewat bahasa Indonesia, buka detail kata dan aksara.
   async kamus(p) {
@@ -357,93 +352,4 @@ export const KLIP = {
     p.suara('correct');
     await p.diam(2.2);
   },
-  // Video Call: pilih teman bicara dan topik, telepon berdering, lalu menjawab dengan contoh.
-  async panggilan(p) {
-    await p.diam(0.5);
-    await p.ketuk(tab('Video Call'));
-    await p.tunggu('hub', `!!document.querySelector('.kartu-tokoh')`);
-    await p.diam(2.2);
-    p.tanda('tokoh');
-    await p.ketuk(`document.querySelectorAll('.kartu-tokoh')[0].closest('button') ?? document.querySelectorAll('.kartu-tokoh')[0]`);
-    await p.diam(0.8);
-    await p.ketuk(`(document.querySelector('.baris-topik button') ?? document.querySelector('.baris-topik').closest('button') ?? document.querySelector('.baris-topik'))`);
-    await p.tunggu('dering', `!!document.querySelector('.telepon__dering, .telepon__hz')`);
-    p.tanda('dering');
-    await p.tunggu('telepon', `!!document.querySelector('.telepon__hz')?.textContent`, 30000);
-    p.tanda('bicara');
-    for (let i = 0; i < 2; i += 1) {
-      await p.tunggu('giliranmu', `!!${tombolAwal('Bantuan')}`, 30000);
-      await p.diam(2);
-      await p.ketuk(tombolAwal('Bantuan'));
-      p.tanda(`bantuan${i}`);
-      await p.diam(1.8);
-      await p.ketuk(tombol('Pakai'));
-      await p.diam(1.6);
-    }
-    await p.lompati(async () => {
-      await p.jalankan(`location.hash = '#/panggilan'`);
-      await tidur(600);
-      await p.jalankan(`location.hash = '#/peta'`);
-    });
-  },
-  // Profil: statistik, pengaturan, cadangan, dan tanda bisa dipakai tanpa internet.
-  async profil(p) {
-    await p.diam(0.5);
-    await p.ketuk(tab('Profil'));
-    await p.tunggu('profil', `document.title.startsWith('Profil')`);
-    p.tanda('atas');
-    await p.diam(2);
-    await p.gulir(520, 1.5);
-    await p.diam(1.2);
-    p.tanda('cadangan');
-    const jarak = await p.jalankan(`(() => { const b = ${tombol('Simpan berkas cadangan')}; return b.getBoundingClientRect().top - 330; })()`);
-    await p.gulir(jarak, 1.8);
-    await p.diam(1.2);
-    await p.ketuk(tombol('Simpan berkas cadangan'));
-    await p.diam(2.2);
-    p.tanda('offline');
-    const lagi = await p.jalankan(`(() => { const e = [...document.querySelectorAll('p')].find((x) => x.textContent.startsWith('Sudah bisa dipakai tanpa internet')); return e.getBoundingClientRect().top - 420; })()`);
-    await p.gulir(lagi, 1.6);
-    await p.diam(3);
-  },
 };
-
-/** Titik masuk: merekam semua klip (atau yang disebut saja, sesudah klip "mode"). */
-export async function rekamSemua(folder, hanya = []) {
-  fs.mkdirSync(folder, { recursive: true });
-  const berkas = path.join(folder, 'klip.json');
-  const hasil = fs.existsSync(berkas) ? JSON.parse(fs.readFileSync(berkas, 'utf8')) : {};
-  const chrome = await bukaChrome({ lebar: 390, tinggi: 844, skala: 3, hp: true });
-  try {
-    await chrome.kirim('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: folder });
-    await chrome.kirim('Page.navigate', { url: SITUS });
-    await tunggu('pilih mode', () => chrome.jalankan(`document.querySelector('h1')?.textContent === 'Siapa yang main?'`), 40000);
-    await chrome.jalankan(`navigator.serviceWorker.ready.then(() => true)`);
-    // Garis fokus hanya untuk pemakai papan ketik; di HP yang disentuh tidak tampil, jadi disembunyikan di rekaman.
-    await chrome.jalankan(`document.head.insertAdjacentHTML('beforeend', '<style>*:focus, *:focus-visible { outline: none !important; }</style>')`);
-    const p = buatPerekam(chrome, folder);
-    for (const [nama, aksi] of Object.entries(KLIP)) {
-      if (hanya.length && !hanya.includes(nama)) {
-        // Klip lain tetap butuh mode sudah dipilih.
-        if (nama === 'mode') { await chrome.jalankan(`${tombolAwal('Anak')}.click()`); await tidur(1200); }
-        continue;
-      }
-      try {
-        hasil[nama] = await p.rekam(nama, () => aksi(p));
-      } catch (galat) {
-        const { data } = await chrome.kirim('Page.captureScreenshot', { format: 'png' });
-        fs.writeFileSync(path.join(folder, `galat-${nama}.png`), Buffer.from(data, 'base64'));
-        throw galat;
-      }
-      fs.writeFileSync(berkas, JSON.stringify(hasil));
-    }
-  } finally {
-    await chrome.tutup();
-  }
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [folder, ...hanya] = process.argv.slice(2);
-  if (!folder) { console.error('Pemakaian: rekam.mjs <folder-sementara> [namaKlip ...]'); process.exit(1); }
-  rekamSemua(path.resolve(folder), hanya).then(() => process.exit(0), (g) => { console.error(g.message); process.exit(1); });
-}
