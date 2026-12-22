@@ -194,6 +194,27 @@ describe('layar telepon: menjawab', () => {
     expect(akar.querySelector('.telepon__kolom')).not.toBeNull();
   });
 
+  it('putar ulang dan tombol suara di Bantuan mematikan mikrofon dulu, baru membunyikan suara', async () => {
+    const pengenal = new PengenalPalsu();
+    const sesi = sesiUji({ recognizer: pengenal });
+    sesi.modes.chooseAdult();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+
+    ketuk(akar.querySelector('.tombol-mik'));
+    sesi.suara.catatan.length = 0;
+    klik(akar, 'Putar ulang');
+    expect(pengenal.dibatalkan).toBe(1);
+    expect(akar.querySelector('.tombol-mik')!.getAttribute('data-merekam')).toBe('tidak');
+    expect(sesi.suara.catatan.at(-1)).toBe(`speak:${ucapan(akar)}`);
+
+    ketuk(akar.querySelector('.tombol-mik'));
+    klik(akar, 'Bantuan');
+    ketuk(akar.querySelector('.telepon__contoh .tombol-suara'));
+    expect(pengenal.dibatalkan).toBe(2);
+    expect(akar.querySelector('.tombol-mik')!.getAttribute('data-merekam')).toBe('tidak');
+    expect(sesi.suara.catatan.at(-1)).toMatch(/^speak:/);
+  });
+
   it('obrolan bebas Mandarin berlabel Obrolan dan menerima jawaban apa pun', async () => {
     const sesi = sesiUji();
     sesi.modes.chooseAdult();

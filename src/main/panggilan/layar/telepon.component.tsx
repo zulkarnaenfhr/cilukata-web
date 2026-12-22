@@ -205,7 +205,7 @@ function Jawab({ telepon: t, bahasa, bahasaSuara, session, jepang, onAkhiri }: {
                     {s.py && session.showPinyin ? <span className="teks-kedua">{s.py}</span> : null}
                     <span className="teks-kedua">{s.id}</span>
                   </span>
-                  {session.listeningOff ? null : <TombolSuara speech={session.speech} teks={jepang ? bacaanJepang(s.hz) : s.hz} ukuran={44} bahasa={bahasaSuara} />}
+                  {session.listeningOff ? null : <TombolSuara speech={session.speech} teks={jepang ? bacaanJepang(s.hz) : s.hz} ukuran={44} bahasa={bahasaSuara} sebelum={t.batalkanMik} />}
                   <Tombol kelas="btn--kecil" gaya="kedua" label={pesan('panggilan.pakaiContoh', { teks: tulisan })} onKlik={() => t.kirim(tulisan)}>
                     {pesan('panggilan.pakai')}
                   </Tombol>

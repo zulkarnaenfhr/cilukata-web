@@ -170,6 +170,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
 
   /** Mendengar lagi kalimat tokoh. */
   const ulang = (): void => {
+    batalkanMik();
     if (giliran) session.speech.speak(teksSuara(giliran.hz), { bahasa: bahasa.voiceLanguage, nada: tokoh.nada });
   };
 
@@ -201,7 +202,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   return {
     fase, giliran, jawaban, galat, merekam, sementara, jumlah, cerita, jenis: mesin.jenis,
     mikAda: !session.speakingOff && !mikDitolak,
-    kirim, ketukMik, ulang, lanjut, berhenti, akhiri,
+    kirim, ketukMik, batalkanMik, ulang, lanjut, berhenti, akhiri,
   };
 }
 
