@@ -1,5 +1,11 @@
 /* Gaya komponen tata-letak-bertab. Warna hanya lewat variabel tema. */
-/* Tinggi isi = layar dikurangi navigasi bawah (64 px) dan area aman; halaman setinggi layar memakai `var(--tinggi-isi)`. */
-.bertab { --tinggi-isi: calc(100dvh - 64px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; min-height: 100dvh; background: var(--latar); }
+/* Tinggi isi = layar dikurangi navigasi bawah (64 px + garis 2 px) dan area aman; halaman setinggi layar memakai `var(--tinggi-isi)`. */
+.bertab { --tinggi-isi: calc(100dvh - 66px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; min-height: 100dvh; background: var(--latar); }
 .bertab__isi { flex: 1; min-height: 0; }
 .bertab .layar { min-height: var(--tinggi-isi); }
+/* Area aman bawah sudah ditangani navigasi, jadi bilah Main di atasnya tidak menambahkannya lagi. */
+.bertab .main-bar { padding-bottom: 10px; }
+@media (max-height: 500px) {
+  .bertab { --tinggi-isi: calc(100dvh - 46px - env(safe-area-inset-bottom)); }
+  .bertab .main-bar { padding-bottom: 6px; }
+}

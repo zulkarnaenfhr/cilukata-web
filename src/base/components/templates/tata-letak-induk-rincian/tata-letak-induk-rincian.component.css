@@ -13,3 +13,9 @@
   .peta--lembar .latar-lembar { display: none; }
   .peta--lembar .peta__detail { position: static; z-index: auto; max-width: none; margin: 0; border-radius: 0; box-shadow: none; max-height: none; padding: 24px; }
 }
+/* Layar pendek (ponsel dimiringkan): statistik dan banner ikut tergulir bersama daftar; hanya bilah bawah yang tetap. */
+@media (max-height: 500px) {
+  .peta__kolom { overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 110px; scroll-padding-bottom: 60px; }
+  .peta__gulir { flex: none; overflow: visible; }
+  .peta__bawah { position: sticky; bottom: 0; z-index: 3; margin-top: auto; }
+}

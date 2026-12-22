@@ -15,3 +15,17 @@
   .main-bar__buku { width: 78px; padding-left: 2px; padding-right: 2px; }
   .main-bar__lokasi { width: 48px; }
 }
+/* Layar pendek (ponsel dimiringkan): bilah satu baris supaya daftar pelajaran tetap terlihat.
+   Bila kolomnya sempit (dua kolom), tombol Ulangan kosakata mengambil baris sendiri. */
+@media (max-height: 500px) {
+  .main-bar { flex-direction: row; flex-wrap: wrap; gap: 8px; padding-top: 6px; padding-bottom: 6px; }
+  .main-bar__baris { flex: 100 1 320px; min-width: 0; gap: 8px; }
+  .main-bar .btn { min-height: 44px; }
+  .main-bar > .btn--kecil { flex: 1 0 auto; }
+  .main-bar__main { flex-direction: row; gap: 8px; padding-top: 4px; padding-bottom: 4px; }
+  .main-bar__main span { flex: none; }
+  .main-bar__main small { display: block; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+  .main-bar__buku { flex-direction: row; width: auto; gap: 6px; padding: 4px 10px; }
+  .main-bar__selesai { padding: 4px 12px; }
+  .main-bar__selesai svg { width: auto; height: 32px; }
+}

@@ -1,7 +1,7 @@
 // Tes tata letak dan kerangka (T10, K9): aturan CSS yang menjaga layar 360 px sampai lebar,
 // serta pemasangan aplikasi (router + sesi + materi nyata) di jsdom.
 import { tunggu, sesiUji } from '@base/helper/testing/sesi.testing';
-import { cssSemua } from '@base/helper/testing/css.testing';
+import { cssMedia, cssSemua } from '@base/helper/testing/css.testing';
 import { act, cleanup, render } from '@testing-library/react';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,6 +12,8 @@ import { MemoryStorage } from '@base/security/storage.service';
 
 const css = cssSemua();
 const html = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
+/** Aturan untuk layar pendek (ponsel dimiringkan). */
+const pendek = cssMedia(css, '(max-height: 500px)');
 
 describe('aturan tata letak (CSS)', () => {
   it('halaman mengatur viewport untuk layar kecil dan notch', () => {
@@ -35,6 +37,15 @@ describe('aturan tata letak (CSS)', () => {
     expect(css).toMatch(/\.btn\s*\{[^}]*min-height:\s*52px/);
     expect(css).toMatch(/\.pel__tutup\s*\{[^}]*width:\s*44px;\s*height:\s*44px/);
     expect(css).toMatch(/\.alih\s*\{[^}]*min-height:\s*44px/);
+  });
+
+  it('ponsel miring: statistik dan banner ikut tergulir, bilah Main satu baris, navigasi diringkas', () => {
+    expect(pendek).toMatch(/\.peta__kolom\s*\{[^}]*overflow-y:\s*auto/);
+    expect(pendek).toMatch(/\.peta__gulir\s*\{[^}]*overflow:\s*visible/);
+    expect(pendek).toMatch(/\.peta__bawah\s*\{[^}]*position:\s*sticky/);
+    expect(pendek).toMatch(/\.main-bar\s*\{[^}]*flex-direction:\s*row/);
+    expect(pendek).toMatch(/\.navigasi__butir\s*\{[^}]*flex-direction:\s*row;[^}]*height:\s*44px/);
+    expect(pendek).toMatch(/--tinggi-isi:\s*calc\(100dvh - 46px/);
   });
 
   it('judul pelajaran panjang tidak mendorong tombol bilah Main keluar layar', () => {

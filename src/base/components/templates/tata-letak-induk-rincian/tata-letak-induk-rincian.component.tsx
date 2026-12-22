@@ -35,7 +35,7 @@ export function TataLetakIndukRincian(p: PropsIndukRincian) {
         {p.judul}
         <div>{p.kepala}</div>
         <div className="peta__gulir">{p.daftar}</div>
-        <div>{p.bawah}</div>
+        <div className="peta__bawah">{p.bawah}</div>
       </div>
       <button type="button" className="latar-lembar" aria-label={pesan('peta.tutupRingkasan')} tabIndex={-1} onClick={p.onTutupLembar} />
       <aside className="peta__detail" aria-label={pesan('peta.ringkasan')} role={p.rincianModal ? 'dialog' : undefined} aria-modal={p.rincianModal ? 'true' : undefined}>

@@ -15,3 +15,16 @@ function cariCss(folder: string): string[] {
 export function cssSemua(): string {
   return cariCss(path.join(process.cwd(), 'src')).sort().map((p) => fs.readFileSync(p, 'utf8')).join('\n');
 }
+
+/** Isi semua blok `@media <syarat> { ... }` (syarat harus persis, mis. `(max-height: 500px)`), digabung. */
+export function cssMedia(css: string, syarat: string): string {
+  const kepala = `@media ${syarat} {`;
+  const isi: string[] = [];
+  for (let awal = css.indexOf(kepala); awal >= 0; awal = css.indexOf(kepala, awal + 1)) {
+    let dalam = 1;
+    let i = awal + kepala.length;
+    for (; i < css.length && dalam > 0; i++) dalam += css[i] === '{' ? 1 : css[i] === '}' ? -1 : 0;
+    isi.push(css.slice(awal + kepala.length, i - 1));
+  }
+  return isi.join('\n');
+}
