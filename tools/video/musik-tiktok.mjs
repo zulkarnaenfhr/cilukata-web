@@ -8,7 +8,7 @@ const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 const TAU = 2 * Math.PI;
 
 /** Menambah bunyi `gelombang(t)` (-1..1) selama `lama` detik mulai `mulai`; `geser` -1 kiri .. 1 kanan. */
-function tambah(campur, mulai, lama, keras, gelombang, geser = 0) {
+export function tambah(campur, mulai, lama, keras, gelombang, geser = 0) {
   const awal = Math.max(0, Math.round(mulai * LAJU));
   const kiri = keras * Math.sqrt((1 - geser) / 2);
   const kanan = keras * Math.sqrt((1 + geser) / 2);
@@ -23,7 +23,7 @@ function tambah(campur, mulai, lama, keras, gelombang, geser = 0) {
 }
 
 /** Desis acak yang hasilnya selalu sama. */
-function desis(benih) {
+export function desis(benih) {
   let x = benih;
   return () => { x = (x * 1103515245 + 12345) % 2147483648; return x / 1073741824 - 1; };
 }

@@ -1,0 +1,471 @@
+<!doctype html>
+<!-- Panggung video anak (versi 3), 1080x1920. susun-anak.mjs memanggil gambar(keadaan) untuk tiap bingkai; semua gerak
+     dihitung dari waktu di keadaan itu, jadi hasilnya selalu sama. Gambar dan maskot ada di gambar-anak.js.
+     Zona aman: teks dan isi penting di x 0..940, y 180..1600. Elemen penting berkelas "penting" dan diperiksa periksa(). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --teks: #2A1E5C; --ungu: #6B3FE0; --kuning: #FFB81C; --hijau: #0B7A6E; --merah: #C43A2B; --krem: #FFF9F0; --bingkai: #241C48; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; color: var(--teks);
+    font-family: "SF Pro Rounded", ui-rounded, "Nunito", system-ui, -apple-system, "PingFang SC", sans-serif; }
+  .lapis { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+  .asia { font-family: "PingFang SC", "Hiragino Sans", "Hiragino Sans GB", sans-serif; font-weight: 600; line-height: 1.1; }
+  /* Judul */
+  .judul { position: absolute; left: 70px; width: 860px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  .baris { display: flex; justify-content: center; align-items: center; gap: .26em; white-space: nowrap; line-height: 1.12; font-weight: 900; }
+  .kata { display: inline-block; white-space: nowrap; }
+  .putih { color: #fff; -webkit-text-stroke: .16em var(--teks); paint-order: stroke fill; filter: drop-shadow(0 .08em 0 rgba(0,0,0,.25)); }
+  .stiker, .ungu, .hijau, .merah { border-radius: .32em; padding: .03em .3em .1em; box-shadow: 0 .1em 0 rgba(0,0,0,.25); border: 5px solid var(--teks); }
+  .stiker { background: var(--kuning); color: var(--teks); }
+  .ungu { background: #fff; color: var(--ungu); }
+  .hijau { background: var(--hijau); color: #fff; }
+  .merah { background: var(--merah); color: #fff; }
+  /* Kepala misi */
+  #kepala { position: absolute; left: 70px; top: 192px; width: 860px; height: 92px; display: flex; align-items: center; justify-content: space-between;
+    background: #fff; border: 5px solid var(--teks); border-radius: 50px; padding: 0 26px; box-shadow: 0 9px 0 rgba(0,0,0,.22); }
+  #namaMisi { font-size: 46px; font-weight: 900; white-space: nowrap; }
+  #deretBintang { display: block; }
+  /* Layar rekaman */
+  #bingkai { position: absolute; background: var(--bingkai); border-radius: 66px; box-shadow: 0 26px 60px rgba(0,0,0,.35); }
+  #jendela { position: absolute; left: 13px; top: 13px; right: 13px; bottom: 13px; border-radius: 54px; overflow: hidden; background: var(--krem); }
+  #foto { position: absolute; display: block; max-width: none; }
+  .label { position: absolute; white-space: nowrap; font-size: 56px; font-weight: 900; background: var(--kuning); border: 6px solid var(--teks); border-radius: 60px; padding: 8px 34px 12px; box-shadow: 0 10px 0 rgba(0,0,0,.3); }
+  .label::after { content: ""; position: absolute; left: var(--ekor, 50%); margin-left: -20px; border: 20px solid transparent; }
+  .label.atas::after { top: 100%; border-top-color: var(--teks); }
+  .label.bawah::after { bottom: 100%; border-bottom-color: var(--teks); }
+  #balon { position: absolute; left: 290px; top: 1445px; max-width: 640px; white-space: nowrap; font-size: 52px; font-weight: 900; background: #fff; border: 6px solid var(--teks); border-radius: 50px; padding: 18px 40px; box-shadow: 0 10px 0 rgba(0,0,0,.22); }
+  #balon::after { content: ""; position: absolute; right: 100%; top: 34px; border: 22px solid transparent; border-right-color: var(--teks); }
+  #chip { position: absolute; white-space: nowrap; font-size: 40px; font-weight: 800; background: #fff; border: 4px solid var(--teks); border-radius: 40px; padding: 8px 30px; }
+  /* Gambar buatan */
+  .kartu { position: absolute; background: #fff; border: 8px solid var(--teks); border-radius: 70px; box-shadow: 0 22px 0 rgba(0,0,0,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .pil { position: absolute; white-space: nowrap; font-weight: 900; background: #fff; border: 6px solid var(--teks); border-radius: 80px; box-shadow: 0 12px 0 rgba(0,0,0,.22); }
+  .hp { position: absolute; background: var(--bingkai); border-radius: 44px; padding: 10px; box-shadow: 0 22px 50px rgba(0,0,0,.3); }
+  .hp img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 34px; }
+  .daftar { position: absolute; left: 80px; width: 840px; display: flex; align-items: center; gap: 30px; background: #fff; border: 6px solid var(--teks); border-radius: 56px; padding: 30px 36px; font-size: 54px; font-weight: 900; line-height: 1.18; box-shadow: 0 12px 0 rgba(0,0,0,.2); }
+  .daftar .bulat { flex: none; width: 104px; height: 104px; border-radius: 52px; background: var(--kuning); border: 5px solid var(--teks); display: grid; place-items: center; font-size: 58px; }
+</style>
+</head>
+<body>
+<svg class="lapis" id="latar" viewBox="0 0 1080 1920"></svg>
+<div class="lapis">
+  <svg class="lapis" id="belakang" viewBox="0 0 1080 1920"></svg>
+  <div id="bingkai" class="penting"><div id="jendela"><img id="foto" alt=""></div></div>
+  <svg class="lapis" id="tanda" viewBox="0 0 1080 1920"></svg>
+  <div class="lapis" id="khusus"></div>
+  <svg class="lapis" id="momo" viewBox="0 0 1080 1920"></svg>
+  <div id="label" class="label penting"></div>
+  <div id="balon" class="penting"></div>
+  <div id="chip" class="penting"></div>
+  <svg class="lapis" id="redup" viewBox="0 0 1080 1920"></svg>
+  <div class="pil penting" id="hadiah" style="font-size:96px;padding:14px 60px;background:var(--kuning)"></div>
+  <div id="kepala" class="penting"><div id="namaMisi"></div><svg id="deretBintang" width="560" height="64" viewBox="0 0 560 64"></svg></div>
+  <div class="judul" id="judul"></div>
+</div>
+<svg class="lapis" id="depan" viewBox="0 0 1080 1920"></svg>
+<script src="gambar-anak.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const lapisSvg = (isi) => `<svg class="lapis" viewBox="0 0 1080 1920">${isi}</svg>`;
+const tampilkan = (el, ya) => { el.style.display = ya ? '' : 'none'; };
+const letakkan = (el, x, y, lebar, tinggi) => Object.assign(el.style, { left: `${x}px`, top: `${y}px`, ...(lebar ? { width: `${lebar}px` } : {}), ...(tinggi ? { height: `${tinggi}px` } : {}) });
+const gaya = (el, skala, sudut = 0, geserY = 0) => { el.style.transform = `translateY(${f(geserY)}px) rotate(${f(sudut)}deg) scale(${skala.toFixed(3)})`; };
+const tengah = (el, y, x = 500) => letakkan(el, x - el.offsetWidth / 2, y);
+const muncul = (t, a, lama = 0.35) => 0.5 + 0.5 * letup(maju(t, a, lama));
+
+// ---- Momo ----
+/** (x, y) = tengah bawah. Lompatan, gepeng saat mendarat, napas, lambaian, dan kedipan. */
+function momo(daftar, t, T) {
+  return (daftar ?? []).filter((m) => t >= (m.dari ?? 0) && t < (m.sampai ?? 999)).map((m) => {
+    const skala = m.lebar / 100;
+    let angkat = 0, gepeng = 0;
+    for (const a of m.lompat ?? []) {
+      const u = (t - a) / 0.55;
+      if (u >= 0 && u <= 1) angkat += Math.sin(Math.PI * u) * m.lebar * (m.lebar > 400 ? 0.12 : 0.28);
+      const v = (t - a - 0.55) / 0.2;
+      if (v >= 0 && v <= 1) gepeng += Math.sin(Math.PI * v) * 0.09;
+    }
+    const masuk = m.dari && !m.sambung ? letup(maju(t, m.dari, 0.35)) : 1;
+    const napas = Math.sin(T * 3.4) * 0.014;
+    const sx = skala * (1 + gepeng - napas) * masuk, sy = skala * (1 - gepeng + napas) * masuk;
+    const miring = (m.miring ?? 0) + Math.sin(T * 2.2) * 2.5;
+    const buka = m.buka === undefined ? null : maju(t, m.buka, 0.25);
+    const lambai = m.lambai ? Math.sin(T * 9) * 16 : null;
+    const kedip = (T + (m.x % 7)) % 3.6 < 0.14;
+    return `<g transform="translate(${f(m.x)} ${f(m.y - angkat)}) rotate(${f(miring)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-50 -124)">${panda(m.suasana, buka, lambai, kedip)}</g>`;
+  }).join('');
+}
+
+// ---- teks judul ----
+const susunTeks = (baris) => baris.map((b) => `<div class="baris${b.asia ? ' asia' : ''}" style="font-size:${b.ukuran}px">${b.kata.map((k) => `<span class="kata penting ${k.gaya ?? 'putih'}">${k.isi}</span>`).join('')}</div>`).join('');
+/** Baris yang terlalu lebar dikecilkan supaya tidak pernah terpotong. */
+function paskan(wadah, baris) {
+  [...wadah.children].forEach((el, i) => {
+    let ukuran = baris[i].ukuran;
+    // Kata bergantian (punya `sampai`) tidak pernah tampil bersamaan dengan penggantinya.
+    const lebar = () => [...el.children].reduce((j, c, n) => (baris[i].ganti ? Math.max(j, c.offsetWidth) : j + c.offsetWidth + (n ? ukuran * 0.26 : 0)), 0);
+    el.style.fontSize = `${ukuran}px`;
+    while (lebar() > 800 && ukuran > 30) { ukuran -= 2; el.style.fontSize = `${ukuran}px`; }
+  });
+  // Semua baris dikecilkan bersama bila tumpukannya lebih tinggi daripada daerah judul.
+  const tinggi = () => [...wadah.children].reduce((j, el) => j + el.offsetHeight + 20, 0);
+  while (tinggi() > parseFloat(wadah.style.height)) for (const el of wadah.children) el.style.fontSize = `${parseFloat(el.style.fontSize) * 0.95}px`;
+}
+function gerakTeks(wadah, baris, t, T) {
+  const kata = baris.flatMap((b) => b.kata);
+  const barisKata = baris.flatMap((b) => b.kata.map(() => b));
+  const sedang = (k) => t >= k.t && t < (k.sampai ?? 999);
+  [...wadah.querySelectorAll('.kata')].forEach((el, i) => {
+    const k = kata[i], tampil = sedang(k);
+    el.style.display = !tampil && barisKata[i].kata.some(sedang) ? 'none' : '';
+    el.style.visibility = tampil ? 'visible' : 'hidden';
+    if (!tampil) return;
+    const skala = 0.55 + 0.45 * letup(maju(t, k.t, 0.35));
+    const sudut = k.gaya && k.gaya !== 'putih' ? -1.2 + Math.sin(T * 2 + i) * 0.8 : 0;
+    el.style.transform = `rotate(${f(sudut)}deg) scale(${skala.toFixed(3)})`;
+  });
+}
+
+// ---- gambar buatan per adegan ----
+const svgKecil = (nama, lebar, warna) => `<svg viewBox="0 0 120 120" width="${lebar}" height="${lebar}" style="overflow:visible">${GAMBAR[nama](warna)}</svg>`;
+const semakBesar = (x, y, lebar, warna) => taruh(GAMBAR.semak(warna), x, y, lebar);
+/** Angka hitung mundur 3-2-1 di detik-detik terakhir adegan. */
+function hitungMundur(el, sisa) {
+  tampilkan(el, sisa <= 3 && sisa > 0);
+  if (sisa > 3) return;
+  const angka = Math.max(1, Math.ceil(sisa));
+  el.firstElementChild.textContent = angka;
+  gaya(el, 0.7 + 0.3 * letup(jepit((angka - sisa) / 0.3)));
+}
+
+const KHUSUS = {
+  // Semak-semak tempat kata bersembunyi; kartu kata bergantian mengintip.
+  semak: {
+    bangun: (k) => k.opsi.kata.map((w, i) => `<div class="kartu penting" id="w${i}" style="width:270px;height:300px"><span class="asia" style="font-size:${w.length > 1 ? 112 : 170}px">${w}</span></div>`).join('')
+      + '<svg class="lapis" id="depanSemak" viewBox="0 0 1080 1920"></svg>',
+    perbarui: (t, k) => {
+      k.opsi.kata.forEach((w, i) => {
+        const el = $(`w${i}`);
+        const naik = lembut(maju(t, 0.6 + i * 0.9, 0.5));
+        const x = [80, 365, 650][i], y = [960, 800, 940][i];
+        tampilkan(el, naik > 0.02);
+        letakkan(el, x, y + (1 - naik) * 300 + Math.sin(k.T * 2.4 + i * 2) * 14);
+        gaya(el, 1, (i - 1) * 6 + Math.sin(k.T * 2 + i) * 2);
+      });
+      $('depanSemak').innerHTML = semakBesar(190, 1350, 460, '#3FAE5A') + semakBesar(820, 1350, 460, '#3FAE5A') + semakBesar(505, 1390, 520, '#2F9E55')
+        + taruh(GAMBAR.kaca(), 800 + Math.sin(k.T * 1.3) * 50, 740 + Math.cos(k.T * 1.7) * 30, 210, Math.sin(k.T) * 10);
+    },
+  },
+  // Hiasan balon dan bintang di sekitar Momo besar.
+  pesta: {
+    bangun: () => '<div class="lapis" id="hias"></div>',
+    perbarui: (t, k) => {
+      const balon = ['#FF6B81', '#FFB81C', '#34C3B0', '#6B3FE0'];
+      let s = balon.map((w, i) => taruh(GAMBAR.balon(w), [110, 880, 210, 800][i], [820, 780, 1090, 1130][i] + Math.sin(k.T * 1.6 + i) * 22 + (1 - lembut(maju(t, 0.2 + i * 0.15, 0.9))) * 900, 190, Math.sin(k.T + i) * 5)).join('');
+      if (k.opsi.konfeti !== undefined) s += konfeti(t - k.opsi.konfeti, 500, 1000);
+      $('hias').innerHTML = lapisSvg(s);
+    },
+  },
+  // Tebak-tebakan: kartu kata di belakang semak, lalu hitung mundur.
+  teka: {
+    bangun: (k) => `<div class="pil penting" id="bahasa" style="font-size:52px;padding:8px 44px;background:var(--kuning)">${k.opsi.bahasa}</div>`
+      + `<div class="kartu penting" id="kartu" style="width:600px;height:600px"><span class="asia" style="font-size:${k.opsi.kata.length > 1 ? 250 : 400}px">${k.opsi.kata}</span></div>`
+      + '<svg class="lapis" id="depanSemak" viewBox="0 0 1080 1920"></svg>'
+      + '<div class="pil penting" id="hitung" style="width:230px;height:230px;border-radius:50%;background:var(--kuning);text-align:center;line-height:216px;font-size:140px"><span></span></div>',
+    perbarui: (t, k) => {
+      tengah($('bahasa'), 620);
+      gaya($('bahasa'), muncul(t, 0.2));
+      const naik = lembut(maju(t, 0.25, 0.7));
+      letakkan($('kartu'), 200, 735 + (1 - naik) * 560);
+      gaya($('kartu'), 1 + 0.02 * Math.sin(k.T * 3), Math.sin(k.T * 2) * 1.8);
+      $('depanSemak').innerHTML = semakBesar(120, 1420, 330, '#3FAE5A') + semakBesar(890, 1420, 330, '#3FAE5A')
+        + taruh('<text x="60" y="100" font-size="130" font-weight="900" text-anchor="middle" fill="#fff" stroke="#2A1E5C" stroke-width="9" paint-order="stroke">?</text>', 130, 740 + Math.sin(k.T * 2.6) * 24, 170, -12)
+        + taruh('<text x="60" y="100" font-size="130" font-weight="900" text-anchor="middle" fill="#FFD84D" stroke="#2A1E5C" stroke-width="9" paint-order="stroke">?</text>', 875, 820 + Math.cos(k.T * 2.2) * 24, 150, 14);
+      letakkan($('hitung'), 640, 1362);
+      hitungMundur($('hitung'), k.sisa);
+    },
+  },
+  // Jawaban tebakan: gambar besar muncul.
+  jawab: {
+    bangun: (k) => `<div class="kartu penting" id="kartu" style="width:720px;height:650px;gap:6px"><span class="asia" style="font-size:150px">${k.opsi.kata}</span><div id="gambar">${svgKecil(k.opsi.gambar, 400)}</div></div>`
+      + `<div class="pil penting" id="arti" style="font-size:80px;padding:10px 52px;background:var(--kuning)">${k.opsi.arti}</div><div class="lapis" id="kertas"></div>`,
+    perbarui: (t, k) => {
+      letakkan($('kartu'), 140, 592);
+      gaya($('kartu'), 0.8 + 0.2 * letup(maju(t, 0, 0.35)));
+      gaya($('gambar'), letup(maju(t, 0.25, 0.45)), Math.sin(k.T * 4) * 4, -Math.abs(Math.sin(k.T * 3)) * 12);
+      tengah($('arti'), 1278);
+      gaya($('arti'), muncul(t, 0.6), -2);
+      $('kertas').innerHTML = lapisSvg(konfeti(t - 0.25, 500, 900));
+    },
+  },
+  // Tiga pulau bahasa di peta harta.
+  pulau: {
+    bangun: () => '<svg class="lapis" id="laut" viewBox="0 0 1080 1920"></svg>'
+      + ['Mandarin', 'English', 'Japanese'].map((n, i) => `<div class="pil penting" id="n${i}" style="font-size:58px;padding:6px 40px">${n}</div>`).join(''),
+    perbarui: (t, k) => {
+      const letak = [[260, 760, '中', '#E5484D', 0.3], [720, 1030, 'A', '#2563C9', 1.6], [300, 1300, 'あ', '#B82C7C', 2.9]];
+      let s = '<path d="M260 800 C 520 760 760 860 720 1040 C 690 1200 420 1120 300 1300" fill="none" stroke="#8A5A36" stroke-width="14" stroke-linecap="round" stroke-dasharray="4 42"/>';
+      letak.forEach(([x, y, huruf, warna, a], i) => {
+        const u = letup(maju(t, a, 0.45));
+        if (maju(t, a, 0.45) <= 0) { tampilkan($(`n${i}`), false); return; }
+        const naik = Math.sin(k.T * 1.8 + i * 2) * 8;
+        s += `<g transform="translate(${x} ${f(y + naik)}) scale(${u.toFixed(3)})"><ellipse cy="84" rx="190" ry="56" fill="#F4D58D" stroke="#2A1E5C" stroke-width="7"/><ellipse cy="66" rx="140" ry="44" fill="#5BBF62"/>`
+          + `<circle cy="-28" r="96" fill="${warna}" stroke="#2A1E5C" stroke-width="8"/><text y="8" class="asia" font-size="108" text-anchor="middle" fill="#fff">${huruf}</text></g>`;
+        const el = $(`n${i}`);
+        tampilkan(el, true);
+        tengah(el, y + 118 + naik, x);
+        gaya(el, u);
+      });
+      $('laut').innerHTML = s;
+    },
+  },
+  orangtua: {
+    bangun: (k) => k.opsi.isi.map((s, i) => `<div class="daftar penting" id="d${i}"><span class="bulat">✓</span><span>${s}</span></div>`).join(''),
+    perbarui: (t, k) => k.opsi.isi.forEach((s, i) => {
+      const el = $(`d${i}`), a = k.opsi.waktu[i];
+      tampilkan(el, t >= a);
+      el.style.top = `${660 + i * 245}px`;
+      gaya(el, 0.75 + 0.25 * letup(maju(t, a, 0.35)));
+    }),
+  },
+  tigaLayar: {
+    bangun: (k) => ['a', 'b', 'c'].map((n, i) => `<div class="hp penting" id="t${n}"><img src="${k.gambar[n]}" alt=""></div><div class="pil penting" id="l${n}" style="font-size:40px;padding:6px 24px">${['Mandarin', 'English', 'Japanese'][i]}</div>`).join(''),
+    perbarui: (t, k) => ['a', 'b', 'c'].forEach((n, i) => {
+      const el = $(`t${n}`), y = 700 + (i === 1 ? 0 : 70);
+      letakkan(el, 70 + i * 286, y, 268, 572);
+      gaya(el, muncul(t, 0.1 + i * 0.25), (i - 1) * 2.5, Math.sin(k.T * 2.4 + i) * 8);
+      tengah($(`l${n}`), y + 612, 204 + i * 286);
+      gaya($(`l${n}`), muncul(t, 0.4 + i * 0.25));
+    }),
+  },
+  perangkat: {
+    bangun: (k) => `<div class="hp penting" id="pl" style="border-radius:30px;padding:16px"><img src="${k.gambar.laptop}" alt="" style="border-radius:14px"></div><div class="hp penting" id="kaki" style="border-radius:0 0 30px 30px;padding:0;background:#C9C3E6"></div><div class="hp penting" id="pt" style="padding:16px"><img src="${k.gambar.tablet}" alt="" style="border-radius:28px"></div><div class="hp penting" id="ph"><img src="${k.gambar.hp}" alt=""></div>`,
+    perbarui: (t, k) => {
+      const atur = (id, a, x, y, w, h, sudut) => {
+        const el = $(id);
+        el.style.visibility = t >= a ? 'visible' : 'hidden';
+        letakkan(el, x, y, w, h);
+        gaya(el, muncul(t, a), sudut, Math.sin(k.T * 2 + a * 5) * 7);
+      };
+      atur('pl', 0.2, 90, 640, 820, 532, -1);
+      atur('kaki', 0.2, 70, 1170, 860, 30, -1);
+      atur('pt', 1.4, 80, 1030, 560, 420, -4);
+      atur('ph', 2.6, 600, 820, 290, 610, 4);
+    },
+  },
+  ajakan: {
+    bangun: (k) => `<div class="pil penting" id="besar" style="font-size:96px;line-height:1.18;padding:40px 56px;text-align:center;color:var(--ungu)">cilukata-web<br>.vercel.app</div><div class="lapis" id="hias"></div>`,
+    perbarui: (t, k) => {
+      tengah($('besar'), 660);
+      gaya($('besar'), muncul(t, 0.3, 0.45) * (1 + 0.018 * Math.sin(k.T * 4)), -1.5);
+      $('hias').innerHTML = lapisSvg(taruh(GAMBAR.kucing(), 150, 1110 + Math.sin(k.T * 2.5) * 16, 210, -8) + taruh(GAMBAR.ikan(), 850, 1100 + Math.cos(k.T * 2.2) * 16, 210, 8)
+        + taruh(GAMBAR.apel(), 165, 1420 + Math.cos(k.T * 2.8) * 14, 180, 6) + taruh(GAMBAR.anjing(), 845, 1420 + Math.sin(k.T * 2) * 14, 200, -6) + konfeti(t - 0.5, 500, 850) + konfeti(t - 3.2, 500, 850));
+    },
+  },
+  // Peta misi: sembilan titik berkelok; Momo melompat ke misi berikutnya.
+  petaMisi: {
+    bangun: () => '<div class="lapis" id="jalur"></div>',
+    perbarui: (t, k) => {
+      const { aktif, selesai } = k.opsi;
+      const titik = [[190, 1420], [500, 1420], [810, 1420], [810, 1120], [500, 1120], [190, 1120], [190, 820], [500, 820], [810, 820]];
+      const nama = ['Open', 'Who', 'Play', 'Lesson', 'Retry', 'Words', 'Write', 'Call', 'Home'];
+      let s = `<path d="M${titik.map((p) => p.join(' ')).join(' L')}" fill="none" stroke="#8A5A36" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 52"/>`;
+      titik.forEach(([x, y], i) => {
+        const u = maju(t, 0.15 + i * 0.09, 0.3);
+        if (!u) return;
+        const sudah = i < selesai, kini = i + 1 === aktif;
+        const denyut = kini ? 1 + 0.08 * Math.abs(Math.sin(k.T * 4)) : 1;
+        s += `<g class="titik" transform="translate(${x} ${y}) scale(${(letup(u) * denyut).toFixed(3)})"><circle r="92" fill="${sudah ? '#FFE9A6' : '#fff'}" stroke="#2A1E5C" stroke-width="9"/>`
+          + (sudah ? bintang(0, -4, 70, Math.sin(k.T * 2 + i) * 0.12, '#FFB81C', 1, 6) : `<text y="30" font-size="86" font-weight="900" text-anchor="middle" fill="#2A1E5C">${i + 1}</text>`)
+          + `<rect x="-95" y="102" width="190" height="62" rx="31" fill="${kini ? '#FFB81C' : '#fff'}" stroke="#2A1E5C" stroke-width="5"/><text y="146" font-size="44" font-weight="900" text-anchor="middle" fill="#2A1E5C">${nama[i]}</text></g>`;
+      });
+      s += taruh(GAMBAR.peti(), 810, 670 + Math.sin(k.T * 3) * 8, 150, Math.sin(k.T * 2) * 4);
+      // Momo melompat dari titik sebelumnya ke titik misi.
+      if (aktif) {
+        const [x0, y0] = titik[Math.max(0, aktif - 2)], [x1, y1] = titik[aktif - 1];
+        const u = lembut(maju(t, 1.1, 0.9));
+        // Momo berhenti di sela dua titik (di samping titik misi), jadi tidak menutupi nomor.
+        const sisi = (p) => (p > 600 ? p - 150 : p + 150);
+        const x = sisi(x0) + (sisi(x1) - sisi(x0)) * u, y = y0 + (y1 - y0) * u - Math.sin(Math.PI * u) * 130;
+        s += `<g transform="translate(${f(x)} ${f(y + 62)}) scale(1.15) translate(-50 -124)">${panda('senang', null, null, false)}</g>`;
+      } else {
+        s += momo([{ suasana: 'senang', x: 300, y: 718, lebar: 130, lambai: true }], t, k.T);
+      }
+      $('jalur').innerHTML = lapisSvg(s);
+    },
+  },
+  alamat: {
+    bangun: () => '<div class="pil penting" id="bar" style="width:840px;height:370px;font-size:104px;line-height:1.18;padding:60px 30px;text-align:center"><span id="ketik"></span><span id="kursor" style="color:var(--ungu)">|</span></div><div class="lapis" id="hias"></div>',
+    perbarui: (t, k) => {
+      const url = 'cilukata-web.vercel.app', bar = $('bar'), sampai = k.opsi.sampai;
+      tampilkan(bar, t < sampai);
+      const ketik = url.slice(0, Math.round(maju(t, 0.9, sampai - 2.6) * url.length)), batas = url.indexOf('.vercel');
+      $('ketik').innerHTML = ketik.length > batas ? `${ketik.slice(0, batas)}<br>${ketik.slice(batas)}` : ketik;
+      $('kursor').style.opacity = Math.floor(t * 2) % 2 ? 0 : 1;
+      letakkan(bar, 80, 760);
+      gaya(bar, 0.85 + 0.15 * letup(maju(t, 0.2, 0.35)));
+      $('hias').innerHTML = t < sampai ? lapisSvg(taruh(GAMBAR.kelinci(), 190, 1320 + Math.sin(k.T * 2.6) * 16, 260, -6) + taruh(GAMBAR.katak(), 800, 1340 + Math.cos(k.T * 2.3) * 16, 260, 6)) : '';
+    },
+  },
+  pasang: {
+    bangun: (k) => k.opsi.isi.map((s, i) => `<div class="daftar penting" id="d${i}"><span class="bulat">${i + 1}</span><span>${s}</span></div>`).join('')
+      + '<div class="kartu penting" id="utama" style="width:250px;height:250px;border-radius:60px"><img src="../../public/icons/ikon-512.png" alt="" style="width:180px;border-radius:44px"></div>',
+    perbarui: (t, k) => {
+      k.opsi.isi.forEach((s, i) => {
+        const el = $(`d${i}`), a = k.opsi.waktu[i];
+        tampilkan(el, t >= a);
+        el.style.top = `${640 + i * 225}px`;
+        gaya(el, 0.75 + 0.25 * letup(maju(t, a, 0.35)));
+      });
+      const u = $('utama');
+      tampilkan(u, t >= k.opsi.ikon);
+      letakkan(u, 375, 1320);
+      gaya(u, muncul(t, k.opsi.ikon), Math.sin(k.T * 3) * 4);
+    },
+  },
+};
+
+/** Dua gambar berurutan dalam satu adegan: yang kedua mulai pada `opsi.ganti`. */
+const berurutan = (satu, dua) => ({
+  bangun: (k) => `<div class="lapis" id="g1">${KHUSUS[satu].bangun(k)}</div><div class="lapis" id="g2">${KHUSUS[dua].bangun(k)}</div>`,
+  perbarui: (t, k) => {
+    const kedua = t >= k.opsi.ganti;
+    tampilkan($('g1'), !kedua);
+    tampilkan($('g2'), kedua);
+    if (kedua) KHUSUS[dua].perbarui(t - k.opsi.ganti, k);
+    else KHUSUS[satu].perbarui(t, k);
+  },
+});
+KHUSUS.bahasa = berurutan('pulau', 'tigaLayar');
+KHUSUS.akhir = berurutan('petaMisi', 'ajakan');
+
+// ---- layar rekaman ----
+function lingkaran(l, T) {
+  const { x, y, w, h, k } = l;
+  const r = Math.min(h / 2, 80);
+  const panjang = 2 * (w - 2 * r) + 2 * (h - 2 * r) + 2 * Math.PI * r;
+  const denyut = 1 + Math.max(0, Math.sin(T * 5)) * 0.016;
+  const bentuk = (warna, tebal) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="${f(r)}" fill="none" stroke="${warna}" stroke-width="${tebal}" stroke-linecap="round" stroke-dasharray="${f(panjang)}" stroke-dashoffset="${f(panjang * (1 - lembut(k)))}"/>`;
+  const cx = x + w / 2, cy = y + h / 2;
+  return `<g transform="translate(${f(cx)} ${f(cy)}) scale(${denyut.toFixed(3)}) translate(${f(-cx)} ${f(-cy)})">${bentuk('#2A1E5C', 24)}${bentuk('#FF2E63', 14)}</g>`;
+}
+const riak = (s) => `<circle cx="${f(s.x)}" cy="${f(s.y)}" r="${f(36 + 90 * s.k)}" fill="#6B3FE0" fill-opacity="${f(0.35 * (1 - s.k))}" stroke="#FFB81C" stroke-width="12" opacity="${f(1 - s.k ** 2)}"/>`;
+
+/** Label Inggris menunjuk tombol yang disorot: di atasnya bila ada ruang, kalau tidak di bawahnya. */
+function pasangLabel(l, bingkai) {
+  const el = $('label');
+  tampilkan(el, !!l);
+  if (!l) return;
+  el.textContent = l.teks;
+  const cx = l.kotak.x + l.kotak.w / 2;
+  const lebar = el.offsetWidth, tinggi = el.offsetHeight;
+  const x = jepit(cx - lebar / 2, 72, 928 - lebar);
+  const diAtas = l.kotak.y - tinggi - 36 >= bingkai.y + 8;
+  const y = diAtas ? l.kotak.y - tinggi - 30 : Math.min(l.kotak.y + l.kotak.h + 30, 1590 - tinggi);
+  el.className = `label penting ${diAtas ? 'atas' : 'bawah'}`;
+  el.style.setProperty('--ekor', `${jepit(cx - x, 40, lebar - 40)}px`);
+  letakkan(el, x, y);
+  gaya(el, 0.6 + 0.4 * letup(l.masuk), 0, Math.sin(l.T * 6) * 5);
+}
+
+async function muat(img, src) {
+  if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; await img.decode(); }
+}
+
+let adegan = -1;
+/** Menggambar satu bingkai. */
+async function gambar(k) {
+  const t = k.t;
+  const tinggiJudul = k.misi ? { top: '300px', height: '272px' } : { top: '204px', height: '384px' };
+  if (k.opsi.tinggiJudul) tinggiJudul.height = `${k.opsi.tinggiJudul}px`;
+  if (k.adegan !== adegan) {
+    adegan = k.adegan;
+    $('judul').innerHTML = susunTeks(k.judul);
+    Object.assign($('judul').style, tinggiJudul);
+    paskan($('judul'), k.judul);
+    $('khusus').innerHTML = k.khusus ? KHUSUS[k.khusus].bangun(k) : '';
+    await Promise.all([...$('khusus').querySelectorAll('img')].map((i) => i.decode()));
+  }
+  $('latar').innerHTML = LATAR[k.latar](k.T);
+  gerakTeks($('judul'), k.judul, t, k.T);
+
+  // Kepala misi: nama misi dan deretan bintang.
+  tampilkan($('kepala'), !!k.misi);
+  if (k.misi) {
+    $('namaMisi').textContent = k.misi.nama;
+    $('deretBintang').innerHTML = Array.from({ length: k.misi.jumlah }, (_, i) => bintang(30 + i * 62, 33, i + 1 === k.misi.nomor && !k.misi.penuh ? 26 + 4 * Math.abs(Math.sin(k.T * 4)) : 27, 0, i < k.misi.selesai ? '#FFB81C' : '#E4DEF5', 1, 3.5)).join('');
+  }
+
+  const b = $('bingkai'), l = k.layar;
+  tampilkan(b, !!l);
+  let tanda = '';
+  if (l) {
+    await muat($('foto'), l.src);
+    letakkan(b, l.bingkai.x, l.bingkai.y, l.bingkai.w, l.bingkai.h);
+    letakkan($('foto'), l.foto.x, l.foto.y, l.foto.w, l.foto.h);
+    tanda = (l.sentuh ? riak(l.sentuh) : '') + (l.lingkar ? lingkaran(l.lingkar, k.T) : '');
+  }
+  $('tanda').innerHTML = tanda;
+  if (k.khusus) KHUSUS[k.khusus].perbarui(t, k);
+  $('momo').innerHTML = momo(k.momo, t, k.T);
+
+  const hadiah = k.hadiah;
+  pasangLabel(hadiah ? null : l?.label && { ...l.label, T: k.T }, l?.bingkai);
+
+  const balon = !hadiah && (k.balon ?? []).find((x) => t >= x.t && t < (x.sampai ?? 999));
+  tampilkan($('balon'), !!balon);
+  if (balon) { $('balon').textContent = balon.teks; gaya($('balon'), muncul(t, balon.t, 0.3), -1); }
+
+  const chip = !hadiah && k.chip && t >= k.chip.t ? k.chip : null;
+  tampilkan($('chip'), !!chip);
+  if (chip) { $('chip').innerHTML = chip.teks; tengah($('chip'), chip.y ?? 1520, chip.x ?? 500); gaya($('chip'), muncul(t, chip.t, 0.3)); }
+
+  // Bintang hadiah di akhir misi.
+  tampilkan($('hadiah'), !!hadiah);
+  let redup = '';
+  if (hadiah) {
+    const u = hadiah.t;
+    redup = `<rect width="1080" height="1920" fill="#2A1E5C" opacity="${f(0.55 * jepit(u / 0.35))}"/>`
+      + bintang(500, 930, 310 * letup(maju(u, 0, 0.55)), (1 - lembut(maju(u, 0, 0.7))) * 3 + Math.sin(k.T * 2) * 0.06, '#FFB81C', 1, 12)
+      + momo([{ suasana: 'senang', x: 500, y: 1085, lebar: 250, lompat: [0.5, 1.2] }], u, k.T) + konfeti(u - 0.15, 500, 930, 60);
+    $('hadiah').textContent = hadiah.teks;
+    tengah($('hadiah'), 1290);
+    gaya($('hadiah'), muncul(u, 0.25), -2);
+  }
+  $('redup').innerHTML = redup;
+
+  // Pergantian adegan: awan warna-warni menyapu pelan.
+  let depan = '';
+  if (k.adegan && k.tNyata < 0.45) {
+    const u = k.tNyata / 0.45, y = -520 + u * 0 , x = lembut(u) * 1700;
+    depan = Array.from({ length: 11 }, (_, i) => `<circle cx="${f(x - 180 + Math.sin(i * 2.4) * 70)}" cy="${i * 195}" r="${190 - i % 3 * 24}" fill="${['#FFB81C', '#FF8FB1', '#FFFFFF'][i % 3]}" opacity="${f(jepit((1 - u) * 1.6))}"/>`).join('');
+  }
+  $('depan').innerHTML = depan;
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+}
+
+/** Elemen penting yang keluar zona aman, teksnya tumpah, atau saling menimpa pada bingkai yang sedang tampil. */
+function periksa() {
+  const salah = [];
+  const nama = (el) => `${el.id || el.className} "${el.textContent.trim().slice(0, 30)}"`;
+  const tampil = (el) => { const r = el.getBoundingClientRect(); return r.width && getComputedStyle(el).visibility !== 'hidden'; };
+  for (const el of document.querySelectorAll('.penting')) {
+    if (!tampil(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.right > 942 || r.left < 30 || r.top < 180 || r.bottom > 1602) salah.push(`${nama(el)} keluar zona x ${Math.round(r.left)}..${Math.round(r.right)} y ${Math.round(r.top)}..${Math.round(r.bottom)}`);
+    if (el.clientWidth && el.id !== 'bingkai' && el.scrollWidth > el.clientWidth + 2) salah.push(`${nama(el)} isinya tumpah`);
+  }
+  if ($('redup').innerHTML) return salah;
+  // Judul tidak boleh tertimpa layar, label, atau gambar buatan.
+  const kata = [...document.querySelectorAll('.judul .kata')].filter(tampil);
+  const bawah = Math.max(0, ...kata.map((el) => el.getBoundingClientRect().bottom));
+  for (const el of document.querySelectorAll('#bingkai, #label, #khusus .penting')) {
+    if (tampil(el) && el.getBoundingClientRect().top < bawah - 6) salah.push(`${nama(el)} menimpa judul (${Math.round(el.getBoundingClientRect().top)} < ${Math.round(bawah)})`);
+  }
+  if (tampil($('kepala'))) for (const el of kata) if (el.getBoundingClientRect().top < $('kepala').getBoundingClientRect().bottom - 2) salah.push(`${nama(el)} menimpa kepala misi`);
+  return salah;
+}
+</script>
+</body>
+</html>
