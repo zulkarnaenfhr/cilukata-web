@@ -3,7 +3,7 @@
 .kamus__tips { display: flex; flex-direction: column; gap: 8px; }
 .kamus__tips dl { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .kamus__tip { display: flex; gap: 8px; }
-.kamus__tip dt { flex: none; width: 84px; font-weight: 800; color: var(--pilihan); }
+.kamus__tip dt { flex: none; width: 96px; font-weight: 800; color: var(--pilihan); }
 .kamus__tip dd { margin: 0; color: var(--teks-kedua); }
 .kamus__sumber { font-size: 14px; }
 .kamus__pesan { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0; text-align: center; }

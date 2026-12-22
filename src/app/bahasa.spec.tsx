@@ -1,5 +1,6 @@
 // Tes aplikasi utuh untuk bahasa tampilan: memilih di layar awal dan Profil, tersimpan, atribut lang, cadangan,
 // dan layar utama dalam bahasa Inggris tanpa sisa teks Indonesia di antarmuka.
+import { cssSemua } from '@base/helper/testing/css.testing';
 import { bukaAlamat, ketuk, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { pakaiBahasaTampilan } from '@base/helper/message/tampilan.message';
@@ -131,5 +132,13 @@ describe('layar utama dalam bahasa Inggris', () => {
     const petunjuk = akar.querySelector('.soal__petunjuk, h2')!.textContent!;
     expect(petunjuk).not.toMatch(INDONESIA);
     expect(akar.textContent).toContain('Next');
+  });
+});
+
+describe('tata letak teks Inggris', () => {
+  it('pilihan bahasa tidak melebar di Profil, dan kata "Indonesian" tidak terbelah di kiat kamus', () => {
+    const css = cssSemua();
+    expect(css).toMatch(/\.pilih-tampilan\s*\{[^}]*align-self:\s*center/);
+    expect(css).toMatch(/\.kamus__tip dt\s*\{[^}]*width:\s*96px/);
   });
 });
