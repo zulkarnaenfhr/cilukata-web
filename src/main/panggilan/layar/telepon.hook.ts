@@ -93,6 +93,17 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     setMerekam(false);
   };
 
+  // Aplikasi disembunyikan saat merekam: mikrofon dan suara dimatikan.
+  useEffect(() => {
+    const cek = (): void => {
+      if (document.visibilityState !== 'hidden' || !sesi.current) return;
+      batalkanMik();
+      session.speech.stop();
+    };
+    document.addEventListener('visibilitychange', cek);
+    return () => document.removeEventListener('visibilitychange', cek);
+  }, []);
+
   /** Dipanggil saat tokoh selesai bicara. */
   const rampung = (g: Giliran): void => {
     const babakSelesai = cerita?.selesai(g);

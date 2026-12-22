@@ -277,6 +277,32 @@ describe('layar telepon: selesai', () => {
     expect(sesi.progress.xp).toBe(Math.min(30, jawaban * 3) + 3);
   });
 
+  it('aplikasi disembunyikan saat merekam: mikrofon dibatalkan dan suara dihentikan', async () => {
+    const pengenal = new PengenalPalsu();
+    const sesi = sesiUji({ recognizer: pengenal });
+    sesi.modes.chooseAdult();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    const keadaan = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+    const ubah = (): void => { act(() => { document.dispatchEvent(new Event('visibilitychange')); }); };
+    sesi.suara.catatan.length = 0;
+
+    // Tidak sedang merekam: tidak ada yang diganggu.
+    ubah();
+    expect(sesi.suara.catatan).toEqual([]);
+
+    ketuk(akar.querySelector('.tombol-mik'));
+    keadaan.mockReturnValue('visible');
+    ubah();
+    expect(pengenal.dibatalkan).toBe(0);
+
+    keadaan.mockReturnValue('hidden');
+    ubah();
+    expect(pengenal.dibatalkan).toBe(1);
+    expect(sesi.suara.catatan).toContain('stop');
+    expect(akar.querySelector('.tombol-mik')!.getAttribute('data-merekam')).toBe('tidak');
+    keadaan.mockRestore();
+  });
+
   it('pergi dari halaman menghentikan suara dan mikrofon', async () => {
     const pengenal = new PengenalPalsu();
     const sesi = sesiUji({ recognizer: pengenal });
