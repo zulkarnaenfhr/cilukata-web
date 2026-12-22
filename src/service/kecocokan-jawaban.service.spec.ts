@@ -41,6 +41,9 @@ const TERIMA: [string, string][] = [
   ['P-R-A-T-A-M-A.', 'PRATAMA'], ["It's andi dot pratama at mail dot com.", "it's andi.pratama@mail.com"],
   ['I usually get up at five thirty.', 'I usually get up at 5:30'],
   ["I'm from Indonesia. And you?", 'I am from Indonesia'],
+  // Klausa sopan santun di sasaran boleh dilewati.
+  ['我很好，谢谢！你呢？', '我很好你呢'], ['我很好，谢谢你。你呢？', '我很好你呢'], ['I am fine, thank you. And you?', 'I am fine, and you?'],
+  ['好的，再见！', '再见'], ['好的，再见！', '好的再见'], ['Thank you. I am fine. And you?', 'I am fine and you'],
 ];
 
 /** [sasaran, ucapan] yang harus ditolak. */

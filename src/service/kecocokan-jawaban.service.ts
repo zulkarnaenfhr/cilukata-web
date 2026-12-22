@@ -268,7 +268,13 @@ function dekat(a: Aturan, harap: readonly string[], ucap: readonly string[]): bo
     && cukupDekat(selisih(harap, ucap, a.sama), harap.length, a.perGanti);
 }
 
-/** Bagian kalimat sasaran yang boleh dijawab sendiri: seluruhnya, atau deretan anak kalimat yang cukup panjang. */
+/** Klausa sopan santun: boleh tidak ikut diucapkan. */
+const SANTUN = /^(谢谢[你您]?|多谢|好的|thank you( (very|so) much)?|thanks( a lot)?)$/i;
+
+/**
+ * Bagian kalimat sasaran yang boleh dijawab sendiri: seluruhnya, deretan anak kalimat yang cukup panjang, atau
+ * kalimat tanpa klausa sopan santunnya.
+ */
 function pilihanSasaran(penilai: SpeechGrader, harap: string): string[] {
   const potong = harap.split(/([，。！？；：,.!?;:…]+)/);
   const anak: { teks: string; tanda: string; panjang: number; tanya: boolean }[] = [];
@@ -279,13 +285,17 @@ function pilihanSasaran(penilai: SpeechGrader, harap: string): string[] {
   }
   const berdiri = (x: (typeof anak)[number]): boolean => !x.tanya && x.panjang >= 3;
   const adaPernyataan = anak.some(berdiri);
+  const rangkai = (deret: typeof anak): string => deret.map((x) => x.teks + x.tanda).join('');
   const hasil = [harap];
+  const isi = anak.filter((x) => !SANTUN.test(x.teks.trim()));
+  // Klausa isinya harus ada yang bukan pertanyaan balik.
+  if (isi.length < anak.length && isi.some((x) => !x.tanya)) hasil.push(rangkai(isi));
   for (let i = 0; i < anak.length; i++) {
     for (let j = i + 1; j <= anak.length; j++) {
       const deret = anak.slice(i, j);
       // Menjawab dengan pertanyaan baliknya saja ("您忙吗") belum menjawab.
       if (deret.reduce((n, x) => n + x.panjang, 0) < 3 || (adaPernyataan && !deret.some(berdiri))) continue;
-      hasil.push(deret.map((x) => x.teks + x.tanda).join(''));
+      hasil.push(rangkai(deret));
     }
   }
   return hasil;
