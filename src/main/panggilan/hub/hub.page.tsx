@@ -90,7 +90,7 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
         <div className="hub__kepala">
           <Ikon nama="video" ukuran={32} />
           <div>
-            <p className="hub__ajakan judul">{pesan('panggilan.kepala')}</p>
+            <p className="hub__ajakan judul">{pesan(anak ? 'panggilan.kepala.anak' : 'panggilan.kepala')}</p>
             <p>{pesan('panggilan.ajakan', { bahasa: pesan(`suara.bahasa.${muatan.bahasa}`) })}</p>
           </div>
         </div>

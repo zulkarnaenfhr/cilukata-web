@@ -570,6 +570,7 @@ export const PESAN = {
   'nav.panggilan': 'Video Call',
   'panggilan.judul': 'Video Call',
   'panggilan.kepala': 'Latihan bicara langsung',
+  'panggilan.kepala.anak': 'Latihan ngobrol',
   'panggilan.ajakan': 'Dengarkan tokohnya, lalu jawab dalam bahasa {bahasa}. Tanpa kamera.',
   'panggilan.status.anak.judul': 'Latihan skenario',
   'panggilan.status.anak.isi': 'Jawab dengan memilih contoh atau mengetik. Mikrofon tidak dipakai di Mode Anak.',

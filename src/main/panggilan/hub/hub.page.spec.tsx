@@ -22,6 +22,20 @@ async function ketukTunggu(e: Element | null | undefined): Promise<void> {
 }
 
 describe('Video Call: hub', () => {
+  it('Mode Anak: judul ajakan tidak menjanjikan latihan bicara', async () => {
+    const sesi = sesiUji();
+    sesi.modes.chooseKids();
+    const { akar } = await bukaAlamat(sesi, '/panggilan');
+    expect(akar.querySelector('.hub__ajakan')?.textContent).toBe('Latihan ngobrol');
+  });
+
+  it('Mode Dewasa: judul ajakan tetap latihan bicara', async () => {
+    const sesi = sesiUji();
+    sesi.modes.chooseAdult();
+    const { akar } = await bukaAlamat(sesi, '/panggilan');
+    expect(akar.querySelector('.hub__ajakan')?.textContent).toBe('Latihan bicara langsung');
+  });
+
   it('judul tab, navigasi menandai Video Call, dan empat teman bicara Mandarin', async () => {
     const { akar } = await bukaAlamat(sesiUji(), '/panggilan');
     expect(document.title).toBe('Video Call - Cilukata');

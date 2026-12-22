@@ -567,6 +567,7 @@ export const PESAN_EN = {
   'nav.panggilan': 'Video Call',
   'panggilan.judul': 'Video Call',
   'panggilan.kepala': 'Live speaking practice',
+  'panggilan.kepala.anak': 'Chat practice',
   'panggilan.ajakan': 'Listen to your friend, then answer in {bahasa}. No camera.',
   'panggilan.status.anak.judul': 'Script practice',
   'panggilan.status.anak.isi': 'Answer by choosing an example or typing. The microphone is not used in Kid mode.',
