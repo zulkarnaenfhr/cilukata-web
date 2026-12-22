@@ -8,7 +8,7 @@ import type { KunciPesan } from '@base/helper/message/id.message';
 import type { MuatanPanggilan, TopikTampil } from '@resolver/panggilan.resolver';
 import { JalanCerita } from '@service/cerita-panjang.service';
 import { NaskahPercakapan } from '@service/naskah-percakapan.service';
-import { buatMesin, JAWABAN_SELESAI } from '@service/panggilan.service';
+import { buatMesin, JAWABAN_SELESAI, xpPanggilan } from '@service/panggilan.service';
 import type { Session } from '@service/session.service';
 import { SpeechGrader } from '@service/speech-grader.service';
 import { jawabanKosong, MAKS_JAWABAN } from '@service/teks-panggilan.service';
@@ -76,6 +76,15 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   const sesi = useRef<SesiDengar | null>(null);
   /** Kapan mikrofon terakhir dinyalakan. */
   const mulaiRekam = useRef(0);
+
+  // XP masuk begitu ringkasan tampil (bukan saat tombol Selesai), supaya tidak hilang bila ditinggal lewat Back.
+  const xpMasuk = useRef(false);
+  useEffect(() => {
+    if (fase !== 'selesai' || xpMasuk.current) return;
+    xpMasuk.current = true;
+    const xp = xpPanggilan(jumlah);
+    if (xp > 0) session.progress.addXP(xp);
+  }, [fase]);
 
   /** Mematikan mikrofon dan membuang hasilnya. */
   const batalkanMik = (): void => {

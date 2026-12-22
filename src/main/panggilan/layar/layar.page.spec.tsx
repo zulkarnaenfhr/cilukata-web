@@ -226,7 +226,7 @@ describe('layar telepon: menjawab', () => {
 });
 
 describe('layar telepon: selesai', () => {
-  it('naskah sampai habis: ringkasan, topik tercatat selesai, XP masuk sekali saat Selesai', async () => {
+  it('naskah sampai habis: ringkasan, topik tercatat selesai, XP masuk sekali begitu ringkasan tampil', async () => {
     const sesi = sesiUji();
     const akar = await telepon(sesi, '/panggilan/lina/b1');
     const jawaban = sampaiSelesai(sesi, akar);
@@ -237,7 +237,7 @@ describe('layar telepon: selesai', () => {
     expect(ringkasan.textContent).toContain(`${jawaban} jawaban`);
     expect(ringkasan.textContent).toContain(`+${Math.min(30, jawaban * 3)} XP`);
     expect(sesi.progress.callDone('b1')).toBe(true);
-    expect(sesi.progress.xp).toBe(0);
+    expect(sesi.progress.xp).toBe(Math.min(30, jawaban * 3));
     const selesai = tombolBerteks(akar, 'Selesai')!;
     ketuk(selesai);
     ketuk(selesai);
@@ -260,6 +260,21 @@ describe('layar telepon: selesai', () => {
     for (let i = 0; i < 3; i++) { ketik(akar, '我很好'); selesaiBicara(sesi); }
     klik(akar, 'Akhiri');
     expect(sesi.progress.callDone('free')).toBe(true);
+  });
+
+  it('ringkasan ditinggal lewat Back: XP tetap masuk, juga bila panggilan diakhiri sendiri', async () => {
+    const sesi = sesiUji();
+    let akar = await telepon(sesi, '/panggilan/lina/b1');
+    const jawaban = sampaiSelesai(sesi, akar);
+    await bukaAlamat(sesi, '/panggilan');
+    expect(sesi.progress.xp).toBe(Math.min(30, jawaban * 3));
+
+    akar = await telepon(sesi, '/panggilan/lina/b1');
+    pakaiContoh(akar);
+    selesaiBicara(sesi);
+    klik(akar, 'Akhiri');
+    await bukaAlamat(sesi, '/panggilan');
+    expect(sesi.progress.xp).toBe(Math.min(30, jawaban * 3) + 3);
   });
 
   it('pergi dari halaman menghentikan suara dan mikrofon', async () => {

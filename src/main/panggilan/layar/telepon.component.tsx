@@ -8,9 +8,8 @@ import { pesan } from '@base/helper/message/id.message';
 import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
 import { gayaVar } from '@base/helper/util/css.util';
 import { useHalaman, useRouter } from '@base/hooks';
-import { xpPanggilan } from '@service/panggilan.service';
 import { MAKS_JAWABAN } from '@service/teks-panggilan.service';
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { JedaBabak } from './jeda-babak.component';
 import { KartuUcapan } from './kartu-ucapan.component';
 import { Ringkasan } from './ringkasan.component';
@@ -45,7 +44,6 @@ export function LayarTelepon(bahan: BahanTelepon) {
   const akar = useHalaman<HTMLElement>(pesan('panggilan.judulTelepon', { nama: tokoh.nama }));
   const [teks, setTeks] = useState(true);
   const [arti, setArti] = useState(true);
-  const sudahSelesai = useRef(false);
   const bahasaSuara = languageInfo(muatan.bahasa).voiceLanguage;
   const nama = tokoh.hz === tokoh.nama ? tokoh.nama : `${tokoh.nama} · ${tokoh.hz}`;
   // Saat suara tidak dipakai, teks dan arti selalu tampil.
@@ -58,15 +56,6 @@ export function LayarTelepon(bahan: BahanTelepon) {
   }, [t.fase]);
 
   const keDaftar = (): void => router.go('/panggilan');
-
-  /** Menambahkan XP sekali, lalu kembali ke daftar. */
-  const selesai = (): void => {
-    if (sudahSelesai.current) return;
-    sudahSelesai.current = true;
-    const xp = xpPanggilan(t.jumlah);
-    if (xp > 0) session.progress.addXP(xp);
-    keDaftar();
-  };
 
   const gambar = (ukuran: number) => (
     <TokohPanggilan tokoh={tokoh} ukuran={ukuran} hiasan bicara={t.fase === 'bicara'} mendengar={t.merekam} />
@@ -120,7 +109,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
               ? pesan('panggilan.belumTamat', { n: session.progress.storyChapter(topik.id) ?? 1 })
               : pesan(DADAH[muatan.bahasa])}
             koreksi={penutup ? g.koreksi : ''} penutup={penutup ? kartu() : null}
-            rangkuman={g?.rangkuman ?? []} lama={jamTelepon(lama)} jumlah={t.jumlah} onSelesai={selesai}
+            rangkuman={g?.rangkuman ?? []} lama={jamTelepon(lama)} jumlah={t.jumlah} onSelesai={keDaftar}
           />
         </IsiPelajaran>
       </TataLetakPelajaran>
