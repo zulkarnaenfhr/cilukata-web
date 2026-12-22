@@ -80,6 +80,17 @@ describe('Router', () => {
     expect(akar.querySelector('h1')?.textContent).toBe('Berhasil');
   });
 
+  it.each(['Failed to fetch', 'Load failed', 'NetworkError when attempting to fetch resource.'])(
+    'gagal jaringan ("%s") menampilkan pesan Indonesia, bukan teks mentah browser', async (mentah) => {
+      /** Halaman yang datanya belum tersimpan dan perangkat sedang tidak tersambung. */
+      const Putus = () => { usePemuat(async () => { throw new TypeError(mentah); }, []); return <PenandaMemuat />; };
+      window.location.hash = '#/putus';
+      const { akar } = siapkan([{ pola: '/putus', tampil: () => <Putus /> }]);
+      await tunggu(5);
+      expect(akar.textContent).toContain('Halaman ini belum tersimpan di perangkat');
+      expect(akar.textContent).not.toContain(mentah);
+    });
+
   it('pindah alamat saat halaman masih dimuat: hasil yang terlambat dibuang', async () => {
     vi.useFakeTimers();
     try {

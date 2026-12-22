@@ -20,6 +20,7 @@ export const PESAN = {
   'galat.judul': 'Ups, belum bisa dibuka',
   'galat.isi': 'Periksa sambunganmu, lalu coba lagi.',
   'galat.cobaLagi': 'Coba lagi',
+  'galat.jaringan': 'Halaman ini belum tersimpan di perangkat. Sambungkan internet sebentar, lalu coba lagi.',
 
   // ---- komponen bersama ----
   'suara.putar': 'Putar audio',
