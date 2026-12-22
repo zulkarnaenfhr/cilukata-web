@@ -42,6 +42,16 @@ describe('goresanCocok', () => {
     expect(goresanCocok(data.medians[0]!, data.medians[data.medians.length - 1]!)).toBe(false);
   });
 
+  it('menolak goresan pendek yang arahnya terbalik; titik yang sangat pendek bebas arah', () => {
+    for (const panjang of [41, 60, 100, 119]) {
+      const pendek = [t(500, 500), t(500 + panjang * 0.7, 500 + panjang * 0.714)];
+      expect(goresanCocok(pendek, pendek), `${panjang}`).toBe(true);
+      expect(goresanCocok([...pendek].reverse(), pendek), `${panjang}`).toBe(false);
+    }
+    const titik = [t(500, 500), t(530, 500)];
+    expect(goresanCocok([...titik].reverse(), titik)).toBe(true);
+  });
+
   it('goresan lingkaran (handakuten) lolos walau awal dan akhirnya bertemu', () => {
     const bulat = aksaraJepang().filter((a) => 'ぱぴぷぺぽパピプペポ'.includes(a.ch));
     expect(bulat).toHaveLength(10);

@@ -47,9 +47,11 @@ export function goresanCocok(pelajar: readonly Titik[], median: readonly Titik[]
   const dm = { x: m[n - 1]!.x - m[0]!.x, y: m[n - 1]!.y - m[0]!.y };
   const cos = (du.x * dm.x + du.y * dm.y) / Math.max(1, Math.hypot(du.x, du.y) * Math.hypot(dm.x, dm.y));
   const banding = lu / Math.max(lm, 1);
-  // Goresan tertutup (lingkaran ゜): awal dan akhirnya bertemu, jadi tidak punya arah.
-  const tertutup = jarak(m[0]!, m[n - 1]!) < 0.2 * lm;
-  return rata < 190 && awal < 260 && akhir < 280 && (tertutup || lm < 120 || cos > 0.35) && banding > 0.3 && banding < 2.8;
+  // Arah tidak dinilai pada titik yang sangat pendek dan pada goresan tertutup (lingkaran ゜: awal bertemu akhir).
+  const bebasArah = lm < 40 || jarak(m[0]!, m[n - 1]!) < 0.2 * lm;
+  // Goresan pendek gampang miring, jadi cukup tidak berlawanan arah.
+  const searah = bebasArah || cos > (lm < 120 ? 0 : 0.35);
+  return rata < 190 && awal < 260 && akhir < 280 && searah && banding > 0.3 && banding < 2.8;
 }
 
 /** Rata-rata jarak antara titik-titik seurutan dua goresan. */
