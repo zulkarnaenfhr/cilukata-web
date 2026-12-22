@@ -31,11 +31,14 @@ export class PinyinTable {
   private readonly nadaPer = new Map<string, string>();
   /** aksara -> bacaan tanpa nada. */
   private readonly polosPer = new Map<string, string>();
+  /** bacaan tanpa nada -> aksaranya. */
+  private readonly aksaraPer = new Map<string, string>();
 
   /** Membangun tabel dari `suku` (bacaan ber-nada -> aksara). Tabel kosong boleh: semua aksara dianggap tak dikenal. */
   constructor(suku: Readonly<Record<string, string>> = {}) {
     for (const [bacaan, aksara] of Object.entries(suku)) {
       const polos = tanpaNada(bacaan);
+      this.aksaraPer.set(polos, (this.aksaraPer.get(polos) ?? '') + aksara);
       for (const a of aksara) {
         this.nadaPer.set(a, bacaan);
         this.polosPer.set(a, polos);
@@ -51,6 +54,9 @@ export class PinyinTable {
 
   /** Bacaan tanpa nada satu aksara ("ni"), atau undefined bila tidak ada di tabel. */
   polos(aksara: string): string | undefined { return this.polosPer.get(aksara); }
+
+  /** Semua aksara berbacaan itu (tanpa nada); kosong bila bukan suku kata. */
+  aksara(polos: string): string { return this.aksaraPer.get(polos) ?? ''; }
 
   /** Pinyin ber-nada sebuah teks Hanzi, disambung tanpa spasi ("lǐmíng"). Aksara yang tak dikenal dipakai apa adanya. */
   teks(hanzi: string): string {

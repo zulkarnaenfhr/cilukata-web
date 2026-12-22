@@ -11,16 +11,12 @@ import { adaHanzi } from '@base/helper/util/teks.util';
 import { babakSah, barisBabak } from './cerita-panjang.service';
 import { cocokJepang } from './japanese-grader.service';
 import { jawabanCocok } from './kecocokan-jawaban.service';
+import { jawabanPinyinCocok } from './pinyin-ketik.service';
 import { SpeechGrader } from './speech-grader.service';
-import { isPinyin, jawabanKosong, mintaUlang } from './teks-panggilan.service';
+import { jawabanKosong, mintaUlang } from './teks-panggilan.service';
 
 /** Tokoh yang sapaannya ("您" / guru) tidak cocok ditukar dengan teman sebaya. */
 const GURU = new Set(['张老师', 'Mr. Brown']);
-
-/** Bagian kalimat yang cukup panjang untuk berdiri sendiri sebagai jawaban. */
-function bagian(penilai: SpeechGrader, kalimat: string): string[] {
-  return kalimat.split(/[，。！？、；,.!?;]/).filter((k) => k !== '' && penilai.syllables(k).length >= 3);
-}
 
 /** Dialog dua orang dengan tokoh bernama lain: namanya diganti tokoh yang ditelepon. */
 export function gantiTokoh(dialog: readonly DialogLine[], tokoh: Tokoh, saya: string, nama: DataPanggilan['nama']): readonly DialogLine[] {
@@ -45,7 +41,7 @@ export interface BahanNaskah {
   pelajar: LearnerName;
   data: DataPanggilan;
   tabel: PinyinTable;
-  /** Mode Anak: pinyin boleh diketik tanpa nada. */
+  /** Mode Anak. */
   dibatasi: boolean;
   /** Bilangan acak 0..1 (hanya bila tak ada percakapan yang memuat pelajar). */
   acak?: () => number;
@@ -134,7 +130,7 @@ export class NaskahPercakapan implements MesinPercakapan {
     if (mintaUlang(teks, minta) && !mintaUlang(harap.hz, minta) && this.terakhir) {
       return { ...this.terakhir, tugas: pesan('panggilan.tugas', { arti: harap.id }) };
     }
-    if (this.cocok(teks, harap) || this.ketikanPinyin(teks, harap)) {
+    if (this.cocok(teks, harap)) {
       this.percobaan = 0;
       this.posisi++;
       return this.maju();
@@ -160,17 +156,12 @@ export class NaskahPercakapan implements MesinPercakapan {
     };
   }
 
-  /** Jawaban cocok dengan baris yang diharapkan. Jepang dinilai dari bunyinya, bahasa lain seperti biasa. */
+  /** Jawaban cocok dengan baris yang diharapkan. Jepang dinilai dari bunyinya; Mandarin juga boleh diketik pinyin. */
   private cocok(teks: string, harap: DialogLine): boolean {
     if (this.jepang) return cocokJepang(teks, harap.hz, this.bahan.pelajar);
-    return jawabanCocok(this.penilai, teks, harap.hz, this.bahan.pelajar);
-  }
-
-  /** Di Mode Anak pinyin boleh diketik tanpa spasi, untuk seluruh kalimat atau satu bagiannya. */
-  private ketikanPinyin(teks: string, harap: DialogLine): boolean {
-    if (!this.bahan.dibatasi || this.inggris || this.jepang || adaHanzi(teks)) return false;
-    return isPinyin(teks, harap.hz, harap.py ?? '', this.penilai)
-      || bagian(this.penilai, harap.hz).some((k) => isPinyin(teks, k, '', this.penilai));
+    if (jawabanCocok(this.penilai, teks, harap.hz, this.bahan.pelajar)) return true;
+    if (this.inggris || adaHanzi(teks)) return false;
+    return jawabanPinyinCocok(this.penilai, this.bahan.tabel, teks, harap, this.bahan.pelajar);
   }
 
   /** Contoh jawaban dari satu baris naskah. */

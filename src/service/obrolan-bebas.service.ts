@@ -3,8 +3,10 @@
 // dan disalin lewat `panggilan.json`.
 import { applyLearnerName, type LearnerName } from '@base/entity/learner-name.model';
 import type { DataObrolan, DataPanggilan, Giliran, Kalimat, MesinPercakapan, PertanyaanObrolan, Tokoh } from '@base/entity/panggilan.model';
+import type { PinyinTable } from '@base/entity/pinyin-table.model';
 import { pesan } from '@base/helper/message/id.message';
 import { adaHanzi } from '@base/helper/util/teks.util';
+import { hanziDariPinyin, kamusKetik, type KamusKetik } from './pinyin-ketik.service';
 import { mintaUlang, sepertiTanya } from './teks-panggilan.service';
 
 /** Banyaknya pertanyaan sesudah perkenalan dalam satu obrolan. */
@@ -21,6 +23,17 @@ export function jawabanObrolan(data: DataObrolan, teks: string, fakta: Record<st
   return aturan?.milik ? fakta[aturan.milik] : aturan?.baris;
 }
 
+/** Kata yang dikenali saat pelajar mengetik pinyin: kata kunci obrolan dulu, lalu kata di kalimat obrolan. */
+function kamusObrolan(data: DataPanggilan, pelajar: LearnerName, tabel: PinyinTable): KamusKetik {
+  const o = data.obrolan;
+  const kunci = [...o.aturanJawaban.flatMap((a) => a.kata), ...o.aturanReaksi.flatMap((a) => a.kata), ...data.mintaUlang.zh, '再见', '拜拜', '你呢', '名字'];
+  const kalimat = [
+    o.salam, o.pamit, ...o.pertanyaan.flatMap((q) => [...q.balasan, q.tanya, q.reaksi]),
+    ...Object.values(o.fakta).flatMap((f) => Object.values(f)), ...data.skenario.mandarin.bebas,
+  ].map((l) => ({ hz: applyLearnerName(pelajar, l.hz), py: applyLearnerName(pelajar, l.py ?? '') }));
+  return kamusKetik([...kunci.map((hz) => ({ hz })), ...kalimat], tabel);
+}
+
 /** Obrolan bebas berpola. */
 export class ObrolanBebas implements MesinPercakapan {
   readonly jenis = 'obrolan';
@@ -29,20 +42,25 @@ export class ObrolanBebas implements MesinPercakapan {
   private readonly antrean: PertanyaanObrolan[];
   private sekarang: PertanyaanObrolan | null = null;
   private terakhir: Giliran | null = null;
+  private readonly kamus: KamusKetik;
 
   /** Memilih pertanyaan: perkenalan dulu, lalu tujuh lainnya diacak. */
-  constructor(private readonly bahan: { tokoh: Tokoh; pelajar: LearnerName; data: DataPanggilan; kocok: <T>(d: readonly T[]) => T[] }) {
+  constructor(private readonly bahan: { tokoh: Tokoh; pelajar: LearnerName; data: DataPanggilan; tabel: PinyinTable; kocok: <T>(d: readonly T[]) => T[] }) {
     this.data = bahan.data.obrolan;
     this.fakta = this.data.fakta[bahan.tokoh.id] ?? this.data.fakta.wangming!;
     const [pertama, ...sisa] = this.data.pertanyaan;
     this.antrean = [pertama!, ...bahan.kocok(sisa).slice(0, PERTANYAAN_LAIN)];
+    this.kamus = kamusObrolan(bahan.data, bahan.pelajar, bahan.tabel);
   }
 
   mulai(): Giliran {
     return this.berikut([this.data.salam]);
   }
 
-  balas(teks: string): Giliran {
+  balas(ketikan: string): Giliran {
+    // Ketikan pinyin diubah ke Hanzi supaya kata kunci dan pertanyaannya dikenali.
+    const teks = adaHanzi(ketikan) || mintaUlang(ketikan, this.bahan.data.mintaUlang)
+      ? ketikan : hanziDariPinyin(ketikan, this.kamus, this.bahan.tabel) ?? ketikan;
     const t = this.terakhir;
     if (mintaUlang(teks, this.bahan.data.mintaUlang) && t) {
       const u = this.data.awalanUlang;

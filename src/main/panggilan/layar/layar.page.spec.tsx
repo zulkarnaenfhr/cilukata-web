@@ -313,6 +313,23 @@ describe('layar telepon: selesai', () => {
     expect(sesi.progress.xp).toBe(Math.min(30, jumlah * 3));
   });
 
+  it('Back saat kalimat penutup masih dibacakan: topik sudah tercatat selesai, tepat sekali', async () => {
+    const latihan = sesiUji();
+    const jumlah = sampaiSelesai(latihan, await telepon(latihan, '/panggilan/lina/b1'));
+
+    const sesi = sesiUji();
+    const catat = vi.spyOn(sesi.progress, 'finishCall');
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    for (let i = 1; i < jumlah; i++) { pakaiContoh(akar); selesaiBicara(sesi); }
+    expect(sesi.progress.callDone('b1')).toBe(false);
+    pakaiContoh(akar);
+    expect(akar.querySelector('.ringkasan')).toBeNull();
+    expect(sesi.progress.callDone('b1')).toBe(true);
+    selesaiBicara(sesi);
+    expect(akar.querySelector('.ringkasan')).not.toBeNull();
+    expect(catat).toHaveBeenCalledTimes(1);
+  });
+
   it('aplikasi disembunyikan saat merekam: mikrofon dibatalkan dan suara dihentikan', async () => {
     const pengenal = new PengenalPalsu();
     const sesi = sesiUji({ recognizer: pengenal });
@@ -375,6 +392,25 @@ describe('layar telepon: cerita panjang', () => {
     ketuk(lanjut);
     ketuk(lanjut);
     expect(akar.querySelector('.telepon__babak')!.textContent).toContain('Babak 2 dari 5');
+  });
+
+  it('Back saat kalimat penutup babak masih dibacakan: babak sudah tersimpan, tepat sekali', async () => {
+    const latihan = sesiCerita();
+    const jumlah = sampaiSelesai(latihan, await telepon(latihan, '/panggilan/wangming/b2/1'));
+
+    const sesi = sesiCerita();
+    const simpan = vi.spyOn(sesi.progress, 'finishStoryChapter');
+    const akar = await telepon(sesi, '/panggilan/wangming/b2/1');
+    for (let i = 1; i < jumlah; i++) { pakaiContoh(akar); selesaiBicara(sesi); }
+    expect(sesi.progress.storyChapter('b2')).toBeNull();
+    pakaiContoh(akar);
+    expect(akar.querySelector('.jeda')).toBeNull();
+    expect(sesi.progress.storyChapter('b2')).toBe(2);
+    selesaiBicara(sesi);
+    expect(akar.querySelector('.jeda')).not.toBeNull();
+    expect(simpan).toHaveBeenCalledTimes(1);
+    await bukaAlamat(sesi, '/panggilan');
+    expect(sesi.progress.storyChapter('b2')).toBe(2);
   });
 
   it('Back saat jeda antar-babak: XP babak itu sudah masuk', async () => {

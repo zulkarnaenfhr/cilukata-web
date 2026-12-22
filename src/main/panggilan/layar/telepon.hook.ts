@@ -80,6 +80,8 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   // XP masuk begitu jawaban terakhir babak atau panggilan diterima (tidak menunggu kalimat penutup, supaya tidak hilang
   // bila ditinggal lewat Back), atau saat panggilan diakhiri sendiri. Yang ditambahkan hanya selisih dari yang sudah masuk.
   const xpMasuk = useRef(0);
+  /** Topik ini sudah dicatat selesai dalam telepon ini. */
+  const tercatat = useRef(false);
   const masukkanXP = (banyak: number): void => {
     const xp = xpPanggilan(banyak);
     if (xp <= xpMasuk.current) return;
@@ -106,11 +108,20 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     return () => document.removeEventListener('visibilitychange', cek);
   }, []);
 
-  /** Dipanggil saat tokoh selesai bicara. */
-  const rampung = (g: Giliran): void => {
+  // Babak dan topik dicatat selesai begitu jawaban terakhirnya diterima, sama seperti XP. Aman dipanggil lagi saat
+  // tokoh selesai bicara: `selesai` hanya memberi nomor babak sekali.
+  const catatSelesai = (g: Giliran): void => {
     const babakSelesai = cerita?.selesai(g);
     if (babakSelesai) session.progress.finishStoryChapter(topik.id, babakSelesai);
-    if (g.tamat) session.progress.finishCall(topik.id);
+    if (g.tamat && !tercatat.current) {
+      tercatat.current = true;
+      session.progress.finishCall(topik.id);
+    }
+  };
+
+  /** Dipanggil saat tokoh selesai bicara. */
+  const rampung = (g: Giliran): void => {
+    catatSelesai(g);
     setFase(g.tamat ? 'selesai' : cerita?.menunggu ? 'jeda' : 'giliranmu');
   };
 
@@ -158,7 +169,10 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     setJumlah((n) => n + 1);
     session.progress.recordStudy();
     const g = mesin.balas(bersih);
-    if (g.tamat || g.akhirBabak) masukkanXP(jumlah + 1);
+    if (g.tamat || g.akhirBabak) {
+      masukkanXP(jumlah + 1);
+      catatSelesai(g);
+    }
     ucapkan(g);
   };
 
@@ -241,7 +255,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     batalkanMik();
     session.speech.stop();
     if (fase === 'berdering' || jumlah === 0) return false;
-    if (jumlah >= JAWABAN_SELESAI) session.progress.finishCall(topik.id);
+    if (jumlah >= JAWABAN_SELESAI && !tercatat.current) session.progress.finishCall(topik.id);
     setFase('selesai');
     return true;
   };
