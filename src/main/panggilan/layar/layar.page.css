@@ -49,8 +49,8 @@
 .ringkasan__catatan { font-weight: 800; }
 .ringkasan__cerita { width: 100%; text-align: left; }
 .ringkasan__angka { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-/* Layar sangat pendek (ponsel dimiringkan): gambar tokoh disembunyikan supaya teks tetap terbaca. */
-@media (max-height: 500px) { .telepon__panggung { display: none; } }
+/* Layar pendek (ponsel kecil atau dimiringkan): gambar tokoh disembunyikan supaya teks tetap terbaca. */
+@media (max-height: 700px) { .telepon__panggung { display: none; } }
 /* Ponsel dimiringkan: percakapan di kiri dan cara menjawab di kanan, supaya keduanya mendapat tinggi penuh. */
 @media (orientation: landscape) and (max-height: 500px) {
   .layar.pelajaran-layar.telepon { display: grid; max-width: none; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto minmax(0, 1fr); }

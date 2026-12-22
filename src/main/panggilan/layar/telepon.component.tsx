@@ -55,6 +55,12 @@ export function LayarTelepon(bahan: BahanTelepon) {
     akar.current?.querySelector('h1')?.focus({ preventScroll: true });
   }, [t.fase]);
 
+  // Giliran baru: di layar pendek kartunya bisa berada di bawah area yang terlihat, jadi digulir ke sana.
+  useEffect(() => {
+    const kartuKini = akar.current?.querySelector<HTMLElement>('.telepon__kartu');
+    if (kartuKini && typeof kartuKini.scrollIntoView === 'function') kartuKini.scrollIntoView({ block: 'nearest' });
+  }, [t.giliran, akar]);
+
   const keDaftar = (): void => router.go('/panggilan');
 
   const gambar = (ukuran: number) => (

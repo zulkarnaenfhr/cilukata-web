@@ -2,7 +2,7 @@
 // XP, Mode Anak tanpa mikrofon, dan alamat yang tidak sah. Dijalankan lewat aplikasi lengkap dengan data nyata.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { bukaAlamat, ketuk, klik, majuWaktu, tombolBerteks, tutupSemua } from '@base/helper/testing/main-soal.testing';
-import { cssSemua } from '@base/helper/testing/css.testing';
+import { cssMedia, cssSemua } from '@base/helper/testing/css.testing';
 import { PengenalPalsu, sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { act, fireEvent, within } from '@testing-library/react';
 
@@ -78,6 +78,28 @@ describe('layar telepon: berdering dan giliran', () => {
     ketuk(pakai);
     selesaiBicara(sesi);
     expect(document.activeElement).toBe(akar.querySelector('h1'));
+  });
+
+  it('tiap giliran baru digulir sampai kartu ucapannya terlihat (layar pendek)', async () => {
+    const gulir = vi.fn();
+    // jsdom tidak punya `scrollIntoView`.
+    Element.prototype.scrollIntoView = gulir;
+    try {
+      const sesi = sesiUji();
+      const akar = await telepon(sesi, '/panggilan/lina/b1');
+      expect(gulir.mock.contexts.at(-1)).toBe(akar.querySelector('.telepon__kartu'));
+      expect(gulir).toHaveBeenLastCalledWith({ block: 'nearest' });
+      const sebelum = gulir.mock.calls.length;
+      pakaiContoh(akar);
+      expect(gulir.mock.calls.length).toBe(sebelum + 1);
+      expect(gulir.mock.contexts.at(-1)).toBe(akar.querySelector('.telepon__kartu'));
+    } finally {
+      delete (Element.prototype as Partial<Element>).scrollIntoView;
+    }
+  });
+
+  it('gambar tokoh disembunyikan di layar setinggi 700 px atau kurang supaya teks dapat tempat', () => {
+    expect(cssMedia(cssSemua(), '(max-height: 700px)')).toMatch(/\.telepon__panggung\s*\{[^}]*display:\s*none/);
   });
 
   it('akhiri saat berdering kembali ke daftar tanpa menambah apa pun', async () => {
