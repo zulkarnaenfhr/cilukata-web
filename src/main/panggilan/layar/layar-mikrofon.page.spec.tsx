@@ -102,4 +102,20 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     expect(mesin).toHaveLength(2);
     expect(mesin[1]!.dimulai).toBe(1);
   });
+
+  it.each(['audio-capture', 'service-not-allowed'])('galat %s: pesan muncul, tombol mikrofon tetap ada dan bisa dipakai lagi', async (galat) => {
+    const sesi = sesiUji({ recognizer: pengenal() });
+    sesi.modes.chooseAdult();
+    const { akar } = await bukaAlamat(sesi, '/panggilan/lina/b1');
+    majuWaktu(1800);
+    act(() => { sesi.suara.selesaiBicara(); });
+
+    ketuk(akar.querySelector('.tombol-mik'));
+    act(() => { mesin[0]!.onerror?.({ error: galat }); mesin[0]!.onend?.(); });
+    await mikrotask();
+
+    expect(akar.textContent).toContain('Mikrofon belum bisa dipakai');
+    ketuk(akar.querySelector('.tombol-mik'));
+    expect(mesin).toHaveLength(2);
+  });
 });

@@ -39,9 +39,6 @@ export function pembuatMesinBrowser(win: Window = window): PembuatMesin | null {
   return Ctor ? () => new Ctor() : null;
 }
 
-/** Galat yang berarti mikrofon tidak bisa dipakai sama sekali (izin ditolak atau tidak ada mikrofon). */
-const GALAT_IZIN = new Set(['not-allowed', 'service-not-allowed', 'audio-capture']);
-
 /** Lama menunggu ucapan pertama sebelum mesin dihentikan (md). */
 export const TUNGGU_BICARA = 10000;
 /** Diam selama ini sesudah ucapan terakhir berarti pelajar sudah selesai bicara (md). */
@@ -204,7 +201,8 @@ export class RecognitionService implements RecognitionPort {
     };
     mesin.onerror = (e) => {
       this.catat(`galat ${e.error}`);
-      if (GALAT_IZIN.has(e.error)) { this.ditolak = true; galat = { status: 'ditolak' }; }
+      // Hanya izin yang ditolak yang permanen. `audio-capture` dan `service-not-allowed` bisa pulih, jadi boleh dicoba lagi.
+      if (e.error === 'not-allowed') { this.ditolak = true; galat = { status: 'ditolak' }; }
       else if (e.error === 'no-speech') galat = { status: 'tidakAda' };
       else if (e.error === 'aborted') galat = { status: 'batal' };
       else galat = { status: 'galat' };

@@ -115,20 +115,29 @@ describe('RecognitionService', () => {
     expect(await sb.hasil).toEqual({ status: 'tidakAda' });
   });
 
-  it('izin ditolak atau mikrofon tidak ada: ditolak, lalu pengenalan tidak tersedia dan tidak mulai lagi', async () => {
-    for (const galat of ['not-allowed', 'service-not-allowed', 'audio-capture']) {
-      const { layanan, mesin } = buat();
-      expect(layanan.available).toBe(true);
-      const sesi = layanan.listen('zh-CN');
-      mesin.onerror?.({ error: galat });
-      mesin.onend?.();
-      expect(await sesi.hasil).toEqual({ status: 'ditolak' });
-      expect(layanan.supported).toBe(true);
-      expect(layanan.available).toBe(false);
-      const lagi = layanan.listen('zh-CN');
-      expect(await lagi.hasil).toEqual({ status: 'ditolak' });
-      expect(mesin.dimulai).toBe(1);
-    }
+  it('izin ditolak: ditolak, lalu pengenalan tidak tersedia dan tidak mulai lagi', async () => {
+    const { layanan, mesin } = buat();
+    expect(layanan.available).toBe(true);
+    const sesi = layanan.listen('zh-CN');
+    mesin.onerror?.({ error: 'not-allowed' });
+    mesin.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'ditolak' });
+    expect(layanan.supported).toBe(true);
+    expect(layanan.available).toBe(false);
+    const lagi = layanan.listen('zh-CN');
+    expect(await lagi.hasil).toEqual({ status: 'ditolak' });
+    expect(mesin.dimulai).toBe(1);
+  });
+
+  it.each(['audio-capture', 'service-not-allowed'])('galat %s tidak permanen: menjadi galat dan boleh mencoba lagi', async (galat) => {
+    const { layanan, mesin } = buat();
+    const sesi = layanan.listen('zh-CN');
+    mesin.onerror?.({ error: galat });
+    mesin.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'galat' });
+    expect(layanan.available).toBe(true);
+    layanan.listen('zh-CN');
+    expect(mesin.dimulai).toBe(2);
   });
 
   it('galat lain (mis. jaringan) menjadi galat dan pengenalan tetap tersedia', async () => {

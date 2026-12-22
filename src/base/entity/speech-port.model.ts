@@ -47,7 +47,7 @@ export type HasilDengar =
   | { status: 'ok'; heard: string[] }
   /** Tidak ada suara yang tertangkap. */
   | { status: 'tidakAda' }
-  /** Izin mikrofon ditolak atau mikrofon tidak ada; pengenalan tidak bisa dipakai lagi di sesi ini. */
+  /** Izin mikrofon ditolak; pengenalan tidak bisa dipakai lagi di sesi ini. */
   | { status: 'ditolak' }
   /** Mesin gagal (mis. jaringan putus); boleh dicoba lagi. */
   | { status: 'galat' }
