@@ -33,6 +33,8 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
   const [petunjuk, setPetunjuk] = useState(0);
   /** Titik goresan yang sedang dibuat (null: jari tidak menempel). */
   const titik = useRef<Titik[] | null>(null);
+  /** Penunjuk pemilik goresan itu; jari atau telapak lain diabaikan. */
+  const penunjuk = useRef(0);
   const meleset = useRef({ beruntun: 0, semua: 0 });
   const tunda = useTunda();
   const tamat = selesai >= jumlah;
@@ -45,18 +47,26 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
   };
 
   const mulai = (e: PointerEvent<SVGSVGElement>): void => {
-    if (tamat || keliru || e.button > 0) return;
+    if (tamat || keliru || e.button > 0 || titik.current) return;
     e.currentTarget.setPointerCapture?.(e.pointerId);
+    penunjuk.current = e.pointerId;
     titik.current = [posisi(e)];
     setGoresan(titik.current);
   };
   const gerak = (e: PointerEvent<SVGSVGElement>): void => {
-    if (!titik.current) return;
+    if (!titik.current || e.pointerId !== penunjuk.current) return;
     titik.current = [...titik.current, posisi(e)];
     setGoresan(titik.current);
   };
+  /** Goresan dibatalkan sistem (atau penunjuknya hilang tanpa diangkat). */
+  const batal = (e: PointerEvent<SVGSVGElement>): void => {
+    if (!titik.current || e.pointerId !== penunjuk.current) return;
+    titik.current = null;
+    setGoresan([]);
+  };
   /** Menilai goresan yang baru dibuat. */
-  const angkat = (): void => {
+  const angkat = (e: PointerEvent<SVGSVGElement>): void => {
+    if (e.pointerId !== penunjuk.current) return;
     const dibuat = titik.current;
     titik.current = null;
     if (!dibuat || panjangGaris(dibuat) <= 20) { setGoresan([]); return; }
@@ -82,7 +92,7 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
     <div className="papan">
       <KisiHanzi
         ukuran={ukuran} label={pesan('tulis.papan', { huruf: ch })} kelas="papan__kisi"
-        onPointerDown={mulai} onPointerMove={gerak} onPointerUp={angkat} onPointerCancel={() => { titik.current = null; setGoresan([]); }}
+        onPointerDown={mulai} onPointerMove={gerak} onPointerUp={angkat} onPointerCancel={batal} onLostPointerCapture={batal}
       >
         <g transform={TRANSFORM_GORESAN}>
           {data.outlines.map((d, i) => {

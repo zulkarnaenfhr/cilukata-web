@@ -14,6 +14,12 @@ beforeEach(() => { vi.useFakeTimers(); pasangUkuranKisi(); });
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 
 const papan = (): Element => screen.getByRole('img', { name: 'Papan menulis 二' });
+/** Peristiwa penunjuk dengan `pointerId` (jsdom tidak punya `PointerEvent`). */
+const sentuh = (jenis: string, id: number, x: number, y: number): void => {
+  const e = new MouseEvent(jenis, { bubbles: true, clientX: x, clientY: y, button: 0 });
+  Object.defineProperty(e, 'pointerId', { value: id });
+  fireEvent(papan(), e);
+};
 const tunggu = (): void => { act(() => { vi.advanceTimersByTime(400); }); };
 
 describe('PapanTulis', () => {
@@ -58,5 +64,30 @@ describe('PapanTulis', () => {
     gores(papan(), DATA.medians[1]!);
     tunggu();
     expect(container.querySelector('.goresan__topeng')).not.toBeNull();
+  });
+
+  it('jari atau telapak kedua diabaikan selama satu goresan', () => {
+    const { container } = render(<PapanTulis ch="二" data={DATA} mode="jiplak" ukuran={300} onSelesai={vi.fn()} />);
+    sentuh('pointerdown', 1, 100, 200);
+    sentuh('pointermove', 1, 400, 200);
+    sentuh('pointerdown', 2, 900, 950);
+    sentuh('pointermove', 2, 920, 990);
+    sentuh('pointerup', 2, 920, 990);
+    sentuh('pointerdown', 3, 50, 900);
+    sentuh('pointercancel', 3, 50, 900);
+    sentuh('pointermove', 1, 800, 200);
+    sentuh('pointerup', 1, 800, 200);
+    expect(container.querySelectorAll('.goresan--tinta')).toHaveLength(1);
+    expect(screen.getByRole('status').textContent).toBe('Goresan 2 dari 2');
+  });
+
+  it('penunjuk yang hilang tanpa diangkat tidak mengunci papan', () => {
+    const { container } = render(<PapanTulis ch="二" data={DATA} mode="jiplak" ukuran={300} onSelesai={vi.fn()} />);
+    sentuh('pointerdown', 1, 100, 200);
+    sentuh('lostpointercapture', 1, 100, 200);
+    sentuh('pointerdown', 2, 100, 200);
+    sentuh('pointermove', 2, 800, 200);
+    sentuh('pointerup', 2, 800, 200);
+    expect(container.querySelectorAll('.goresan--tinta')).toHaveLength(1);
   });
 });
