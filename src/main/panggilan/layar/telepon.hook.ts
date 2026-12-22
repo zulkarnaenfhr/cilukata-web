@@ -20,6 +20,8 @@ import { useEffect, useRef, useState } from 'react';
 export const LAMA_DERING = 1800;
 /** Jeda baca saat suara tidak dipakai (md). */
 const JEDA_TANPA_SUARA = 600;
+/** Ketuk kedua secepat ini (md) dianggap ketuk ganda, bukan "selesai bicara". */
+const JEDA_KETUK_GANDA = 1000;
 
 /** Keadaan layar telepon. */
 export type Fase = 'berdering' | 'bicara' | 'giliranmu' | 'jeda' | 'selesai';
@@ -70,6 +72,8 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   /** Nomor giliran: pemberitahuan suara yang datang terlambat diabaikan. */
   const ke = useRef(0);
   const sesi = useRef<SesiDengar | null>(null);
+  /** Kapan mikrofon terakhir dinyalakan. */
+  const mulaiRekam = useRef(0);
 
   /** Mematikan mikrofon dan membuang hasilnya. */
   const batalkanMik = (): void => {
@@ -142,7 +146,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   /** Satu tombol mikrofon: mulai mendengarkan, atau selesai bicara. */
   const ketukMik = (): void => {
     if (sesi.current) {
-      sesi.current.stop();
+      if (Date.now() - mulaiRekam.current >= JEDA_KETUK_GANDA) sesi.current.stop();
       return;
     }
     if (!bisaBicara || session.speakingOff) return;
@@ -156,6 +160,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     setMerekam(true);
     const s = session.recognizer.listen(bahasa.speechLocale, (t) => { if (sesi.current === s) setSementara(t); });
     sesi.current = s;
+    mulaiRekam.current = Date.now();
     void s.hasil.then((h) => {
       if (sesi.current !== s) return;
       sesi.current = null;

@@ -160,4 +160,21 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     act(() => { sesi.suara.selesaiBicara(); });
     expect(akar.textContent).toContain('Panggilan selesai');
   });
+
+  it('ketuk kedua kurang dari 1 detik diabaikan; sesudahnya menghentikan', async () => {
+    const sesi = sesiUji({ recognizer: pengenal() });
+    sesi.modes.chooseAdult();
+    const { akar } = await bukaAlamat(sesi, '/panggilan/lina/b1');
+    majuWaktu(1800);
+    act(() => { sesi.suara.selesaiBicara(); });
+    ketuk(akar.querySelector('.tombol-mik'));
+    majuWaktu(999);
+    ketuk(akar.querySelector('.tombol-mik'));
+    expect(mesin[0]!.dihentikan).toBe(0);
+    expect(akar.querySelector('.tombol-mik')!.getAttribute('data-merekam')).toBe('ya');
+    majuWaktu(1);
+    ketuk(akar.querySelector('.tombol-mik'));
+    expect(mesin[0]!.dihentikan).toBe(1);
+    expect(mesin).toHaveLength(1);
+  });
 });
