@@ -97,12 +97,15 @@ async function utama() {
     await kirim('Network.enable');
     await kirim('Network.setBlockedURLs', { urls: ['*supabase.co*'] });
 
-    // 0. Belum masuk: hanya layar masuk yang tampil.
+    // 0. Bila hasil bangun ini mewajibkan akun: tanpa masuk hanya layar masuk yang tampil, lalu dipasang sesi tiruan.
     await buka(alamat);
-    periksa('belum masuk: layar masuk tampil, aplikasi tertutup', await tunggu('layar masuk', () => jalankan('!!document.querySelector("input[type=password]") && !document.querySelector("[data-pelajaran]")')));
-    // Sesi tiruan yang belum kedaluwarsa, seperti pengguna yang sudah pernah masuk di perangkat ini.
-    const sesiTiruan = { sesi: { accessToken: 'uji', refreshToken: 'uji', userId: 'uji', expiresAt: 4102444800000, email: 'uji@contoh.id' }, perangkat: '00000000-0000-4000-8000-000000000000', pemilik: null, jejak: null };
-    await jalankan(`localStorage.setItem('cilukata.akun.v1', ${JSON.stringify(JSON.stringify({ v: 1, data: sesiTiruan }))})`);
+    const wajibMasuk = await tunggu('layar awal', () => jalankan('document.querySelector("input[type=password]") ? "ya" : document.querySelector("h1") ? "tidak" : false')) === 'ya';
+    if (wajibMasuk) {
+      periksa('belum masuk: layar masuk tampil, aplikasi tertutup', await jalankan('!document.querySelector("[data-pelajaran]")'));
+      // Sesi tiruan yang belum kedaluwarsa, seperti pengguna yang sudah pernah masuk di perangkat ini.
+      const sesiTiruan = { sesi: { accessToken: 'uji', refreshToken: 'uji', userId: 'uji', expiresAt: 4102444800000, email: 'uji@contoh.id' }, perangkat: '00000000-0000-4000-8000-000000000000', pemilik: null, jejak: null };
+      await jalankan(`localStorage.setItem('cilukata.akun.v1', ${JSON.stringify(JSON.stringify({ v: 1, data: sesiTiruan }))})`);
+    }
 
     // 1. Kunjungan pertama: service worker terpasang dan semua berkas tersimpan.
     await kirim('Page.reload');

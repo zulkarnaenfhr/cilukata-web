@@ -28,8 +28,15 @@ describe('PemberitahuanAplikasi', () => {
     expect(tutup).toHaveBeenCalledTimes(1);
   });
 
-  it('ajakan pasang: kemajuan ikut lewat akun yang sama', () => {
+  it('ajakan pasang tanpa akun: memperingatkan kemajuan bisa jadi tidak ikut, jadi simpan cadangan dulu', () => {
     render(<PemberitahuanAplikasi pembaruan={false} petunjukPasang {...AKSI} />);
+    const isi = screen.getByRole('region', { name: 'Pasang di layar utama' }).textContent;
+    expect(isi).toMatch(/kemajuan.*bisa jadi tidak ikut/i);
+    expect(isi).toMatch(/simpan cadangan di Profil.*pulihkan di aplikasi terpasang/i);
+  });
+
+  it('ajakan pasang dengan akun: kemajuan ikut lewat akun yang sama', () => {
+    render(<PemberitahuanAplikasi pembaruan={false} petunjukPasang {...AKSI} akun />);
     expect(screen.getByRole('region', { name: 'Pasang di layar utama' }).textContent).toMatch(/akun yang sama, kemajuanmu ikut/);
   });
 

@@ -13,17 +13,19 @@ export interface PropsPemberitahuanAplikasi {
   tutupPetunjuk: () => void;
   caraPasang: CaraPasang;
   pasang: () => void;
+  /** Ada akun: kemajuan ikut ke aplikasi terpasang. */
+  akun?: boolean;
 }
 
 /** Pemberitahuan aplikasi. Tanpa isi bila tidak ada yang perlu disampaikan. */
-export function PemberitahuanAplikasi({ pembaruan, perbarui, petunjukPasang, tutupPetunjuk, caraPasang, pasang }: PropsPemberitahuanAplikasi) {
+export function PemberitahuanAplikasi({ pembaruan, perbarui, petunjukPasang, tutupPetunjuk, caraPasang, pasang, akun = false }: PropsPemberitahuanAplikasi) {
   return (
     <div role="status">
       {pembaruan ? (
         <KartuPemberitahuan judul={pesan('pwa.pembaruan.judul')} isi={pesan('pwa.pembaruan.isi')} aksi={{ teks: pesan('pwa.pembaruan.tombol'), onKlik: perbarui }} />
       ) : null}
       {petunjukPasang ? (
-        <KartuPemberitahuan judul={pesan('pwa.pasang.judul')} isi={pesan('pwa.pasang.isi')} onTutup={tutupPetunjuk} labelTutup={pesan('pwa.pasang.tutup')}>
+        <KartuPemberitahuan judul={pesan('pwa.pasang.judul')} isi={pesan(akun ? 'pwa.pasang.isi.akun' : 'pwa.pasang.isi')} onTutup={tutupPetunjuk} labelTutup={pesan('pwa.pasang.tutup')}>
           <TombolPasang cara={caraPasang} pasang={pasang} />
         </KartuPemberitahuan>
       ) : null}

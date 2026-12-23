@@ -76,7 +76,14 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
   let akunNyata: AkunService | null = null;
   const akun = proyek
     ? (progress: Session['progress'], library: Session['library']): AkunPort =>
-      (akunNyata = new AkunService({ server: new SupabaseServer(proyek.url, proyek.kunci), storage, progress, library }))
+      (akunNyata = new AkunService({
+        server: new SupabaseServer(proyek.url, proyek.kunci), storage, progress, library,
+        peramban: {
+          alamat: () => win.location.href,
+          buka: (url) => win.location.assign(url),
+          ganti: (url) => win.history.replaceState(win.history.state, '', url),
+        },
+      }))
     : undefined;
   session = new Session({ storage, speech, sound, recognizer, pwa, notif, petunjukPasang, ...(akun ? { akun } : {}) });
   // Tab lain menulis, atau halaman dipulihkan dari cache browser (saat itu peristiwa `storage` tidak sampai).

@@ -64,6 +64,28 @@ describe('wajib masuk', () => {
     expect(screen.getByLabelText('Kode dari email')).toBeTruthy();
   });
 
+  it('tombol Google memanggil masuk Google; bila belum dinyalakan, sebabnya tampil', async () => {
+    const masukGoogle = vi.fn(async () => { throw new AkunError('googleMati'); });
+    const { akun } = akunTiruan({ masukGoogle });
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Masuk dengan Google' })); });
+    expect(masukGoogle).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('Masuk dengan Google belum dinyalakan. Pakai email dulu.')).toBeTruthy();
+    expect(screen.getByLabelText('Email orang tua')).toBeTruthy();
+  });
+
+  it('kegagalan saat kembali dari Google tampil di layar masuk', () => {
+    const { akun } = akunTiruan({ galatAwal: 'googleGagal' });
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    expect(screen.getByText('Masuk dengan Google belum berhasil. Coba lagi.')).toBeTruthy();
+  });
+
+  it('sedang menyelesaikan masuk: layar masuk belum ditampilkan', () => {
+    const { akun } = akunTiruan({ memuat: true });
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    expect(screen.queryByRole('heading', { name: 'Masuk dulu, yuk' })).toBeNull();
+  });
+
   it('tanpa akun (bawaan) aplikasi langsung terbuka seperti biasa', () => {
     render(<App sesi={sesiUji({ pengunjungBaru: true })} />);
     expect(screen.getByText('Siapa yang main?')).toBeTruthy();

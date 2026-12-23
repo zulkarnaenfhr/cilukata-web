@@ -2,7 +2,7 @@
 // Aturan utama: kemajuan tidak pernah tertimpa diam-diam. Bila akun dan perangkat sama-sama berubah, pengguna memilih.
 // Kemajuan milik akun lain di perangkat yang sama tidak ikut pindah ke akun yang baru masuk.
 // Nama, pengaturan, dan suara tidak pernah dikirim.
-import { AkunError, type AkunPort, type RingkasanKemajuan, type StatusSimpan } from '@base/entity/akun.model';
+import { AkunError, type AkunPort, type GalatAkun, type RingkasanKemajuan, type StatusSimpan } from '@base/entity/akun.model';
 import { DEFAULT_NAME } from '@base/entity/learner-name.model';
 import type { KeyValueStore } from '@base/security/storage.service';
 import { storageKey, VersionedStore } from '@base/security/versioned-store.service';
@@ -18,6 +18,8 @@ const KOLOM = ['completed', 'skipped', 'xp', 'streak', 'lastStudyKey', 'dailyXP'
 export const JEDA_SIMPAN = 2000;
 /** Token diperpanjang bila sisa umurnya kurang dari ini (md). */
 const SISA_TOKEN = 60_000;
+/** Pembukti PKCE disimpan di sini selama pengguna berada di halaman Google. */
+const KUNCI_PKCE = storageKey('akun-pkce');
 
 /** Yang disimpan di perangkat (`cilukata.akun.v1`). */
 interface DataAkun {
@@ -91,12 +93,26 @@ export interface JendelaAkun {
   addEventListener(jenis: 'online' | 'pagehide', pendengar: () => void): void;
 }
 
+/** Bagian browser untuk masuk lewat Google. */
+export interface PerambanAkun {
+  /** Alamat halaman saat ini. */
+  alamat(): string;
+  /** Meninggalkan aplikasi ke alamat lain. */
+  buka(url: string): void;
+  /** Mengganti alamat tanpa memuat ulang (membuang kode sekali pakai). */
+  ganti(url: string): void;
+}
+
+/** Byte menjadi base64 yang aman untuk alamat. */
+const base64Alamat = (b: Uint8Array): string => btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
 /** Bahan layanan akun. */
 export interface BahanAkun {
   server: ServerAkun;
   storage: KeyValueStore;
   progress: ProgressStore;
   library: LibraryStore;
+  peramban?: PerambanAkun;
   sekarang?: () => number;
   uuid?: () => string;
 }
@@ -109,6 +125,7 @@ export class AkunService implements AkunPort {
   private readonly pendengar = new Set<() => void>();
   private keadaan: StatusSimpan = 'diam';
   private memeriksa = false;
+  private galatGoogle: GalatAkun | null = null;
   private tanya: { jauh: Muatan } | null = null;
   private ringkasan: AkunPort['pilihan'] = null;
   /** True sesudah isi perangkat dan akun dipastikan sejalan; baru setelah itu perubahan boleh dikirim. */
@@ -127,6 +144,7 @@ export class AkunService implements AkunPort {
   get status(): StatusSimpan { return this.keadaan; }
   get memuat(): boolean { return this.memeriksa; }
   get pilihan(): AkunPort['pilihan'] { return this.ringkasan; }
+  get galatAwal(): GalatAkun | null { return this.galatGoogle; }
 
   subscribe(listener: () => void): () => void {
     this.pendengar.add(listener);
@@ -154,7 +172,53 @@ export class AkunService implements AkunPort {
     this.bahan.library.subscribe(() => this.jadwalkan());
     win?.addEventListener('online', () => { void (this.siap ? this.simpanSekarang() : this.selaraskan()); });
     win?.addEventListener('pagehide', () => { if (this.jam !== null) void this.simpanSekarang(); });
-    return this.selaraskan();
+    return this.pulangDariGoogle() ?? this.selaraskan();
+  }
+
+  // MARK: Google
+
+  async masukGoogle(): Promise<void> {
+    const { server, storage, peramban } = this.bahan;
+    if (!peramban) throw new AkunError('server');
+    // Diperiksa dulu supaya pengguna tidak terdampar di halaman galat Supabase (atau galat browser saat tanpa internet).
+    if (!await server.googleAktif()) throw new AkunError('googleMati');
+    const pembukti = base64Alamat(globalThis.crypto.getRandomValues(new Uint8Array(48)));
+    const tantangan = base64Alamat(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(pembukti))));
+    storage.setItem(KUNCI_PKCE, pembukti);
+    const kini = new URL(peramban.alamat());
+    this.galatGoogle = null;
+    peramban.buka(server.alamatGoogle(`${kini.origin}${kini.pathname}`, tantangan));
+  }
+
+  /** Menyelesaikan masuk bila halaman ini dibuka sebagai balasan dari Google; null bila bukan. */
+  private pulangDariGoogle(): Promise<void> | null {
+    const { server, storage, peramban } = this.bahan;
+    const pembukti = storage.getItem(KUNCI_PKCE);
+    if (!peramban || !pembukti) return null;
+    const url = new URL(peramban.alamat());
+    const kode = url.searchParams.get('code');
+    const ditolak = url.searchParams.has('error') || url.hash.startsWith('#error=');
+    if (!kode && !ditolak) return null;
+    storage.removeItem(KUNCI_PKCE);
+    for (const k of ['code', 'error', 'error_code', 'error_description']) url.searchParams.delete(k);
+    if (url.hash.startsWith('#error=')) url.hash = '';
+    peramban.ganti(url.toString());
+    if (!kode) {
+      this.galatGoogle = 'googleGagal';
+      this.beritahu();
+      return this.selaraskan();
+    }
+    // Ditandai sebelum menunggu apa pun, supaya layar masuk tidak sempat muncul.
+    this.memeriksa = true;
+    this.beritahu();
+    return server.tukarKode(kode, pembukti).then(
+      (sesi) => this.terima(sesi),
+      (galat: unknown) => {
+        this.galatGoogle = galat instanceof AkunError && galat.jenis === 'offline' ? 'offline' : 'googleGagal';
+        this.memeriksa = false;
+        this.beritahu();
+      },
+    );
   }
 
   segarkan(): void {
@@ -173,6 +237,7 @@ export class AkunService implements AkunPort {
   // MARK: Masuk
 
   private async terima(sesi: SesiAkun): Promise<void> {
+    this.galatGoogle = null;
     this.tulis({ sesi });
     this.memeriksa = true;
     this.beritahu();

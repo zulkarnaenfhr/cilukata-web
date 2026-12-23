@@ -15,6 +15,7 @@ export interface KeadaanPwa {
   tutupPetunjuk: () => void;
   caraPasang: CaraPasang;
   pasang: () => void;
+  akun: boolean;
 }
 
 /** Membaca keadaan PWA dan menggambar ulang komponen bila berubah. */
@@ -30,5 +31,6 @@ export function usePwa(): KeadaanPwa {
     tutupPetunjuk: () => sesi.petunjukPasang.tutup(),
     caraPasang: sesi.petunjukPasang.cara,
     pasang: () => { void sesi.petunjukPasang.pasang(); },
+    akun: sesi.akun.aktif,
   };
 }

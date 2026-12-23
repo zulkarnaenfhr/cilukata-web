@@ -1,4 +1,5 @@
-// Layar masuk yang wajib dilewati sebelum aplikasi terbuka: masuk, buat akun (dengan kode email), dan lupa kata sandi.
+// Layar masuk yang wajib dilewati sebelum aplikasi terbuka: lewat Google, atau email dan kata sandi
+// (masuk, buat akun dengan kode email, lupa kata sandi).
 import { Panda, Peringatan, Tombol } from '@base/components/atoms';
 import { PilihTampilan, TombolPasang } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
@@ -28,7 +29,7 @@ export function MasukPage() {
   const [email, setEmail] = useState('');
   const [sandi, setSandi] = useState('');
   const [kode, setKode] = useState('');
-  const [galat, setGalat] = useState('');
+  const [galat, setGalat] = useState(() => (akun.galatAwal ? pesan(`akun.galat.${akun.galatAwal}`) : ''));
   const [kabar, setKabar] = useState('');
   const [sibuk, setSibuk] = useState(false);
 
@@ -74,6 +75,14 @@ export function MasukPage() {
       {tahap === 'masuk' || tahap === 'daftar' ? <p className="masuk__isi teks-kedua">{pesan('akun.masuk.isi')}</p> : null}
       {tahap === 'lupa' ? <p className="masuk__isi teks-kedua">{pesan('akun.lupa.isi')}</p> : null}
       {perluKode ? <p className="masuk__isi teks-kedua">{pesan('akun.kode.isi', { email: email.trim() })}</p> : null}
+
+      {tahap === 'masuk' || tahap === 'daftar' ? (
+        <div className="masuk__google">
+          {pwa.caraPasang === 'dalam-aplikasi' ? <Peringatan>{pesan('akun.google.dalamAplikasi')}</Peringatan> : null}
+          <Tombol gaya="kedua" disabled={sibuk} onKlik={() => { void jalankan(() => akun.masukGoogle()); }}>{pesan('akun.google')}</Tombol>
+          <p className="masuk__atau teks-kedua">{pesan('akun.atau')}</p>
+        </div>
+      ) : null}
 
       <form className="masuk__form" onSubmit={kirim}>
         {perluEmail ? (

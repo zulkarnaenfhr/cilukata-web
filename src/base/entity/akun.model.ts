@@ -1,4 +1,4 @@
-// Akun online (email dan kata sandi di Supabase) yang dipakai layar. Yang nyata: `AkunService`.
+// Akun online (Google, atau email dan kata sandi, di Supabase) yang dipakai layar. Yang nyata: `AkunService`.
 // Dipisah supaya layar dan tes tidak bergantung pada jaringan.
 
 /** Keadaan simpanan online. */
@@ -17,7 +17,8 @@ export type StatusSimpan =
 /** Sebab kegagalan akun; teksnya di kunci `akun.galat.*`. */
 export type GalatAkun =
   | 'offline' | 'salah' | 'belumKonfirmasi' | 'lemah' | 'samaSandi' | 'kode' | 'terlaluSering'
-  | 'email' | 'emailDitolak' | 'terdaftar' | 'tutup' | 'sesiHabis' | 'server';
+  | 'email' | 'emailDitolak' | 'terdaftar' | 'tutup' | 'sesiHabis' | 'server'
+  | 'googleMati' | 'googleGagal';
 
 /** Kegagalan akun dengan sebabnya. */
 export class AkunError extends Error {
@@ -43,7 +44,11 @@ export interface AkunPort {
   readonly memuat: boolean;
   /** Terisi bila pengguna harus memilih kemajuan akun atau perangkat. */
   readonly pilihan: { akun: RingkasanKemajuan; perangkat: RingkasanKemajuan } | null;
+  /** Kegagalan saat kembali dari halaman Google; ditampilkan di layar masuk. */
+  readonly galatAwal: GalatAkun | null;
   subscribe(listener: () => void): () => void;
+  /** Membuka halaman masuk Google; kembali ke aplikasi ini dengan sebuah kode. */
+  masukGoogle(): Promise<void>;
   daftar(email: string, sandi: string): Promise<'masuk' | 'kode'>;
   masukSandi(email: string, sandi: string): Promise<void>;
   kirimUlang(email: string): Promise<void>;
@@ -68,7 +73,9 @@ export const AKUN_KOSONG: AkunPort = {
   status: 'diam',
   memuat: false,
   pilihan: null,
+  galatAwal: null,
   subscribe: () => () => {},
+  masukGoogle: async () => {},
   daftar: async () => { throw new AkunError('server'); },
   masukSandi: async () => { throw new AkunError('server'); },
   kirimUlang: async () => {},

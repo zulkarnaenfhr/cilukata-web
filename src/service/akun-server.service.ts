@@ -22,6 +22,12 @@ export interface ServerAkun {
   verifikasi(email: string, kode: string, jenis: 'signup' | 'recovery'): Promise<SesiAkun>;
   masuk(email: string, sandi: string): Promise<SesiAkun>;
   perpanjang(refreshToken: string): Promise<SesiAkun>;
+  /** True bila masuk lewat Google sudah dinyalakan di proyek. */
+  googleAktif(): Promise<boolean>;
+  /** Alamat halaman masuk Google (PKCE). */
+  alamatGoogle(kembali: string, tantangan: string): string;
+  /** Menukar kode yang dibawa pulang dari Google menjadi sesi. */
+  tukarKode(kode: string, pembukti: string): Promise<SesiAkun>;
   lupa(email: string): Promise<void>;
   setSandi(sandi: string, token: string): Promise<void>;
   keluar(token: string): Promise<void>;
@@ -82,7 +88,7 @@ export class SupabaseServer implements ServerAkun {
           'Content-Type': 'application/json', apikey: this.kunci,
           ...(opsi.token ? { Authorization: `Bearer ${opsi.token}` } : {}),
         },
-        body: JSON.stringify(isi),
+        ...(opsi.metode === 'GET' ? {} : { body: JSON.stringify(isi) }),
       });
     } catch {
       throw new AkunError('offline');
@@ -116,6 +122,21 @@ export class SupabaseServer implements ServerAkun {
 
   async perpanjang(refreshToken: string): Promise<SesiAkun> {
     return this.wajibSesi(await this.kirim('auth/v1/token?grant_type=refresh_token', { refresh_token: refreshToken }), '');
+  }
+
+  async googleAktif(): Promise<boolean> {
+    const isi = await this.kirim('auth/v1/settings', {}, { metode: 'GET' }) as { external?: { google?: unknown } } | null;
+    return isi?.external?.google === true;
+  }
+
+  alamatGoogle(kembali: string, tantangan: string): string {
+    // `prompt=select_account`: di HP bersama, pengguna bisa memilih akun Google yang mana.
+    const q = new URLSearchParams({ provider: 'google', redirect_to: kembali, code_challenge: tantangan, code_challenge_method: 's256', prompt: 'select_account' });
+    return `${this.url}/auth/v1/authorize?${q}`;
+  }
+
+  async tukarKode(kode: string, pembukti: string): Promise<SesiAkun> {
+    return this.wajibSesi(await this.kirim('auth/v1/token?grant_type=pkce', { auth_code: kode, code_verifier: pembukti }), '');
   }
 
   async lupa(email: string): Promise<void> { await this.kirim('auth/v1/recover', { email }); }

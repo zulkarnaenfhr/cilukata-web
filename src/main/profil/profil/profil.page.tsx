@@ -155,7 +155,7 @@ function ProfilIsi({ course }: { course: Course }) {
 
           <section className="profil__bagian" aria-labelledby="profil-tentang">
             <h2 id="profil-tentang" className="judul">{pesan('tentang.judul')}</h2>
-            <p className="teks-kedua">{pesan('tentang.web')}</p>
+            <p className="teks-kedua">{pesan(session.akun.aktif ? 'tentang.web.akun' : 'tentang.web')}</p>
             <p className="teks-kedua" aria-label={pesan('pwa.offline.judul')}>{pesan(pwa.status === 'siap-offline' ? 'pwa.offline.siap' : pwa.status === 'pembaruan' ? 'pwa.offline.pembaruan' : pwa.status === 'mendaftar' ? 'pwa.offline.mendaftar' : 'pwa.offline.tidakAktif')}</p>
             <p className="teks-kedua">{pesan(`tentang.${bahasa}`)}</p>
             {bahasa !== 'mandarin' ? null : <p className="teks-kedua">{pesan('tentang.atribusi')}</p>}

@@ -97,7 +97,7 @@ export function BagianCadangan({ session, tanya, onDipulihkan }: PropsBagianCada
       <h2 id="profil-cadangan" className="judul">{pesan('cadangan.judul')}</h2>
       {!session.progress.saveOk ? <Peringatan>{pesan('cadangan.penuh')}</Peringatan> : null}
       <Kartu kelas="profil__kartu">
-        <p className="teks-kedua">{pesan('cadangan.isi')}</p>
+        <p className="teks-kedua">{pesan(session.akun.aktif ? 'cadangan.isi.akun' : 'cadangan.isi')}</p>
         <Tombol gaya="kedua" onKlik={ekspor}>{pesan('cadangan.ekspor')}</Tombol>
         <Tombol gaya="kedua" onKlik={() => berkas.current?.click()}>{pesan('cadangan.impor')}</Tombol>
         <input

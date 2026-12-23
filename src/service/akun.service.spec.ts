@@ -10,7 +10,7 @@ import { ProgressStore } from './progress-store.service';
 /** Server di memori yang meniru `simpan-online.sql`: satu baris per akun, satu perangkat pemegang. */
 function serverTiruan() {
   const baris = new Map<string, { perangkat: string; data: unknown }>();
-  const keadaan = { putus: false };
+  const keadaan = { putus: false, google: true };
   const sesi = (email: string): SesiAkun => ({ accessToken: email, refreshToken: `r-${email}`, expiresAt: Number.MAX_SAFE_INTEGER, userId: email, email });
   const jaringan = (): void => { if (keadaan.putus) throw new AkunError('offline'); };
   const server: ServerAkun = {
@@ -19,6 +19,9 @@ function serverTiruan() {
     verifikasi: async (email) => sesi(email),
     masuk: async (email) => { jaringan(); return sesi(email); },
     perpanjang: async (r) => sesi(r.slice(2)),
+    googleAktif: async () => { jaringan(); return keadaan.google; },
+    alamatGoogle: (kembali, tantangan) => `https://server/google?kembali=${encodeURIComponent(kembali)}&t=${tantangan}`,
+    tukarKode: async (kode, pembukti) => { jaringan(); if (!pembukti || kode === 'basi') throw new AkunError('kode'); return sesi('g@contoh.id'); },
     lupa: async () => {},
     setSandi: async () => {},
     keluar: async () => {},
@@ -213,7 +216,91 @@ describe('AkunService', () => {
   });
 });
 
+describe('AkunService: masuk lewat Google', () => {
+  /** Perangkat dengan browser tiruan di alamat `alamat`. */
+  function diBrowser(s: ReturnType<typeof serverTiruan>, alamat: string, storage = new MemoryStorage()) {
+    const peramban = { alamat: () => alamat, buka: vi.fn(), ganti: vi.fn() };
+    const progress = new ProgressStore({ storage });
+    const akun = new AkunService({ server: s.server, storage, progress, library: new LibraryStore(storage), peramban, uuid: () => 'hp-1' });
+    return { akun, peramban, progress, storage };
+  }
+
+  it('membuka halaman Google dengan tantangan, dan menyimpan pembuktinya', async () => {
+    const s = serverTiruan();
+    const a = diBrowser(s, 'https://app.contoh/?x=1#/profil');
+    await a.akun.masukGoogle();
+    const tujuan = new URL(a.peramban.buka.mock.calls[0]![0] as string);
+    expect(tujuan.searchParams.get('kembali')).toBe('https://app.contoh/');
+    expect(tujuan.searchParams.get('t')).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    const pembukti = a.storage.getItem('cilukata.akun-pkce.v1');
+    expect(pembukti).toMatch(/^[A-Za-z0-9_-]{64}$/);
+  });
+
+  it('Google belum dinyalakan atau tanpa internet: tidak meninggalkan aplikasi', async () => {
+    const s = serverTiruan();
+    const a = diBrowser(s, 'https://app.contoh/');
+    s.keadaan.google = false;
+    await expect(a.akun.masukGoogle()).rejects.toMatchObject({ jenis: 'googleMati' });
+    s.keadaan.putus = true;
+    await expect(a.akun.masukGoogle()).rejects.toMatchObject({ jenis: 'offline' });
+    expect(a.peramban.buka).not.toHaveBeenCalled();
+  });
+
+  it('kembali dari Google membawa kode: masuk, kemajuan tersimpan, kode dibuang dari alamat', async () => {
+    const s = serverTiruan();
+    const storage = new MemoryStorage();
+    await diBrowser(s, 'https://app.contoh/', storage).akun.masukGoogle();
+    const b = diBrowser(s, 'https://app.contoh/?code=abc', storage);
+    isi(b.progress, 30);
+    const jalan = b.akun.mulai();
+    expect(b.akun.memuat).toBe(true);
+    await jalan;
+    expect(b.akun.masuk).toBe(true);
+    expect(b.akun.email).toBe('g@contoh.id');
+    expect(xpDi(s, 'g@contoh.id')).toBe(30);
+    expect(b.peramban.ganti).toHaveBeenCalledWith('https://app.contoh/');
+  });
+
+  it.each([
+    'https://app.contoh/?error=access_denied&error_description=batal',
+    'https://app.contoh/#error=access_denied',
+    'https://app.contoh/?code=basi',
+  ])('gagal di Google (%s): tetap di layar masuk dengan sebabnya', async (alamat) => {
+    const s = serverTiruan();
+    const storage = new MemoryStorage();
+    await diBrowser(s, 'https://app.contoh/', storage).akun.masukGoogle();
+    const b = diBrowser(s, alamat, storage);
+    await b.akun.mulai();
+    expect(b.akun.masuk).toBe(false);
+    expect(b.akun.memuat).toBe(false);
+    expect(b.akun.galatAwal).toBe('googleGagal');
+    expect(b.peramban.ganti).toHaveBeenCalledWith('https://app.contoh/');
+  });
+
+  it('kode di alamat tanpa pernah menekan tombol Google diabaikan', async () => {
+    const b = diBrowser(serverTiruan(), 'https://app.contoh/?code=titipan');
+    await b.akun.mulai();
+    expect(b.akun.masuk).toBe(false);
+    expect(b.peramban.ganti).not.toHaveBeenCalled();
+  });
+});
+
 describe('SupabaseServer', () => {
+  it('Google: cek dinyalakan tanpa isi permintaan, alamat PKCE, dan penukaran kode', async () => {
+    const ambil = vi.fn(async (a: string | URL | Request) => new Response(JSON.stringify(
+      String(a).endsWith('settings') ? { external: { google: true } } : { access_token: 't', refresh_token: 'r', user: { id: 'u1', email: 'g@contoh.id' } },
+    )));
+    const s = new SupabaseServer('https://p', 'k', ambil as typeof fetch);
+    expect(await s.googleAktif()).toBe(true);
+    expect((ambil.mock.calls[0] as unknown as [string, RequestInit])[1].body).toBeUndefined();
+    const q = new URL(s.alamatGoogle('https://app/', 'abc')).searchParams;
+    expect([q.get('provider'), q.get('redirect_to'), q.get('code_challenge'), q.get('code_challenge_method')]).toEqual(['google', 'https://app/', 'abc', 's256']);
+    expect((await s.tukarKode('kode', 'bukti')).email).toBe('g@contoh.id');
+    const [alamat, opsi] = ambil.mock.calls[1] as unknown as [string, RequestInit];
+    expect(alamat).toBe('https://p/auth/v1/token?grant_type=pkce');
+    expect(JSON.parse(opsi.body as string)).toEqual({ auth_code: 'kode', code_verifier: 'bukti' });
+  });
+
   const jawab = (status: number, isiBalasan: unknown): typeof fetch => vi.fn(async () => new Response(JSON.stringify(isiBalasan), { status }));
 
   it('masuk mengirim kunci publik dan membaca sesi', async () => {

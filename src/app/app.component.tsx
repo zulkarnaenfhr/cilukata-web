@@ -40,7 +40,8 @@ export function App({ sesi, win }: { sesi: Session; win?: Window }) {
 
 /** Layar yang berlaku: wajib masuk dulu, lalu memilih kemajuan bila berbeda, lalu pilih mode, lalu aplikasi. */
 function layar(sesi: Session, win: Window | undefined): ReactNode {
-  if (sesi.akun.aktif && !sesi.akun.masuk) return <MasukPage />;
+  // Sedang menyelesaikan masuk lewat Google: tunggu, jangan tampilkan layar masuk dulu.
+  if (sesi.akun.aktif && !sesi.akun.masuk) return sesi.akun.memuat ? <PenandaMemuat /> : <MasukPage />;
   if (sesi.akun.pilihan) return <PilihKemajuanPage />;
   if (sesi.akun.memuat) return <PenandaMemuat />;
   if (!sesi.modes.hasChosen) return <PilihModePage />;
