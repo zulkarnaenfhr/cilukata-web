@@ -1,0 +1,6 @@
+/* Gaya ringkasan di samping peta. Warna hanya lewat variabel tema. */
+.ringkasan-peta { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 520px; text-align: left; }
+.ringkasan-peta__kartu { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; padding: 18px; }
+.ringkasan-peta__kartu .btn { grid-column: 1 / -1; }
+.ringkasan-peta__judul { font-family: var(--huruf-judul); font-size: 24px; font-weight: 800; }
+.ringkasan-peta .mulai__kosong { text-align: center; }

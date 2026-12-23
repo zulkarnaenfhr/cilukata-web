@@ -1,6 +1,6 @@
 // Layar telepon: berdering, percakapan (tokoh, teks ucapan, dan cara menjawab), jeda babak, dan ringkasan.
 // Tanpa kamera. Mikrofon hanya muncul bila pengenalan ucapan boleh dipakai (tidak pernah di Mode Anak).
-import { Ikon, TeksFurigana, TeksMarkdown, TokohPanggilan, Tombol } from '@base/components/atoms';
+import { AdeganPanggilan, adeganTokoh, Ikon, TeksFurigana, TeksMarkdown, TokohPanggilan, Tombol } from '@base/components/atoms';
 import { TombolMik, TombolSuara } from '@base/components/molecules';
 import { BawahPelajaran, IsiPelajaran, TataLetakPelajaran } from '@base/components/templates';
 import { languageInfo } from '@base/entity/app-language.model';
@@ -52,7 +52,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
 
   // Tombol yang baru diketuk bisa hilang (dering berakhir, contoh jawaban tertutup): fokus kembali ke judul.
   useEffect(() => {
-    if ((t.fase !== 'bicara' && t.fase !== 'giliranmu') || akar.current?.contains(document.activeElement)) return;
+    if ((t.fase !== 'bicara' && t.fase !== 'giliranmu' && t.fase !== 'berpikir') || akar.current?.contains(document.activeElement)) return;
     akar.current?.querySelector('h1')?.focus({ preventScroll: true });
   }, [t.fase]);
 
@@ -65,7 +65,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
   const keDaftar = (): void => router.go('/panggilan');
 
   const gambar = (ukuran: number) => (
-    <TokohPanggilan tokoh={tokoh} ukuran={ukuran} hiasan bicara={t.fase === 'bicara'} mendengar={t.merekam} />
+    <TokohPanggilan tokoh={tokoh} ukuran={ukuran} hiasan bicara={t.fase === 'bicara'} mendengar={t.merekam && !t.memeriksa} ekspresi={t.ekspresi} />
   );
   const kartu = (children?: ReactNode) => t.giliran ? (
     <KartuUcapan
@@ -134,12 +134,14 @@ export function LayarTelepon(bahan: BahanTelepon) {
         <button type="button" className="telepon__alih" aria-pressed={teks} aria-label={pesan('panggilan.teksUcapan')} onClick={() => setTeks(!teks)}>{pesan('panggilan.teks')}</button>
         <button type="button" className="telepon__alih" aria-pressed={arti} onClick={() => setArti(!arti)}>{pesan('panggilan.arti')}</button>
       </header>
+      {/* Panggung di luar bagian yang digulir: temannya selalu terlihat, seperti video call. */}
+      <div className="telepon__panggung" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
+        <AdeganPanggilan nama={adeganTokoh(tokoh)} />
+        <div className="telepon__teman">{gambar(260)}</div>
+      </div>
       <IsiPelajaran>
         <div className="telepon__isi">
           {t.cerita ? <p className="telepon__babak">{pesan('panggilan.babak', { n: t.cerita.babak, total: t.cerita.jumlah, judul: label(t.cerita.judul) })}</p> : null}
-          <div className="telepon__panggung" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
-            <span className="telepon__lingkar">{gambar(92)}</span>
-          </div>
           {t.giliran?.koreksi ? <p className="telepon__koreksi" role="status"><TeksMarkdown teks={t.giliran.koreksi} /></p> : null}
           {t.jawaban ? (
             <p className="telepon__jawabanmu"><span className="telepon__label">{pesan('panggilan.jawabanmu')}</span><span className="hanzi">{t.jawaban}</span></p>

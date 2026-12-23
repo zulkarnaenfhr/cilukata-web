@@ -4,7 +4,6 @@
 .telepon__topik { font-weight: 700; }
 .telepon__lingkar { display: flex; flex: none; justify-content: center; align-items: flex-end; overflow: hidden; border-radius: 50%; background: var(--latar); box-shadow: 0 0 0 6px var(--warna-tokoh); }
 .telepon__dering .telepon__lingkar { width: 176px; height: 176px; }
-.telepon__panggung .telepon__lingkar { width: 108px; height: 108px; }
 @media (prefers-reduced-motion: no-preference) {
   .telepon__dering .telepon__lingkar { animation: telepon-dering 1.2s ease-in-out infinite; }
   @keyframes telepon-dering { 50% { box-shadow: 0 0 0 16px var(--warna-tokoh); } }
@@ -17,7 +16,15 @@
 .telepon__alih[aria-pressed="true"] { border-color: var(--pilihan); background: var(--pilihan-muda); }
 .telepon__isi { display: flex; flex-direction: column; gap: 12px; }
 .telepon__babak { font-weight: 800; color: var(--teks-kedua); text-align: center; }
-.telepon__panggung { display: flex; justify-content: center; padding: 14px; border-radius: 20px; background: var(--teks); }
+/* Panggung: latar dan teman bicara, selebar layar. Ia yang mengalah bila tempat kurang (mis. Bantuan dibuka atau
+   papan ketik muncul); percakapan selalu mendapat sedikitnya 96 px. */
+.telepon__panggung { position: relative; flex: 0 1 36dvh; min-height: 0; overflow: hidden; border-bottom: 4px solid var(--warna-tokoh); }
+.telepon__panggung > .adegan { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+/* Bagian bawah teman sedikit melewati panggung supaya tidak ada celah saat kepalanya miring atau bergoyang. */
+.telepon__teman { position: absolute; top: 4px; right: 0; bottom: -10px; left: 0; display: flex; justify-content: center; }
+.telepon__teman .tokoh { height: 100%; }
+.telepon__teman .tokoh svg { width: auto; height: 100%; max-width: 100%; }
+.telepon > .pel__isi { flex: 1 1 0; min-height: 96px; }
 .telepon__kartu { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 14px 16px; border: 2px solid var(--garis); border-radius: 18px; background: var(--kartu); text-align: left; }
 .telepon__hz { font-size: 22px; font-weight: 700; }
 .telepon__py { font-size: 15px; font-weight: 600; color: var(--pilihan); }
@@ -49,14 +56,24 @@
 .ringkasan__catatan { font-weight: 800; }
 .ringkasan__cerita { width: 100%; text-align: left; }
 .ringkasan__angka { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-/* Layar pendek (ponsel kecil atau dimiringkan): gambar tokoh disembunyikan supaya teks tetap terbaca. */
-@media (max-height: 700px) { .telepon__panggung { display: none; } }
-/* Ponsel dimiringkan: percakapan di kiri dan cara menjawab di kanan, supaya keduanya mendapat tinggi penuh. */
+/* Layar pendek (ponsel kecil atau dimiringkan): panggung dan cara menjawab dirapatkan supaya teks tetap terbaca. */
+@media (max-height: 700px) {
+  .telepon__panggung { flex-basis: 30dvh; }
+  .telepon > .pel__isi { padding-top: 8px; padding-bottom: 8px; }
+  .telepon > .pel__bawah { gap: 6px; padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .telepon .tombol-mik { min-height: 52px; }
+  .telepon__kartu { padding: 10px 14px; }
+  .telepon__hz { font-size: 20px; }
+}
+/* Ponsel dimiringkan: teman di kiri atas cara menjawab, percakapan setinggi layar di kanan. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .layar.pelajaran-layar.telepon { display: grid; max-width: none; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: auto minmax(0, 1fr); }
+  .layar.pelajaran-layar.telepon { display: grid; max-width: none; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto minmax(88px, 1fr) minmax(0, auto); }
   .telepon > .telepon__kepala { grid-column: 1 / -1; }
-  .telepon > .pel__isi, .telepon > .pel__bawah { min-height: 0; overflow-y: auto; }
-  .telepon > .pel__bawah { padding-top: 12px; border-top: 0; border-left: 2px solid var(--nonaktif); }
+  .telepon > .telepon__panggung { grid-column: 1; grid-row: 2; }
+  .telepon > .pel__isi { grid-column: 2; grid-row: 2 / 4; min-height: 0; border-left: 2px solid var(--nonaktif); }
+  .telepon > .pel__bawah { grid-column: 1; grid-row: 3; min-height: 0; overflow-y: auto; border-top: 0; }
+  .telepon .tombol-mik { min-height: 48px; }
+  .telepon .telepon__privasi { font-size: 11px; line-height: 1.25; }
   .telepon .telepon__bantuan { max-height: none; flex: none; }
   .telepon__dering { gap: 6px; padding: 8px 24px; }
   .telepon__dering .telepon__lingkar { width: 96px; height: 96px; }

@@ -1,6 +1,8 @@
 // Tes halaman Profil (T16, K4, K7): ringkasan, bahasa, mode, pengaturan tersimpan, nama, latihan suara, cadangan, atur ulang.
 // Dijalankan lewat aplikasi lengkap (router + sesi + materi nyata) dengan Testing Library.
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { allLessons } from '@base/entity/course.model';
+import { materiNyata } from '@base/helper/testing/materi.testing';
 import { MemoryStorage } from '@base/security/storage.service';
 import { bukaAlamat, ketuk, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { PengenalPalsu, PwaPalsu, sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
@@ -498,5 +500,14 @@ describe('Profil: pengingat harian', () => {
     await tunggu();
     expect(sesi.progress.reminderOn).toBe(false);
     expect(akar.textContent).toContain('Izin notifikasi belum diberikan.');
+  });
+});
+
+describe('Profil: stiker', () => {
+  it('menampilkan album stiker dari pelajaran yang sudah selesai', async () => {
+    const sesi = sesiUji();
+    sesi.progress.finish({ id: allLessons(materiNyata('mandarin'))[0]!.id }, 10);
+    await buka(sesi);
+    expect(screen.getByRole('heading', { name: 'Stiker saya · 1 dari 12' })).toBeTruthy();
   });
 });

@@ -7,6 +7,7 @@ import { bukaAlamat, ketuk, majuWaktu, tutupSemua } from '@base/helper/testing/m
 import { sesiUji } from '@base/helper/testing/sesi.testing';
 import { tulisanJepang } from '@base/helper/util/furigana.util';
 import { JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
+import { LAMA_PIKIR } from './telepon.hook';
 
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(async () => { vi.useRealTimers(); await tutupSemua(); });
@@ -83,6 +84,7 @@ describe('Video Call Jepang dengan pengenal ucapan asli (Safari)', () => {
       expect(m.dihentikan).toBe(1);
       majuWaktu(TUNGGU_SELESAI);
       await mikrotask();
+      majuWaktu(LAMA_PIKIR);
 
       // Mikrofon dilepas, jawaban tercatat, dan tokoh bicara lagi.
       expect(m.dibatalkan).toBeGreaterThanOrEqual(1);
@@ -105,6 +107,7 @@ describe('Video Call Jepang dengan pengenal ucapan asli (Safari)', () => {
     majuWaktu(JEDA_DIAM);
     majuWaktu(TUNGGU_SELESAI);
     await mikrotask();
+    majuWaktu(LAMA_PIKIR);
 
     expect(akar.querySelector('.telepon__koreksi')!.textContent).toContain('Hampir');
     expect(tulisanTampil(akar)).toBe('うーん、もう一度言ってみてください。');

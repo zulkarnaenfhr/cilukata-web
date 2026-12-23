@@ -12,6 +12,14 @@
 .hasil__nilai { font-family: var(--huruf-judul); font-size: 22px; font-weight: 800; }
 .hasil__label { font-size: 13px; font-weight: 700; color: var(--teks-kedua); }
 .hasil .btn { margin-top: auto; }
+.hasil__stiker { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 360px; padding: 12px 18px; border-radius: 16px; text-align: left; }
+.hasil__stiker > span { display: flex; flex-direction: column; }
+.hasil__stiker strong { font-family: var(--huruf-judul); font-size: 18px; color: var(--pilihan); }
+.hasil__stiker > span > span { font-weight: 700; color: var(--teks-kedua); }
+@media (prefers-reduced-motion: no-preference) {
+  .hasil__stiker .stiker { animation: stiker-muncul 0.7s 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) backwards; }
+  @keyframes stiker-muncul { from { transform: scale(0) rotate(-60deg); } }
+}
 .konfeti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .konfeti i { position: absolute; top: -12px; width: 8px; height: 14px; border-radius: 2px; background: var(--warna-konfeti); animation: jatuh 2.4s ease-in forwards; }
 @keyframes jatuh { to { transform: translateY(105dvh) rotate(540deg); opacity: 0.8; } }

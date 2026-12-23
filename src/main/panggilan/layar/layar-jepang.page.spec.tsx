@@ -7,6 +7,7 @@ import { bukaAlamat, klik, majuWaktu, tutupSemua } from '@base/helper/testing/ma
 import { sesiUji } from '@base/helper/testing/sesi.testing';
 import { tulisanJepang } from '@base/helper/util/furigana.util';
 import { panggilanNyata } from '@base/helper/testing/panggilan.testing';
+import { LAMA_PIKIR } from './telepon.hook';
 
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(async () => { vi.useRealTimers(); await tutupSemua(); });
@@ -43,12 +44,14 @@ function ketikJawaban(akar: HTMLElement, teks: string): void {
   if (!akar.querySelector('.telepon__kolom')) klik(akar, 'Ketik');
   fireEvent.change(akar.querySelector('.telepon__kolom')!, { target: { value: teks } });
   fireEvent.submit(akar.querySelector('.telepon__form')!);
+  majuWaktu(LAMA_PIKIR);
 }
 
 /** Menjawab dengan contoh (tombol Bantuan lalu Pakai) dan melewati ucapan tokoh berikutnya. */
 function pakaiContoh(sesi: Sesi, akar: HTMLElement): void {
   if (!akar.querySelector('.telepon__contoh')) klik(akar, 'Bantuan');
   klik(akar.querySelector('.telepon__contoh')!, 'Pakai');
+  majuWaktu(LAMA_PIKIR);
   act(() => { sesi.suara.selesaiBicara(); });
 }
 

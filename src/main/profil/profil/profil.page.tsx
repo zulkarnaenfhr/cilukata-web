@@ -4,7 +4,7 @@
 // dan buku PDF.
 import { Kartu, BatangKemajuan, PenandaMemuat, SaklarGeser, Tombol } from '@base/components/atoms';
 import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya, PilihTampilan, TombolPasang } from '@base/components/molecules';
-import { PemberitahuanAplikasi } from '@base/components/organisms';
+import { AlbumStiker, PemberitahuanAplikasi } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { ALL_LANGUAGES, languageInfo, type AppLanguage } from '@base/entity/app-language.model';
 import type { Course } from '@base/entity/course.model';
@@ -15,6 +15,7 @@ import { kunciTingkat } from '@base/helper/util/tingkat.util';
 import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, useTanya } from '@base/hooks';
 import { resolveProfil } from '@resolver/profil.resolver';
 import { tesTersedia } from '@service/placement.service';
+import { albumStiker } from '@service/stiker.service';
 import { useRef, useState } from 'react';
 import { BagianAkun } from './bagian-akun.component';
 import { BagianCadangan } from './bagian-cadangan.component';
@@ -113,6 +114,8 @@ function ProfilIsi({ course }: { course: Course }) {
               <KotakAngka ikon="toga" nilai={`${angka(selesai)}/${angka(semua.length)}`} label={pesan('profil.statistik.selesai')} />
             </div>
           </section>
+
+          <AlbumStiker album={albumStiker(semua, (l) => progress.isCompleted(l))} />
 
           <section className="profil__bagian" aria-labelledby="profil-target">
             <h2 id="profil-target" className="judul">{pesan('profil.target.judul')}</h2>

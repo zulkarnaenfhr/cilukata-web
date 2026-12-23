@@ -1,5 +1,6 @@
-// Jalannya satu panggilan: berdering, tokoh bicara, giliran pelajar, jeda antar-babak, lalu selesai.
+// Jalannya satu panggilan: berdering, tokoh bicara, giliran pelajar, tokoh berpikir, jeda antar-babak, lalu selesai.
 // Aturannya sama dengan `CallView` di iOS; isi kalimatnya dari mesin percakapan di `@service`.
+import type { EkspresiTokoh } from '@base/components/atoms';
 import { languageInfo } from '@base/entity/app-language.model';
 import type { Giliran, Tokoh } from '@base/entity/panggilan.model';
 import type { SesiDengar } from '@base/entity/speech-port.model';
@@ -15,16 +16,21 @@ import { jawabanKosong, MAKS_JAWABAN } from '@service/teks-panggilan.service';
 import { nilaiJepang, sasaranJepang } from '@service/japanese-grader.service';
 import { bacaanJepang } from '@base/helper/util/furigana.util';
 import { useEffect, useRef, useState } from 'react';
+import { jawabanDiterima } from './reaksi.util';
 
 /** Lama nada dering (md). */
 export const LAMA_DERING = 1800;
+/** Lama tokoh tampak berpikir sebelum membalas (md). */
+export const LAMA_PIKIR = 700;
+/** Lama tokoh tampak senang sesudah jawaban diterima (md). */
+export const LAMA_SENANG = 1600;
 /** Jeda baca saat suara tidak dipakai (md). */
 const JEDA_TANPA_SUARA = 600;
 /** Ketuk kedua secepat ini (md) dianggap ketuk ganda, bukan "selesai bicara". */
 const JEDA_KETUK_GANDA = 1000;
 
 /** Keadaan layar telepon. */
-export type Fase = 'berdering' | 'bicara' | 'giliranmu' | 'jeda' | 'selesai';
+export type Fase = 'berdering' | 'bicara' | 'giliranmu' | 'berpikir' | 'jeda' | 'selesai';
 
 /** Bahan satu panggilan. */
 export interface BahanTelepon {
@@ -69,6 +75,12 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   /** Mikrofon sudah benar-benar mendengar (sebelumnya pelajar diminta menunggu). */
   const [siap, setSiap] = useState(false);
   const [mikDitolak, setMikDitolak] = useState(false);
+  /** Selesai bicara sudah diketuk, hasil dengarnya belum datang. */
+  const [memeriksa, setMemeriksa] = useState(false);
+  /** Nomor giliran yang membuat tokoh senang; 0 berarti tidak. */
+  const [senang, setSenang] = useState(0);
+  /** Balasan yang masih dipikirkan tokoh. */
+  const tertunda = useRef<Giliran | null>(null);
   const [jumlah, setJumlah] = useState(0);
   const tunda = useTunda();
   /** Nomor giliran: pemberitahuan suara yang datang terlambat diabaikan. */
@@ -95,6 +107,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     sesi.current?.cancel();
     sesi.current = null;
     setMerekam(false);
+    setMemeriksa(false);
   };
 
   // Aplikasi disembunyikan saat merekam: mikrofon dan suara dimatikan.
@@ -173,7 +186,21 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
       masukkanXP(jumlah + 1);
       catatSelesai(g);
     }
-    ucapkan(g);
+    const diterima = giliran !== null && jawabanDiterima(mesin.jenis, giliran, g, bersih, muatan.data.mintaUlang);
+    // Tokoh menimbang jawabannya sebentar, baru membalas.
+    const nomor = ++ke.current;
+    session.speech.stop();
+    tertunda.current = g;
+    setSenang(0);
+    setFase('berpikir');
+    tunda(LAMA_PIKIR, () => {
+      if (ke.current !== nomor) return;
+      tertunda.current = null;
+      ucapkan(g);
+      if (!diterima) return;
+      setSenang(nomor);
+      tunda(LAMA_SENANG, () => setSenang((n) => (n === nomor ? 0 : n)));
+    });
   };
 
   /** `kirim` terbaru: ketukan yang memotong tokoh terjadi sebelum layar tahu gilirannya sudah pindah. */
@@ -186,7 +213,10 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   /** Satu tombol mikrofon: mulai mendengarkan, atau selesai bicara. */
   const ketukMik = (): void => {
     if (sesi.current) {
-      if (Date.now() - mulaiRekam.current >= JEDA_KETUK_GANDA) sesi.current.stop();
+      if (Date.now() - mulaiRekam.current >= JEDA_KETUK_GANDA) {
+        setMemeriksa(true);
+        sesi.current.stop();
+      }
       return;
     }
     if (!bisaBicara || session.speakingOff) return;
@@ -210,6 +240,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
       if (sesi.current !== s) return;
       sesi.current = null;
       setMerekam(false);
+      setMemeriksa(false);
       if (h.status === 'ok') {
         const target = (giliran?.saran ?? []).map((x) => x.hz);
         if (jepang) {
@@ -255,13 +286,17 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     batalkanMik();
     session.speech.stop();
     if (fase === 'berdering' || jumlah === 0) return false;
+    // Balasan yang belum sempat dibacakan tetap dipakai ringkasan (kalimat penutup dan rangkumannya).
+    if (tertunda.current) setGiliran(tertunda.current);
     if (jumlah >= JAWABAN_SELESAI && !tercatat.current) session.progress.finishCall(topik.id);
     setFase('selesai');
     return true;
   };
 
+  const ekspresi: EkspresiTokoh = fase === 'berpikir' || memeriksa ? 'berpikir' : senang ? 'senang' : 'biasa';
+
   return {
-    fase, giliran, jawaban, galat, merekam, sementara, siap, jumlah, cerita, jenis: mesin.jenis,
+    ekspresi, memeriksa, fase, giliran, jawaban, galat, merekam, sementara, siap, jumlah, cerita, jenis: mesin.jenis,
     mikAda: !session.speakingOff && !mikDitolak,
     bisaBicara,
     kirim, ketukMik, batalkanMik, ulang, lanjut, berhenti, akhiri,

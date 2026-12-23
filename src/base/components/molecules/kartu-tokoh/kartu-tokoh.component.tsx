@@ -14,7 +14,7 @@ export interface PropsKartuTokoh {
 export function KartuTokoh({ tokoh, terpilih, onPilih }: PropsKartuTokoh) {
   return (
     <button type="button" className="kartu-tokoh" aria-pressed={terpilih} onClick={onPilih}>
-      <span className="kartu-tokoh__gambar"><TokohPanggilan tokoh={tokoh} ukuran={72} hiasan /></span>
+      <span className="kartu-tokoh__gambar"><TokohPanggilan tokoh={tokoh} ukuran={96} hiasan /></span>
       <span className="kartu-tokoh__nama">{label(tokoh.nama)}</span>
       {tokoh.hz !== tokoh.nama ? <span className="kartu-tokoh__hz hanzi" lang="zh-CN">{tokoh.hz}</span> : null}
       <span className="kartu-tokoh__peran">{label(tokoh.peran)}</span>

@@ -20,3 +20,8 @@
 .tulis__main:disabled { background: var(--nonaktif); color: var(--teks-nonaktif); cursor: not-allowed; }
 .tulis__kisi { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .tulis__huruf { display: grid; place-items: center; min-height: 48px; border: 1px solid var(--garis); border-radius: 10px; color: var(--teks); font-size: 24px; font-weight: 500; text-decoration: none; }
+.tulis__kelompok { font-size: 13px; font-weight: 700; color: var(--teks-kedua); }
+/* Kelompok lima: kotak besar sebaris penuh supaya mudah diketuk. */
+.tulis__kisi { grid-template-columns: repeat(5, minmax(0, 76px)); justify-content: space-between; }
+.tulis__huruf { aspect-ratio: 1; font-size: 28px; border-width: 2px; border-radius: 14px; }
+.tulis__semua { min-height: 40px; border: 0; background: none; color: var(--pilihan); font-size: 14px; font-weight: 800; }

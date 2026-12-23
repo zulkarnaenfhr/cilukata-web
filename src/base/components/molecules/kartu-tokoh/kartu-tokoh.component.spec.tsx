@@ -18,4 +18,9 @@ describe('KartuTokoh', () => {
     expect(screen.getByRole('button').getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button').textContent).toBe('Guru ZhangGuru bahasa Mandarin');
   });
+
+  it('temannya digambar cukup besar untuk dikenali', () => {
+    const { container } = render(<KartuTokoh tokoh={TOKOH} terpilih={false} onPilih={() => {}} />);
+    expect(container.querySelector('.tokoh svg')!.getAttribute('width')).toBe('96');
+  });
 });

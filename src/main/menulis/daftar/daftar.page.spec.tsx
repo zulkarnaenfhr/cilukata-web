@@ -53,6 +53,37 @@ describe('tab Menulis', () => {
   });
 });
 
+describe('aksara dipecah per kelompok lima', () => {
+  const unitPertama = (akar: HTMLElement) => akar.querySelector<HTMLElement>('.tulis__unit')!;
+  const huruf = (akar: HTMLElement) => [...unitPertama(akar).querySelectorAll('.tulis__huruf')].map((a) => a.textContent);
+
+  it('tiap unit hanya menampilkan lima aksara; sisanya dibuka dengan tombol dan bisa ditutup lagi', async () => {
+    const { akar } = await buka();
+    expect(huruf(akar)).toEqual(['妈', '中', '爸', '怕', '大']);
+    expect(unitPertama(akar).textContent).toContain('Kelompok 1 dari 7');
+    const tombol = unitPertama(akar).querySelector<HTMLButtonElement>('.tulis__semua')!;
+    expect([tombol.textContent, tombol.getAttribute('aria-expanded')]).toEqual(['Lihat semua 31 huruf', 'false']);
+    ketuk(tombol);
+    await tunggu();
+    expect(huruf(akar)).toHaveLength(31);
+    expect([tombol.textContent, tombol.getAttribute('aria-expanded')]).toEqual(['Tampilkan lima saja', 'true']);
+    ketuk(tombol);
+    await tunggu();
+    expect(huruf(akar)).toHaveLength(5);
+  });
+
+  it('pindah ke kelompok berikutnya setelah lima pertama dikuasai, dan tombol main melatih lima itu', async () => {
+    const sesi = sesiUji();
+    for (const c of ['妈', '中', '爸', '怕', '大']) sesi.library.recordWriting(c, 'ingatan', 0);
+    const { akar } = await buka(sesi);
+    expect(huruf(akar)).toEqual(['他', '哥', '看', '菜', '词']);
+    expect(unitPertama(akar).textContent).toContain('Kelompok 2 dari 7');
+    ketuk(unitPertama(akar).querySelector('.tulis__main'));
+    await tunggu(20);
+    expect(window.location.hash).toBe(`#/menulis/latihan/${encodeURIComponent('他哥看菜词')}`);
+  });
+});
+
 describe('tab Menulis untuk bahasa Jepang', () => {
   it('tampil di Jepang: judul kana dan kanji, daftar kana dan kanji per unit, dan tautan latihan', async () => {
     const sesi = sesiUji();

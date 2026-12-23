@@ -1,5 +1,5 @@
 // Pilihan bahasa tampilan (Indonesia atau Inggris), disimpan di `cilukata.tampilan.v1`. Berkasnya sendiri supaya
-// "Atur ulang kemajuan" tidak mengubahnya dan bisa dipilih sebelum ada kemajuan apa pun. Tanpa data: Inggris.
+// "Atur ulang kemajuan" tidak mengubahnya dan bisa dipilih sebelum ada kemajuan apa pun. Tanpa data: Indonesia.
 import { BAHASA_BAWAAN, isBahasaTampilan, pakaiBahasaTampilan, type BahasaTampilan } from '@base/helper/message/tampilan.message';
 import { defaultStorage, type KeyValueStore } from '@base/security/storage.service';
 import { storageKey, VersionedStore } from '@base/security/versioned-store.service';

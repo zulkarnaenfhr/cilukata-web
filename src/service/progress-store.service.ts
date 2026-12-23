@@ -342,6 +342,9 @@ export class ProgressStore {
   /** Sudah berapa kali diselesaikan. */
   timesCompleted(lesson: LessonRef): number { return this.data.completed[lesson.id] ?? 0; }
 
+  /** Urutan pelajaran di materi yang tampil, dari 0 (dipakai untuk membagikan stiker). */
+  posisi(lesson: LessonRef): number { return Math.max(0, this.order.findIndex((l) => l.id === lesson.id)); }
+
   /** Apakah pelajaran sudah pernah diselesaikan. */
   isCompleted(lesson: LessonRef): boolean { return this.timesCompleted(lesson) > 0; }
 

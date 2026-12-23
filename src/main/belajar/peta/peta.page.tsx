@@ -5,7 +5,7 @@
 // unit, serta tombol Buku kesalahan dan Ulangan kosakata. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
 import { Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
 import { KartuPemberitahuan, KotakTanya } from '@base/components/molecules';
-import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, PanelMulai, PemberitahuanAplikasi, type ButirPelajaran } from '@base/components/organisms';
+import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, AlbumStiker, PanelMulai, PemberitahuanAplikasi, RingkasanPeta, type ButirPelajaran } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templates';
 import { allLessons, isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
@@ -18,6 +18,7 @@ import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, use
 import { resolvePeta } from '@resolver/peta.resolver';
 import { lulusUjian, ujianTersedia } from '@service/exam.service';
 import { tampilkanAjakan } from '@service/placement.service';
+import { albumStiker, stikerUntuk } from '@service/stiker.service';
 import { entriBuku } from '@service/review.service';
 import { kataUlangan } from '@service/vocab-review.service';
 import { Fragment, useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
@@ -146,7 +147,10 @@ function PetaIsi({ course }: { course: Course }) {
               />
               {bagian.units.map((unit) => {
                 const warna = warnaUnit(nomorUnit++);
-                const butir: ButirPelajaran[] = unit.lessons.map((lesson) => ({ lesson, status: progress.status(lesson), kata: kataIntip(lesson) }));
+                const butir: ButirPelajaran[] = unit.lessons.map((lesson) => ({
+                  lesson, status: progress.status(lesson), kata: kataIntip(lesson),
+                  stiker: progress.isCompleted(lesson) ? stikerUntuk(progress.posisi(lesson)) : undefined,
+                }));
                 return (
                   <DaftarUnit
                     key={unit.id} nama={label(unit.title)} zh={unit.zh === label(unit.subtitle) ? undefined : unit.zh} judul={label(unit.subtitle)} warna={warna}
@@ -170,6 +174,7 @@ function PetaIsi({ course }: { course: Course }) {
   }, [course, versi, session, router, pilih, mulaiDariBagian, pelajarBaru, progress, session.tampilan.bahasa, pwa.petunjukPasang, pwa.caraPasang]);
 
   const sekarang = progress.currentLesson();
+  const album = useMemo(() => albumStiker(allLessons(course), (l) => progress.isCompleted(l)), [course, versi, progress]);
   const sempit = window.matchMedia?.('(max-width: 899px)').matches ?? true;
   const lembarTerbuka = dipilih !== null;
 
@@ -198,7 +203,7 @@ function PetaIsi({ course }: { course: Course }) {
             onLompat={() => { const l = dipilih.lesson; void lompat(l).then((jadi) => { if (jadi) main(l); }); }}
             onTutup={tutupPanel}
           />
-        ) : <p className="mulai__kosong">{pesan('peta.pilihPelajaran')}</p>}
+        ) : <RingkasanPeta judul={sekarang ? label(sekarang.title) : null} onLanjut={() => { if (sekarang) main(sekarang); }}><AlbumStiker album={album} /></RingkasanPeta>}
         lembarTerbuka={lembarTerbuka}
         // Di layar sempit panel menutupi peta, jadi pembaca layar diberi tahu bahwa ia kotak dialog.
         rincianModal={lembarTerbuka && sempit}

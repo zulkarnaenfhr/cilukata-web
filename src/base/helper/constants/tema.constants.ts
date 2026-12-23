@@ -26,12 +26,38 @@ export const WARNA = {
   /** Hiasan saja, bukan untuk teks. */
   headphone: '#FF8A1F',
   putih: '#FFFFFF',
+  /** Sisi bawah batu pijakan di peta (hiasan). */
+  aksiTua: '#C98A00',
+  pilihanTua: '#4A26AD',
+  /** Hutan bambu di peta (hiasan, bukan untuk teks). */
+  hutanLangit: '#EAF6FF',
+  hutanRumput: '#D3EFCB',
+  hutanBambu: '#8FCB8A',
+  hutanRuas: '#5FA862',
+  hutanJalan: '#E9C98F',
   /** Gambar tokoh Video Call (hiasan). */
   mata: '#2B2B2B',
   mulut: '#7A2E2E',
   lidah: '#FF8A8A',
   pipi: '#FF9EB5',
   bulu: '#2F2F35',
+  /** Latar di belakang tokoh Video Call (hiasan): kamar asrama, kafe, kelas, hutan bambu, dan taman. */
+  adeganAsrama: '#FCE3BD',
+  adeganKafe: '#F2CDB4',
+  adeganKelas: '#DCEFE2',
+  adeganLangit: '#BFE6FF',
+  adeganKabut: '#E2F4DA',
+  adeganLantai: '#C99A6B',
+  adeganKayu: '#A9744F',
+  adeganKayuTua: '#7A4F33',
+  adeganKain: '#6FA8DC',
+  adeganMerah: '#E8747C',
+  adeganPapan: '#2F6B57',
+  adeganKapur: '#E8F4EC',
+  adeganLampu: '#FFE08A',
+  adeganDaun: '#8CCB6E',
+  adeganDaunTua: '#4C9A58',
+  adeganBunga: '#F7B6CE',
 } as const;
 
 /** Warna unit menurut urutan, lalu berulang: ungu, biru, magenta, nila. Semuanya terbaca dengan teks putih. */

@@ -256,3 +256,20 @@ describe('Peta: pemberitahuan aplikasi (PWA)', () => {
     expect(within(lagi.akar).queryByRole('region', { name: 'Pasang di layar utama' })).toBeNull();
   });
 });
+
+describe('ringkasan di samping peta', () => {
+  it('sebelum memilih pelajaran: pelajaran berikutnya dengan tombol lanjut, dan album stiker', async () => {
+    const sesi = sesiUji();
+    const pertama = allLessons(materiNyata('mandarin'))[0]!;
+    sesi.progress.finish(pertama, 10);
+    const { akar } = await buka(sesi);
+    const samping = akar.querySelector<HTMLElement>('.ringkasan-peta')!;
+    const berikut = allLessons(materiNyata('mandarin'))[1]!;
+    expect(samping.querySelector('.ringkasan-peta__judul')?.textContent).toBe(berikut.title);
+    expect(within(samping).getByRole('heading', { name: 'Stiker saya · 1 dari 12' })).toBeTruthy();
+    expect(kartu(akar)[0]!.querySelector('.batu__stiker')).not.toBeNull();
+    await act(async () => { ketuk(tombol(samping, 'Lanjut belajar')); });
+    await tunggu(20);
+    expect(window.location.hash).toBe(`#/pelajaran/${encodeURIComponent(berikut.id)}`);
+  });
+});

@@ -1,10 +1,11 @@
 // Layar hasil sesudah pelajaran selesai: XP, ketepatan, waktu, dan konfeti. Padanan `LessonCompleteView` iOS.
 // Ditampilkan oleh halaman Pelajaran (bukan rute sendiri).
-import { Ikon, Kartu, Panda, Tombol } from '@base/components/atoms';
+import { Ikon, Kartu, Panda, Stiker, Tombol } from '@base/components/atoms';
 import { WARNA } from '@base/helper/constants/tema.constants';
-import { judulHasil, pesan } from '@base/helper/message/id.message';
+import { judulHasil, pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { gayaVar } from '@base/helper/util/css.util';
 import { formatWaktu } from '@base/helper/util/waktu.util';
+import type { JenisStiker } from '@service/stiker.service';
 import { useEffect, useRef } from 'react';
 import './hasil.page.css';
 
@@ -17,6 +18,8 @@ export interface BahanHasil {
   sempurna: boolean;
   /** Sesi latihan (judulnya berbeda). */
   latihan?: boolean;
+  /** Stiker yang baru didapat (pertama kali pelajaran ini selesai). */
+  stiker?: JenisStiker;
   onLanjut: () => void;
 }
 
@@ -56,6 +59,12 @@ export function HasilPage(b: BahanHasil) {
         <Kotak judul={pesan('hasil.akurasi')} nilai={`${b.ketepatan}%`} ikon="sasaran" lingkar="hasil__lingkar--benar" />
         <Kotak judul={pesan('hasil.waktu')} nilai={formatWaktu(b.detik)} ikon="jam" lingkar="hasil__lingkar--pilihan" />
       </div>
+      {b.stiker ? (
+        <Kartu kelas="hasil__stiker">
+          <Stiker jenis={b.stiker} ukuran={56} />
+          <span><strong>{pesan('stiker.baru')}</strong><span>{pesan(`stiker.nama.${b.stiker}` as KunciPesan)}</span></span>
+        </Kartu>
+      ) : null}
       <Tombol onKlik={b.onLanjut}>{pesan('pelajaran.lanjut')}</Tombol>
       <Konfeti />
     </div>

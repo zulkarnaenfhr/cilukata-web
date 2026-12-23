@@ -14,9 +14,8 @@ import { bisaDilatih, type UnitTulis } from '@service/writing-curriculum.service
 import { useState, type FormEvent } from 'react';
 import './daftar.page.css';
 
-/** Banyaknya aksara dalam satu sesi "Lanjutkan" dan "Latih unit". */
-const SESI_LANJUT = 5;
-const SESI_UNIT = 8;
+/** Aksara tiap unit ditampilkan dan dilatih per kelompok sekecil ini supaya anak tidak kewalahan. */
+const PER_KELOMPOK = 5;
 
 /** Halaman daftar latihan menulis. */
 export function DaftarTulisPage() {
@@ -41,7 +40,7 @@ function DaftarIsi({ data }: { data: DataMenulis }) {
   const akar = useHalaman<HTMLElement>(pesan('tulis.judul'));
   const semua = data.unit.flatMap((u) => u.chars);
   const kuasai = library.jumlahDikuasai(semua);
-  const lanjut = semua.filter((c) => !library.dikuasai(c)).slice(0, SESI_LANJUT);
+  const lanjut = semua.filter((c) => !library.dikuasai(c)).slice(0, PER_KELOMPOK);
 
   if (session.language === 'english') {
     return (
@@ -109,12 +108,17 @@ function LatihBebas({ berdata }: { berdata: ReadonlySet<string> }) {
   );
 }
 
-/** Kotak-kotak aksara satu unit. */
+/** Kotak-kotak aksara satu unit: kelompok yang sedang dipelajari, atau semuanya bila diminta. */
 function Unit({ unit }: { unit: UnitTulis }) {
   const session = useSession();
   const router = useRouter();
   const library = session.library;
   const belum = unit.chars.filter((c) => !library.dikuasai(c));
+  const [semua, setSemua] = useState(false);
+  // Kelompoknya tetap (urutan materi); yang dipakai adalah kelompok pertama yang belum dikuasai semua.
+  const jumlahKelompok = Math.ceil(unit.chars.length / PER_KELOMPOK);
+  const ke = belum.length > 0 ? Math.floor(unit.chars.indexOf(belum[0]!) / PER_KELOMPOK) : 0;
+  const kelompok = unit.chars.slice(ke * PER_KELOMPOK, (ke + 1) * PER_KELOMPOK);
   return (
     <section className="tulis__unit" style={gayaVar({ '--warna-unit': warnaUnit(unit.indeks) })}>
       <div className="tulis__kepala">
@@ -125,13 +129,14 @@ function Unit({ unit }: { unit: UnitTulis }) {
         <span className="tulis__hitung">{unit.chars.length - belum.length}/{unit.chars.length}</span>
         <button
           type="button" className="tulis__main" aria-label={pesan('tulis.unit.latih', { unit: label(unit.title) })} disabled={belum.length === 0}
-          onClick={() => router.go(alamatLatihan(belum.slice(0, SESI_UNIT).join('')))}
+          onClick={() => router.go(alamatLatihan(kelompok.filter((c) => !library.dikuasai(c)).join('')))}
         >
           <Ikon nama="main" ukuran={16} />
         </button>
       </div>
+      {jumlahKelompok > 1 && !semua ? <p className="tulis__kelompok">{pesan('tulis.kelompok', { n: ke + 1, total: jumlahKelompok })}</p> : null}
       <ul className="tulis__kisi">
-        {unit.chars.map((c) => {
+        {(semua ? unit.chars : kelompok).map((c) => {
           const k: Keadaan = library.dikuasai(c) ? 'kuasai' : library.status(c) ? 'pernah' : 'belum';
           return (
             <li key={c}>
@@ -140,6 +145,11 @@ function Unit({ unit }: { unit: UnitTulis }) {
           );
         })}
       </ul>
+      {jumlahKelompok > 1 ? (
+        <button type="button" className="tulis__semua" aria-expanded={semua} onClick={() => setSemua(!semua)}>
+          {semua ? pesan('tulis.sedikit') : pesan('tulis.semua', { n: unit.chars.length })}
+        </button>
+      ) : null}
     </section>
   );
 }

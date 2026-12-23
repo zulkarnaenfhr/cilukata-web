@@ -1,4 +1,16 @@
-/* Gaya komponen daftar-unit. Warna hanya lewat variabel tema. */
-.unit { padding-bottom: 4px; }
-.pelajaran { list-style: none; margin: 0; padding: 0; }
-.pelajaran > li { padding: 6px 16px; }
+/* Gaya komponen daftar-unit: jalan setapak di hutan bambu. Warna hanya lewat variabel tema. */
+.unit { position: relative; padding-bottom: 12px; background: linear-gradient(var(--latar), var(--hutan-langit) 45%, var(--hutan-rumput)); }
+/* Batang bambu di tepi kiri dan kanan. */
+.unit::before, .unit::after { content: ""; position: absolute; top: 34%; bottom: 0; width: 7px; border-radius: 6px 6px 0 0; background: repeating-linear-gradient(var(--hutan-bambu) 0 48px, var(--hutan-ruas) 48px 53px); pointer-events: none; }
+.unit::before { left: 3px; }
+.unit::after { right: 3px; top: 58%; }
+.pelajaran { list-style: none; margin: 0; padding: 14px 0 0; }
+/* Batu bergantian di kiri (22% lebar) dan kanan (78%); jalur memakai angka yang sama. */
+.pelajaran__simpul { position: relative; }
+.pelajaran__simpul .kartu-pelajaran { padding-left: calc(22% - 38px); padding-right: 14px; }
+.pelajaran__simpul:nth-child(even) .kartu-pelajaran { flex-direction: row-reverse; padding-left: 14px; padding-right: calc(22% - 38px); }
+.pelajaran__simpul:nth-child(even) .batu .panda { right: auto; left: calc(100% - 16px); }
+.pelajaran__ujian { position: relative; padding: 14px 16px 0; }
+.jalur { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.jalur path { fill: none; stroke: var(--hutan-jalan); stroke-width: 18px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.jalur--lewat path { stroke: var(--aksi); }

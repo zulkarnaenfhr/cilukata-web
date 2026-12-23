@@ -33,4 +33,16 @@ describe('KartuPelajaran', () => {
     const { container } = render(<KartuPelajaran lesson={l} status="sekarang" kata={null} pelajarBaru onPilih={() => {}} />);
     expect(container.querySelector('.panda')).toBeNull();
   });
+
+  it('batu di jalur: ikon menurut status, ajakan hanya di pelajaran sekarang, stiker bila sudah didapat', () => {
+    const { container, rerender } = render(<KartuPelajaran lesson={l} status="sekarang" kata={null} pelajarBaru={false} onPilih={() => {}} />);
+    const batu = () => container.querySelector('.batu')!;
+    expect(batu().getAttribute('aria-hidden')).toBe('true');
+    expect(batu().querySelector('.ikon')).not.toBeNull();
+    expect(container.querySelector('.batu__ajakan')?.textContent).toBe('Ayo!');
+    expect(container.querySelector('.batu__stiker')).toBeNull();
+    rerender(<KartuPelajaran lesson={l} status="selesai" kata={null} pelajarBaru={false} stiker="bambu" onPilih={() => {}} />);
+    expect(container.querySelector('.batu__ajakan')).toBeNull();
+    expect(container.querySelector('.batu__stiker .stiker')).not.toBeNull();
+  });
 });

@@ -319,6 +319,24 @@ describe('hasil pelajaran', () => {
     expect(sesi.progress.xp).toBe(25);
   });
 
+  it('pertama kali selesai dapat stiker baru; mengulang tidak dapat stiker lagi', async () => {
+    const sesi = sesiKecil([pil()]);
+    const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
+    jawab(akar, pil(), true);
+    const kartu = akar.querySelector('.hasil__stiker')!;
+    expect(kartu.textContent).toContain('Stiker baru!');
+    expect(kartu.textContent).toContain('Tunas bambu');
+    expect(kartu.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+    await tutupSemua();
+
+    const ulang = sesiKecil([pil()]);
+    ulang.progress.finish({ id: 't-1' }, 15);
+    const kedua = await bukaAlamat(ulang, '/pelajaran/t-1');
+    jawab(kedua.akar, pil(), true);
+    expect(adaHasil(kedua.akar)).toBe(true);
+    expect(kedua.akar.querySelector('.hasil__stiker')).toBeNull();
+  });
+
   it('keluar di layar hasil lewat tombol kembali browser tidak menghilangkan kemajuan', async () => {
     const sesi = sesiKecil([pil()]);
     const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');

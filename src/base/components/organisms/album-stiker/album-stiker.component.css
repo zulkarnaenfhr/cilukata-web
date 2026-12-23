@@ -1,0 +1,7 @@
+/* Gaya album stiker. Warna hanya lewat variabel tema. */
+.album { display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 16px; border: 2px solid var(--nonaktif); border-radius: 20px; background: var(--kartu); }
+.album__rak { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; }
+.album__slot { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: 2px solid var(--nonaktif); border-radius: 50%; }
+.album__slot--belum { border-style: dashed; border-color: var(--garis); }
+.album__slot--belum .stiker { filter: grayscale(1); opacity: 0.2; }
+.album__jumlah { position: absolute; right: -2px; bottom: -2px; padding: 0 6px; border-radius: 999px; background: var(--pilihan); color: var(--putih); font-size: 11px; font-weight: 800; }

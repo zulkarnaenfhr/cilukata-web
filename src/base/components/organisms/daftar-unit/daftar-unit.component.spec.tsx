@@ -26,4 +26,13 @@ describe('DaftarUnit', () => {
     rerender(<DaftarUnit nama="U" judul="J" warna="#000000" selesai={0} pelajarBaru butir={[]} onPilih={() => {}} onPanduan={() => {}} />);
     expect(screen.getByRole('button', { name: 'Buka panduan U' })).toBeTruthy();
   });
+
+  it('jalur menyambung tiap pelajaran ke berikutnya, dan bagian yang sudah dilewati ditandai', () => {
+    const butir = (['selesai', 'sekarang', 'terkunci'] as const).map((status, i) => ({ lesson: pel(String(i)), status, kata: null }));
+    const { container } = render(<DaftarUnit nama="U" judul="J" warna="#000000" selesai={1} pelajarBaru={false} onPilih={() => {}} butir={butir} />);
+    const jalur = [...container.querySelectorAll('.jalur')];
+    expect(jalur).toHaveLength(2);
+    expect(jalur.map((j) => j.classList.contains('jalur--lewat'))).toEqual([true, false]);
+    expect(jalur.every((j) => j.getAttribute('aria-hidden') === 'true')).toBe(true);
+  });
 });

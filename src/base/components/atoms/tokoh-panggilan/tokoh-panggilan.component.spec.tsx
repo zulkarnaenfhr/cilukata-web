@@ -22,4 +22,31 @@ describe('TokohPanggilan', () => {
     rerender(<TokohPanggilan tokoh={{ ...ORANG, panda: true }} />);
     expect(container.querySelector('.tokoh__kepala-panda')).not.toBeNull();
   });
+
+  it.each([['orang', false], ['panda', true]])('%s senang: mata melengkung, mulut tertawa; sambil bicara mulutnya tetap bergerak', (_nama, panda) => {
+    const { container, rerender } = render(<TokohPanggilan tokoh={{ ...ORANG, panda }} ekspresi="senang" />);
+    expect(container.querySelector('.tokoh')!.getAttribute('data-ekspresi')).toBe('senang');
+    expect(container.querySelectorAll('.tokoh__mata-senang')).toHaveLength(2);
+    expect(container.querySelector('.tokoh__pupil')).toBeNull();
+    expect(container.querySelector('.tokoh__tawa')).not.toBeNull();
+    expect(container.querySelector('.tokoh__senyum')).toBeNull();
+    rerender(<TokohPanggilan tokoh={{ ...ORANG, panda }} ekspresi="senang" bicara />);
+    expect(container.querySelector('.tokoh__mulut')).not.toBeNull();
+    expect(container.querySelector('.tokoh__tawa')).toBeNull();
+  });
+
+  it.each([['orang', false], ['panda', true]])('%s berpikir: mata melirik ke atas, alis terangkat, mulut miring, dan gelembung titik tiga', (_nama, panda) => {
+    const { container, rerender } = render(<TokohPanggilan tokoh={{ ...ORANG, panda }} ekspresi="berpikir" />);
+    expect(container.querySelector('.tokoh')!.getAttribute('data-ekspresi')).toBe('berpikir');
+    const mata = container.querySelector('.tokoh__mata .tokoh__putih')!;
+    const pupil = container.querySelector('.tokoh__mata .tokoh__pupil')!;
+    expect(Number(pupil.getAttribute('cy'))).toBeLessThan(Number(mata.getAttribute('cy')));
+    expect(container.querySelector('.tokoh__alis-angkat')).not.toBeNull();
+    expect(container.querySelector('.tokoh__gumam')).not.toBeNull();
+    expect(container.querySelectorAll('.tokoh__pikir-titik')).toHaveLength(3);
+    rerender(<TokohPanggilan tokoh={{ ...ORANG, panda }} />);
+    expect(container.querySelector('.tokoh')!.getAttribute('data-ekspresi')).toBe('biasa');
+    expect(container.querySelector('.tokoh__pikir-titik')).toBeNull();
+    expect(container.querySelector('.tokoh__senyum')).not.toBeNull();
+  });
 });

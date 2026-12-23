@@ -8,5 +8,7 @@ export * from './kartu-soal';
 export * from './navigasi-bawah';
 export * from './panel-mulai';
 export * from './panel-umpan';
+export * from './album-stiker';
+export * from './ringkasan-peta';
 export * from './pemberitahuan-aplikasi';
 export * from './kartu-ulang';

@@ -7,6 +7,7 @@ import { act } from '@testing-library/react';
 import { bukaAlamat, ketuk, klik, majuWaktu, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { sesiUji } from '@base/helper/testing/sesi.testing';
 import { CADANGAN_SIAP, JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
+import { LAMA_PIKIR } from './telepon.hook';
 
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(async () => { vi.useRealTimers(); vi.unstubAllGlobals(); await tutupSemua(); });
@@ -69,6 +70,7 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
       expect(m.dihentikan).toBe(1);
       majuWaktu(TUNGGU_SELESAI);
       await mikrotask();
+      majuWaktu(LAMA_PIKIR);
 
       // Mikrofon dilepas, jawaban tercatat, dan tokoh bicara lagi.
       expect(m.dibatalkan).toBeGreaterThanOrEqual(1);
@@ -142,6 +144,7 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     majuWaktu(JEDA_DIAM);
     majuWaktu(TUNGGU_SELESAI);
     await mikrotask();
+    majuWaktu(LAMA_PIKIR);
     expect(akar.querySelector('.telepon__jawabanmu')!.textContent).toContain(contoh);
   });
 
@@ -155,6 +158,7 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     for (let i = 0; i < 10 && !mati; i++) {
       klik(akar, 'Bantuan');
       klik(akar.querySelector('.telepon__contoh')!, 'Pakai');
+      majuWaktu(LAMA_PIKIR);
       mati = akar.querySelector<HTMLButtonElement>('.tombol-mik')!.disabled;
       if (!mati) act(() => { sesi.suara.selesaiBicara(); });
     }

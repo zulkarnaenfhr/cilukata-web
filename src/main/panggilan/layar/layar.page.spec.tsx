@@ -5,6 +5,7 @@ import { bukaAlamat, ketuk, klik, majuWaktu, tombolBerteks, tutupSemua } from '@
 import { cssMedia, cssSemua } from '@base/helper/testing/css.testing';
 import { PengenalPalsu, sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { act, fireEvent, within } from '@testing-library/react';
+import { LAMA_PIKIR, LAMA_SENANG } from './telepon.hook';
 
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(async () => { vi.useRealTimers(); await tutupSemua(); });
@@ -30,12 +31,14 @@ function ketik(akar: HTMLElement, teks: string): void {
   if (!akar.querySelector('.telepon__kolom')) klik(akar, 'Ketik');
   fireEvent.change(akar.querySelector('.telepon__kolom')!, { target: { value: teks } });
   fireEvent.submit(akar.querySelector('.telepon__form')!);
+  majuWaktu(LAMA_PIKIR);
 }
 
 /** Menjawab dengan contoh pertama. */
 function pakaiContoh(akar: HTMLElement): void {
   if (!akar.querySelector('.telepon__contoh')) klik(akar, 'Bantuan');
   klik(akar.querySelector('.telepon__contoh')!, 'Pakai');
+  majuWaktu(LAMA_PIKIR);
 }
 
 /** Menjawab dengan contoh sampai layar giliran hilang (babak selesai atau panggilan usai). */
@@ -98,8 +101,10 @@ describe('layar telepon: berdering dan giliran', () => {
     }
   });
 
-  it('gambar tokoh disembunyikan di layar setinggi 700 px atau kurang supaya teks dapat tempat', () => {
-    expect(cssMedia(cssSemua(), '(max-height: 700px)')).toMatch(/\.telepon__panggung\s*\{[^}]*display:\s*none/);
+  it('tokoh tetap tampil di layar pendek: panggungnya mengecil, tidak disembunyikan', () => {
+    const pendek = cssMedia(cssSemua(), '(max-height: 700px)');
+    expect(pendek).not.toMatch(/\.telepon__panggung\s*\{[^}]*display:\s*none/);
+    expect(pendek).toMatch(/\.telepon__panggung\s*\{[^}]*flex-basis/);
   });
 
   it('akhiri saat berdering kembali ke daftar tanpa menambah apa pun', async () => {
@@ -514,5 +519,100 @@ describe('layar telepon: ponsel dimiringkan', () => {
     // Ikon hanya hiasan: nama tombol tetap dari tulisannya.
     const akar = await telepon(sesiUji(), '/panggilan/lina/b1');
     expect([...akar.querySelectorAll('.telepon__kendali .ikon, .telepon__form .ikon')].every((i) => i.getAttribute('aria-hidden') === 'true')).toBe(true);
+  });
+});
+
+describe('layar telepon: panggung dan reaksi tokoh', () => {
+  const raut = (akar: HTMLElement): string | null => akar.querySelector('.telepon__panggung .tokoh')!.getAttribute('data-ekspresi');
+  const bicara = (akar: HTMLElement): string | null => akar.querySelector('.telepon__panggung .tokoh')!.getAttribute('data-bicara');
+  const dibacakan = (sesi: Sesi): number => sesi.suara.catatan.filter((c) => c.startsWith('speak:')).length;
+
+  /** Menekan Pakai pada contoh pertama tanpa menunggu tokoh selesai berpikir. */
+  function jawabTanpaMenunggu(akar: HTMLElement): void {
+    klik(akar, 'Bantuan');
+    klik(akar.querySelector('.telepon__contoh')!, 'Pakai');
+  }
+
+  it.each([['lina/b1', 'kafe'], ['wangming/b1', 'asrama'], ['zhang/b1', 'kelas'], ['panda/b1', 'bambu']])(
+    'panggilan %s: tokoh besar di depan latar %s, di luar bagian yang digulir', async (alamat, latar) => {
+      const akar = await telepon(sesiUji(), `/panggilan/${alamat}`);
+      const panggung = akar.querySelector('.telepon__panggung')!;
+      expect(panggung.parentElement).toBe(akar.querySelector('main'));
+      expect(panggung.querySelector('.adegan')!.getAttribute('data-adegan')).toBe(latar);
+      expect(Number(panggung.querySelector('.tokoh svg')!.getAttribute('width'))).toBeGreaterThanOrEqual(220);
+      expect(panggung.querySelector('.tokoh svg')!.getAttribute('aria-hidden')).toBe('true');
+    });
+
+  it('sesudah menjawab tokoh berpikir dulu, baru bicara dengan wajah senang, lalu biasa lagi', async () => {
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    expect(raut(akar)).toBe('biasa');
+    const pertama = ucapan(akar);
+    const sebelum = dibacakan(sesi);
+    jawabTanpaMenunggu(akar);
+    expect(raut(akar)).toBe('berpikir');
+    expect(bicara(akar)).toBe('tidak');
+    expect(ucapan(akar)).toBe(pertama);
+    expect(dibacakan(sesi)).toBe(sebelum);
+    expect(akar.querySelector('.telepon__jawabanmu')).not.toBeNull();
+    expect(tombolBerteks(akar, 'Bantuan')!.disabled).toBe(true);
+    expect(document.activeElement).toBe(akar.querySelector('h1'));
+    majuWaktu(LAMA_PIKIR);
+    expect(raut(akar)).toBe('senang');
+    expect(bicara(akar)).toBe('ya');
+    expect(ucapan(akar)).not.toBe(pertama);
+    expect(dibacakan(sesi)).toBe(sebelum + 1);
+    majuWaktu(LAMA_SENANG);
+    expect(raut(akar)).toBe('biasa');
+  });
+
+  it('jawaban yang meleset tidak membuat wajah senang', async () => {
+    const akar = await telepon(sesiUji(), '/panggilan/lina/b1');
+    ketik(akar, '香蕉');
+    expect(akar.querySelector('.telepon__koreksi')).not.toBeNull();
+    expect(raut(akar)).toBe('biasa');
+  });
+
+  it('diakhiri saat tokoh masih berpikir: ringkasan tampil dan balasannya tidak dibacakan', async () => {
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    const sebelum = dibacakan(sesi);
+    jawabTanpaMenunggu(akar);
+    klik(akar, 'Akhiri');
+    majuWaktu(LAMA_PIKIR);
+    expect(akar.querySelector('.ringkasan')!.textContent).toContain('1 jawaban');
+    expect(dibacakan(sesi)).toBe(sebelum);
+  });
+
+  it('diakhiri saat tokoh memikirkan kalimat penutup: kalimat penutupnya tetap ada di ringkasan', async () => {
+    const latihan = sesiUji();
+    const jumlah = sampaiSelesai(latihan, await telepon(latihan, '/panggilan/lina/b1'));
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    for (let i = 1; i < jumlah; i++) { pakaiContoh(akar); selesaiBicara(sesi); }
+    jawabTanpaMenunggu(akar);
+    klik(akar, 'Akhiri');
+    expect(akar.querySelector('.ringkasan .telepon__hz')!.textContent).toContain('再见');
+  });
+
+  it('selesai bicara lewat mikrofon: tokoh berpikir sampai hasil dengarnya datang', async () => {
+    const pengenal = new PengenalPalsu();
+    const sesi = sesiUji({ recognizer: pengenal });
+    sesi.modes.chooseAdult();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    ketuk(akar.querySelector('.tombol-mik'));
+    expect(raut(akar)).toBe('biasa');
+    majuWaktu(1000);
+    ketuk(akar.querySelector('.tombol-mik'));
+    expect(raut(akar)).toBe('berpikir');
+    await act(async () => { pengenal.selesaikan({ status: 'tidakAda' }); });
+    expect(raut(akar)).toBe('biasa');
+  });
+
+  it('layar pendek mendatar: panggung di kiri atas cara menjawab, percakapan setinggi layar di kanan', () => {
+    const miring = cssMedia(cssSemua(), '(orientation: landscape) and (max-height: 500px)');
+    expect(miring).toMatch(/\.telepon > \.telepon__panggung \{[^}]*grid-column: 1; grid-row: 2;/);
+    expect(miring).toMatch(/\.telepon > \.pel__isi \{[^}]*grid-column: 2; grid-row: 2 \/ 4;/);
+    expect(miring).toMatch(/\.telepon > \.pel__bawah \{[^}]*grid-column: 1; grid-row: 3;/);
   });
 });

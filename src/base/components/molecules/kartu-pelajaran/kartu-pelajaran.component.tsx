@@ -1,6 +1,8 @@
-// Kartu satu pelajaran di peta: judul, status, dan kata intipan atau ikon. Mengetuknya membuka panel mulai.
+// Satu pelajaran di jalur peta: batu pijakan (status), papan nama berisi judul, status, dan kata intipan atau ikon.
+// Seluruhnya satu tombol; mengetuknya membuka panel mulai.
 import { label } from '@base/helper/message/label.message';
-import { Ikon, Kartu, Lencana, Panda, type GayaLencana } from '@base/components/atoms';
+import { Ikon, Kartu, Lencana, Panda, Stiker, type GayaLencana } from '@base/components/atoms';
+import type { JenisStiker } from '@service/stiker.service';
 import type { Lesson } from '@base/entity/course.model';
 import { ikonDariMateri } from '@base/helper/constants/ikon.constants';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
@@ -25,11 +27,13 @@ export interface PropsKartuPelajaran {
   kata: string | null;
   /** Pelajar baru: panda hanya di sapaan, bukan di kartu "Sekarang". */
   pelajarBaru: boolean;
+  /** Stiker yang sudah didapat dari pelajaran ini. */
+  stiker?: JenisStiker;
   onPilih: () => void;
 }
 
 /** Kartu pelajaran. */
-export function KartuPelajaran({ lesson, status, kata, pelajarBaru, onPilih }: PropsKartuPelajaran) {
+export function KartuPelajaran({ lesson, status, kata, pelajarBaru, stiker, onPilih }: PropsKartuPelajaran) {
   const info = STATUS[status];
   const teksStatus = pesan(info.label);
   const judul = label(lesson.title);
@@ -38,8 +42,14 @@ export function KartuPelajaran({ lesson, status, kata, pelajarBaru, onPilih }: P
     : pesan('peta.kartu.nama', { judul, status: teksStatus.toLowerCase() });
   return (
     <Kartu tag="button" kelas="kartu-pelajaran" sekarang={status === 'sekarang'} data-pelajaran={lesson.id} data-status={status} aria-label={nama} onClick={onPilih}>
-      {/* Panda hanya satu di peta: di sapaan untuk pelajar baru, selain itu di kartu "sekarang". */}
-      {status === 'sekarang' && !pelajarBaru ? <Panda ukuran={54} /> : null}
+      <span className="batu" aria-hidden="true">
+        <Ikon nama={info.ikon} ukuran={status === 'sekarang' ? 34 : 28} />
+        {stiker ? <span className="batu__stiker"><Stiker jenis={stiker} ukuran={26} /></span> : null}
+        {/* Panda hanya satu di peta: di sapaan untuk pelajar baru, selain itu di batu "sekarang". */}
+        {status === 'sekarang' && !pelajarBaru ? <Panda ukuran={50} /> : null}
+        {status === 'sekarang' ? <span className="batu__ajakan">{pesan('peta.ayo')}</span> : null}
+      </span>
+      <span className="papan-nama">
       <span className="kartu-pelajaran__teks">
         <span className="kartu-pelajaran__judul">{judul}</span>
         <Lencana gaya={info.gaya}><Ikon nama={info.ikon} ukuran={14} />{teksStatus}</Lencana>
@@ -50,6 +60,7 @@ export function KartuPelajaran({ lesson, status, kata, pelajarBaru, onPilih }: P
         ) : (
           <Ikon nama={ikonDariMateri(lesson.icon)} ukuran={26} />
         )}
+      </span>
       </span>
     </Kartu>
   );

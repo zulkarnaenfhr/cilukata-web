@@ -45,30 +45,30 @@ describe('teks dua bahasa', () => {
 });
 
 describe('TampilanStore', () => {
-  it('bawaan Inggris; pilihan tersimpan di cilukata.tampilan.v1 dan dipakai lagi saat dibuka', () => {
+  it('bawaan Indonesia; pilihan tersimpan di cilukata.tampilan.v1 dan dipakai lagi saat dibuka', () => {
     const storage = new MemoryStorage();
     const toko = new TampilanStore(storage);
-    expect([toko.bahasa, bahasaTampilan(), storage.getItem('cilukata.tampilan.v1')]).toEqual(['en', 'en', null]);
+    expect([toko.bahasa, bahasaTampilan(), storage.getItem('cilukata.tampilan.v1')]).toEqual(['id', 'id', null]);
     let kabar = 0;
     toko.subscribe(() => { kabar += 1; });
-    toko.pilih('id');
-    expect([toko.bahasa, bahasaTampilan(), kabar]).toEqual(['id', 'id', 1]);
-    expect(JSON.parse(storage.getItem('cilukata.tampilan.v1')!)).toEqual({ v: 1, data: { bahasa: 'id' } });
-    pakaiBahasaTampilan('en');
-    expect([new TampilanStore(storage).bahasa, bahasaTampilan()]).toEqual(['id', 'id']);
+    toko.pilih('en');
+    expect([toko.bahasa, bahasaTampilan(), kabar]).toEqual(['en', 'en', 1]);
+    expect(JSON.parse(storage.getItem('cilukata.tampilan.v1')!)).toEqual({ v: 1, data: { bahasa: 'en' } });
+    pakaiBahasaTampilan('id');
+    expect([new TampilanStore(storage).bahasa, bahasaTampilan()]).toEqual(['en', 'en']);
   });
 
-  it('sebelum sesi dibuat pun teks sudah Inggris', async () => {
+  it('sebelum sesi dibuat pun teks sudah Indonesia', async () => {
     vi.resetModules();
     const segar = await import('./tampilan.message');
-    expect(segar.bahasaTampilan()).toBe('en');
+    expect(segar.bahasaTampilan()).toBe('id');
   });
 
-  it('data rusak atau kode tidak dikenal kembali ke Inggris', () => {
+  it('data rusak atau kode tidak dikenal kembali ke Indonesia', () => {
     for (const isi of ['bukan json', '{"v":1,"data":{"bahasa":"fr"}}']) {
       const storage = new MemoryStorage();
       storage.setItem('cilukata.tampilan.v1', isi);
-      expect(new TampilanStore(storage).bahasa, isi).toBe('en');
+      expect(new TampilanStore(storage).bahasa, isi).toBe('id');
     }
   });
 

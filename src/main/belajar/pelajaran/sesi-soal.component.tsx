@@ -11,6 +11,7 @@ import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.messa
 import { useHalaman, useRouter, useSession, useTanya } from '@base/hooks';
 import { LessonRun, type SessionKind } from '@service/lesson-run.service';
 import { useEffect, useRef, useState } from 'react';
+import { stikerUntuk } from '@service/stiker.service';
 import { HasilPage, type BahanHasil } from '../hasil/hasil.page';
 import './pelajaran.page.css';
 import { SoalView } from './soal/soal-view.component';
@@ -98,12 +99,15 @@ export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup,
     session.speech.stop();
     if (run.countsForStreak) progress.recordStudy();
     if (kind !== 'lesson' && kind !== 'review') { onSelesai?.(run); return; }
+    // Stiker hanya untuk pertama kali selesai, jadi dicatat sebelum disimpan.
+    const belumPernah = lesson ? !progress.isCompleted(lesson) : false;
     if (lesson) run.save(lesson, progress);
+    const stiker = lesson && belumPernah && progress.isCompleted(lesson) ? stikerUntuk(progress.posisi(lesson)) : undefined;
     // Sudah ada kemajuan yang layak dijaga: minta browser tidak menghapus data situs ini (hasilnya tidak dipakai di sini).
     void session.requestPersistence();
     session.sound.play('complete');
     const detik = (session.now() - mulaiMs) / 1000;
-    setHasil({ xp: lesson ? run.earnedXP : null, ketepatan: run.accuracy, detik, sempurna: run.mistakes === 0, latihan: kind === 'review', onLanjut: onTutup });
+    setHasil({ xp: lesson ? run.earnedXP : null, ketepatan: run.accuracy, detik, sempurna: run.mistakes === 0, latihan: kind === 'review', stiker, onLanjut: onTutup });
   };
 
   // Pelajaran tanpa soal sama sekali langsung selesai.
