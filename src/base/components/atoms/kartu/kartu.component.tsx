@@ -1,4 +1,4 @@
-// Kartu bersudut terlipat (ciri khas Cilukata). Bisa berupa `div`, `article`, `section`, atau `button`.
+// Kartu bersudut bulat. Bisa berupa `div`, `article`, `section`, atau `button`.
 import { createElement, type HTMLAttributes, type ReactNode } from 'react';
 import './kartu.component.css';
 
@@ -14,7 +14,7 @@ export interface PropsKartu extends HTMLAttributes<HTMLElement> {
   [data: `data-${string}`]: string | undefined;
 }
 
-/** Kartu bersudut terlipat. */
+/** Kartu bersudut bulat. */
 export function Kartu({ tag = 'div', kelas, sekarang, children, ...atribut }: PropsKartu) {
   const className = `kartu${sekarang ? ' kartu--sekarang' : ''}${kelas ? ` ${kelas}` : ''}`;
   return createElement(tag, { ...atribut, className, ...(tag === 'button' ? { type: 'button' } : {}) }, children);

@@ -87,20 +87,13 @@ function aturanCss(selektor: string): string {
 }
 
 describe('tombol tahap (Lihat, Jiplak, Dari ingatan) tidak terpotong di layar sempit', () => {
-  // Lebar 320 sampai 1920 px: tiga kolom sama lebar, teks dibungkus, dan tidak tertimpa ujung lipatan kartu (22 px).
+  // Lebar 320 sampai 1920 px: tiga kolom sama lebar, dan teks dibungkus.
   it('tiga kolom sama lebar dan kolom tidak melar mengikuti isi teks', () => {
     expect(aturanCss('.latih__tahap .grup-pilihan')).toMatch(/grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
   });
 
-  it('ruang di atas teks melewati ujung lipatan (22 px) dan tombol tidak lebih kecil dari 56 px', () => {
-    const butir = aturanCss('.latih__tahap .grup-pilihan__butir');
-    const atas = Number(/padding:\s*(\d+)px/.exec(butir)?.[1]);
-    expect(atas).toBeGreaterThanOrEqual(22);
-    expect(Number(/min-height:\s*(\d+)px/.exec(butir)?.[1])).toBeGreaterThanOrEqual(56);
-  });
-
-  it('lipatan kartu tidak menjorok keluar tombol (tidak ada gulir samping)', () => {
-    expect(aturanCss('.latih__tahap .grup-pilihan__butir::after')).toMatch(/right:\s*0\b/);
+  it('tombol cukup tinggi untuk disentuh (minimal 44 px)', () => {
+    expect(Number(/min-height:\s*(\d+)px/.exec(aturanCss('.latih__tahap .grup-pilihan__butir'))?.[1])).toBeGreaterThanOrEqual(44);
   });
 
   it('teks tombol dibungkus, tidak dipotong dengan elipsis atau disembunyikan', () => {

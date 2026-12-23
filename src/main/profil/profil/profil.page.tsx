@@ -83,7 +83,7 @@ function ProfilIsi({ course }: { course: Course }) {
       <TataLetakSatuKolom akarRef={akar} kelas="profil">
         <h1 className="sr-saja" tabIndex={-1}>{pesan('profil.judul')}</h1>
         <div className="profil__kolom">
-          <PemberitahuanAplikasi {...pwa} />
+          <PemberitahuanAplikasi {...pwa} petunjukPasang={false} />
           <KepalaProfil
             nama={progress.userName}
             tingkat={pesan('profil.pelajar', { bahasa: languageInfo(bahasa).name, tingkat: pesan(kunciTingkat(bahasa, progress.completedInLanguage)) })}
@@ -91,8 +91,7 @@ function ProfilIsi({ course }: { course: Course }) {
           />
 
           {session.akun.aktif ? <BagianAkun akun={session.akun} samarkan={session.modes.restricted} tanya={tanya} /> : null}
-          {/* Kalau kartu ajakan masih tampil, tombolnya sudah ada di sana. */}
-          {pwa.petunjukPasang ? null : <TombolPasang cara={pwa.caraPasang} pasang={pwa.pasang} />}
+          <TombolPasang cara={pwa.caraPasang} pasang={pwa.pasang} />
 
           <section className="profil__bagian" aria-labelledby="profil-tampilan">
             <h2 id="profil-tampilan" className="judul">{pesan('tampilan.judul')}</h2>

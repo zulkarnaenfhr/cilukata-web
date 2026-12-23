@@ -20,4 +20,12 @@ describe('KartuPemberitahuan', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tutup petunjuk' }));
     expect(tutup).toHaveBeenCalledTimes(1);
   });
+
+  it('ringkas: judul hanya untuk pembaca layar, tanpa paragraf bila tidak ada isi', () => {
+    render(<KartuPemberitahuan ringkas judul="Sudah bisa sedikit?" aksi={{ teks: 'Coba tes', onKlik: () => {} }} />);
+    const kartu = screen.getByRole('region', { name: 'Sudah bisa sedikit?' });
+    expect(screen.getByText('Sudah bisa sedikit?').className).toBe('sr-saja');
+    expect(kartu.querySelector('.pemberitahuan__isi')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Coba tes' })).toBeTruthy();
+  });
 });

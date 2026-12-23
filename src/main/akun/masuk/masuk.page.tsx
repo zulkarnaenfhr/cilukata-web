@@ -68,9 +68,9 @@ export function MasukPage() {
   const perluSandi = tahap === 'masuk' || tahap === 'daftar' || tahap === 'sandiBaru';
 
   return (
-    <TataLetakSatuKolom tengah akarRef={akar}>
+    <TataLetakSatuKolom tengah akarRef={akar} kelas="masuk">
       <PilihTampilan bahasa={session.tampilan.bahasa} onPilih={(b) => session.tampilan.pilih(b)} />
-      <Panda ukuran={96} />
+      <Panda ukuran={64} />
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan(JUDUL[tahap])}</h1>
       {tahap === 'masuk' || tahap === 'daftar' ? <p className="masuk__isi teks-kedua">{pesan('akun.masuk.isi')}</p> : null}
       {tahap === 'lupa' ? <p className="masuk__isi teks-kedua">{pesan('akun.lupa.isi')}</p> : null}
@@ -106,13 +106,13 @@ export function MasukPage() {
         {galat ? <Peringatan>{galat}</Peringatan> : null}
         <button type="submit" className="btn btn--utama" disabled={sibuk}>{pesan(sibuk ? 'akun.tunggu' : TOMBOL[tahap])}</button>
       </form>
-      <p role="status" className="teks-kedua">{kabar}</p>
+      <p role="status" className="masuk__kabar teks-kedua">{kabar}</p>
 
       {tahap === 'masuk' ? (
-        <>
-          <Tombol gaya="kedua" onKlik={() => ke('daftar')}>{pesan('akun.keDaftar')}</Tombol>
+        <div className="masuk__pilihan">
+          <button type="button" className="masuk__tautan masuk__tautan--utama" onClick={() => ke('daftar')}>{pesan('akun.keDaftar')}</button>
           <button type="button" className="masuk__tautan" onClick={() => ke('lupa')}>{pesan('akun.lupa')}</button>
-        </>
+        </div>
       ) : (
         <button type="button" className="masuk__tautan" onClick={() => ke('masuk')}>{pesan('akun.keMasuk')}</button>
       )}

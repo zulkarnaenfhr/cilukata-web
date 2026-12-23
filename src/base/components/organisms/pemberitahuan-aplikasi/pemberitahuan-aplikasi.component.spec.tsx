@@ -35,9 +35,11 @@ describe('PemberitahuanAplikasi', () => {
     expect(isi).toMatch(/simpan cadangan di Profil.*pulihkan di aplikasi terpasang/i);
   });
 
-  it('ajakan pasang dengan akun: kemajuan ikut lewat akun yang sama', () => {
+  it('ajakan pasang dengan akun: cukup satu baris tombol, tanpa paragraf penjelasan', () => {
     render(<PemberitahuanAplikasi pembaruan={false} petunjukPasang {...AKSI} akun />);
-    expect(screen.getByRole('region', { name: 'Pasang di layar utama' }).textContent).toMatch(/akun yang sama, kemajuanmu ikut/);
+    const ajakan = screen.getByRole('region', { name: 'Pasang di layar utama' });
+    expect(ajakan.className).toContain('pemberitahuan--ringkas');
+    expect(ajakan.querySelector('.pemberitahuan__isi')).toBeNull();
   });
 
   it('wadah status selalu ada supaya kartu yang muncul belakangan diumumkan', () => {

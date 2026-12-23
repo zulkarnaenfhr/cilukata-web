@@ -11,3 +11,12 @@
   .pemberitahuan__judul { font-size: 15px; }
   .pemberitahuan__isi { font-size: 13px; line-height: 1.35; }
 }
+/* Ringkas: tanpa kotak, hanya tombol selebar sisa baris dan tanda tutup; keterangan (bila ada) di bawahnya. */
+.pemberitahuan.pemberitahuan--ringkas { flex-flow: row wrap; align-items: center; column-gap: 8px; row-gap: 0; margin: 10px 16px 0; padding: 0; background: none; }
+.pemberitahuan--ringkas .btn--kecil { flex: 1; align-self: center; }
+.pemberitahuan--ringkas .pemberitahuan__tutup { margin: 0; }
+.pemberitahuan--ringkas .pemberitahuan__isi { order: 2; flex-basis: 100%; margin-top: 6px; color: var(--teks-kedua); }
+.pemberitahuan--ringkas .ajak-pasang { display: contents; }
+.pemberitahuan--ringkas .ajak-pasang > .btn { order: 0; flex: 1; width: auto; min-height: 44px; font-size: 15px; }
+.pemberitahuan--ringkas .ajak-pasang > [role="status"] { order: 1; flex-basis: 100%; }
+.pemberitahuan--ringkas .pemberitahuan__tutup { order: 0; }

@@ -1,8 +1,14 @@
-/* Layar masuk: formulir satu kolom. */
+/* Layar masuk: formulir satu kolom, dirapatkan supaya muat satu layar HP. */
+.layar.masuk { gap: 10px; padding: 16px 24px; }
+.masuk__pilihan { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; }
+.masuk__tautan--utama { font-weight: 800; color: var(--pilihan); }
+.masuk__kabar:empty { position: absolute; }
+.masuk__bawah .ajak-pasang > .btn { min-height: 44px; font-size: 15px; }
+.masuk__bawah p { font-size: 13px; }
 .masuk__isi { max-width: 420px; text-align: center; }
-.masuk__google { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; text-align: center; }
+.masuk__google { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; text-align: center; }
 .masuk__atau { margin: 0; }
-.masuk__form { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 420px; }
+.masuk__form { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
 .masuk__kolom { display: flex; flex-direction: column; gap: 4px; text-align: left; font-weight: 700; }
 /* 16px supaya Safari iOS tidak memperbesar layar saat mengetik. */
 .masuk__kolom input { width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--nonaktif); border-radius: 14px; background: var(--putih); color: var(--teks); font: inherit; font-size: 16px; font-weight: 400; }

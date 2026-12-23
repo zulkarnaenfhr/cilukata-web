@@ -123,9 +123,10 @@ function PetaIsi({ course }: { course: Course }) {
     return (
       <>
         <PilihBahasa bahasa={session.language} onPilih={(b) => { if (session.language !== b) { session.setLanguage(b); router.go('/peta'); } }} />
+        <PemberitahuanAplikasi {...pwa} pembaruan={false} />
         {tampilkanAjakan(course, progress) ? (
           <KartuPemberitahuan
-            judul={pesan('tes.ajakan.judul')} isi={pesan('tes.ajakan.isi')}
+            ringkas judul={pesan('tes.ajakan.judul')}
             aksi={{ teks: pesan('tes.ajakan.tombol'), onKlik: () => router.go('/tes-penempatan') }}
             onTutup={() => progress.dismissPlacement()} labelTutup={pesan('tes.ajakan.tutup')}
           />
@@ -166,7 +167,7 @@ function PetaIsi({ course }: { course: Course }) {
       </>
     );
     // `versi` berubah tiap kemajuan berubah; `progress` dibaca langsung di atas.
-  }, [course, versi, session, router, pilih, mulaiDariBagian, pelajarBaru, progress, session.tampilan.bahasa]);
+  }, [course, versi, session, router, pilih, mulaiDariBagian, pelajarBaru, progress, session.tampilan.bahasa, pwa.petunjukPasang, pwa.caraPasang]);
 
   const sekarang = progress.currentLesson();
   const sempit = window.matchMedia?.('(max-width: 899px)').matches ?? true;
@@ -180,7 +181,7 @@ function PetaIsi({ course }: { course: Course }) {
         kepala={(
           <>
             <BilahStatistik language={progress.language} todayXP={progress.todayXP} dailyGoal={progress.dailyGoal} streak={progress.displayStreak} xp={progress.xp} />
-            <PemberitahuanAplikasi {...pwa} />
+            <PemberitahuanAplikasi {...pwa} petunjukPasang={false} />
             {session.voiceMissing ? <Peringatan>{teksPeringatanSuara(session.language, session.speech.supported)}</Peringatan> : null}
           </>
         )}

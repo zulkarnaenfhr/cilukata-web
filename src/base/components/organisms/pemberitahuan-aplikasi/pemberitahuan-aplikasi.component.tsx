@@ -25,7 +25,7 @@ export function PemberitahuanAplikasi({ pembaruan, perbarui, petunjukPasang, tut
         <KartuPemberitahuan judul={pesan('pwa.pembaruan.judul')} isi={pesan('pwa.pembaruan.isi')} aksi={{ teks: pesan('pwa.pembaruan.tombol'), onKlik: perbarui }} />
       ) : null}
       {petunjukPasang ? (
-        <KartuPemberitahuan judul={pesan('pwa.pasang.judul')} isi={pesan(akun ? 'pwa.pasang.isi.akun' : 'pwa.pasang.isi')} onTutup={tutupPetunjuk} labelTutup={pesan('pwa.pasang.tutup')}>
+        <KartuPemberitahuan ringkas judul={pesan('pwa.pasang.judul')} isi={akun ? undefined : pesan('pwa.pasang.isi')} onTutup={tutupPetunjuk} labelTutup={pesan('pwa.pasang.tutup')}>
           <TombolPasang cara={caraPasang} pasang={pasang} />
         </KartuPemberitahuan>
       ) : null}

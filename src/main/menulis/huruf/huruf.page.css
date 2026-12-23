@@ -6,13 +6,10 @@
 .latih__py { font-size: 20px; font-weight: 600; color: var(--pilihan); }
 .latih__arti { font-size: 15px; }
 .latih__jumlah { font-size: 15px; font-weight: 800; color: var(--teks-kedua); white-space: nowrap; }
-/* Tiga tombol tahap sama lebar (minmax 0 supaya kolom tidak melar karena teks). Ujung lipatan kartu (22 px di pojok kanan atas)
-   dihindari dengan ruang di atas teks, dan teks dibungkus bila sempit (320 px). */
+/* Tiga tombol tahap sama lebar (minmax 0 supaya kolom tidak melar karena teks), teks dibungkus bila sempit (320 px). */
 .latih__tahap .grup-pilihan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.latih__tahap .grup-pilihan__butir { min-height: 56px; padding: 22px 6px 6px; }
+.latih__tahap .grup-pilihan__butir { min-height: 48px; padding: 6px; justify-content: center; align-content: center; }
 .latih__tahap .grup-pilihan__judul { font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
-/* Lipatan dimasukkan ke dalam tombol supaya tidak menjorok keluar (tidak ada gulir samping 2 px). */
-.latih__tahap .grup-pilihan__butir::after { right: 0; }
 .latih__papan { display: flex; justify-content: center; }
 /* Sisi papan (lihat, jiplak, ingatan; juga di sesi latihan) mengikuti tinggi layar supaya papan selalu utuh.
    Goresan tetap dipetakan benar karena papan membaca ukurannya sendiri. */
