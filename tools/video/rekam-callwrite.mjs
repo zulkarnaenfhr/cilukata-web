@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bukaChrome, tidur, tunggu } from './chrome.mjs';
+import { sesiUji } from './sesi-uji.mjs';
 import { SITUS, buatPerekam, goresanAksara, tombol, tombolAwal } from './rekam.mjs';
 import { MOMO, TAMPILAN, TOPIK, bukaAksara, goresanKana, pilihBahasa } from './rekam-anak.mjs';
 
@@ -22,7 +23,7 @@ const UCAPAN = 'はじめまして。わたしはアンディです。';
 const LANGKAH = 16;
 
 /** Mesin pengenal suara tiruan: "Wait..." 1,5 detik, lalu mendengar, lalu "mendengar" isi `window.__ucapan`. */
-const PENGENAL_TIRUAN = `(() => {
+export const PENGENAL_TIRUAN = `(() => {
   class Pengenal {
     start() {
       this.jadwal = [];
@@ -240,6 +241,7 @@ export async function rekamCallwrite(folder, hanya = []) {
     const chrome = await bukaChrome(ukuran);
     try {
       await chrome.kirim('Page.addScriptToEvaluateOnNewDocument', { source: `${TAMPILAN};\n${PENGENAL_TIRUAN}` });
+      await sesiUji(chrome);
       await chrome.kirim('Page.navigate', { url: SITUS });
       await tunggu('pilih mode', () => chrome.jalankan(`document.querySelector('h1')?.textContent === "Who's playing?"`), 40000);
       await chrome.jalankan(`navigator.serviceWorker.ready.then(() => true)`);

@@ -37,7 +37,7 @@ for (const n of baris) {
   const berkas = path.join(KELUAR, `${n.id}.wav`);
   fs.rmSync(berkas, { force: true });
   try {
-    const audio = await tts.generate(n.ucapan ?? n.teks, { voice: SUARA[n.suara] });
+    const audio = await tts.generate(n.ucapan ?? n.teks, { voice: SUARA[n.suara], speed: Number(process.env.KECEPATAN ?? 1) });
     await audio.save(berkas);
     const { lama, salah } = periksaSuara(berkas, n.ucapan ?? n.teks);
     if (salah.length) gagal.push(`${n.id}: ${salah.join(', ')}`);

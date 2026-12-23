@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bukaChrome, tidur, tunggu } from './chrome.mjs';
+import { sesiUji } from './sesi-uji.mjs';
 import { SITUS, bacaSoal, buatPerekam, goresanAksara, tab, tombol, tombolAwal } from './rekam.mjs';
 
 const PROYEK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -489,6 +490,7 @@ export async function rekamAnak(folder, hanya = []) {
         await chrome.kirim('Emulation.setUserAgentOverride', { userAgent: sesi.ua });
         await chrome.kirim('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
       }
+      await sesiUji(chrome);
       await chrome.kirim('Page.navigate', { url: SITUS });
       await tunggu('pilih mode', () => chrome.jalankan(`document.querySelector('h1')?.textContent === "Who's playing?"`), 40000);
       await chrome.jalankan(`navigator.serviceWorker.ready.then(() => true)`);
