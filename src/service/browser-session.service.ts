@@ -8,6 +8,11 @@ import { SpeechService, type MesinSuara, type UcapanBrowser } from './speech.ser
 import { PetunjukPasang, lingkunganDariJendela } from './petunjuk-pasang.service';
 import { buatNotifBrowser, Pengingat } from './reminder.service';
 import { Session } from './session.service';
+import { environment } from '@env/environment';
+import type { AkunPort } from '@base/entity/akun.model';
+import { SupabaseServer } from './akun-server.service';
+import { AkunService } from './akun.service';
+import type { PromptPasang } from '@base/entity/pasang.model';
 
 /** Bahan yang bisa diganti saat membuat sesi browser (tes memberi tiruan). */
 export interface BahanBrowser {
@@ -25,6 +30,8 @@ export interface BahanBrowser {
   mesinPengenal?: PembuatMesin | null;
   /** PWA; bawaan: service worker milik browser (belum mendaftar sampai `mulaiPwa()` dipanggil). */
   pwa?: PwaService;
+  /** Proyek akun; bawaan dari pengaturan lingkungan. */
+  akun?: { url: string; kunci: string } | null;
 }
 
 /** Sesi browser beserta fungsi memasang pembuka kunci suara (ketukan pertama). */
@@ -36,6 +43,8 @@ export interface SesiBrowser {
   mulaiPwa(): void;
   /** Mulai menjaga jam pengingat harian selama halaman terbuka. */
   mulaiPengingat(): void;
+  /** Menyamakan kemajuan dengan akun yang sedang masuk (bila akun dipakai). */
+  mulaiAkun(): void;
 }
 
 /** Membuat sesi untuk browser. */
@@ -59,7 +68,17 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
   const pwa = bahan.pwa ?? buatPwaBrowser(win);
   const storage = bahan.storage ?? defaultStorage();
   const notif = buatNotifBrowser(win);
-  session = new Session({ storage, speech, sound, recognizer, pwa, notif, petunjukPasang: new PetunjukPasang(storage, () => lingkunganDariJendela(win)) });
+  const petunjukPasang = new PetunjukPasang(storage, () => lingkunganDariJendela(win));
+  // Ditangkap sejak awal: browser mengirim tawaran pasang sekali, bisa sebelum layar yang memakainya tampil.
+  win.addEventListener?.('beforeinstallprompt', (e) => { e.preventDefault(); petunjukPasang.tangkap(e as unknown as PromptPasang); });
+  win.addEventListener?.('appinstalled', () => petunjukPasang.tandaiTerpasang());
+  const proyek = bahan.akun !== undefined ? bahan.akun : environment.akun;
+  let akunNyata: AkunService | null = null;
+  const akun = proyek
+    ? (progress: Session['progress'], library: Session['library']): AkunPort =>
+      (akunNyata = new AkunService({ server: new SupabaseServer(proyek.url, proyek.kunci), storage, progress, library }))
+    : undefined;
+  session = new Session({ storage, speech, sound, recognizer, pwa, notif, petunjukPasang, ...(akun ? { akun } : {}) });
   // Tab lain menulis, atau halaman dipulihkan dari cache browser (saat itu peristiwa `storage` tidak sampai).
   for (const jenis of ['storage', 'pageshow']) win.addEventListener?.(jenis, () => session.segarkan());
   return {
@@ -72,6 +91,7 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
       for (const j of ['pointerdown', 'keydown', 'touchend']) win.addEventListener(j, buka, true);
     },
     mulaiPwa() { void pwa.mulai(); },
+    mulaiAkun() { void akunNyata?.mulai(win); },
     mulaiPengingat() { new Pengingat({ storage, notif, progress: session.progress }).mulai(win); },
   };
 }

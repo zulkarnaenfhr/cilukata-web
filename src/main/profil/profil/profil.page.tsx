@@ -1,9 +1,9 @@
 // Halaman Profil: nama dan tingkat, bahasa yang dipelajari, statistik, target harian, pengaturan (mode Anak/Dewasa,
 // nama di pelajaran, mode bebas, efek suara, pinyin, latihan suara), cadangan kemajuan, tentang, dan atur ulang.
-// Padanan `ProfileView` di iOS, pengingat harian; tanpa PIN orang tua, akun online,
+// Padanan `ProfileView` di iOS, pengingat harian; tanpa PIN orang tua
 // dan buku PDF.
 import { Kartu, BatangKemajuan, PenandaMemuat, SaklarGeser, Tombol } from '@base/components/atoms';
-import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya, PilihTampilan } from '@base/components/molecules';
+import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya, PilihTampilan, TombolPasang } from '@base/components/molecules';
 import { PemberitahuanAplikasi } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { ALL_LANGUAGES, languageInfo, type AppLanguage } from '@base/entity/app-language.model';
@@ -16,6 +16,7 @@ import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, use
 import { resolveProfil } from '@resolver/profil.resolver';
 import { tesTersedia } from '@service/placement.service';
 import { useRef, useState } from 'react';
+import { BagianAkun } from './bagian-akun.component';
 import { BagianCadangan } from './bagian-cadangan.component';
 import { BagianPengingat } from './bagian-pengingat.component';
 import { BagianSuara } from './bagian-suara.component';
@@ -88,6 +89,10 @@ function ProfilIsi({ course }: { course: Course }) {
             tingkat={pesan('profil.pelajar', { bahasa: languageInfo(bahasa).name, tingkat: pesan(kunciTingkat(bahasa, progress.completedInLanguage)) })}
             onSimpan={(nama) => progress.setUserName(nama)}
           />
+
+          {session.akun.aktif ? <BagianAkun akun={session.akun} samarkan={session.modes.restricted} tanya={tanya} /> : null}
+          {/* Kalau kartu ajakan masih tampil, tombolnya sudah ada di sana. */}
+          {pwa.petunjukPasang ? null : <TombolPasang cara={pwa.caraPasang} pasang={pwa.pasang} />}
 
           <section className="profil__bagian" aria-labelledby="profil-tampilan">
             <h2 id="profil-tampilan" className="judul">{pesan('tampilan.judul')}</h2>

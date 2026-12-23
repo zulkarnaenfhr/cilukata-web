@@ -6,6 +6,14 @@ Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata, ditambah ba
 
 Status: fase 3 (T29-T31, Video Call) selesai dibangun dan belum diterbitkan: tab Video Call dengan cerita panjang, topik unit, ngobrol bebas berpola (lebih sederhana daripada di iPhone, tanpa AI), dan latihan bercerita bahasa Inggris. Video Call bahasa Jepang (empat topik, furigana, penilaian ucapan ja-JP) juga sudah ada; sisa cek penutur asli. Fase 2 (T19-T28) selesai dibangun: kamus, latihan menulis Hanzi, kartu hafalan, buku kesalahan dan ujian, tes penempatan, ulangan kosakata, dan pengingat; T23-T28 belum diterbitkan. Fase 1 (belajar inti) selesai dibangun dan lulus semua tes otomatis; tinggal diuji di perangkat nyata (lihat panduan di docs/04-uji.md). Isinya: materi dua bahasa, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, soal bicara, Profil, cadangan, dan PWA offline; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
 
+## Akun (wajib masuk)
+
+Aplikasi hanya terbuka sesudah masuk dengan email dan kata sandi (Supabase, proyek yang sama dengan aplikasi iOS; SQL-nya di repo iOS, `supabase/simpan-online.sql`). Alamat proyek dan kunci publik ada di `src/environments/environment.ts`; lingkungan bawaan (tes) memakai `akun: null`.
+
+- Yang disimpan online: kemajuan belajar, kartu hafalan, dan latihan menulis. Nama dan pengaturan tidak dikirim.
+- Kemajuan web dan iPhone belum digabung: isi akun dari aplikasi iPhone tidak ditimpa, dan web tidak menyimpan online untuk akun itu.
+- Daftar dan lupa kata sandi butuh SMTP sendiri dan template email berisi `{{ .Token }}` di Supabase (langkahnya di `docs/simpan-online.md` repo iOS).
+
 ## Script
 Butuh Node 20.19 atau lebih baru.
 

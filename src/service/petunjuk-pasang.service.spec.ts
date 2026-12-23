@@ -20,9 +20,9 @@ describe('adalahIos', () => {
 });
 
 describe('PetunjukPasang', () => {
-  it('tampil di iPhone yang membuka lewat browser; tidak di Android, Mac, atau mode aplikasi', () => {
+  it('tampil di iPhone dan Android yang membuka lewat browser; tidak di Mac atau mode aplikasi', () => {
     expect(new PetunjukPasang(new MemoryStorage(), () => lingkungan(UA_IPHONE)).tampil).toBe(true);
-    expect(new PetunjukPasang(new MemoryStorage(), () => lingkungan(UA_ANDROID)).tampil).toBe(false);
+    expect(new PetunjukPasang(new MemoryStorage(), () => lingkungan(UA_ANDROID)).tampil).toBe(true);
     expect(new PetunjukPasang(new MemoryStorage(), () => lingkungan(UA_IPAD_MAC, 0)).tampil).toBe(false);
     expect(new PetunjukPasang(new MemoryStorage(), () => lingkungan(UA_IPHONE, 5, true)).tampil).toBe(false);
   });
@@ -42,6 +42,34 @@ describe('PetunjukPasang', () => {
     const simpan = new MemoryStorage();
     simpan.setItem('cilukata.petunjuk-pasang.v1', '{bukan json');
     expect(new PetunjukPasang(simpan, () => lingkungan(UA_IPHONE)).tampil).toBe(true);
+  });
+});
+
+describe('cara memasang', () => {
+  const buat = (ua: string, sentuh = 5, standalone = false): PetunjukPasang => new PetunjukPasang(new MemoryStorage(), () => lingkungan(ua, sentuh, standalone));
+
+  it('sesuai perangkat: iPhone, Android, komputer, dan yang sudah terpasang', () => {
+    expect(buat(UA_IPHONE).cara).toBe('ios');
+    expect(buat(UA_ANDROID).cara).toBe('android');
+    expect(buat(UA_IPAD_MAC, 0).cara).toBe('desktop');
+    expect(buat(UA_IPHONE, 5, true).cara).toBe('terpasang');
+  });
+
+  it('browser di dalam Instagram atau TikTok diarahkan ke Safari atau Chrome', () => {
+    expect(buat(`${UA_IPHONE} Instagram 300.0`).cara).toBe('dalam-aplikasi');
+    expect(buat(`${UA_ANDROID} musical_ly_2023 BytedanceWebview`).cara).toBe('dalam-aplikasi');
+  });
+
+  it('tawaran dari browser dipakai sekali; diterima berarti terpasang, ditolak kembali ke langkah manual', async () => {
+    for (const [outcome, sesudah] of [['accepted', 'terpasang'], ['dismissed', 'android']] as const) {
+      const p = buat(UA_ANDROID);
+      const prompt = vi.fn(async () => {});
+      p.tangkap({ prompt, userChoice: Promise.resolve({ outcome }) });
+      expect(p.cara).toBe('langsung');
+      await p.pasang();
+      expect(prompt).toHaveBeenCalledTimes(1);
+      expect(p.cara).toBe(sesudah);
+    }
   });
 });
 

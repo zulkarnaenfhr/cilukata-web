@@ -69,7 +69,7 @@ function PetaIsi({ course }: { course: Course }) {
   /** Menggulir ke sebuah pelajaran (bila browser mendukung). */
   const keKartu = useCallback((lesson: Lesson, halus = true): void => {
     const kartu = cariKartu(lesson.id);
-    if (kartu && typeof kartu.scrollIntoView === 'function') kartu.scrollIntoView({ block: 'center', behavior: halus ? 'smooth' : 'auto' });
+    if (kartu && typeof kartu.scrollIntoView === 'function') kartu.scrollIntoView({ block: 'center', behavior: halus ? 'smooth' : 'instant' });
   }, [cariKartu]);
 
   // Peta dibuka di pelajaran sekarang; untuk pelajar baru yang masih di pelajaran pertama tetap di atas supaya

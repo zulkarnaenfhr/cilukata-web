@@ -1,0 +1,8 @@
+/* Layar masuk: formulir satu kolom. */
+.masuk__isi { max-width: 420px; text-align: center; }
+.masuk__form { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 420px; }
+.masuk__kolom { display: flex; flex-direction: column; gap: 4px; text-align: left; font-weight: 700; }
+/* 16px supaya Safari iOS tidak memperbesar layar saat mengetik. */
+.masuk__kolom input { width: 100%; min-height: 48px; padding: 10px 14px; border: 2px solid var(--nonaktif); border-radius: 14px; background: var(--putih); color: var(--teks); font: inherit; font-size: 16px; font-weight: 400; }
+.masuk__tautan { border: 0; background: none; min-height: 44px; text-decoration: underline; color: var(--teks); }
+.masuk__bawah { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; text-align: center; }

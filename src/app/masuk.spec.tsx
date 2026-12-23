@@ -1,0 +1,71 @@
+// Tes aplikasi utuh: wajib masuk sebelum apa pun, lalu lanjut ke aplikasi.
+import { cleanup, fireEvent, render, screen, act } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { AkunError, type AkunPort } from '@base/entity/akun.model';
+import { sesiUji } from '@base/helper/testing/sesi.testing';
+import { AKUN_KOSONG } from '@base/entity/akun.model';
+import { App } from './app.component';
+
+afterEach(cleanup);
+
+/** Akun tiruan yang wajib; `masuk` berubah setelah berhasil. */
+function akunTiruan(ubah: Partial<AkunPort> = {}) {
+  const pendengar = new Set<() => void>();
+  let sudah = false;
+  const masukSandi = vi.fn(async (_e: string, sandi: string) => {
+    if (sandi === 'salah-sandi') throw new AkunError('salah');
+    sudah = true;
+    for (const l of pendengar) l();
+  });
+  const akun: AkunPort = {
+    ...AKUN_KOSONG, aktif: true,
+    get masuk() { return sudah; },
+    subscribe: (l) => { pendengar.add(l); return () => pendengar.delete(l); },
+    masukSandi,
+    daftar: vi.fn(async () => 'kode' as const),
+    ...ubah,
+  };
+  return { akun, masukSandi };
+}
+
+const tulis = (label: string | RegExp, nilai: string): void => { fireEvent.change(screen.getByLabelText(label), { target: { value: nilai } }); };
+const kirim = async (): Promise<void> => { await act(async () => { fireEvent.submit(document.querySelector('form')!); }); };
+
+describe('wajib masuk', () => {
+  it('tanpa masuk hanya layar masuk yang tampil, di alamat mana pun', () => {
+    const { akun } = akunTiruan();
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    expect(screen.getByRole('heading', { name: 'Masuk dulu, yuk' })).toBeTruthy();
+    expect(document.querySelector('nav')).toBeNull();
+    expect(screen.queryByText('Siapa yang main?')).toBeNull();
+  });
+
+  it('sandi salah menampilkan sebabnya; yang benar membuka aplikasi', async () => {
+    const { akun, masukSandi } = akunTiruan();
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    tulis('Email orang tua', ' Ortu@Contoh.id ');
+    tulis('Kata sandi (minimal 8)', 'salah-sandi');
+    await kirim();
+    expect(screen.getByText('Email atau kata sandi belum cocok.')).toBeTruthy();
+    tulis('Kata sandi (minimal 8)', 'rahasia-benar');
+    await kirim();
+    expect(masukSandi).toHaveBeenLastCalledWith('ortu@contoh.id', 'rahasia-benar');
+    expect(screen.getByText('Siapa yang main?')).toBeTruthy();
+  });
+
+  it('buat akun yang perlu konfirmasi pindah ke layar kode', async () => {
+    const { akun } = akunTiruan();
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Belum punya akun? Buat akun' }));
+    tulis('Email orang tua', 'ortu@contoh.id');
+    tulis('Kata sandi (minimal 8)', 'rahasia-benar');
+    await kirim();
+    expect(screen.getByRole('heading', { name: 'Cek email' })).toBeTruthy();
+    expect(screen.getByLabelText('Kode dari email')).toBeTruthy();
+  });
+
+  it('tanpa akun (bawaan) aplikasi langsung terbuka seperti biasa', () => {
+    render(<App sesi={sesiUji({ pengunjungBaru: true })} />);
+    expect(screen.getByText('Siapa yang main?')).toBeTruthy();
+  });
+});

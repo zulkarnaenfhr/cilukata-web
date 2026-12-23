@@ -1,4 +1,5 @@
 // Keadaan PWA untuk layar: ada versi baru, petunjuk pasang di layar utama, dan status pemakaian tanpa internet.
+import type { CaraPasang } from '@base/entity/pasang.model';
 import type { StatusPwa } from '@base/entity/pwa-port.model';
 import { useLangganan } from './use-langganan.hook';
 import { useSession } from './use-session.hook';
@@ -12,6 +13,8 @@ export interface KeadaanPwa {
   /** Petunjuk "Tambah ke Layar Utama" perlu tampil. */
   petunjukPasang: boolean;
   tutupPetunjuk: () => void;
+  caraPasang: CaraPasang;
+  pasang: () => void;
 }
 
 /** Membaca keadaan PWA dan menggambar ulang komponen bila berubah. */
@@ -25,5 +28,7 @@ export function usePwa(): KeadaanPwa {
     perbarui: () => sesi.pwa.perbarui(),
     petunjukPasang: sesi.petunjukPasang.tampil,
     tutupPetunjuk: () => sesi.petunjukPasang.tutup(),
+    caraPasang: sesi.petunjukPasang.cara,
+    pasang: () => { void sesi.petunjukPasang.pasang(); },
   };
 }

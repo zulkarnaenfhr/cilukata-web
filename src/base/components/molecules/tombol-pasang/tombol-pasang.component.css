@@ -1,0 +1,4 @@
+/* Tombol pasang: langkah-langkahnya muncul di bawah tombol. */
+.ajak-pasang { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; }
+.ajak-pasang > .btn { width: 100%; }
+.ajak-pasang__langkah { padding: 12px 14px; border: 2px solid var(--nonaktif); border-radius: 14px; background: var(--putih); color: var(--teks); text-align: left; line-height: 1.55; margin-bottom: 8px; }

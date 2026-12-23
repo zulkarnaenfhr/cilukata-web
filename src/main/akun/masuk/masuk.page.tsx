@@ -1,0 +1,120 @@
+// Layar masuk yang wajib dilewati sebelum aplikasi terbuka: masuk, buat akun (dengan kode email), dan lupa kata sandi.
+import { Panda, Peringatan, Tombol } from '@base/components/atoms';
+import { PilihTampilan, TombolPasang } from '@base/components/molecules';
+import { TataLetakSatuKolom } from '@base/components/templates';
+import { AkunError } from '@base/entity/akun.model';
+import { pesan } from '@base/helper/message/id.message';
+import { useHalaman, usePwa, useSession } from '@base/hooks';
+import { useState, type FormEvent } from 'react';
+import './masuk.page.css';
+
+/** Tahap layar masuk. */
+type Tahap = 'masuk' | 'daftar' | 'kode' | 'lupa' | 'sandiBaru';
+
+const JUDUL = {
+  masuk: 'akun.masuk.judul', daftar: 'akun.daftar.judul', kode: 'akun.kode.judul', lupa: 'akun.lupa.judul', sandiBaru: 'akun.kode.judul',
+} as const;
+const TOMBOL = {
+  masuk: 'akun.tombol.masuk', daftar: 'akun.tombol.daftar', kode: 'akun.kode.tombol', lupa: 'akun.lupa.tombol', sandiBaru: 'akun.gantiSandi',
+} as const;
+
+/** Halaman masuk. */
+export function MasukPage() {
+  const session = useSession();
+  const { akun } = session;
+  const pwa = usePwa();
+  const akar = useHalaman<HTMLElement>(pesan('akun.judulTab'));
+  const [tahap, setTahap] = useState<Tahap>('masuk');
+  const [email, setEmail] = useState('');
+  const [sandi, setSandi] = useState('');
+  const [kode, setKode] = useState('');
+  const [galat, setGalat] = useState('');
+  const [kabar, setKabar] = useState('');
+  const [sibuk, setSibuk] = useState(false);
+
+  /** Pindah tahap; sandi, kode, dan pesan lama dibuang. */
+  const ke = (t: Tahap): void => { setTahap(t); setSandi(''); setKode(''); setGalat(''); setKabar(''); };
+
+  /** Menjalankan satu permintaan; kegagalannya ditampilkan. */
+  const jalankan = async (kerja: () => Promise<void>): Promise<void> => {
+    if (sibuk) return;
+    setSibuk(true);
+    setGalat('');
+    setKabar('');
+    try {
+      await kerja();
+    } catch (g) {
+      setGalat(pesan(`akun.galat.${g instanceof AkunError ? g.jenis : 'server'}`));
+    } finally {
+      setSibuk(false);
+    }
+  };
+
+  const kirim = (e: FormEvent): void => {
+    e.preventDefault();
+    const alamat = email.trim().toLowerCase();
+    void jalankan(async () => {
+      if (tahap === 'masuk') await akun.masukSandi(alamat, sandi);
+      else if (tahap === 'daftar') { if (await akun.daftar(alamat, sandi) === 'kode') ke('kode'); }
+      else if (tahap === 'kode') await akun.konfirmasi(alamat, kode.trim());
+      else if (tahap === 'lupa') { await akun.lupa(alamat); ke('sandiBaru'); }
+      else await akun.gantiSandi(alamat, kode.trim(), sandi);
+    });
+  };
+
+  const perluEmail = tahap === 'masuk' || tahap === 'daftar' || tahap === 'lupa';
+  const perluKode = tahap === 'kode' || tahap === 'sandiBaru';
+  const perluSandi = tahap === 'masuk' || tahap === 'daftar' || tahap === 'sandiBaru';
+
+  return (
+    <TataLetakSatuKolom tengah akarRef={akar}>
+      <PilihTampilan bahasa={session.tampilan.bahasa} onPilih={(b) => session.tampilan.pilih(b)} />
+      <Panda ukuran={96} />
+      <h1 className="judul judul--besar" tabIndex={-1}>{pesan(JUDUL[tahap])}</h1>
+      {tahap === 'masuk' || tahap === 'daftar' ? <p className="masuk__isi teks-kedua">{pesan('akun.masuk.isi')}</p> : null}
+      {tahap === 'lupa' ? <p className="masuk__isi teks-kedua">{pesan('akun.lupa.isi')}</p> : null}
+      {perluKode ? <p className="masuk__isi teks-kedua">{pesan('akun.kode.isi', { email: email.trim() })}</p> : null}
+
+      <form className="masuk__form" onSubmit={kirim}>
+        {perluEmail ? (
+          <label className="masuk__kolom">{pesan('akun.email')}
+            <input type="email" name="email" autoComplete="email" autoCapitalize="none" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+        ) : null}
+        {perluKode ? (
+          <label className="masuk__kolom">{pesan('akun.kode')}
+            <input name="kode" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,10}" required value={kode} onChange={(e) => setKode(e.target.value)} />
+          </label>
+        ) : null}
+        {perluSandi ? (
+          <label className="masuk__kolom">{pesan(tahap === 'sandiBaru' ? 'akun.sandiBaru' : 'akun.sandi')}
+            <input
+              type="password" name="password" autoComplete={tahap === 'masuk' ? 'current-password' : 'new-password'} required
+              minLength={tahap === 'masuk' ? undefined : 8} maxLength={72} value={sandi} onChange={(e) => setSandi(e.target.value)}
+            />
+          </label>
+        ) : null}
+        {galat ? <Peringatan>{galat}</Peringatan> : null}
+        <button type="submit" className="btn btn--utama" disabled={sibuk}>{pesan(sibuk ? 'akun.tunggu' : TOMBOL[tahap])}</button>
+      </form>
+      <p role="status" className="teks-kedua">{kabar}</p>
+
+      {tahap === 'masuk' ? (
+        <>
+          <Tombol gaya="kedua" onKlik={() => ke('daftar')}>{pesan('akun.keDaftar')}</Tombol>
+          <button type="button" className="masuk__tautan" onClick={() => ke('lupa')}>{pesan('akun.lupa')}</button>
+        </>
+      ) : (
+        <button type="button" className="masuk__tautan" onClick={() => ke('masuk')}>{pesan('akun.keMasuk')}</button>
+      )}
+      {tahap === 'kode' ? (
+        <button type="button" className="masuk__tautan" onClick={() => { void jalankan(async () => { await akun.kirimUlang(email.trim().toLowerCase()); setKabar(pesan('akun.kode.terkirim')); }); }}>{pesan('akun.kode.ulang')}</button>
+      ) : null}
+
+      <div className="masuk__bawah">
+        <TombolPasang cara={pwa.caraPasang} pasang={pwa.pasang} />
+        <p className="teks-kedua">{pesan('akun.privasi')}</p>
+      </div>
+    </TataLetakSatuKolom>
+  );
+}

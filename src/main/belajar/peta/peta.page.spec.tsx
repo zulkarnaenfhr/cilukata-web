@@ -248,10 +248,11 @@ describe('Peta: pemberitahuan aplikasi (PWA)', () => {
     const simpan = new MemoryStorage();
     const iphone = () => ({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1', maxTouchPoints: 5, standalone: false });
     const { akar } = await buka(sesiUji({ storage: simpan, petunjukPasang: new PetunjukPasang(simpan, iphone) }));
+    ketuk(within(akar).getByRole('button', { name: 'Simpan ke layar utama' }));
     expect(akar.textContent).toContain('Tambah ke Layar Utama');
     ketuk(within(akar).getByRole('button', { name: 'Tutup petunjuk pasang' }));
     expect(within(akar).queryByRole('region', { name: 'Pasang di layar utama' })).toBeNull();
     const lagi = await bukaAlamat(sesiUji({ storage: simpan, petunjukPasang: new PetunjukPasang(simpan, iphone) }), '/peta');
-    expect(lagi.akar.textContent).not.toContain('Tambah ke Layar Utama');
+    expect(within(lagi.akar).queryByRole('region', { name: 'Pasang di layar utama' })).toBeNull();
   });
 });

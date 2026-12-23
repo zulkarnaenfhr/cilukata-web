@@ -120,8 +120,12 @@ export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup,
 
   // Soal baru: isi digulir ke atas dan fokus pembaca layar mendarat di petunjuknya.
   useEffect(() => {
-    if (isiRef.current) isiRef.current.scrollTop = 0;
-    isiRef.current?.querySelector<HTMLElement>('[data-fokus]')?.focus({ preventScroll: true });
+    const isi = isiRef.current;
+    if (!isi) return;
+    // Soal baru langsung mulai dari atas, tanpa animasi gulir.
+    if (typeof isi.scrollTo === 'function') isi.scrollTo({ top: 0, behavior: 'instant' });
+    else isi.scrollTop = 0;
+    isi.querySelector<HTMLElement>('[data-fokus]')?.focus({ preventScroll: true });
   }, [langkah]);
 
   // Panel umpan balik muncul: fokus ke judulnya supaya pembaca layar langsung membacakan hasilnya.

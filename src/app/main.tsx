@@ -15,9 +15,10 @@ export function sapaan(): string {
 export function mulai(akar: HTMLElement | null = document.getElementById('app')): Root | null {
   if (!akar) return null;
   pasangTema();
-  const { session, pasangPembukaSuara, mulaiPwa, mulaiPengingat } = buatSesiBrowser();
+  const { session, pasangPembukaSuara, mulaiPwa, mulaiPengingat, mulaiAkun } = buatSesiBrowser();
   pasangPembukaSuara();
   mulaiPengingat();
+  mulaiAkun();
   // Service worker hanya ada pada hasil bangun; server pengembangan tidak boleh menyimpan berkas ke cache.
   if (import.meta.env.PROD) mulaiPwa();
   const root = createRoot(akar);

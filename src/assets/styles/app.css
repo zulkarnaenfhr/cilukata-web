@@ -24,3 +24,8 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .judul { font-family: var(--huruf-judul); font-weight: 800; font-size: 22px; line-height: 1.25; }
 .judul--besar { font-size: 28px; }
 .teks-isi { line-height: 1.55; }
+/* Gulir halus, kecuali pengguna meminta gerak dikurangi. Lompatan yang harus seketika (pindah soal, posisi awal peta)
+   memakai `behavior: 'instant'` di kodenya. */
+@media (prefers-reduced-motion: no-preference) {
+  html, * { scroll-behavior: smooth; }
+}

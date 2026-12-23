@@ -93,8 +93,21 @@ async function utama() {
     const alamat = `http://localhost:${portApp}/`;
     const buka = async (url) => { await kirim('Page.navigate', { url }); await tunggu('halaman dimuat', () => jalankan('document.readyState === "complete"')); };
 
-    // 1. Kunjungan pertama: service worker terpasang dan semua berkas tersimpan.
+    // Server akun sengaja diblokir: uji ini tidak boleh menyentuh jaringan luar.
+    await kirim('Network.enable');
+    await kirim('Network.setBlockedURLs', { urls: ['*supabase.co*'] });
+
+    // 0. Belum masuk: hanya layar masuk yang tampil.
     await buka(alamat);
+    periksa('belum masuk: layar masuk tampil, aplikasi tertutup', await tunggu('layar masuk', () => jalankan('!!document.querySelector("input[type=password]") && !document.querySelector("[data-pelajaran]")')));
+    // Sesi tiruan yang belum kedaluwarsa, seperti pengguna yang sudah pernah masuk di perangkat ini.
+    const sesiTiruan = { sesi: { accessToken: 'uji', refreshToken: 'uji', userId: 'uji', expiresAt: 4102444800000, email: 'uji@contoh.id' }, perangkat: '00000000-0000-4000-8000-000000000000', pemilik: null, jejak: null };
+    await jalankan(`localStorage.setItem('cilukata.akun.v1', ${JSON.stringify(JSON.stringify({ v: 1, data: sesiTiruan }))})`);
+
+    // 1. Kunjungan pertama: service worker terpasang dan semua berkas tersimpan.
+    await kirim('Page.reload');
+    await tidur(500);
+    await tunggu('halaman dimuat', () => jalankan('document.readyState === "complete"'));
     periksa('pemakaian pertama: layar "Siapa yang main?" tampil', await tunggu('pilih mode', () => jalankan('document.querySelector("h1")?.textContent === "Siapa yang main?"')));
     await jalankan('[...document.querySelectorAll("button")].find(b => b.textContent.startsWith("Anak")).click()');
     await tunggu('peta tampil', () => jalankan('!!document.querySelector("[data-pelajaran]")'));

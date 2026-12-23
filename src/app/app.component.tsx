@@ -3,6 +3,10 @@ import { useEffect } from 'react';
 import { pesan } from '@base/helper/message/id.message';
 import { useLangganan } from '@base/hooks/use-langganan.hook';
 import { PilihModePage } from '@main/mode/pilih/pilih.page';
+import { MasukPage } from '@main/akun/masuk/masuk.page';
+import { PilihKemajuanPage } from '@main/akun/pilih-kemajuan/pilih-kemajuan.page';
+import { PenandaMemuat } from '@base/components/atoms';
+import type { ReactNode } from 'react';
 import type { Session } from '@service/session.service';
 import { RUTE_APLIKASI, RUTE_BAWAAN } from './app.routes';
 import { Router } from './router';
@@ -16,6 +20,8 @@ export function App({ sesi, win }: { sesi: Session; win?: Window }) {
   useLangganan(sesi.modes);
   // Bahasa tampilan diganti: seluruh pohon digambar ulang di tempat (halaman tidak dibuat ulang).
   useLangganan(sesi.tampilan);
+  // Masuk, keluar, dan pemeriksaan kemajuan akun.
+  useLangganan(sesi.akun);
   const tampilan = sesi.tampilan.bahasa;
   // Keterangan halaman di luar React ikut bahasa tampilan.
   useEffect(() => {
@@ -29,9 +35,14 @@ export function App({ sesi, win }: { sesi: Session; win?: Window }) {
     tandai();
     return sesi.progress.subscribe(tandai);
   }, [sesi]);
-  return (
-    <SessionProvider sesi={sesi}>
-      {sesi.modes.hasChosen ? <Router key={sesi.nomorHalaman} rute={RUTE_APLIKASI} bawaan={RUTE_BAWAAN} win={win} /> : <PilihModePage />}
-    </SessionProvider>
-  );
+  return <SessionProvider sesi={sesi}>{layar(sesi, win)}</SessionProvider>;
+}
+
+/** Layar yang berlaku: wajib masuk dulu, lalu memilih kemajuan bila berbeda, lalu pilih mode, lalu aplikasi. */
+function layar(sesi: Session, win: Window | undefined): ReactNode {
+  if (sesi.akun.aktif && !sesi.akun.masuk) return <MasukPage />;
+  if (sesi.akun.pilihan) return <PilihKemajuanPage />;
+  if (sesi.akun.memuat) return <PenandaMemuat />;
+  if (!sesi.modes.hasChosen) return <PilihModePage />;
+  return <Router key={sesi.nomorHalaman} rute={RUTE_APLIKASI} bawaan={RUTE_BAWAAN} win={win} />;
 }

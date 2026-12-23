@@ -1,7 +1,9 @@
-// Petunjuk "Tambah ke Layar Utama" untuk iPhone dan iPad. Safari iOS tidak punya tombol pasang otomatis seperti Chrome,
-// jadi pelajar diberi tahu caranya sekali. Hilang selamanya setelah ditutup, atau bila aplikasi sudah dibuka dari layar utama.
+// Menyimpan aplikasi ke layar utama. Chrome dan Edge bisa langsung lewat dialog browser; Safari iOS dan browser di dalam
+// aplikasi lain tidak punya tombol otomatis, jadi pelajar diberi tahu caranya. Kartu ajakannya hilang selamanya setelah
+// ditutup; tombol di Profil dan layar masuk tetap ada selama aplikasi belum dibuka dari layar utama.
 import { storageKey, VersionedStore } from '@base/security/versioned-store.service';
 import { defaultStorage, type KeyValueStore } from '@base/security/storage.service';
+import type { CaraPasang, PromptPasang } from '@base/entity/pasang.model';
 
 /** Keadaan perangkat yang menentukan perlu tidaknya petunjuk. */
 export interface LingkunganPasang {
@@ -26,6 +28,11 @@ export function lingkunganDariJendela(win: Window = window): LingkunganPasang {
   };
 }
 
+/** Browser di dalam aplikasi lain (Instagram, TikTok, dan sejenisnya) tidak bisa memasang aplikasi. */
+export function dalamAplikasi(userAgent: string): boolean {
+  return /Instagram|FBAN|FBAV|FB_IAB|Line\/|musical_ly|BytedanceWebview|TikTok|WhatsApp|Snapchat|MicroMessenger|; wv\)/.test(userAgent);
+}
+
 /** Bentuk simpanan: petunjuk sudah ditutup. */
 interface DataPetunjuk {
   ditutup: boolean;
@@ -48,17 +55,60 @@ export class PetunjukPasang {
     this.ditutup = this.store.load().data?.ditutup === true;
   }
 
-  /** Petunjuk perlu tampil: perangkat iOS, belum dibuka dari layar utama, dan belum pernah ditutup. */
-  get tampil(): boolean {
+  /** Tawaran pasang dari browser (Chrome, Edge) yang belum dipakai. */
+  private prompt: PromptPasang | null = null;
+  private terpasang = false;
+
+  /** Cara memasang di perangkat ini. */
+  get cara(): CaraPasang {
     const l = this.lingkungan();
-    return !this.ditutup && adalahIos(l) && !l.standalone;
+    if (this.terpasang || l.standalone) return 'terpasang';
+    if (dalamAplikasi(l.userAgent)) return 'dalam-aplikasi';
+    if (this.prompt) return 'langsung';
+    if (adalahIos(l)) return 'ios';
+    return /Android/.test(l.userAgent) ? 'android' : 'desktop';
+  }
+
+  /** Kartu ajakan perlu tampil: di HP, belum terpasang, dan belum pernah ditutup. */
+  get tampil(): boolean {
+    const cara = this.cara;
+    if (this.ditutup || cara === 'terpasang' || cara === 'desktop') return false;
+    return true;
+  }
+
+  /** Menyimpan tawaran pasang dari peristiwa `beforeinstallprompt`. */
+  tangkap(prompt: PromptPasang): void {
+    this.prompt = prompt;
+    this.beritahu();
+  }
+
+  /** Menampilkan dialog pasang milik browser. Tawarannya hanya bisa dipakai sekali. */
+  async pasang(): Promise<void> {
+    const prompt = this.prompt;
+    if (!prompt) return;
+    await prompt.prompt();
+    const pilihan = await prompt.userChoice;
+    this.prompt = null;
+    if (pilihan.outcome === 'accepted') this.terpasang = true;
+    this.beritahu();
+  }
+
+  /** Browser memberi tahu aplikasi sudah terpasang. */
+  tandaiTerpasang(): void {
+    this.terpasang = true;
+    this.prompt = null;
+    this.beritahu();
+  }
+
+  private beritahu(): void {
+    for (const p of [...this.pendengar]) p();
   }
 
   /** Menutup petunjuk untuk selamanya. */
   tutup(): void {
     this.ditutup = true;
     this.store.save({ ditutup: true });
-    for (const p of [...this.pendengar]) p();
+    this.beritahu();
   }
 
   subscribe(listener: () => void): () => void {

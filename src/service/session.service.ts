@@ -1,6 +1,7 @@
 // Sesi aplikasi: pemilik data yang dipakai semua layar (kemajuan, mode, suara, materi yang sedang dipakai).
 // Dibuat sekali di `app.ts`; tes membuatnya dengan penyimpanan memori dan pengambil data palsu.
 import { languageInfo, type AppLanguage } from '@base/entity/app-language.model';
+import { AKUN_KOSONG, type AkunPort } from '@base/entity/akun.model';
 import type { Course } from '@base/entity/course.model';
 import { speakerName, type LearnerName } from '@base/entity/learner-name.model';
 import type { DaftarCerita, DataPanggilan } from '@base/entity/panggilan.model';
@@ -49,6 +50,8 @@ export interface SessionDeps {
   petunjukPasang?: PetunjukPasang;
   /** Notifikasi untuk pengingat; bawaan: tidak didukung. */
   notif?: NotifPort;
+  /** Pembuat akun online; bawaan: tanpa akun (tidak ada yang diwajibkan). */
+  akun?: (progress: ProgressStore, library: LibraryStore) => AkunPort;
 }
 
 /** Pemilik data aplikasi. */
@@ -65,6 +68,7 @@ export class Session {
   readonly pwa: PwaPort;
   readonly petunjukPasang: PetunjukPasang;
   readonly notif: NotifPort;
+  readonly akun: AkunPort;
   readonly random: () => number;
   readonly now: () => number;
   /** Batas waktu soal dengar/bicara dimatikan pelajar (md), atau null bila menyala. Lamanya sama dengan iOS: 1 jam. */
@@ -111,6 +115,7 @@ export class Session {
     this.pwa = deps.pwa ?? PWA_KOSONG;
     this.petunjukPasang = deps.petunjukPasang ?? new PetunjukPasang(storage);
     this.notif = deps.notif ?? NOTIF_KOSONG;
+    this.akun = deps.akun?.(this.progress, this.library) ?? AKUN_KOSONG;
   }
 
   /** Tampilkan pinyin (atau cara baca) di bawah teks. Tersimpan bersama kemajuan; diatur di Profil. */
@@ -243,6 +248,7 @@ export class Session {
     this.library.segarkan();
     this.modes.segarkan();
     this.tampilan.segarkan();
+    this.akun.segarkan();
     if (this.language === bahasa && (dibatasi || !this.modes.restricted)) return;
     this.nomorHalaman += 1;
     for (const l of [...this.pendengarHalaman]) l();
