@@ -54,8 +54,8 @@ export interface PilihanSuara {
   batasMs?: number;
 }
 
-/** Kecepatan bicara: normal sedikit lebih lambat dari bawaan, telepon untuk kalimat panjang Video Call, pelan untuk melatih telinga. */
-export const KECEPATAN = { normal: 0.9, telepon: 0.7, pelan: 0.55 } as const;
+/** Kecepatan bicara untuk pelajar: semuanya di bawah bawaan; telepon untuk kalimat panjang Video Call, pelan untuk melatih telinga. */
+export const KECEPATAN = { normal: 0.75, telepon: 0.6, pelan: 0.5 } as const;
 
 /** Suara lelucon dan suara lama Apple: bunyinya tidak bisa dipakai belajar. */
 const SUARA_LELUCON = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|wobble|deranged|fred|good news|jester|hysterical|junior|kathy|organ|ralph|superstar|princess|trinoids|whisper|zarvox)$/i;
@@ -64,11 +64,22 @@ const SUARA_ROBOT = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b|\.el
 /** Penanda suara mutu tinggi pada nama atau alamat suara. */
 const SUARA_TINGGI = /premium|enhanced|natural|neural/i;
 
-/** Mutu sebuah suara: 0 tidak dipakai, 1 robot, 2 biasa, 3 tinggi. */
-function mutu(s: SuaraBrowser): number {
+/** Suara Google di Chrome komputer: lebih jelas daripada suara ringkas perangkat, tetapi butuh internet. */
+// Nama suara Mandarin daratannya memakai spasi tak putus, jadi dicocokkan dengan \s, bukan spasi biasa.
+const SUARA_GOOGLE = /^google\s/i;
+
+/** Mutu sebuah suara: 0 tidak dipakai, 1 robot, 2 biasa, 2,5 Google online, 3 tinggi. */
+function mutu(s: SuaraBrowser, daring: boolean): number {
+  if (SUARA_GOOGLE.test(s.name) && s.localService !== true) return daring ? 2.5 : 0;
   if (SUARA_LELUCON.test(s.name)) return 0;
   if (SUARA_ROBOT.test(s.name) || SUARA_ROBOT.test(s.voiceURI ?? '')) return 1;
   return SUARA_TINGGI.test(`${s.name} ${s.voiceURI ?? ''}`) ? 3 : 2;
+}
+
+/** Memecah teks per kalimat supaya ada jeda di antaranya; titik di dalam angka ("3.5") bukan akhir kalimat. */
+function perKalimat(teks: string): string[] {
+  const potongan = teks.match(/.*?(?:[。！？]+|[.!?]+(?=\s)|$)/g) ?? [];
+  return potongan.map((k) => k.trim()).filter((k) => k !== '');
 }
 
 /** Menyeragamkan kode bahasa: huruf kecil dan "-" (Android memakai "zh_CN"). */
@@ -77,7 +88,7 @@ function seragam(kode: string): string {
 }
 
 /** Memilih suara terbaik untuk kode bahasa; null bila tidak ada. Urutannya mutu, lalu daerah, lalu suara bawaan perangkat. */
-export function pilihSuara(daftar: readonly SuaraBrowser[], bahasa: string): SuaraBrowser | null {
+export function pilihSuara(daftar: readonly SuaraBrowser[], bahasa: string, daring = globalThis.navigator?.onLine !== false): SuaraBrowser | null {
   const target = seragam(bahasa);
   const dasar = target.split('-')[0]!;
   const peringkat = (s: SuaraBrowser): number => {
@@ -94,8 +105,9 @@ export function pilihSuara(daftar: readonly SuaraBrowser[], bahasa: string): Sua
   let terbaik: SuaraBrowser | null = null;
   let nilaiTerbaik = 0;
   for (const s of daftar) {
-    const n = mutu(s) * 100 + peringkat(s) * 2 + (s.localService ? 1 : 0) + (s.default ? 0.5 : 0);
-    if (peringkat(s) > 0 && mutu(s) > 0 && n > nilaiTerbaik) { terbaik = s; nilaiTerbaik = n; }
+    const q = mutu(s, daring);
+    const n = q * 100 + peringkat(s) * 2 + (s.localService ? 1 : 0) + (s.default ? 0.5 : 0);
+    if (peringkat(s) > 0 && q > 0 && n > nilaiTerbaik) { terbaik = s; nilaiTerbaik = n; }
   }
   return terbaik;
 }
@@ -187,10 +199,14 @@ export class SpeechService implements SpeechPort {
       this.segarkan();
       this.bersihkan();
       const laju = opsi.pelan ? KECEPATAN.pelan : opsi.santai ? KECEPATAN.telepon : KECEPATAN.normal;
-      const u = this.siapkan(teks, this.bahasaUntuk(teks, opsi.bahasa), laju);
-      // Selesai atau terputus sama-sama berarti tokoh sudah berhenti bicara.
-      if (opsi.selesai) u.onend = u.onerror = opsi.selesai;
-      this.mesin.speak(u);
+      const bahasa = this.bahasaUntuk(teks, opsi.bahasa);
+      const antrean = (opsi.santai ? perKalimat(teks) : [teks]).map((k) => this.siapkan(k, bahasa, laju));
+      // Selesai (kalimat terakhir) atau terputus sama-sama berarti tokoh sudah berhenti bicara.
+      if (opsi.selesai) {
+        for (const u of antrean) u.onerror = opsi.selesai;
+        antrean.at(-1)!.onend = opsi.selesai;
+      }
+      for (const u of antrean) this.mesin.speak(u);
     } catch {
       // Suara hanya pelengkap: galat mesin tidak boleh menjatuhkan pelajaran.
     }

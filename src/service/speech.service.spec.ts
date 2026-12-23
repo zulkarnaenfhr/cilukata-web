@@ -86,6 +86,19 @@ describe('pilihSuara: mutu suara', () => {
     expect(pilihSuara([eddy, S('Meijia', 'zh-TW')], 'zh-CN')?.name).toBe('Meijia');
   });
 
+  it('Chrome di komputer: suara Google (lebih jelas) mengalahkan suara ringkas perangkat, hanya saat ada internet', () => {
+    const daftar = [S('Tingting', 'zh-CN', { localService: true, default: true }), S('Google 普通话（中国大陆）', 'zh-CN')];
+    expect(pilihSuara(daftar, 'zh-CN')?.name).toContain('Google');
+    expect(pilihSuara(daftar, 'zh-CN', false)?.name).toBe('Tingting');
+    expect(pilihSuara([...daftar, S('Lilian (Premium)', 'zh-CN', { localService: true })], 'zh-CN')?.name).toBe('Lilian (Premium)');
+  });
+
+  it('nama suara Google Mandarin daratan memakai spasi tak putus: tetap dikenali, tidak kalah dari suara Taiwan', () => {
+    const daftar = [S('Google\u00a0普通话（中国大陆）', 'zh-CN'), S('Google 國語（臺灣）', 'zh-TW'), S('Tingting', 'zh-CN', { localService: true })];
+    expect(pilihSuara(daftar, 'zh-CN')?.lang).toBe('zh-CN');
+    expect(pilihSuara(daftar, 'zh-CN')?.name).toContain('普通话');
+  });
+
   it('suara mutu tinggi didahulukan (Premium, Enhanced, Natural), dikenali juga dari voiceURI', () => {
     const biasa = S('Tingting', 'zh-CN', lokal);
     expect(pilihSuara([biasa, S('Lilian (Premium)', 'zh-CN', { localService: true })], 'zh-CN')?.name).toBe('Lilian (Premium)');
@@ -191,11 +204,24 @@ describe('SpeechService: membaca', () => {
     s.speak('你好', { santai: true, selesai: () => { selesai++; } });
     const u = mesin.diucapkan.at(-1)!;
     expect(u).toMatchObject({ rate: KECEPATAN.telepon, pitch: 1 });
-    expect(KECEPATAN.telepon).toBeLessThan(0.8);
-    expect(KECEPATAN.telepon).toBeGreaterThan(KECEPATAN.pelan);
+    expect(KECEPATAN).toEqual({ normal: 0.75, telepon: 0.6, pelan: 0.5 });
     u.onend!();
     u.onerror!();
     expect(selesai).toBe(2);
+  });
+
+  it('Video Call: tiap kalimat dibaca sendiri (ada jeda), selesai baru dikabarkan sesudah kalimat terakhir', () => {
+    const mesin = new MesinPalsu(SEMUA);
+    const s = buat(mesin);
+    let selesai = 0;
+    s.speak('你好！今天过得怎么样？', { santai: true, selesai: () => { selesai++; } });
+    s.speak('Hi there! It costs 3.5 dollars.', { bahasa: 'en-US', santai: true });
+    expect(mesin.diucapkan.map((u) => u.text)).toEqual(['你好！', '今天过得怎么样？', 'Hi there!', 'It costs 3.5 dollars.']);
+    expect(mesin.diucapkan[0]!.onend).toBeFalsy();
+    mesin.diucapkan[1]!.onend!();
+    expect(selesai).toBe(1);
+    s.speak('你好！再见！');
+    expect(mesin.diucapkan).toHaveLength(5);
   });
 
   it('speakAuto hanya membaca bila diizinkan (mis. soal dengar tidak dimatikan)', () => {
