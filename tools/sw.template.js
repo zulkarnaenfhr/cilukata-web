@@ -128,8 +128,8 @@ self.addEventListener('fetch', (peristiwa) => {
   if (permintaan.method !== 'GET') return;
   const url = new URL(permintaan.url);
   if (url.origin !== DASAR.origin) return;
-  // Halaman cek mikrofon berdiri sendiri: jangan dijawab dengan kerangka aplikasi.
-  if (url.href === alamat('cek-mikrofon.html')) return;
+  // Halaman cek mikrofon dan kebijakan privasi berdiri sendiri: jangan dijawab dengan kerangka aplikasi.
+  if (url.href === alamat('cek-mikrofon.html') || url.href === alamat('privasi.html')) return;
   if (url.href.startsWith(FOLDER_KAMUS)) {
     peristiwa.respondWith(url.href === INDEKS_KAMUS ? daftarIsiKamus(permintaan) : potonganKamus(permintaan));
     return;

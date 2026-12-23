@@ -353,6 +353,7 @@ export const PESAN_EN = {
   'akun.kode.terkirim': 'Code sent again.',
   'akun.gantiSandi': 'Change password',
   'akun.privasi': 'The account stores your email and learning progress. If you sign in with Google, your Google name and profile photo are stored too. Your nickname and voice are not sent.',
+  'akun.privasi.tautan': 'Privacy policy',
   'akun.tunggu': 'One moment...',
   'akun.galat.offline': 'No connection. Check your internet and try again.',
   'akun.galat.salah': 'The email or password does not match.',

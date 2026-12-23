@@ -357,6 +357,7 @@ export const PESAN = {
   'akun.kode.terkirim': 'Kode dikirim lagi.',
   'akun.gantiSandi': 'Ganti kata sandi',
   'akun.privasi': 'Akun menyimpan email dan kemajuan belajar. Kalau masuk lewat Google, nama dan foto profil Google ikut tersimpan. Nama panggilan dan suara tidak dikirim.',
+  'akun.privasi.tautan': 'Kebijakan privasi',
   'akun.tunggu': 'Sebentar...',
   'akun.galat.offline': 'Belum tersambung. Cek internet, lalu coba lagi.',
   'akun.galat.salah': 'Email atau kata sandi belum cocok.',
