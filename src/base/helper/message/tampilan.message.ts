@@ -13,9 +13,12 @@ export function isBahasaTampilan(nilai: unknown): nilai is BahasaTampilan {
   return nilai === 'id' || nilai === 'en';
 }
 
-let aktif: BahasaTampilan = 'id';
+/** Bahasa tampilan bagi yang belum pernah memilih. */
+export const BAHASA_BAWAAN: BahasaTampilan = 'en';
 
-/** Bahasa tampilan yang sedang dipakai. Bawaan: Indonesia. */
+let aktif: BahasaTampilan = BAHASA_BAWAAN;
+
+/** Bahasa tampilan yang sedang dipakai. Bawaan: Inggris. */
 export function bahasaTampilan(): BahasaTampilan {
   return aktif;
 }

@@ -19,3 +19,5 @@ promosi/
 tools/video/suara/*.wav
 tools/video/suara-story/*.wav
 tools/video/suara-callwrite/*.wav
+tools/video/suara-v4/*.wav
+tools/video/suara-seri/*.wav

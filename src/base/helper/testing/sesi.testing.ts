@@ -2,6 +2,7 @@
 import { act } from '@testing-library/react';
 import { Session, type SessionDeps } from '@service/session.service';
 import { MemoryStorage } from '@base/security/storage.service';
+import { storageKey } from '@base/security/versioned-store.service';
 import type { PwaPort, StatusPwa } from '@base/entity/pwa-port.model';
 import type { HasilDengar, NamaEfek, RecognitionPort, SesiDengar, SoundPort, SpeechPort } from '@base/entity/speech-port.model';
 import { kamusNyata } from './kamus.testing';
@@ -106,18 +107,22 @@ export function berkasUji(url: string): unknown {
 /**
  * Sesi uji: materi dan kamus nyata dari public/data (zh dan en), penyimpanan baru, suara dan efek palsu.
  * Mode Anak dianggap sudah dipilih (kalau tidak, aplikasi hanya menampilkan layar pilih mode);
- * `pengunjungBaru` membiarkannya belum dipilih.
+ * `pengunjungBaru` membiarkannya belum dipilih. Bahasa tampilannya Indonesia; `bahasaBawaan` membiarkannya seperti
+ * pengunjung yang belum pernah memilih.
  */
-export function sesiUji({ pengunjungBaru, ...deps }: SessionDeps & { pengunjungBaru?: boolean } = {}): Session & { suara: SuaraPalsu; efek: EfekPalsu } {
+export function sesiUji({ pengunjungBaru, bahasaBawaan, ...deps }: SessionDeps & { pengunjungBaru?: boolean; bahasaBawaan?: boolean } = {}): Session & { suara: SuaraPalsu; efek: EfekPalsu } {
   const suara = new SuaraPalsu();
   const efek = new EfekPalsu();
+  const storage = deps.storage ?? new MemoryStorage();
+  const kunci = storageKey('tampilan');
+  if (!bahasaBawaan && storage.getItem(kunci) === null) storage.setItem(kunci, JSON.stringify({ v: 1, data: { bahasa: 'id' } }));
   const sesi = new Session({
-    storage: new MemoryStorage(),
     fetcher: (url) => (url.includes('/kamus/') ? kamusNyata(url) : Promise.resolve(berkasUji(url))),
     speech: suara,
     sound: efek,
     random: acakTetap(),
     ...deps,
+    storage,
   });
   if (!pengunjungBaru && !sesi.modes.hasChosen) sesi.modes.chooseKids();
   return Object.assign(sesi, { suara, efek });

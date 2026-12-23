@@ -35,6 +35,15 @@ function sesiInggris(pilihan: Parameters<typeof sesiUji>[0] = {}) {
 }
 
 describe('memilih bahasa tampilan', () => {
+  it('pengunjung baru langsung melihat bahasa Inggris; yang pernah memilih Indonesia tetap Indonesia', async () => {
+    const storage = new MemoryStorage();
+    const { akar } = await bukaAlamat(sesiUji({ storage, pengunjungBaru: true, bahasaBawaan: true }), '/peta');
+    expect([akar.querySelector('h1')!.textContent, document.documentElement.lang]).toEqual(["Who's playing?", 'en']);
+    expect(sisa(akar)).toEqual([]);
+    await act(async () => { ketuk(akar.querySelector('button[lang="id"]')); });
+    expect(sesiUji({ storage, pengunjungBaru: true, bahasaBawaan: true }).tampilan.bahasa).toBe('id');
+  });
+
   it('di layar pilih mode: langsung berganti, lang ikut, dan tersimpan', async () => {
     const storage = new MemoryStorage();
     const { akar } = await bukaAlamat(sesiUji({ storage, pengunjungBaru: true }), '/peta');

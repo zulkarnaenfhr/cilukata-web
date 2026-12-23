@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buatSesiBrowser } from './browser-session.service';
+import { pakaiBahasaTampilan } from '@base/helper/message/tampilan.message';
 import { MemoryStorage } from '@base/security/storage.service';
 import { EFEK, SoundFX, type PemutarBerkas } from './sound-fx.service';
 import { KECEPATAN, SpeechService, pilihSuara, type MesinSuara, type SuaraBrowser, type UcapanBrowser } from './speech.service';
@@ -305,10 +306,12 @@ describe('peringatan dan penggantian soal dengar di layar', () => {
     const { session } = buatSesiBrowser({ storage: new MemoryStorage(), mesin, buatUcapan: ucapan, buatPemutar: () => pemutarPalsu().p });
     (session as unknown as { fetcher: unknown }).fetcher = (url: string) => Promise.resolve(materiNyata(url.includes('course_en') ? 'english' : 'mandarin'));
     session.modes.chooseKids(); // lewati layar pilih mode
+    session.tampilan.pilih('id'); // teks yang diperiksa berbahasa Indonesia
     return session;
   }
 
   it('teks peringatan menyebut bahasa dan penyebabnya', () => {
+    pakaiBahasaTampilan('id');
     expect(teksPeringatanSuara('mandarin')).toContain('belum punya suara bahasa Mandarin');
     expect(teksPeringatanSuara('english')).toContain('bahasa Inggris');
     expect(teksPeringatanSuara('mandarin', false)).toContain('Browser ini belum bisa mengeluarkan suara');
@@ -374,6 +377,7 @@ describe('peringatan dan penggantian soal dengar di layar', () => {
       ] }] }],
     });
     session.modes.chooseAdult();
+    session.tampilan.pilih('id'); // nama tombol yang diketuk berbahasa Indonesia
     const { akar } = await bukaAlamat(session, '/pelajaran/x-1');
     ketuk(opsi(akar, 'B'));
     klik(akar, 'Periksa');

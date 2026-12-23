@@ -115,8 +115,8 @@ describe('aksesibilitas dasar semua halaman', () => {
 describe('index.html', () => {
   const html = fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8');
 
-  it('bahasa halaman Indonesia dan zoom tidak dikunci', () => {
-    expect(html).toContain('<html lang="id">');
+  it('bahasa halaman Inggris (bawaan) dan zoom tidak dikunci', () => {
+    expect(html).toContain('<html lang="en">');
     expect(html).not.toMatch(/user-scalable\s*=\s*(no|0)/);
     expect(html).not.toMatch(/maximum-scale/);
     expect(html).toContain('viewport-fit=cover');

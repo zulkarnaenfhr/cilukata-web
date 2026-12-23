@@ -59,7 +59,7 @@ describe('ikon dan index.html', () => {
 
   it('index.html menautkan manifest, ikon layar utama iOS, dan meta aplikasi iOS dengan alamat relatif yang ada', () => {
     const html = baca('index.html');
-    for (const tautan of ['<link rel="manifest" href="./manifest.webmanifest" />', '<link rel="apple-touch-icon" href="./icons/ikon-180.png" />', '<meta name="apple-mobile-web-app-capable" content="yes" />']) {
+    for (const tautan of ['<html lang="en">', '<link rel="manifest" href="./manifest.en.webmanifest" />', '<link rel="apple-touch-icon" href="./icons/ikon-180.png" />', '<meta name="apple-mobile-web-app-capable" content="yes" />']) {
       expect(html).toContain(tautan);
     }
     for (const m of html.matchAll(/href="\.\/([^"]+)"/g)) expect(fs.existsSync(path.join(PUBLIK, m[1]!)), m[1]).toBe(true);

@@ -100,6 +100,9 @@ async function utama() {
     // 0. Bila hasil bangun ini mewajibkan akun: tanpa masuk hanya layar masuk yang tampil, lalu dipasang sesi tiruan.
     await buka(alamat);
     const wajibMasuk = await tunggu('layar awal', () => jalankan('document.querySelector("input[type=password]") ? "ya" : document.querySelector("h1") ? "tidak" : false')) === 'ya';
+    periksa('bawaan: tampilan berbahasa Inggris', await jalankan('document.documentElement.lang === "en" && /^(Sign in first|Who\'s playing\\?)$/.test(document.querySelector("h1").textContent)'));
+    // Sisa uji memeriksa teks Indonesia, seperti pengguna yang memilih Indonesia.
+    await jalankan(`localStorage.setItem('cilukata.tampilan.v1', ${JSON.stringify(JSON.stringify({ v: 1, data: { bahasa: 'id' } }))})`);
     if (wajibMasuk) {
       periksa('belum masuk: layar masuk tampil, aplikasi tertutup', await jalankan('!document.querySelector("[data-pelajaran]")'));
       // Sesi tiruan yang belum kedaluwarsa, seperti pengguna yang sudah pernah masuk di perangkat ini.

@@ -1,6 +1,6 @@
 // Pilihan bahasa tampilan (Indonesia atau Inggris), disimpan di `cilukata.tampilan.v1`. Berkasnya sendiri supaya
-// "Atur ulang kemajuan" tidak mengubahnya dan bisa dipilih sebelum ada kemajuan apa pun. Tanpa data: Indonesia.
-import { isBahasaTampilan, pakaiBahasaTampilan, type BahasaTampilan } from '@base/helper/message/tampilan.message';
+// "Atur ulang kemajuan" tidak mengubahnya dan bisa dipilih sebelum ada kemajuan apa pun. Tanpa data: Inggris.
+import { BAHASA_BAWAAN, isBahasaTampilan, pakaiBahasaTampilan, type BahasaTampilan } from '@base/helper/message/tampilan.message';
 import { defaultStorage, type KeyValueStore } from '@base/security/storage.service';
 import { storageKey, VersionedStore } from '@base/security/versioned-store.service';
 
@@ -25,7 +25,7 @@ export class TampilanStore {
   /** Membuka pilihan dari penyimpanan lalu langsung memakainya. */
   constructor(storage: KeyValueStore = defaultStorage()) {
     this.store = new VersionedStore<TampilanData>({ key: storageKey('tampilan'), version: 1, validate: validateTampilan, storage });
-    this.current = this.store.load().data?.bahasa ?? 'id';
+    this.current = this.store.load().data?.bahasa ?? BAHASA_BAWAAN;
     pakaiBahasaTampilan(this.current);
   }
 

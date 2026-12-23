@@ -44,6 +44,7 @@ export default defineConfig(({ mode }) => {
       environment: 'jsdom',
       // Fungsi global (afterEach dll.) dibutuhkan Testing Library untuk membersihkan layar dan mengatur lingkungan `act`.
       globals: true,
+      setupFiles: ['src/base/helper/testing/bahasa.setup.ts'],
       // Tes ditaruh di sebelah berkas yang dites (`x.service.spec.ts`); `tests/` hanya untuk tes isi materi.
       include: ['src/**/*.spec.{ts,tsx}', 'tests/**/*.spec.{ts,tsx}'],
     },

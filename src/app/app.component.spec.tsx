@@ -19,7 +19,7 @@ describe('aturan tata letak (CSS)', () => {
   it('halaman mengatur viewport untuk layar kecil dan notch', () => {
     expect(html).toContain('width=device-width');
     expect(html).toContain('viewport-fit=cover');
-    expect(html).toContain('lang="id"');
+    expect(html).toContain('lang="en"');
   });
 
   it('teks panjang turun baris (tidak terpotong) dan elemen dihitung termasuk garis tepi', () => {

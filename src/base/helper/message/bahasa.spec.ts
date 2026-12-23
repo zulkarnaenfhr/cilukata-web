@@ -3,7 +3,7 @@ import { MemoryStorage } from '@base/security/storage.service';
 import { angka } from '@base/helper/util/teks.util';
 import { formatJam } from '@base/helper/util/waktu.util';
 import { TampilanStore } from '@service/tampilan-store.service';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PESAN_EN } from './en.message';
 import { daftarPujian, PESAN, pesan, PUJIAN, PUJIAN_EN, type KunciPesan } from './id.message';
 import { label } from './label.message';
@@ -45,32 +45,38 @@ describe('teks dua bahasa', () => {
 });
 
 describe('TampilanStore', () => {
-  it('bawaan Indonesia; pilihan tersimpan di cilukata.tampilan.v1 dan dipakai lagi saat dibuka', () => {
+  it('bawaan Inggris; pilihan tersimpan di cilukata.tampilan.v1 dan dipakai lagi saat dibuka', () => {
     const storage = new MemoryStorage();
     const toko = new TampilanStore(storage);
-    expect([toko.bahasa, bahasaTampilan(), storage.getItem('cilukata.tampilan.v1')]).toEqual(['id', 'id', null]);
+    expect([toko.bahasa, bahasaTampilan(), storage.getItem('cilukata.tampilan.v1')]).toEqual(['en', 'en', null]);
     let kabar = 0;
     toko.subscribe(() => { kabar += 1; });
-    toko.pilih('en');
-    expect([toko.bahasa, bahasaTampilan(), kabar]).toEqual(['en', 'en', 1]);
-    expect(JSON.parse(storage.getItem('cilukata.tampilan.v1')!)).toEqual({ v: 1, data: { bahasa: 'en' } });
-    pakaiBahasaTampilan('id');
-    expect([new TampilanStore(storage).bahasa, bahasaTampilan()]).toEqual(['en', 'en']);
+    toko.pilih('id');
+    expect([toko.bahasa, bahasaTampilan(), kabar]).toEqual(['id', 'id', 1]);
+    expect(JSON.parse(storage.getItem('cilukata.tampilan.v1')!)).toEqual({ v: 1, data: { bahasa: 'id' } });
+    pakaiBahasaTampilan('en');
+    expect([new TampilanStore(storage).bahasa, bahasaTampilan()]).toEqual(['id', 'id']);
   });
 
-  it('data rusak atau kode tidak dikenal kembali ke Indonesia', () => {
+  it('sebelum sesi dibuat pun teks sudah Inggris', async () => {
+    vi.resetModules();
+    const segar = await import('./tampilan.message');
+    expect(segar.bahasaTampilan()).toBe('en');
+  });
+
+  it('data rusak atau kode tidak dikenal kembali ke Inggris', () => {
     for (const isi of ['bukan json', '{"v":1,"data":{"bahasa":"fr"}}']) {
       const storage = new MemoryStorage();
       storage.setItem('cilukata.tampilan.v1', isi);
-      expect(new TampilanStore(storage).bahasa, isi).toBe('id');
+      expect(new TampilanStore(storage).bahasa, isi).toBe('en');
     }
   });
 
   it('membaca ulang bila tab lain mengganti pilihan', () => {
     const storage = new MemoryStorage();
     const satu = new TampilanStore(storage);
-    new TampilanStore(storage).pilih('en');
+    new TampilanStore(storage).pilih('id');
     satu.segarkan();
-    expect([satu.bahasa, bahasaTampilan()]).toEqual(['en', 'en']);
+    expect([satu.bahasa, bahasaTampilan()]).toEqual(['id', 'id']);
   });
 });
