@@ -6,11 +6,12 @@ Versi web (PWA) dari aplikasi belajar Mandarin dan Inggris Cilukata, ditambah ba
 
 Status: fase 3 (T29-T31, Video Call) selesai dibangun dan belum diterbitkan: tab Video Call dengan cerita panjang, topik unit, ngobrol bebas berpola (lebih sederhana daripada di iPhone, tanpa AI), dan latihan bercerita bahasa Inggris. Video Call bahasa Jepang (empat topik, furigana, penilaian ucapan ja-JP) juga sudah ada; sisa cek penutur asli. Fase 2 (T19-T28) selesai dibangun: kamus, latihan menulis Hanzi, kartu hafalan, buku kesalahan dan ujian, tes penempatan, ulangan kosakata, dan pengingat; T23-T28 belum diterbitkan. Fase 1 (belajar inti) selesai dibangun dan lulus semua tes otomatis; tinggal diuji di perangkat nyata (lihat panduan di docs/04-uji.md). Isinya: materi dua bahasa, aturan belajar, Mode Anak, peta belajar, panduan unit, semua jenis soal, suara, soal bicara, Profil, cadangan, dan PWA offline; dibangun dengan React + TypeScript. Profil (pengaturan, cadangan) dan PWA (offline, pembaruan, petunjuk pasang iOS) sudah ada.
 
-## Akun (wajib masuk, masih dimatikan di terbitan)
+## Akun (wajib masuk)
 
-Di `environment.prod.ts` akun masih `null` sampai penyetelan di bawah beres. Bila dinyalakan, aplikasi hanya terbuka sesudah masuk dengan Google, atau email dan kata sandi (Supabase, proyek yang sama dengan aplikasi iOS; SQL-nya di repo iOS, `supabase/simpan-online.sql`). Alamat proyek dan kunci publik ada di `src/environments/environment.ts`; lingkungan bawaan (tes) memakai `akun: null`.
+Aplikasi hanya terbuka sesudah masuk dengan Google, atau email dan kata sandi (Supabase, proyek yang sama dengan aplikasi iOS; SQL-nya di repo iOS, `supabase/simpan-online.sql`). Alamat proyek dan kunci publik ada di `src/environments/environment.ts`; lingkungan bawaan (tes) memakai `akun: null`.
 
-- Google (sekali setel): di Google Cloud Console buat OAuth Client ID jenis "Web application" dengan redirect URI `https://mzmnxqntzgkccxsdgkve.supabase.co/auth/v1/callback`; di Supabase nyalakan Authentication → Providers → Google dengan Client ID dan Secret-nya; di Authentication → URL Configuration isi Site URL `https://cilukata-web.vercel.app` dan tambahkan `https://cilukata-web.vercel.app/**` ke Redirect URLs.
+- Untuk mematikan wajib masuk (mis. server akun bermasalah): `akun: null` di `environment.prod.ts`, lalu terbitkan ulang.
+- Google (sudah disetel 23 Des 2026): di Google Cloud Console buat OAuth Client ID jenis "Web application" dengan redirect URI `https://mzmnxqntzgkccxsdgkve.supabase.co/auth/v1/callback`; di Supabase nyalakan Authentication → Providers → Google dengan Client ID dan Secret-nya; di Authentication → URL Configuration isi Site URL `https://cilukata-web.vercel.app` dan tambahkan `https://cilukata-web.vercel.app/**` ke Redirect URLs.
 - Yang disimpan online: kemajuan belajar, kartu hafalan, dan latihan menulis. Nama dan pengaturan tidak dikirim.
 - Kemajuan web dan iPhone belum digabung: isi akun dari aplikasi iPhone tidak ditimpa, dan web tidak menyimpan online untuk akun itu.
 - Daftar dan lupa kata sandi butuh SMTP sendiri dan template email berisi `{{ .Token }}` di Supabase (langkahnya di `docs/simpan-online.md` repo iOS).
