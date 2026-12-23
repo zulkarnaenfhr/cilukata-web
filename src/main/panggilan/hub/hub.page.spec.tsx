@@ -50,7 +50,7 @@ describe('Video Call: hub', () => {
   it('Mode Anak: tanpa obrolan bebas, hanya topik pertama terbuka, dan mikrofon dijelaskan tidak dipakai', async () => {
     const { akar } = await bukaAlamat(sesiUji(), '/panggilan');
     expect(akar.textContent).toContain('Latihan skenario');
-    expect(akar.textContent).toContain('Mikrofon tidak dipakai di Mode Anak');
+    expect(akar.textContent).toContain('Mikrofon tidak dipakai di mode ini');
     expect(judulTopik(akar)).not.toContain('Obrolan bebas');
     const topik = [...akar.querySelectorAll<HTMLButtonElement>('.baris-topik')];
     expect(topik.length).toBeGreaterThan(5);

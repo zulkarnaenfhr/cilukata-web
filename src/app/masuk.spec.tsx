@@ -37,27 +37,27 @@ describe('wajib masuk', () => {
     render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
     expect(screen.getByRole('heading', { name: 'Masuk dulu, yuk' })).toBeTruthy();
     expect(document.querySelector('nav')).toBeNull();
-    expect(screen.queryByText('Siapa yang main?')).toBeNull();
+    expect(screen.queryByText('Mau belajar gimana?')).toBeNull();
   });
 
   it('sandi salah menampilkan sebabnya; yang benar membuka aplikasi', async () => {
     const { akun, masukSandi } = akunTiruan();
     render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
-    tulis('Email orang tua', ' Ortu@Contoh.id ');
+    tulis('Email', ' Ortu@Contoh.id ');
     tulis('Kata sandi (minimal 8)', 'salah-sandi');
     await kirim();
     expect(screen.getByText('Email atau kata sandi belum cocok.')).toBeTruthy();
     tulis('Kata sandi (minimal 8)', 'rahasia-benar');
     await kirim();
     expect(masukSandi).toHaveBeenLastCalledWith('ortu@contoh.id', 'rahasia-benar');
-    expect(screen.getByText('Siapa yang main?')).toBeTruthy();
+    expect(screen.getByText('Mau belajar gimana?')).toBeTruthy();
   });
 
   it('buat akun yang perlu konfirmasi pindah ke layar kode', async () => {
     const { akun } = akunTiruan();
     render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
     fireEvent.click(screen.getByRole('button', { name: 'Belum punya akun? Buat akun' }));
-    tulis('Email orang tua', 'ortu@contoh.id');
+    tulis('Email', 'ortu@contoh.id');
     tulis('Kata sandi (minimal 8)', 'rahasia-benar');
     await kirim();
     expect(screen.getByRole('heading', { name: 'Cek email' })).toBeTruthy();
@@ -71,7 +71,7 @@ describe('wajib masuk', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Masuk dengan Google' })); });
     expect(masukGoogle).toHaveBeenCalledTimes(1);
     expect(screen.getByText('Masuk dengan Google belum dinyalakan. Pakai email dulu.')).toBeTruthy();
-    expect(screen.getByLabelText('Email orang tua')).toBeTruthy();
+    expect(screen.getByLabelText('Email')).toBeTruthy();
   });
 
   it('kegagalan saat kembali dari Google tampil di layar masuk', () => {
@@ -88,6 +88,6 @@ describe('wajib masuk', () => {
 
   it('tanpa akun (bawaan) aplikasi langsung terbuka seperti biasa', () => {
     render(<App sesi={sesiUji({ pengunjungBaru: true })} />);
-    expect(screen.getByText('Siapa yang main?')).toBeTruthy();
+    expect(screen.getByText('Mau belajar gimana?')).toBeTruthy();
   });
 });

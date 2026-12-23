@@ -131,10 +131,10 @@ describe('Profil: bahasa dan mode', () => {
 
   it('Mode Anak tercentang; ke Dewasa ditanya dulu, batal tidak mengubah', async () => {
     const { akar, sesi } = await buka();
-    expect(peran(akar, 'radio', /Mode Anak/).getAttribute('aria-checked')).toBe('true');
-    await ketukTunggu(peran(akar, 'radio', /Mode Dewasa/));
+    expect(peran(akar, 'radio', /Tanpa mikrofon/).getAttribute('aria-checked')).toBe('true');
+    await ketukTunggu(peran(akar, 'radio', /Dengan mikrofon/));
     const dialog = screen.getByRole('alertdialog');
-    expect(dialog.textContent).toContain('Pindah ke Mode Dewasa?');
+    expect(dialog.textContent).toContain('Pindah ke mode dengan mikrofon?');
     await ketukTunggu(within(dialog).getByRole('button', { name: 'Batal' }));
     expect(sesi.modes.mode).toBe('anak');
     expect(screen.queryByRole('alertdialog')).toBeNull();
@@ -142,14 +142,14 @@ describe('Profil: bahasa dan mode', () => {
 
   it('pindah ke Dewasa setelah setuju: jumlah pelajaran 634, keterangan Dewasa; kembali ke Anak tanpa tanya', async () => {
     const { akar, sesi } = await buka();
-    await ketukTunggu(peran(akar, 'radio', /Mode Dewasa/));
+    await ketukTunggu(peran(akar, 'radio', /Dengan mikrofon/));
     await ketukTunggu(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Ya, pindah' }));
     await tunggu(20);
     expect(sesi.modes.mode).toBe('dewasa');
-    expect(peran(akar, 'radio', /Mode Dewasa/).getAttribute('aria-checked')).toBe('true');
+    expect(peran(akar, 'radio', /Dengan mikrofon/).getAttribute('aria-checked')).toBe('true');
     expect(peran(akar, 'group', 'Pelajaran selesai: 0/634')).toBeTruthy();
     expect(akar.textContent).toContain('Semua materi dibuka.');
-    await ketukTunggu(peran(akar, 'radio', /Mode Anak/));
+    await ketukTunggu(peran(akar, 'radio', /Tanpa mikrofon/));
     await tunggu(20);
     expect(screen.queryByRole('alertdialog')).toBeNull();
     expect(sesi.modes.mode).toBe('anak');
@@ -161,7 +161,7 @@ describe('Profil: bahasa dan mode', () => {
     const teks = akar.textContent ?? '';
     expect(teks).toContain('suaramu dikirim ke server pembuat browser');
     expect(teks).toContain('tidak menyimpan rekaman');
-    expect(teks).toContain('Di Mode Anak mikrofon tidak pernah dipakai');
+    expect(teks).toContain('Di mode tanpa mikrofon, mikrofon tidak pernah dipakai');
   });
 });
 
@@ -210,7 +210,7 @@ describe('Profil: latihan suara', () => {
     const { akar } = await buka(sesiUji({ recognizer: new PengenalPalsu() }));
     expect((peran(akar, 'switch', 'Soal berbicara') as HTMLButtonElement).disabled).toBe(true);
     expect(peran(akar, 'switch', 'Soal berbicara').getAttribute('aria-checked')).toBe('false');
-    expect(akar.textContent).toContain('Selalu mati di Mode Anak');
+    expect(akar.textContent).toContain('Selalu mati di mode tanpa mikrofon');
     expect(peran(akar, 'switch', 'Soal mendengar').getAttribute('aria-checked')).toBe('true');
   });
 

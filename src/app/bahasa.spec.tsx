@@ -38,7 +38,7 @@ describe('memilih bahasa tampilan', () => {
   it('pengunjung baru langsung melihat bahasa Indonesia; yang pernah memilih Inggris tetap Inggris', async () => {
     const storage = new MemoryStorage();
     const { akar } = await bukaAlamat(sesiUji({ storage, pengunjungBaru: true, bahasaBawaan: true }), '/peta');
-    expect([akar.querySelector('h1')!.textContent, document.documentElement.lang]).toEqual(['Siapa yang main?', 'id']);
+    expect([akar.querySelector('h1')!.textContent, document.documentElement.lang]).toEqual(['Mau belajar gimana?', 'id']);
     await act(async () => { ketuk(akar.querySelector('button[lang="en"]')); });
     expect(sesiUji({ storage, pengunjungBaru: true, bahasaBawaan: true }).tampilan.bahasa).toBe('en');
   });
@@ -46,9 +46,9 @@ describe('memilih bahasa tampilan', () => {
   it('di layar pilih mode: langsung berganti, lang ikut, dan tersimpan', async () => {
     const storage = new MemoryStorage();
     const { akar } = await bukaAlamat(sesiUji({ storage, pengunjungBaru: true }), '/peta');
-    expect([akar.querySelector('h1')!.textContent, document.documentElement.lang]).toEqual(['Siapa yang main?', 'id']);
+    expect([akar.querySelector('h1')!.textContent, document.documentElement.lang]).toEqual(['Mau belajar gimana?', 'id']);
     await act(async () => { ketuk(akar.querySelector('button[lang="en"]')); });
-    expect([akar.querySelector('h1')!.textContent, document.documentElement.lang, document.title]).toEqual(["Who's playing?", 'en', 'Choose mode - Cilukata']);
+    expect([akar.querySelector('h1')!.textContent, document.documentElement.lang, document.title]).toEqual(['How do you want to learn?', 'en', 'Choose mode - Cilukata']);
     expect(sisa(akar)).toEqual([]);
     expect(sesiUji({ storage, pengunjungBaru: true }).tampilan.bahasa).toBe('en');
   });

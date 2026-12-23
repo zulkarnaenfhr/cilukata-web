@@ -80,3 +80,11 @@ describe('TampilanStore', () => {
     expect([satu.bahasa, bahasaTampilan()]).toEqual(['id', 'id']);
   });
 });
+
+describe('untuk semua umur', () => {
+  it('teks tampilan tidak menyebut anak, umur, atau orang tua', () => {
+    const terlarang = /\bAnak\b|\bDewasa\b|11.{0,4}13|[Oo]rang tua|\b[Kk]ids?\b|Grown-?up|[Pp]arent|\bages\b/;
+    const temuan = [...Object.entries(PESAN), ...Object.entries(PESAN_EN)].filter(([, teks]) => terlarang.test(teks)).map(([kunci]) => kunci);
+    expect(temuan).toEqual([]);
+  });
+});

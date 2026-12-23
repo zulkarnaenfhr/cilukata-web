@@ -100,7 +100,7 @@ async function utama() {
     // 0. Bila hasil bangun ini mewajibkan akun: tanpa masuk hanya layar masuk yang tampil, lalu dipasang sesi tiruan.
     await buka(alamat);
     const wajibMasuk = await tunggu('layar awal', () => jalankan('document.querySelector("input[type=password]") ? "ya" : document.querySelector("h1") ? "tidak" : false')) === 'ya';
-    periksa('bawaan: tampilan berbahasa Indonesia', await jalankan('document.documentElement.lang === "id" && /^(Masuk dulu|Siapa yang main\\?)/.test(document.querySelector("h1").textContent)'));
+    periksa('bawaan: tampilan berbahasa Indonesia', await jalankan('document.documentElement.lang === "id" && /^(Masuk dulu|Mau belajar gimana\\?)/.test(document.querySelector("h1").textContent)'));
     // Sisa uji memeriksa teks Indonesia; pilihan disimpan supaya tidak bergantung pada bawaan.
     await jalankan(`localStorage.setItem('cilukata.tampilan.v1', ${JSON.stringify(JSON.stringify({ v: 1, data: { bahasa: 'id' } }))})`);
     if (wajibMasuk) {
@@ -114,8 +114,8 @@ async function utama() {
     await kirim('Page.reload');
     await tidur(500);
     await tunggu('halaman dimuat', () => jalankan('document.readyState === "complete"'));
-    periksa('pemakaian pertama: layar "Siapa yang main?" tampil', await tunggu('pilih mode', () => jalankan('document.querySelector("h1")?.textContent === "Siapa yang main?"')));
-    await jalankan('[...document.querySelectorAll("button")].find(b => b.textContent.startsWith("Anak")).click()');
+    periksa('pemakaian pertama: layar "Mau belajar gimana?" tampil', await tunggu('pilih mode', () => jalankan('document.querySelector("h1")?.textContent === "Mau belajar gimana?"')));
+    await jalankan('[...document.querySelectorAll("button")].find(b => b.textContent.startsWith("Tanpa mikrofon")).click()');
     await tunggu('peta tampil', () => jalankan('!!document.querySelector("[data-pelajaran]")'));
     await jalankan('navigator.serviceWorker.ready.then(() => true)');
     const daftarSw = fs.readFileSync(path.join(DIST, 'sw.js'), 'utf8');
