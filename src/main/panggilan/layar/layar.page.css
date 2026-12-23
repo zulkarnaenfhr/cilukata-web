@@ -25,11 +25,16 @@
 .telepon__teman .tokoh { height: 100%; }
 .telepon__teman .tokoh svg { width: auto; height: 100%; max-width: 100%; }
 .telepon > .pel__isi { flex: 1 1 0; min-height: 96px; }
+/* Gelombang suara selama tokoh bicara. */
+.telepon__panggung:has([data-bicara="ya"])::after { content: ''; position: absolute; bottom: 12px; left: 14px; width: 45px; height: 30px; background: repeating-linear-gradient(90deg, var(--putih) 0 5px, transparent 5px 10px); filter: drop-shadow(0 0 3px var(--warna-tokoh)); transform-origin: bottom; animation: gelombang 0.45s ease-in-out infinite alternate; }
+@keyframes gelombang { from { transform: scaleY(0.25); } }
+@media (prefers-reduced-motion: reduce) { .telepon__panggung::after { animation: none !important; } }
 .telepon__kartu { display: flex; flex-direction: column; gap: 4px; width: 100%; padding: 14px 16px; border: 2px solid var(--garis); border-radius: 18px; background: var(--kartu); text-align: left; }
 .telepon__hz { font-size: 22px; font-weight: 700; }
 .telepon__py { font-size: 15px; font-weight: 600; color: var(--pilihan); }
 .telepon__id { font-size: 15px; color: var(--teks-kedua); }
 .telepon__tugas { font-size: 15px; font-weight: 800; }
+.telepon__ulangan { display: flex; gap: 20px; }
 .telepon__ulang { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 800; color: var(--pilihan); }
 .telepon__ulang:disabled { color: var(--teks-nonaktif); }
 .telepon__koreksi { padding: 10px 12px; border-radius: 14px; font-size: 15px; background: var(--salah-muda); }
@@ -55,6 +60,9 @@
 .jeda__berikut { color: var(--teks-kedua); font-weight: 700; }
 .ringkasan__catatan { font-weight: 800; }
 .ringkasan__cerita { width: 100%; text-align: left; }
+.tes-dengar { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; }
+.tes-dengar .telepon__ulangan { justify-content: center; }
+.ringkasan:has(section.tes-dengar) > :not(.tes-dengar, .btn) { display: none; }
 .ringkasan__angka { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 /* Layar pendek (ponsel kecil atau dimiringkan): panggung dan cara menjawab dirapatkan supaya teks tetap terbaca. */
 @media (max-height: 700px) {

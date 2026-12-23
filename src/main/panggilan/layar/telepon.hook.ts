@@ -132,6 +132,9 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     }
   };
 
+  /** Cara tokoh bicara: santai, dengan rekaman suaranya. */
+  const gaya = { bahasa: bahasa.voiceLanguage, santai: true, suara: `${bahasa.voiceLanguage.slice(0, 2)}-${tokoh.suara}` };
+
   /** Dipanggil saat tokoh selesai bicara. */
   const rampung = (g: Giliran): void => {
     catatSelesai(g);
@@ -152,7 +155,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
       tunda(JEDA_TANPA_SUARA, usai);
       return;
     }
-    session.speech.speak(teksSuara(g.hz), { bahasa: bahasa.voiceLanguage, santai: true, selesai: usai });
+    session.speech.speak(teksSuara(g.hz), { ...gaya, selesai: usai });
     tunda(perkiraanBaca(teksSuara(g.hz), inggris), usai);
   };
 
@@ -260,10 +263,13 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     });
   };
 
-  /** Mendengar lagi kalimat tokoh. */
-  const ulang = (): void => {
+  /** Mendengar lagi satu kalimat tokoh, biasa atau pelan-pelan. */
+  const dengar = (hz: string, pelan = false): void => session.speech.speak(teksSuara(hz), { ...gaya, pelan });
+
+  /** Mendengar lagi kalimat tokoh yang sedang tampil. */
+  const ulang = (pelan = false): void => {
     batalkanMik();
-    if (giliran) session.speech.speak(teksSuara(giliran.hz), { bahasa: bahasa.voiceLanguage, santai: true });
+    if (giliran) dengar(giliran.hz, pelan);
   };
 
   /** Lanjut ke babak berikutnya. */
@@ -299,7 +305,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
     ekspresi, memeriksa, fase, giliran, jawaban, galat, merekam, sementara, siap, jumlah, cerita, jenis: mesin.jenis,
     mikAda: !session.speakingOff && !mikDitolak,
     bisaBicara,
-    kirim, ketukMik, batalkanMik, ulang, lanjut, berhenti, akhiri,
+    kirim, ketukMik, batalkanMik, ulang, dengar, lanjut, berhenti, akhiri,
   };
 }
 

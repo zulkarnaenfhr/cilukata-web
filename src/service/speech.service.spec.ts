@@ -443,3 +443,80 @@ describe('peringatan dan penggantian soal dengar di layar', () => {
     expect(diputar).toEqual(['wrong.wav', 'correct.wav', 'complete.wav']);
   });
 });
+
+describe('SpeechService: rekaman tokoh Video Call', () => {
+  /** Pemutar palsu: mencatat berkas yang diputar. */
+  const buatPemutar = () => {
+    const p = { src: '', playbackRate: 1, onended: null as (() => void) | null, onerror: null as (() => void) | null, diputar: [] as string[], jeda: 0, gagal: false,
+      play() { p.diputar.push(p.src); return p.gagal ? Promise.reject(new Error('offline')) : Promise.resolve(); }, pause() { p.jeda++; } };
+    return p;
+  };
+  const cari = (_s: string, teks: string) => teks.split('|').map((kalimat) => ({ kalimat, alamat: kalimat.startsWith('tanpa') ? null : `suara/${kalimat}.m4a` }));
+  const siap = () => {
+    const mesin = new MesinPalsu(SEMUA);
+    const p = buatPemutar();
+    let selesai = 0;
+    const s = buat(mesin, { cari, pemutar: p });
+    const ucap = (teks: string, pelan = false) => s.speak(teks, { santai: true, pelan, suara: 'zh-w', selesai: () => { selesai++; } });
+    return { mesin, p, s, ucap, selesai: () => selesai };
+  };
+
+  it('memutar rekaman berurutan tanpa suara perangkat; selesai sesudah yang terakhir', () => {
+    const { mesin, p, ucap, selesai } = siap();
+    ucap('a|b');
+    expect(p.diputar).toEqual(['suara/a.m4a']);
+    p.onended!();
+    expect(p.diputar).toEqual(['suara/a.m4a', 'suara/b.m4a']);
+    expect(selesai()).toBe(0);
+    p.onended!();
+    expect(selesai()).toBe(1);
+    expect(mesin.diucapkan).toHaveLength(0);
+  });
+
+  it('kalimat tanpa rekaman (mis. menyebut nama sendiri) dibaca suara perangkat, lalu lanjut', () => {
+    const { mesin, p, ucap, selesai } = siap();
+    ucap('tanpa nama|b');
+    expect(mesin.diucapkan.map((u) => u.text)).toEqual(['tanpa nama']);
+    mesin.diucapkan[0]!.onend!();
+    expect(p.diputar).toEqual(['suara/b.m4a']);
+    p.onended!();
+    expect(selesai()).toBe(1);
+  });
+
+  it('berkas gagal diputar (offline): suara perangkat mengambil alih sekali saja', async () => {
+    const { mesin, p, ucap } = siap();
+    p.gagal = true;
+    ucap('a');
+    p.onerror!();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(mesin.diucapkan.map((u) => u.text)).toEqual(['a']);
+  });
+
+  it('pelajaran (tanpa tokoh) juga memakai rekaman, suara wanita menurut bahasanya; speakSequence berurutan', () => {
+    const minta: string[] = [];
+    const mesin = new MesinPalsu(SEMUA);
+    const p = buatPemutar();
+    const s = buat(mesin, { cari: (suara, teks) => { minta.push(suara); return cari(suara, teks); }, pemutar: p });
+    s.speak('a');
+    s.speak('b', { bahasa: 'ja-JP' });
+    expect(minta).toEqual(['zh-w', 'ja-w']);
+    p.diputar.length = 0;
+    s.speakSequence(['c', 'd']);
+    p.onended!();
+    expect(p.diputar).toEqual(['suara/c.m4a', 'suara/d.m4a']);
+    expect(mesin.diucapkan).toHaveLength(0);
+  });
+
+  it('pelan memperlambat rekaman; stop menghentikan rangkaian', () => {
+    const { p, s, ucap, selesai } = siap();
+    ucap('a|b', true);
+    expect(p.playbackRate).toBe(0.75);
+    const lanjutLama = p.onended!;
+    s.stop();
+    expect(p.jeda).toBeGreaterThan(0);
+    lanjutLama();
+    expect(p.diputar).toEqual(['suara/a.m4a']);
+    expect(selesai()).toBe(0);
+  });
+});

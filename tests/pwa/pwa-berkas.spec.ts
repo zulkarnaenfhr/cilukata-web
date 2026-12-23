@@ -72,8 +72,9 @@ describe('isi public/ dan penyimpanan offline', () => {
 
   it('setiap berkas di public/ sudah diputuskan: disimpan offline atau ada di daftar "sengaja tidak"', () => {
     // Berkas tersembunyi (.gitkeep) hanya penanda folder.
+    // Rekaman suara (suara/) diambil saat diputar, dengan suara perangkat sebagai cadangan.
     // Potongan kamus (data/kamus/), kamus Jepang (kamus_ja.json), dan materi Jepang tingkat lanjut disimpan saat dipakai oleh service worker, bukan pra-simpan.
-    const belumDiputuskan = (daftarBerkas(PUBLIK) as string[]).filter((j) => !path.basename(j).startsWith('.') && !perluOffline(j) && !SENGAJA_TIDAK.has(j) && !j.startsWith('data/kamus/') && !/^data\/course_ja_\w+\.json$/.test(j));
+    const belumDiputuskan = (daftarBerkas(PUBLIK) as string[]).filter((j) => !path.basename(j).startsWith('.') && !perluOffline(j) && !SENGAJA_TIDAK.has(j) && !j.startsWith('data/kamus/') && !j.startsWith('suara/') && !/^data\/course_ja_\w+\.json$/.test(j));
     expect(belumDiputuskan).toEqual([]);
   });
 

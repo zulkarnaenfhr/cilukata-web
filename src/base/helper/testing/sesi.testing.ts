@@ -32,12 +32,15 @@ export class SuaraPalsu implements SpeechPort {
   private selesai: (() => void) | null = null;
   /** Ucapan terakhir diminta santai (Video Call). */
   santai: boolean | undefined;
+  /** Suara rekaman tokoh pada ucapan terakhir. */
+  suaraTokoh: string | undefined;
   /** Bahasa ucapan terakhir yang diminta (kosong bila tidak diberikan). */
   bahasaTerakhir: string | undefined;
-  speak(teks: string, opsi?: { pelan?: boolean; santai?: boolean; selesai?: () => void; bahasa?: string }): void {
+  speak(teks: string, opsi?: { pelan?: boolean; santai?: boolean; suara?: string; selesai?: () => void; bahasa?: string }): void {
     this.catatan.push(`${opsi?.pelan ? 'pelan' : 'speak'}:${teks}`);
     this.bahasaTerakhir = opsi?.bahasa;
     this.santai = opsi?.santai;
+    this.suaraTokoh = opsi?.suara;
     this.selesai = opsi?.selesai ?? null;
   }
   /** Menirukan mesin suara yang selesai membaca ucapan terakhir. */

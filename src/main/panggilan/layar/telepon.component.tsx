@@ -10,10 +10,11 @@ import { bacaanJepang, tulisanJepang } from '@base/helper/util/furigana.util';
 import { gayaVar } from '@base/helper/util/css.util';
 import { useHalaman, useRouter } from '@base/hooks';
 import { MAKS_JAWABAN } from '@service/teks-panggilan.service';
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { JedaBabak } from './jeda-babak.component';
 import { KartuUcapan } from './kartu-ucapan.component';
 import { Ringkasan } from './ringkasan.component';
+import { TesDengar } from './tes-dengar.component';
 import { useTelepon, type BahanTelepon, type Telepon } from './telepon.hook';
 
 /** Kalimat perpisahan di ringkasan, menurut bahasa. */
@@ -49,6 +50,9 @@ export function LayarTelepon(bahan: BahanTelepon) {
   const nama = tokoh.hz === tokoh.nama ? label(tokoh.nama) : `${label(tokoh.nama)} · ${tokoh.hz}`;
   // Saat suara tidak dipakai, teks dan arti selalu tampil.
   const tanpaSuara = session.listeningOff;
+  // Kalimat tokoh sepanjang panggilan, untuk tes dengar di ringkasan.
+  const didengar = useRef(new Map<string, NonNullable<Telepon['giliran']>>());
+  if (t.giliran) didengar.current.set(t.giliran.hz, t.giliran);
 
   // Tombol yang baru diketuk bisa hilang (dering berakhir, contoh jawaban tertutup): fokus kembali ke judul.
   useEffect(() => {
@@ -117,6 +121,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
               : pesan(DADAH[muatan.bahasa])}
             koreksi={penutup ? g.koreksi : ''} penutup={penutup ? kartu() : null}
             rangkuman={g?.rangkuman ?? []} lama={jamTelepon(lama)} jumlah={t.jumlah} onSelesai={keDaftar}
+            latihan={tanpaSuara ? null : <TesDengar didengar={[...didengar.current.values()]} bahasa={bahasaSuara} tampilPinyin={session.showPinyin} onDengar={t.dengar} />}
           />
         </IsiPelajaran>
       </TataLetakPelajaran>
@@ -147,9 +152,13 @@ export function LayarTelepon(bahan: BahanTelepon) {
             <p className="telepon__jawabanmu"><span className="telepon__label">{pesan('panggilan.jawabanmu')}</span><span className="hanzi">{t.jawaban}</span></p>
           ) : null}
           {kartu(tanpaSuara ? null : (
-            <button type="button" className="telepon__ulang" disabled={!giliranmu} onClick={t.ulang}>
-              <Ikon nama="speaker" ukuran={18} />{pesan('panggilan.ulang')}
-            </button>
+            <div className="telepon__ulangan">
+              {[false, true].map((pelan) => (
+                <button key={String(pelan)} type="button" className="telepon__ulang" disabled={!giliranmu} onClick={() => t.ulang(pelan)}>
+                  <Ikon nama="speaker" ukuran={18} />{pesan(pelan ? 'panggilan.ulangPelan' : 'panggilan.ulang')}
+                </button>
+              ))}
+            </div>
           ))}
         </div>
       </IsiPelajaran>

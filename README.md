@@ -41,17 +41,13 @@ npm run ekstrak-panggilan # buat ulang data Video Call dari kode Swift repo iOS 
 SEMUA_PELAJARAN=1 npx vitest run   # tes yang memainkan seluruh pelajaran (lebih lama)
 ```
 
-## Video
-`npm run bangun-video` (butuh macOS, Google Chrome, swift; tidak mengunduh apa pun) membuat dua berkas di `promosi/` (tidak masuk repositori). Tambah `-- --rekam` untuk merekam ulang situs terbit; tanpa itu rekaman di folder sementara (`VIDEO_TMP`) dipakai lagi.
+## Video dan gambar promosi
+Butuh macOS dan Google Chrome; hasilnya di `promosi/` (tidak masuk repositori).
+- Video: `node --experimental-websocket tools/video/rekam-cerita.mjs <folder>` lalu `VIDEO_TMP=<folder> node --experimental-websocket tools/video/buat-cerita.mjs promo|tutorial`.
+- Gambar Instagram: `tools/video/buat-ig-v6.mjs`.
 
-| Video | Bentuk | Berkas pembuat di `tools/video/` |
-|---|---|---|
-| `cilukata-promosi.mp4` | lanskap 1920x1080, sekitar 1 menit, bingkai HP/tablet/laptop generik, lagu latar buatan sendiri | `naskah.mjs` (teks dan urutan), `rekam-iklan.mjs`, `iklan.html` (letak), `iklan.mjs`, `musik.mjs` |
-| `cilukata-tutorial.mp4` | tegak 1080x1920, sekitar 3,5 menit, 11 langkah bernomor, layar HP dengan sorotan tombol, lagu latar pelan | `naskah.mjs`, `rekam-tutorial.mjs` (alat rekam di `rekam.mjs`), `panggung.html`, `susun.mjs` |
-
-**Video anak (versi 3, bahasa Inggris)**: `node --experimental-websocket tools/video/buat-anak.mjs` membuat `promosi/versi-3/cilukata-kids-promo.mp4` dan `cilukata-kids-tutorial.mp4` (tegak 1080x1920). Berkasnya `naskah-anak.mjs`, `narasi-anak.json`, `rekam-anak.mjs` (merekam situs terbit dengan tampilan bahasa Inggris), `panggung-anak.html`, `gambar-anak.js`, `susun-anak.mjs`, `musik-anak.mjs`, `buat-suara.mjs`, dan `suara-anak.mjs`. Suara narasi dibuat lebih dulu dengan `node tools/video/buat-suara.mjs` (Kokoro yang sudah terpasang di komputer, lihat `docs/08-naskah-anak-inggris.md`); tanpa berkas WAV videonya tanpa narasi.
-
-Keduanya dirakit `rakit.swift`; `intip.swift` mengeluarkan bingkai dari MP4 untuk diperiksa. Klaim di teks video (pasang ke layar utama, offline, Mode Anak, Video Call) harus tetap cocok dengan aplikasi. Saat merekam tutorial, hanya mesin pengenal suara browser yang ditiru (Chrome tanpa tampilan tidak punya mikrofon).
+## Suara Video Call dan pelajaran
+Rekaman di `public/suara/` dibuat di Mac dengan Qwen3-TTS (Apache-2.0). Caranya ada di `tools/suara/rekam.py`. Tes `rekaman.service.spec.ts` memastikan setiap kalimat punya rekaman.
 
 ## Struktur
 ```

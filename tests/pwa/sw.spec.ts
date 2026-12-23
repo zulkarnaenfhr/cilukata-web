@@ -162,6 +162,12 @@ describe('service worker: melayani permintaan', () => {
     }
   });
 
+  it('rekaman suara tidak disentuh: Safari harus meminta potongannya langsung ke jaringan', () => {
+    const e = { request: minta('https://contoh.test/suara/zh-w-0000.m4a'), respondWith: vi.fn() };
+    muat('abc123', DAFTAR).pendengar.get('fetch')!(e);
+    expect(e.respondWith).not.toHaveBeenCalled();
+  });
+
   it('yang tidak ada di cache diambil dari jaringan; bila jaringan putus jadi galat jaringan biasa', async () => {
     const d = await terpasangLaluOffline();
     d.jaringan.mockImplementation(async (r: { url: string }) => new Response(`jaringan:${r.url}`));

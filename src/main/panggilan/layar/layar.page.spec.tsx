@@ -241,6 +241,15 @@ describe('layar telepon: menjawab', () => {
     expect(sesi.suara.catatan.at(-1)).toMatch(/^speak:/);
   });
 
+  it('ucapan memakai suara rekaman tokoh; "Pelan-pelan" mengulang dengan lambat', async () => {
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    expect(sesi.suara.suaraTokoh).toBe('zh-w');
+    klik(akar, 'Pelan-pelan');
+    expect(sesi.suara.catatan.at(-1)).toBe(`pelan:${ucapan(akar)}`);
+    expect(sesi.suara.suaraTokoh).toBe('zh-w');
+  });
+
   it('obrolan bebas Mandarin berlabel Obrolan dan menerima jawaban apa pun', async () => {
     const sesi = sesiUji();
     sesi.modes.chooseAdult();
@@ -614,5 +623,56 @@ describe('layar telepon: panggung dan reaksi tokoh', () => {
     expect(miring).toMatch(/\.telepon > \.telepon__panggung \{[^}]*grid-column: 1; grid-row: 2;/);
     expect(miring).toMatch(/\.telepon > \.pel__isi \{[^}]*grid-column: 2; grid-row: 2 \/ 4;/);
     expect(miring).toMatch(/\.telepon > \.pel__bawah \{[^}]*grid-column: 1; grid-row: 3;/);
+  });
+});
+
+describe('layar telepon: tes dengar di ringkasan', () => {
+  /** Menyelesaikan satu panggilan sambil mencatat arti tiap kalimat tokoh. */
+  async function sampaiRingkasan(sesi: Sesi): Promise<{ akar: HTMLElement; arti: Map<string, string> }> {
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    const arti = new Map<string, string>();
+    const catat = (): void => { if (ucapan(akar)) arti.set(ucapan(akar), akar.querySelector('.telepon__id')!.textContent!); };
+    catat();
+    while (!akar.querySelector('.ringkasan')) { pakaiContoh(akar); catat(); selesaiBicara(sesi); }
+    return { akar, arti };
+  }
+  const diputar = (sesi: Sesi): string => sesi.suara.catatan.filter((c) => c.startsWith('speak:')).at(-1)!.slice(6);
+
+  it('kalimat diputar tanpa teks, artinya dipilih, lalu nilainya tampil', async () => {
+    const sesi = sesiUji();
+    const { akar, arti } = await sampaiRingkasan(sesi);
+    klik(akar, 'Tes dengar');
+    const tes = akar.querySelector<HTMLElement>('.tes-dengar')!;
+    const n = Number(/dari (\d+)/.exec(tes.textContent!)![1]);
+    expect(n).toBeGreaterThanOrEqual(3);
+    const sudah = new Set<string>();
+    for (let i = 0; i < n; i++) {
+      const hz = diputar(sesi);
+      sudah.add(hz);
+      expect(sesi.suara.suaraTokoh).toBe('zh-w');
+      expect(tes.textContent).not.toContain(hz);
+      const pilihan = [...tes.querySelectorAll<HTMLButtonElement>('.opsi')];
+      expect(pilihan).toHaveLength(3);
+      // Soal pertama sengaja dijawab salah, sisanya benar.
+      ketuk(pilihan.find((p) => (p.querySelector('.opsi__teks')!.textContent === arti.get(hz)) === (i > 0))!);
+      expect(tes.querySelector('.tes-dengar__jawaban')!.textContent).toContain(hz);
+      expect(tes.textContent).toContain(i > 0 ? 'Benar' : 'Salah');
+      klik(tes, 'Lanjut');
+    }
+    expect(sudah.size).toBe(n);
+    expect(akar.querySelector('.tes-dengar')!.textContent).toBe(`Benar ${n - 1} dari ${n}.`);
+  });
+
+  it('selama soal tampil, ringkasan (yang memuat teks kalimat) disembunyikan', () => {
+    expect(cssSemua()).toContain('.ringkasan:has(section.tes-dengar) > :not(.tes-dengar, .btn) { display: none; }');
+  });
+
+  it('suara dimatikan: tes dengar tidak ditawarkan', async () => {
+    const sesi = sesiUji();
+    sesi.userListeningOff = true;
+    const { akar } = await bukaAlamat(sesi, '/panggilan/lina/b1');
+    majuWaktu(2400);
+    while (!akar.querySelector('.ringkasan')) { pakaiContoh(akar); majuWaktu(600); }
+    expect(tombolBerteks(akar, 'Tes dengar')).toBeNull();
   });
 });

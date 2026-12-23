@@ -110,12 +110,12 @@ export function buatPerekam(chrome, folder, { jedaKetuk = 0 } = {}) {
       })`);
     },
     /** Mengisi kolom teks huruf demi huruf (cara yang dibaca React). */
-    async ketik(pemilih, teks) {
+    async ketik(pemilih, teks, jeda = 110) {
       for (let i = 1; i <= teks.length; i += 1) {
         await jalankan(`(() => { const el = document.querySelector(${JSON.stringify(pemilih)});
           Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, ${JSON.stringify(teks.slice(0, i))});
           el.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-        await tidur(110);
+        await tidur(jeda);
       }
     },
     /** Menggores satu garis di layar mengikuti titik-titik (piksel CSS). */

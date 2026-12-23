@@ -14,7 +14,7 @@
       "rambutPanjang": true,
       "kacamata": false,
       "panda": false,
-      "nada": 1.1
+      "suara": "w"
     },
     {
       "id": "kenta",
@@ -28,7 +28,7 @@
       "rambutPanjang": false,
       "kacamata": false,
       "panda": false,
-      "nada": 0.95
+      "suara": "p"
     },
     {
       "id": "sensei",
@@ -42,7 +42,7 @@
       "rambutPanjang": false,
       "kacamata": true,
       "panda": false,
-      "nada": 0.9
+      "suara": "p"
     },
     {
       "id": "momo",
@@ -56,7 +56,7 @@
       "rambutPanjang": false,
       "kacamata": false,
       "panda": true,
-      "nada": 1.3
+      "suara": "w"
     }
   ],
   "skenario": {

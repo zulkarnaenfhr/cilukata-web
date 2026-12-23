@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { bukaChrome, tunggu } from './chrome.mjs';
 import { LAJU, keWav } from './musik.mjs';
 import { EFEK_ANAK, buatLagu } from './musik-anak.mjs';
-import { amplopMusik, hamparkan } from './suara-anak.mjs';
+import { amplopMusik, bacaSuara, hamparkan } from './suara-anak.mjs';
 import { bacaWav, fotoPada, waktuKlip } from './susun.mjs';
 
 const SINI = path.dirname(fileURLToPath(import.meta.url));
@@ -76,7 +76,10 @@ export function garisWaktu(naskah, klip, suara = new Map()) {
     return { ...a, potongan };
   });
   const bagian = adegan.map((a) => ({ t: a.mulai, nama: a.musik ?? 'A' }));
-  return { adegan, bunyi, bagian, narasi: dasar.narasi, durasi: dasar.durasi, jumlah: Math.max(0, ...naskah.map((a) => a.nomor ?? 0)) };
+  // Ucapan percakapan (`ucap-*`, dari buat-ucapan.mjs) diperlakukan seperti narasi: keras dan musik mengecil.
+  const ucapan = bunyi.filter((b) => b.nama.startsWith('ucap-'))
+    .map((b) => ({ id: b.nama, t: b.t, data: bacaSuara(path.join(SINI, 'suara-ucap', `${b.nama}.wav`)) }));
+  return { adegan, bunyi: bunyi.filter((b) => !b.nama.startsWith('ucap-')), bagian, narasi: [...dasar.narasi, ...ucapan], durasi: dasar.durasi, jumlah: Math.max(0, ...naskah.map((a) => a.nomor ?? 0)) };
 }
 
 /** Detik klip yang tampil pada detik ke-`d` sebuah potongan. */

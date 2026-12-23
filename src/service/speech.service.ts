@@ -6,7 +6,9 @@
 //  - Suara Mandarin Hong Kong (Kanton) tidak dipakai untuk Mandarin.
 //  - Kana selalu dibaca suara Jepang; kanji saja mengikuti bahasa yang dipelajari (Jepang atau Mandarin).
 import type { SpeechPort } from '@base/entity/speech-port.model';
+import { teksSuaraPerKalimat } from '@base/helper/util/kalimat.util';
 import { adaHanzi, adaKana } from '@base/helper/util/teks.util';
+import { cariRekaman } from './rekaman.service';
 
 /** Satu suara (subset `SpeechSynthesisVoice`). */
 export interface SuaraBrowser {
@@ -40,6 +42,16 @@ export interface MesinSuara {
   removeEventListener?(jenis: 'voiceschanged', fn: () => void): void;
 }
 
+/** Pemutar berkas rekaman (subset `HTMLAudioElement`). */
+export interface PemutarSuara {
+  src: string;
+  playbackRate: number;
+  onended: (() => void) | null;
+  onerror: (() => void) | null;
+  play(): Promise<void> | void;
+  pause(): void;
+}
+
 /** Pilihan membuat layanan suara. */
 export interface PilihanSuara {
   /** Mesin suara; null bila browser tidak mendukung. Bawaan: `window.speechSynthesis`. */
@@ -52,6 +64,10 @@ export interface PilihanSuara {
   autoAktif?: () => boolean;
   /** Batas menunggu daftar suara dimuat (md). */
   batasMs?: number;
+  /** Rekaman tiap kalimat tokoh; bawaan daftar rekaman aplikasi. */
+  cari?: typeof cariRekaman;
+  /** Pemutar rekaman; null bila browser tidak bisa memutar berkas. */
+  pemutar?: PemutarSuara | null;
 }
 
 /** Kecepatan bicara untuk pelajar: semuanya di bawah bawaan; telepon untuk kalimat panjang Video Call, pelan untuk melatih telinga. */
@@ -74,12 +90,6 @@ function mutu(s: SuaraBrowser, daring: boolean): number {
   if (SUARA_LELUCON.test(s.name)) return 0;
   if (SUARA_ROBOT.test(s.name) || SUARA_ROBOT.test(s.voiceURI ?? '')) return 1;
   return SUARA_TINGGI.test(`${s.name} ${s.voiceURI ?? ''}`) ? 3 : 2;
-}
-
-/** Memecah teks per kalimat supaya ada jeda di antaranya; titik di dalam angka ("3.5") bukan akhir kalimat. */
-function perKalimat(teks: string): string[] {
-  const potongan = teks.match(/.*?(?:[。！？]+|[.!?]+(?=\s)|$)/g) ?? [];
-  return potongan.map((k) => k.trim()).filter((k) => k !== '');
 }
 
 /** Menyeragamkan kode bahasa: huruf kecil dan "-" (Android memakai "zh_CN"). */
@@ -122,6 +132,10 @@ export class SpeechService implements SpeechPort {
   /** Daftar suara sudah dianggap final: ada isinya, `voiceschanged` datang, atau batas waktu lewat. */
   private dimuat = false;
   private terbuka = false;
+  private readonly cari: typeof cariRekaman;
+  private readonly pemutar: PemutarSuara | null;
+  /** Naik tiap bacaan baru atau berhenti, supaya rangkaian rekaman lama tidak melanjutkan diri. */
+  private rangkaian = 0;
   private readonly menunggu: Array<() => void> = [];
 
   constructor(pilihan: PilihanSuara = {}) {
@@ -129,6 +143,8 @@ export class SpeechService implements SpeechPort {
     this.buatUcapan = pilihan.buatUcapan ?? ((teks) => new SpeechSynthesisUtterance(teks) as unknown as UcapanBrowser);
     this.bahasaBawaan = pilihan.bahasaBawaan ?? (() => 'zh-CN');
     this.autoAktif = pilihan.autoAktif ?? (() => true);
+    this.cari = pilihan.cari ?? cariRekaman;
+    this.pemutar = pilihan.pemutar !== undefined ? pilihan.pemutar : typeof Audio === 'function' ? (new Audio() as unknown as PemutarSuara) : null;
     if (!this.mesin) { this.dimuat = true; return; }
     this.segarkan();
     this.mesin.addEventListener('voiceschanged', () => { this.segarkan(); this.selesaiMemuat(); });
@@ -190,17 +206,53 @@ export class SpeechService implements SpeechPort {
 
   /** Menghentikan bacaan sebelumnya bila masih jalan (supaya antrean tidak menumpuk). */
   private bersihkan(): void {
+    this.rangkaian++;
+    this.pemutar?.pause();
     if (this.mesin && (this.mesin.speaking || this.mesin.pending)) this.mesin.cancel();
   }
 
-  speak(teks: string, opsi: { pelan?: boolean; santai?: boolean; bahasa?: string; selesai?: () => void } = {}): void {
+  /** Memutar rekaman kalimat demi kalimat; yang belum direkam atau gagal dibaca suara perangkat. */
+  private rangkai(bagian: ReturnType<typeof cariRekaman>, bahasa: string, pelan: boolean, selesai?: () => void): void {
+    const nomor = this.rangkaian;
+    const main = (i: number): void => {
+      if (nomor !== this.rangkaian) return;
+      const b = bagian[i];
+      if (!b) { selesai?.(); return; }
+      let sudah = false;
+      const lanjut = (): void => main(i + 1);
+      const perangkat = (): void => {
+        if (sudah || nomor !== this.rangkaian) return;
+        sudah = true;
+        const u = this.siapkan(b.kalimat, bahasa, pelan ? KECEPATAN.pelan : KECEPATAN.telepon);
+        u.onend = u.onerror = lanjut;
+        this.mesin?.speak(u);
+      };
+      const p = this.pemutar!;
+      if (!b.alamat) { perangkat(); return; }
+      p.src = b.alamat;
+      p.playbackRate = pelan ? 0.75 : 1;
+      p.onended = lanjut;
+      p.onerror = perangkat;
+      p.play()?.catch(perangkat);
+    };
+    main(0);
+  }
+
+  /** Rekaman tiap kalimat; pelajaran (tanpa tokoh) memakai suara wanita bahasa itu. */
+  private rekaman(teks: string, bahasa: string, suara = `${bahasa.slice(0, 2)}-w`): ReturnType<typeof cariRekaman> {
+    return this.pemutar ? this.cari(suara, teks) : [];
+  }
+
+  speak(teks: string, opsi: { pelan?: boolean; santai?: boolean; suara?: string; bahasa?: string; selesai?: () => void } = {}): void {
     if (!this.mesin || teks.trim() === '') return;
     try {
       this.segarkan();
       this.bersihkan();
       const laju = opsi.pelan ? KECEPATAN.pelan : opsi.santai ? KECEPATAN.telepon : KECEPATAN.normal;
       const bahasa = this.bahasaUntuk(teks, opsi.bahasa);
-      const antrean = (opsi.santai ? perKalimat(teks) : [teks]).map((k) => this.siapkan(k, bahasa, laju));
+      const rekaman = this.rekaman(teks, bahasa, opsi.suara);
+      if (rekaman.some((b) => b.alamat)) { this.rangkai(rekaman, bahasa, opsi.pelan === true, opsi.selesai); return; }
+      const antrean = (opsi.santai ? teksSuaraPerKalimat(teks) : [teks]).map((k) => this.siapkan(k, bahasa, laju));
       // Selesai (kalimat terakhir) atau terputus sama-sama berarti tokoh sudah berhenti bicara.
       if (opsi.selesai) {
         for (const u of antrean) u.onerror = opsi.selesai;
@@ -221,6 +273,8 @@ export class SpeechService implements SpeechPort {
     try {
       this.segarkan();
       this.bersihkan();
+      const rekaman = daftar.flatMap((t) => this.rekaman(t, this.bahasaUntuk(t, bahasa)));
+      if (rekaman.some((b) => b.alamat)) { this.rangkai(rekaman, this.bahasaUntuk(daftar.join(''), bahasa), false); return; }
       for (const t of daftar) if (t.trim() !== '') this.mesin.speak(this.siapkan(t, this.bahasaUntuk(t, bahasa), KECEPATAN.normal));
     } catch {
       // lihat `speak`
@@ -228,13 +282,19 @@ export class SpeechService implements SpeechPort {
   }
 
   stop(): void {
-    try { this.mesin?.cancel(); } catch { /* diabaikan */ }
+    try { this.rangkaian++; this.pemutar?.pause(); this.mesin?.cancel(); } catch { /* diabaikan */ }
   }
 
   /** Dari ketukan pertama: ucapan senyap membuka kunci suara di iOS Safari. Hanya sekali. */
   unlock(): void {
     if (!this.mesin || this.terbuka) return;
     this.terbuka = true;
+    // iOS: pemutar rekaman juga harus pernah dibunyikan dari ketukan; efek pendek diputar lalu langsung dijeda.
+    if (this.pemutar) {
+      this.pemutar.src = 'sounds/correct.wav';
+      this.pemutar.play()?.catch(() => {});
+      this.pemutar.pause();
+    }
     try {
       const u = this.buatUcapan(' ');
       u.volume = 0;

@@ -24,7 +24,6 @@
     "bangun-pinyin": "node tools/bangun-pinyin.mjs",
     "bangun-kamus": "python3 tools/bangun-kamus.py",
     "bangun-ikon": "node tools/bangun-ikon.mjs",
-    "bangun-video": "node --experimental-websocket tools/video/buat.mjs",
     "uji:offline": "node --experimental-websocket tools/uji-offline.mjs"
   },
   "devDependencies": {

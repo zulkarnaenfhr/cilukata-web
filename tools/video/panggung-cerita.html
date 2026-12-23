@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- Panggung video "cerita" dan tutorial, 1080x1920. buat-cerita.mjs memanggil gambar(keadaan) untuk tiap bingkai; semua
+     gerak dihitung dari waktu di keadaan itu. Teks dan isi penting berkelas "penting" dan diperiksa periksa(). -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --teks: #2A1E5C; --ungu: #6B3FE0; --kuning: #FFB81C; --krem: #FFF9F0; --bingkai: #241C48; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; color: var(--teks);
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; }
+  #latar { position: absolute; inset: 0; }
+  #latar.malam { background: linear-gradient(#1B1440, #3A2B80); color: #fff; }
+  #latar.bambu { background: linear-gradient(#E3F4DB, #BFE6AE); }
+  #latar.krem { background: linear-gradient(#FFF9F0, #FFEFD2); }
+  #latar.ungu { background: linear-gradient(#7C52EC, #5B31C9); }
+  .hiasan { position: absolute; border-radius: 50%; }
+  #isi { position: absolute; inset: 0; }
+  .judul { position: absolute; left: 60px; width: 900px; top: 130px; height: 290px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; text-align: center; }
+  .baris { font-weight: 900; line-height: 1.12; white-space: nowrap; }
+  .baris.satu { font-size: 76px; }
+  .baris.dua { font-size: 76px; background: var(--kuning); color: var(--teks); border-radius: 26px; padding: 4px 30px 10px; box-shadow: 0 9px 0 rgba(0,0,0,.22); }
+  .malam ~ #isi .baris.satu, .ungu ~ #isi .baris.satu { color: #fff; }
+  .sub { font-size: 40px; font-weight: 700; line-height: 1.25; max-width: 860px; }
+  .malam ~ #isi .sub, .ungu ~ #isi .sub { color: #fff; }
+  .panda { position: absolute; left: 60px; top: 460px; width: 960px; height: 673px; overflow: hidden; border-radius: 56px; border: 10px solid #fff; box-shadow: 0 18px 0 rgba(0,0,0,.22); }
+  .panda img { position: absolute; left: -10px; width: 960px; }
+  .gelembung { position: absolute; border-radius: 48px; padding: 26px 44px 30px; box-shadow: 0 12px 0 rgba(0,0,0,.2); background: #fff; color: var(--teks); }
+  .gelembung.teman { left: 60px; top: 1170px; max-width: 880px; border-top-left-radius: 8px; }
+  .gelembung.kamu { right: 140px; top: 1446px; max-width: 800px; background: var(--kuning); border-bottom-right-radius: 8px; }
+  .hz { font-family: "PingFang SC", sans-serif; font-weight: 700; font-size: 82px; line-height: 1.2; white-space: nowrap; }
+  .py { font-size: 40px; font-weight: 800; color: var(--ungu); }
+  .arti { font-size: 40px; font-weight: 700; opacity: .75; }
+  .polos { font-size: 58px; font-weight: 900; white-space: nowrap; }
+  .hp { position: absolute; left: 195px; top: 436px; width: 690px; height: 1316px; border-radius: 74px; background: var(--bingkai); box-shadow: 0 26px 50px rgba(20,10,60,.35); }
+  .layar { position: absolute; left: 15px; top: 15px; width: 660px; height: 1286px; overflow: hidden; border-radius: 60px; background: var(--krem); }
+  .layar img { position: absolute; left: 0; top: 0; width: 660px; height: 1286px; }
+  .sentuh { position: absolute; border-radius: 50%; border: 9px solid var(--kuning); background: rgba(255,184,28,.35); }
+  .lingkar { position: absolute; border: 9px solid var(--kuning); border-radius: 30px; box-shadow: 0 0 0 5px rgba(42,30,92,.55); }
+  .chip { position: absolute; left: 190px; width: 700px; top: 392px; text-align: center; }
+  .chip span { display: inline-block; background: var(--teks); color: #fff; font-size: 34px; font-weight: 800; border-radius: 60px; padding: 18px 34px; box-shadow: 0 8px 0 rgba(0,0,0,.25); border: 4px solid #fff; }
+  .akhir { position: absolute; left: 60px; width: 900px; top: 170px; display: flex; flex-direction: column; align-items: center; gap: 34px; text-align: center; color: #fff; }
+  .akhir .wajah { width: 560px; height: 392px; position: relative; overflow: hidden; border-radius: 50px; border: 10px solid #fff; }
+  .akhir .wajah img { position: absolute; left: -10px; width: 560px; }
+  .akhir h1 { font-size: 160px; font-weight: 900; line-height: 1; }
+  .akhir p { font-size: 56px; font-weight: 800; line-height: 1.25; }
+  .akhir .tombol { background: var(--kuning); color: var(--teks); font-size: 54px; font-weight: 900; border-radius: 80px; padding: 28px 56px; box-shadow: 0 12px 0 rgba(0,0,0,.25); }
+  .akhir .alamat { font-size: 44px; font-weight: 800; background: rgba(255,255,255,.16); border-radius: 30px; padding: 16px 30px; }
+</style>
+</head>
+<body>
+<div id="latar" class="krem"></div>
+<div id="isi"></div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const jepit = (x) => Math.min(1, Math.max(0, x));
+  const pegas = (x) => { const u = jepit(x); return u === 1 ? 1 : 1 - Math.pow(2, -9 * u) * Math.cos(u * 9); };
+  const HIASAN = { malam: 'rgba(255,255,255,.07)', bambu: 'rgba(63,143,70,.13)', krem: 'rgba(255,184,28,.14)', ungu: 'rgba(255,255,255,.09)' };
+  const TITIK = [[-90, 90, 260], [900, 260, 190], [-60, 1180, 200], [930, 1420, 240], [120, 1780, 170], [820, 1780, 130]];
+  let latarKini = null;
+
+  function latar(nama, T) {
+    const el = $('latar');
+    if (latarKini !== nama) {
+      latarKini = nama;
+      el.className = nama;
+      el.innerHTML = TITIK.map(([x, y, r]) => `<div class="hiasan" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;background:${HIASAN[nama]}"></div>`).join('');
+    }
+    [...el.children].forEach((d, i) => { d.style.transform = `translate(${Math.sin(T * 0.6 + i) * 18}px, ${Math.cos(T * 0.5 + i * 2) * 22}px)`; });
+  }
+
+  // Potongan pemandangan Video Call asli (persegi `p` dalam piksel CSS layar 390) sebagai gambar panda.
+  const pemandangan = (src, p, lebar) => `<img src="${src}" style="top:${-p.y * lebar / 390 - 10}px">`;
+
+  const judul = (k) => (k.judul ? `<div class="judul">${k.judul.map((b, i) => {
+    const s = pegas((k.t - i * 0.14) / 0.55);
+    return `<div class="baris penting ${i ? 'dua' : 'satu'}" style="transform:scale(${0.6 + 0.4 * s});opacity:${jepit((k.t - i * 0.14) / 0.12)}">${b}</div>`;
+  }).join('')}${k.sub ? `<div class="sub penting" style="opacity:${jepit((k.t - 0.35) / 0.3)}">${k.sub}</div>` : ''}</div>` : '');
+
+  const gelembung = (g) => {
+    const s = pegas(g.umur / 0.55);
+    const isi = g.polos ? `<div class="polos">${g.polos}</div>` : `<div class="hz">${g.hz}</div>${g.py ? `<div class="py">${g.py}</div>` : ''}${g.arti ? `<div class="arti">${g.arti}</div>` : ''}`;
+    return `<div class="gelembung penting ${g.dari}" style="transform-origin:${g.dari === 'kamu' ? '100% 100%' : '0 0'};transform:scale(${0.4 + 0.6 * s});opacity:${jepit(g.umur / 0.12)}">${isi}</div>`;
+  };
+
+  const JENIS = {
+    cerita(k) {
+      const naik = pegas(k.t / 0.7);
+      return `${judul(k)}<div class="panda" style="transform:translateY(${(1 - naik) * 120}px) scale(${1 + 0.015 * Math.sin(k.T * 3)})">${pemandangan(k.panda, k.panggung, 960)}</div>${k.gelembung.filter((g) => g.umur > 0).map(gelembung).join('')}`;
+    },
+    hp(k) {
+      const masuk = k.lanjutan ? 1 : pegas(k.t / 0.6);
+      const S = 660 / 390;
+      const sentuh = k.sentuh ? (() => { const r = 34 + 70 * k.sentuh.k; return `<div class="sentuh" style="left:${k.sentuh.x * S - r}px;top:${k.sentuh.y * S - r}px;width:${2 * r}px;height:${2 * r}px;opacity:${1 - k.sentuh.k}"></div>`; })() : '';
+      const l = k.lingkar ? `<div class="lingkar" style="left:${k.lingkar.x * S - 12}px;top:${k.lingkar.y * S - 12}px;width:${k.lingkar.w * S + 24}px;height:${k.lingkar.h * S + 24}px;opacity:${jepit(k.lingkar.umur / 0.2)}"></div>` : '';
+      return `${judul(k)}<div class="hp" style="transform-origin:50% 100%;transform:translateY(${(1 - masuk) * 260}px) scale(${k.chip ? 0.945 : 1})"><div class="layar"><img src="${k.src}">${l}${sentuh}</div></div>${k.chip ? `<div class="chip"><span class="penting">${k.chip}</span></div>` : ''}`;
+    },
+    judulSaja(k) {
+      return `<div class="akhir" style="top:420px;color:inherit">
+        <div class="wajah" style="transform:scale(${pegas(k.t / 0.7)})">${pemandangan(k.panda, k.panggung, 560)}</div>
+        <p class="penting" style="font-size:96px">${k.judul[0]}</p><h1 class="penting" style="color:var(--ungu)">${k.judul[1]}</h1></div>`;
+    },
+    akhir(k) {
+      const muncul = (n) => `opacity:${jepit((k.t - n) / 0.25)};transform:scale(${0.6 + 0.4 * pegas((k.t - n) / 0.6)})`;
+      return `<div class="akhir"><div class="wajah" style="${muncul(0)}">${pemandangan(k.panda, k.panggung, 560)}</div>
+        <h1 class="penting" style="${muncul(0.2)}">Cilukata</h1>
+        <p class="penting" style="${muncul(0.45)}">${k.isiAkhir[0]}<br>${k.isiAkhir[1]}</p>
+        <div class="tombol penting" style="${muncul(0.8)}">${k.isiAkhir[2]}</div>
+        <div class="alamat penting" style="${muncul(1.1)}">cilukata-web.vercel.app</div></div>`;
+    },
+  };
+
+  async function gambar(k) {
+    latar(k.latar, k.T);
+    const isi = $('isi');
+    isi.innerHTML = JENIS[k.jenis](k);
+    // Pergantian adegan: isi masuk dari samping dengan cepat.
+    const u = k.lanjutan ? 1 : jepit(k.t / 0.22);
+    isi.style.transform = `translateX(${(1 - u) * (1 - u) * 90}px)`;
+    isi.style.opacity = u;
+    await Promise.all([...isi.querySelectorAll('img')].map((i) => i.decode().catch(() => {})));
+  }
+
+  /** Elemen penting yang keluar zona aman (x 0..1080, y 100..1700). Dipanggil sesudah animasi masuk selesai. */
+  function periksa() {
+    return [...document.querySelectorAll('.penting')].flatMap((e) => {
+      const r = e.getBoundingClientRect();
+      const luar = r.left < 20 || r.right > 1060 || r.top < 100 || r.bottom > 1700 || e.scrollWidth > e.clientWidth + 2;
+      return luar ? [`"${e.textContent.trim().slice(0, 40)}" keluar zona (${Math.round(r.left)},${Math.round(r.top)}-${Math.round(r.right)},${Math.round(r.bottom)})`] : [];
+    });
+  }
+</script>
+</body>
+</html>

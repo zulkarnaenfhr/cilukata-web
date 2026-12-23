@@ -130,6 +130,8 @@ self.addEventListener('fetch', (peristiwa) => {
   if (url.origin !== DASAR.origin) return;
   // Halaman cek mikrofon dan kebijakan privasi berdiri sendiri: jangan dijawab dengan kerangka aplikasi.
   if (url.href === alamat('cek-mikrofon.html') || url.href === alamat('privasi.html')) return;
+  // Rekaman suara: biarkan browser memintanya sendiri (Safari memutar audio lewat permintaan potongan/Range).
+  if (url.href.startsWith(alamat('suara/'))) return;
   if (url.href.startsWith(FOLDER_KAMUS)) {
     peristiwa.respondWith(url.href === INDEKS_KAMUS ? daftarIsiKamus(permintaan) : potonganKamus(permintaan));
     return;

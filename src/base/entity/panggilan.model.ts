@@ -26,8 +26,8 @@ export interface Tokoh {
   rambutPanjang: boolean;
   kacamata: boolean;
   panda: boolean;
-  /** Tinggi nada suara (1 = biasa). */
-  nada: number;
+  /** Jenis suara rekaman: wanita atau pria. */
+  suara: 'w' | 'p';
 }
 
 /** Satu giliran bicara tokoh. */
