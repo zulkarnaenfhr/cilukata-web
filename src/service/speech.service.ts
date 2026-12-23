@@ -14,6 +14,7 @@ export interface SuaraBrowser {
   lang: string;
   localService?: boolean;
   default?: boolean;
+  voiceURI?: string;
 }
 
 /** Satu ucapan (subset `SpeechSynthesisUtterance` yang kita isi). */
@@ -53,15 +54,29 @@ export interface PilihanSuara {
   batasMs?: number;
 }
 
-/** Kecepatan bicara: normal sedikit lebih lambat dari bawaan, pelan untuk melatih telinga. */
-export const KECEPATAN = { normal: 0.9, pelan: 0.55 } as const;
+/** Kecepatan bicara: normal sedikit lebih lambat dari bawaan, telepon untuk kalimat panjang Video Call, pelan untuk melatih telinga. */
+export const KECEPATAN = { normal: 0.9, telepon: 0.7, pelan: 0.55 } as const;
+
+/** Suara lelucon dan suara lama Apple: bunyinya tidak bisa dipakai belajar. */
+const SUARA_LELUCON = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|wobble|deranged|fred|good news|jester|hysterical|junior|kathy|organ|ralph|superstar|princess|trinoids|whisper|zarvox)$/i;
+/** Suara Eloquence (macOS/iOS): jelas seperti robot, hanya dipakai bila tidak ada yang lain. */
+const SUARA_ROBOT = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b|\.eloquence\./i;
+/** Penanda suara mutu tinggi pada nama atau alamat suara. */
+const SUARA_TINGGI = /premium|enhanced|natural|neural/i;
+
+/** Mutu sebuah suara: 0 tidak dipakai, 1 robot, 2 biasa, 3 tinggi. */
+function mutu(s: SuaraBrowser): number {
+  if (SUARA_LELUCON.test(s.name)) return 0;
+  if (SUARA_ROBOT.test(s.name) || SUARA_ROBOT.test(s.voiceURI ?? '')) return 1;
+  return SUARA_TINGGI.test(`${s.name} ${s.voiceURI ?? ''}`) ? 3 : 2;
+}
 
 /** Menyeragamkan kode bahasa: huruf kecil dan "-" (Android memakai "zh_CN"). */
 function seragam(kode: string): string {
   return kode.replace('_', '-').toLowerCase();
 }
 
-/** Memilih suara terbaik untuk kode bahasa; null bila tidak ada. Suara bawaan perangkat didahulukan dalam satu peringkat. */
+/** Memilih suara terbaik untuk kode bahasa; null bila tidak ada. Urutannya mutu, lalu daerah, lalu suara bawaan perangkat. */
 export function pilihSuara(daftar: readonly SuaraBrowser[], bahasa: string): SuaraBrowser | null {
   const target = seragam(bahasa);
   const dasar = target.split('-')[0]!;
@@ -69,7 +84,8 @@ export function pilihSuara(daftar: readonly SuaraBrowser[], bahasa: string): Sua
     const k = seragam(s.lang);
     if (k.split('-')[0] !== dasar) return -1;
     // Mandarin: jangan pakai Kanton (zh-HK, yue) dan jangan anggap suara "zh" polos sebagai pilihan utama.
-    if (dasar === 'zh' && (k === 'zh-hk' || k.startsWith('yue') || /cantonese|yue|粤/i.test(s.name))) return -1;
+    // Nama "Yue" saja bukan tanda Kanton: Apple punya suara Mandarin bernama Yue.
+    if (dasar === 'zh' && (k === 'zh-hk' || k.startsWith('yue') || /cantonese|粤/i.test(s.name))) return -1;
     if (k === target) return 3;
     if (dasar === 'zh' && k === 'zh-tw') return 2;
     if (dasar === 'en' && k === 'en-gb') return 2;
@@ -78,8 +94,8 @@ export function pilihSuara(daftar: readonly SuaraBrowser[], bahasa: string): Sua
   let terbaik: SuaraBrowser | null = null;
   let nilaiTerbaik = 0;
   for (const s of daftar) {
-    const n = peringkat(s) * 2 + (s.localService ? 1 : 0) + (s.default ? 0.5 : 0);
-    if (peringkat(s) > 0 && n > nilaiTerbaik) { terbaik = s; nilaiTerbaik = n; }
+    const n = mutu(s) * 100 + peringkat(s) * 2 + (s.localService ? 1 : 0) + (s.default ? 0.5 : 0);
+    if (peringkat(s) > 0 && mutu(s) > 0 && n > nilaiTerbaik) { terbaik = s; nilaiTerbaik = n; }
   }
   return terbaik;
 }
@@ -149,10 +165,10 @@ export class SpeechService implements SpeechPort {
   }
 
   /** Membuat ucapan siap bunyi. */
-  private siapkan(teks: string, bahasa: string, pelan: boolean): UcapanBrowser {
+  private siapkan(teks: string, bahasa: string, laju: number): UcapanBrowser {
     const u = this.buatUcapan(teks);
     u.lang = bahasa;
-    u.rate = pelan ? KECEPATAN.pelan : KECEPATAN.normal;
+    u.rate = laju;
     u.pitch = 1;
     u.volume = 1;
     const suara = pilihSuara(this.daftar, bahasa);
@@ -165,13 +181,13 @@ export class SpeechService implements SpeechPort {
     if (this.mesin && (this.mesin.speaking || this.mesin.pending)) this.mesin.cancel();
   }
 
-  speak(teks: string, opsi: { pelan?: boolean; bahasa?: string; nada?: number; selesai?: () => void } = {}): void {
+  speak(teks: string, opsi: { pelan?: boolean; santai?: boolean; bahasa?: string; selesai?: () => void } = {}): void {
     if (!this.mesin || teks.trim() === '') return;
     try {
       this.segarkan();
       this.bersihkan();
-      const u = this.siapkan(teks, this.bahasaUntuk(teks, opsi.bahasa), opsi.pelan === true);
-      if (opsi.nada !== undefined) u.pitch = opsi.nada;
+      const laju = opsi.pelan ? KECEPATAN.pelan : opsi.santai ? KECEPATAN.telepon : KECEPATAN.normal;
+      const u = this.siapkan(teks, this.bahasaUntuk(teks, opsi.bahasa), laju);
       // Selesai atau terputus sama-sama berarti tokoh sudah berhenti bicara.
       if (opsi.selesai) u.onend = u.onerror = opsi.selesai;
       this.mesin.speak(u);
@@ -189,7 +205,7 @@ export class SpeechService implements SpeechPort {
     try {
       this.segarkan();
       this.bersihkan();
-      for (const t of daftar) if (t.trim() !== '') this.mesin.speak(this.siapkan(t, this.bahasaUntuk(t, bahasa), false));
+      for (const t of daftar) if (t.trim() !== '') this.mesin.speak(this.siapkan(t, this.bahasaUntuk(t, bahasa), KECEPATAN.normal));
     } catch {
       // lihat `speak`
     }

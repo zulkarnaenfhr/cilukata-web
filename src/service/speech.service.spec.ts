@@ -67,6 +67,33 @@ describe('pilihSuara', () => {
   });
 });
 
+describe('pilihSuara: mutu suara', () => {
+  const lokal = { localService: true, default: true };
+  it('suara lelucon bawaan Apple tidak pernah dipakai, walau ditandai bawaan dan urutan pertama', () => {
+    const daftar = [S('Albert', 'en-US', lokal), S('Bad News', 'en-US', lokal), S('Zarvox', 'en-US', lokal), S('Samantha', 'en-US', { localService: true })];
+    expect(pilihSuara(daftar, 'en-US')?.name).toBe('Samantha');
+    expect(pilihSuara([S('Albert', 'en-US', lokal)], 'en-US')).toBeNull();
+  });
+
+  it('suara robot Eloquence (Eddy, Flo, dan lainnya) kalah dari suara biasa', () => {
+    expect(pilihSuara([S('Eddy (Chinese (China mainland))', 'zh-CN', lokal), S('Tingting', 'zh-CN', { localService: true })], 'zh-CN')?.name).toBe('Tingting');
+    expect(pilihSuara([S('Flo (Japanese (Japan))', 'ja-JP', lokal), S('Kyoko', 'ja-JP', { localService: true })], 'ja-JP')?.name).toBe('Kyoko');
+  });
+
+  it('suara robot tetap dipakai bila hanya itu yang ada, tetapi tidak mengalahkan daerah cadangan yang biasa', () => {
+    const eddy = S('Eddy (Chinese (China mainland))', 'zh-CN', lokal);
+    expect(pilihSuara([eddy], 'zh-CN')?.name).toBe(eddy.name);
+    expect(pilihSuara([eddy, S('Meijia', 'zh-TW')], 'zh-CN')?.name).toBe('Meijia');
+  });
+
+  it('suara mutu tinggi didahulukan (Premium, Enhanced, Natural), dikenali juga dari voiceURI', () => {
+    const biasa = S('Tingting', 'zh-CN', lokal);
+    expect(pilihSuara([biasa, S('Lilian (Premium)', 'zh-CN', { localService: true })], 'zh-CN')?.name).toBe('Lilian (Premium)');
+    expect(pilihSuara([biasa, S('Microsoft Xiaoxiao Online (Natural) - Chinese', 'zh-CN')], 'zh-CN')?.name).toContain('Xiaoxiao');
+    expect(pilihSuara([biasa, S('Yue', 'zh-CN', { localService: true, voiceURI: 'com.apple.voice.enhanced.zh-CN.Yue' })], 'zh-CN')?.name).toBe('Yue');
+  });
+});
+
 describe('SpeechService: daftar suara dan voiceschanged', () => {
   it('daftar sudah ada: siap seketika; hasVoice sesuai isi', async () => {
     const s = buat(new MesinPalsu(SEMUA));
@@ -157,13 +184,15 @@ describe('SpeechService: membaca', () => {
     expect(mesin.dibatalkan).toBe(2);
   });
 
-  it('nada dan pemberitahuan selesai bicara (Video Call): selesai atau terputus sama-sama memanggilnya', () => {
+  it('Video Call (santai): lebih lambat dari normal dan nada suara asli; selesai atau terputus sama-sama memanggil', () => {
     const mesin = new MesinPalsu(SEMUA);
     const s = buat(mesin);
     let selesai = 0;
-    s.speak('你好', { nada: 1.15, selesai: () => { selesai++; } });
+    s.speak('你好', { santai: true, selesai: () => { selesai++; } });
     const u = mesin.diucapkan.at(-1)!;
-    expect(u.pitch).toBe(1.15);
+    expect(u).toMatchObject({ rate: KECEPATAN.telepon, pitch: 1 });
+    expect(KECEPATAN.telepon).toBeLessThan(0.8);
+    expect(KECEPATAN.telepon).toBeGreaterThan(KECEPATAN.pelan);
     u.onend!();
     u.onerror!();
     expect(selesai).toBe(2);

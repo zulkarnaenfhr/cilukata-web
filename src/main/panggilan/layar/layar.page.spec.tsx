@@ -53,7 +53,7 @@ function sampaiSelesai(sesi: Sesi, akar: HTMLElement): number {
 }
 
 describe('layar telepon: berdering dan giliran', () => {
-  it('berdering menyebut nama dan topik, lalu kalimat pertama dibacakan dengan nada tokoh', async () => {
+  it('berdering menyebut nama dan topik, lalu kalimat pertama dibacakan santai', async () => {
     const sesi = sesiUji();
     const { akar } = await bukaAlamat(sesi, '/panggilan/lina/b1');
     expect(akar.querySelector('h1')!.textContent).toBe('Li Na · 李娜');
@@ -62,7 +62,7 @@ describe('layar telepon: berdering dan giliran', () => {
     expect(sesi.suara.catatan.filter((c) => c.startsWith('speak:'))).toEqual([]);
     majuWaktu(1800);
     expect(sesi.suara.catatan).toContain(`speak:${ucapan(akar)}`);
-    expect(sesi.suara.nada).toBe(1.15);
+    expect(sesi.suara.santai).toBe(true);
     expect(akar.querySelector('.tokoh')!.getAttribute('data-bicara')).toBe('ya');
     expect(tombolBerteks(akar, 'Bantuan')!.disabled).toBe(true);
     selesaiBicara(sesi);

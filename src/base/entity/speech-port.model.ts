@@ -9,7 +9,7 @@ export interface SpeechPort {
   /** Browser punya mesin suara sama sekali. */
   readonly supported: boolean;
   /** Membaca teks; `pelan` untuk kecepatan lambat. Harus dipanggil dari ketukan pengguna (aturan iOS Safari). */
-  speak(teks: string, opsi?: { pelan?: boolean; bahasa?: string; nada?: number; selesai?: () => void }): void;
+  speak(teks: string, opsi?: { pelan?: boolean; santai?: boolean; bahasa?: string; selesai?: () => void }): void;
   /** Membaca otomatis saat soal muncul (hanya bila diizinkan). */
   speakAuto(teks: string, bahasa?: string): void;
   /** Membaca beberapa teks berurutan (percakapan). */

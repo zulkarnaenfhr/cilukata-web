@@ -44,7 +44,7 @@ export interface BahanTelepon {
 
 /** Perkiraan lama bacaan (md), dipakai bila browser tidak memberi tahu bahwa suaranya selesai. */
 function perkiraanBaca(teks: string, inggris: boolean): number {
-  const isi = inggris ? teks.split(/\s+/).length * 0.45 : [...teks].length * 0.32;
+  const isi = inggris ? teks.split(/\s+/).length * 0.6 : [...teks].length * 0.45;
   return Math.round((4 + isi) * 1000);
 }
 
@@ -152,7 +152,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
       tunda(JEDA_TANPA_SUARA, usai);
       return;
     }
-    session.speech.speak(teksSuara(g.hz), { bahasa: bahasa.voiceLanguage, nada: tokoh.nada, selesai: usai });
+    session.speech.speak(teksSuara(g.hz), { bahasa: bahasa.voiceLanguage, santai: true, selesai: usai });
     tunda(perkiraanBaca(teksSuara(g.hz), inggris), usai);
   };
 
@@ -263,7 +263,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   /** Mendengar lagi kalimat tokoh. */
   const ulang = (): void => {
     batalkanMik();
-    if (giliran) session.speech.speak(teksSuara(giliran.hz), { bahasa: bahasa.voiceLanguage, nada: tokoh.nada });
+    if (giliran) session.speech.speak(teksSuara(giliran.hz), { bahasa: bahasa.voiceLanguage, santai: true });
   };
 
   /** Lanjut ke babak berikutnya. */
