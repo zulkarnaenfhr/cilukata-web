@@ -1,0 +1,24 @@
+/* Gaya komponen desa: gerak kalem tokoh dan latar. Warna gambar ada di data SVG. */
+.desa { display: block; flex: none; overflow: visible; }
+.desa__latar { width: 100%; height: 100%; overflow: hidden; }
+.desa__tokoh { animation: desa-napas 4.5s ease-in-out infinite; }
+.desa .kd { animation: desa-kedip 5s infinite; transform-box: fill-box; transform-origin: center; }
+.desa .bc { animation: desa-ucap 0.42s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.desa .kuping { animation: desa-kuping 6s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+.desa .ayun { animation: desa-ayun 5s ease-in-out infinite; transform-box: fill-box; transform-origin: top center; }
+.desa .pendar { animation: desa-pendar 3.5s ease-in-out infinite alternate; }
+.desa .kilau { animation: desa-kilau 4s ease-in-out infinite alternate; }
+.desa .awan { animation: desa-awan 18s ease-in-out infinite alternate; }
+.desa .uap { animation: desa-uap 3.2s ease-in-out infinite; }
+@keyframes desa-napas { 50% { transform: translateY(-3px); } }
+@keyframes desa-kedip { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes desa-ucap { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+@keyframes desa-kuping { 0%, 84%, 100% { transform: rotate(0); } 89% { transform: rotate(-7deg); } 94% { transform: rotate(3deg); } }
+@keyframes desa-ayun { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes desa-pendar { from { opacity: 0.25; } to { opacity: 0.6; } }
+@keyframes desa-kilau { from { transform: translateX(-10px); opacity: 0.35; } to { transform: translateX(10px); opacity: 0.9; } }
+@keyframes desa-awan { from { transform: translateX(-18px); } to { transform: translateX(26px); } }
+@keyframes desa-uap { 0% { transform: translateY(4px); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(-10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .desa, .desa * { animation: none !important; }
+}

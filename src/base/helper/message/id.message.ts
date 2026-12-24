@@ -49,6 +49,17 @@ export const PESAN = {
   'bahasa.caraBaca': 'Cara baca',
 
   // ---- peta belajar ----
+  'belajar.lanjutkan': 'Lanjutkan pelajaran',
+  'belajar.lanjutkan.aria': 'Lanjutkan pelajaran, {judul}',
+  'belajar.tambahan': 'Latihan tambahan',
+  'belajar.ulang': 'Ulang {n}',
+  'belajar.tingkat.ket': '{tempat} · {selesai} dari {total} pelajaran',
+  'desa.tempat.kura': 'Sekolah Kuku',
+  'desa.tempat.kucing': 'Kedai Mimi',
+  'desa.tempat.monyet': 'Pasar Momo',
+  'desa.tempat.kelinci': 'Taman Lili',
+  'desa.tempat.beruang': 'Rumah Bobo',
+  'desa.tempat.katak': 'Panggung Koko',
   'peta.judul': 'Peta belajar',
   'peta.belajar': 'Belajar:',
   'peta.bahasa': 'Bahasa yang dipelajari',
@@ -72,9 +83,6 @@ export const PESAN = {
   'peta.lompat.judul': 'Lompat ke sini?',
   'peta.lompat.isi': 'Kamu akan melewati {jumlah} pelajaran dan langsung mulai "{judul}". Yang dilewati tidak memberi XP, tetapi tetap bisa dikerjakan kapan saja.',
   'peta.lompat.ya': 'Ya, lompat',
-  'peta.main': 'Main',
-  'peta.main.aria': 'Main, {judul}',
-  'peta.keSaatIni': 'Ke pelajaran saat ini',
   'peta.semuaSelesai': 'Semua kata sudah ketahuan. Mau ulangi yang mana?',
 
   // ---- status pelajaran ----
@@ -143,7 +151,6 @@ export const PESAN = {
   'stiker.album.ket': 'Selesaikan pelajaran untuk dapat stiker berikutnya.',
   'stiker.album.punya': '{nama}, punya {n}',
   'stiker.album.belum': 'Stiker belum didapat',
-  'peta.ayo': 'Ayo!',
   'peta.ringkasan.berikut': 'Pelajaran berikutnya',
   'peta.ringkasan.lanjut': 'Lanjut belajar',
   'stiker.nama.bambu': 'Tunas bambu',

@@ -1,5 +1,5 @@
 /* Gaya komponen kartu-bagian. Warna hanya lewat variabel tema. */
-.bagian { margin: 20px 16px 6px; padding: 18px; border-radius: 20px; background: var(--teks); color: var(--putih); position: relative; overflow: hidden; }
+.bagian { margin: -20px 16px 8px; padding: 18px; border-radius: 20px; background: var(--teks); color: var(--putih); position: relative; overflow: hidden; }
 .bagian__atas { display: flex; align-items: center; gap: 8px; }
 .bagian__judul { color: var(--aksi); font-weight: 800; font-size: 14px; }
 .bagian__tingkat { background: var(--aksi); color: var(--teks); font-size: 12px; font-weight: 900; border-radius: 999px; padding: 3px 8px; flex: none; white-space: nowrap; }

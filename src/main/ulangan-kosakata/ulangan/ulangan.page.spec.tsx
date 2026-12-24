@@ -1,7 +1,7 @@
 // Tes alur ulangan kosakata: tombol di peta, sesi, kartu yang lupa kembali, dan jatah habis.
 import { screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { bukaAlamat, klik, sesiKecil, tutupSemua } from '@base/helper/testing/main-soal.testing';
+import { bukaAlamat, ketuk, klik, sesiKecil, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import type { Exercise } from '@base/entity/course.model';
 
 afterEach(tutupSemua);
@@ -19,7 +19,8 @@ describe('Ulangan kosakata', () => {
 
     sesi.progress.finish({ id: 't-1' }, 10);
     const peta = await bukaAlamat(sesi, '/peta');
-    klik(peta.akar, 'Ulangan kosakata · 2 kartu');
+    expect(peta.akar).toBeTruthy();
+    ketuk(screen.getByRole('button', { name: 'Ulangan kosakata · 2 kartu' }));
     await waitFor(() => expect(window.location.hash).toBe('#/ulangan'));
 
     const { akar } = await bukaAlamat(sesi, '/ulangan');

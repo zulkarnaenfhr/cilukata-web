@@ -18,8 +18,6 @@ body {
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--aksi); outline-offset: 2px; }
 .hanzi { font-family: var(--huruf-hanzi); }
-/* Gerak kalem bersama (tokoh, latar); mati bila pengguna mengurangi gerak. */
-@media (prefers-reduced-motion: reduce) { .latar-desa *, .tokoh-desa * { animation: none !important; } }
 :root[data-bahasa='japanese'] .hanzi { font-family: var(--huruf-jepang); }
 .teks-kedua { color: var(--teks-kedua); }
 #app { min-height: 100dvh; }

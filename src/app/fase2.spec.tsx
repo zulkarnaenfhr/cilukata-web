@@ -87,10 +87,10 @@ describe('data belajar fase 2', () => {
     klik(dua.akar, 'Lanjut');
     expect(dua.akar.querySelector('.hasil')).not.toBeNull();
     expect(sesi.progress.mistakes['zh:alur']?.wrong).toBe(2);
-    const peta = await bukaAlamat(sesi, '/peta');
-    expect(peta.akar.querySelector('.kartu-ujian')).not.toBeNull();
+    await bukaAlamat(sesi, '/peta');
     expect(screen.getByRole('button', { name: 'Buku kesalahan, 1 soal' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Ulangan kosakata · 1 kartu' })).toBeTruthy();
     expect(sesi.library.semuaKartu().map((k) => [k.word, k.asal])).toEqual([['人', 'materi']]);
+    expect((await bukaAlamat(sesi, '/unit/u1')).akar.querySelector('.kartu-ujian')).not.toBeNull();
   });
 });

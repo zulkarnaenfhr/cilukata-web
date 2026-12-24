@@ -28,6 +28,8 @@ export const RUTE_BAWAAN = '/peta';
 /** Daftar rute: peta belajar (Beranda), video call, kamus, menulis, profil, panduan unit, dan pelajaran. */
 export const RUTE_APLIKASI: readonly Rute[] = [
   { pola: '/peta', tampil: () => <PetaPage /> },
+  { pola: '/peta/:bagian', tampil: (param) => <PetaPage bagian={param.bagian ?? ''} /> },
+  { pola: '/unit/:unit', tampil: (param) => <PetaPage unit={param.unit ?? ''} /> },
   { pola: '/panggilan', tampil: () => <HubPanggilanPage /> },
   { pola: '/panggilan/:tokoh/:topik', tampil: (param) => <LayarPanggilanPage tokoh={param.tokoh ?? ''} topik={param.topik ?? ''} /> },
   { pola: '/panggilan/:tokoh/:topik/:babak', tampil: (param) => <LayarPanggilanPage tokoh={param.tokoh ?? ''} topik={param.topik ?? ''} babak={param.babak ?? ''} /> },

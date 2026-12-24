@@ -39,18 +39,12 @@ describe('aturan tata letak (CSS)', () => {
     expect(css).toMatch(/\.alih\s*\{[^}]*min-height:\s*44px/);
   });
 
-  it('ponsel miring: statistik dan banner ikut tergulir, bilah Main satu baris, navigasi diringkas', () => {
+  it('ponsel miring: statistik dan banner ikut tergulir, navigasi diringkas', () => {
     expect(pendek).toMatch(/\.peta__kolom\s*\{[^}]*overflow-y:\s*auto/);
     expect(pendek).toMatch(/\.peta__gulir\s*\{[^}]*overflow:\s*visible/);
     expect(pendek).toMatch(/\.peta__bawah\s*\{[^}]*position:\s*sticky/);
-    expect(pendek).toMatch(/\.main-bar\s*\{[^}]*flex-direction:\s*row/);
     expect(pendek).toMatch(/\.navigasi__butir\s*\{[^}]*flex-direction:\s*row;[^}]*height:\s*44px/);
     expect(pendek).toMatch(/--tinggi-isi:\s*calc\(100dvh - 46px/);
-  });
-
-  it('judul pelajaran panjang tidak mendorong tombol bilah Main keluar layar', () => {
-    expect(css).toMatch(/\.main-bar__main\s*\{[^}]*min-width:\s*0/);
-    expect(css).toMatch(/\.main-bar__main small\s*\{[^}]*overflow:\s*hidden/);
   });
 
   it('ponsel miring: lekukan layar (kiri-kanan) tidak menutupi Video Call, peta, dan navigasi', () => {
@@ -160,7 +154,7 @@ describe('pemakaian pertama: pilih mode', () => {
     await act(async () => { pilihan(akar, awal).click(); });
     await tunggu(30);
     expect(sesi.modes.mode).toBe(mode);
-    expect(akar.querySelector('[data-pelajaran]')).not.toBeNull();
+    expect(akar.querySelector('.tingkat__baris')).not.toBeNull();
   });
 
   it('pilihan yang menyebut mikrofon ada di kartu Dewasa sebelum dipilih', async () => {

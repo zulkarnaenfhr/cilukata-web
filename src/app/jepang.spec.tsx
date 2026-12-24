@@ -144,10 +144,13 @@ describe('layar', () => {
       clearCourseCache();
       const sesi = sesiJepang(null);
       sesi.tampilan.pilih(bahasa);
-      const { akar } = await bukaAlamat(sesi, '/peta');
+      const unit = materiNyata('japanese').sections.flatMap((s) => s.units);
+      const dialog = allLessons(materiNyata('japanese')).find((l) => l.subtitle === 'Berangkat sekolah')!;
+      const bukaUnit = (id: string) => bukaAlamat(sesi, `/unit/${id}`);
+      let { akar } = await bukaUnit(unit[0]!.id);
       const teks = [...akar.querySelectorAll('.kartu-pelajaran__judul')].map((e) => e.textContent);
       expect(teks.slice(0, 2)).toEqual(judul);
-      const dialog = allLessons(materiNyata('japanese')).find((l) => l.subtitle === 'Berangkat sekolah')!;
+      ({ akar } = await bukaUnit(unit.find((u) => u.lessons.some((l) => l.id === dialog.id))!.id));
       fireEvent.click(akar.querySelector(`[data-pelajaran="${dialog.id}"]`)!);
       expect(document.body.textContent).toContain(percakapan);
       if (bahasa === 'en') expect(document.body.textContent).not.toContain('Berangkat sekolah');
@@ -165,9 +168,12 @@ describe('layar', () => {
   it('peta: hanya bagian N2 dan N1 yang berlabel beta', async () => {
     const bagian = (n: number, level: string) => `@bagian ja-s${n} | Bagian ${n} · ${level} | か | s | ${level}\n@unit ja-b${n} | u | Unit ${level}\n@kata K\nやま | gunung\nかわ | sungai\n`;
     const teks = ['N5', 'N3', 'N2', 'N1'].map((level, i) => bagian(i + 1, level)).join('');
-    const { akar } = await bukaAlamat(sesiJepang(bangunKursus([{ nama: '01.txt', teks }]) as Course), '/peta');
-    expect([...akar.querySelectorAll('.bagian')].map((b) => `${b.getAttribute('aria-label')} ${b.querySelector('.bagian__beta')?.textContent ?? '-'}`))
-      .toEqual(['Bagian 1 · N5 -', 'Bagian 2 · N3 -', 'Bagian 3 · N2 beta', 'Bagian 4 · N1 beta']);
+    const kursus = bangunKursus([{ nama: '01.txt', teks }]) as Course;
+    const sesi = sesiJepang(kursus);
+    const { akar } = await bukaAlamat(sesi, '/peta');
+    expect([...akar.querySelectorAll('.tingkat__baris strong')].map((b) => b.querySelector('.tingkat__beta')?.textContent ?? '-')).toEqual(['-', '-', 'beta', 'beta']);
+    const n1 = await bukaAlamat(sesi, `/peta/${kursus.sections[3]!.id}`);
+    expect(n1.akar.querySelector('.bagian__beta')?.textContent).toBe('beta');
   });
 
   it('tentang: materi Jepang ditulis AI, belum dicek penutur asli, N2 dan N1 beta', async () => {

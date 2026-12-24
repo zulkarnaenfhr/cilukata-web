@@ -123,9 +123,11 @@ describe('layar utama dalam bahasa Inggris', () => {
   });
 
   it('peta: nama bagian, unit, dan pelajaran diterjemahkan; panel mulai memakai label Inggris', async () => {
-    const { akar } = await bukaAlamat(sesiInggris(), '/peta');
-    expect(akar.textContent).toContain('Part 1 · Foundations');
-    expect(akar.textContent).toContain('The Four Tones');
+    const sesi = sesiInggris();
+    const bagian = (await sesi.course()).sections[0]!;
+    expect((await bukaAlamat(sesi, '/peta')).akar.textContent).toContain('Part 1 · Foundations');
+    expect((await bukaAlamat(sesi, `/peta/${bagian.id}`)).akar.textContent).toContain('The Four Tones');
+    const { akar } = await bukaAlamat(sesi, `/unit/${bagian.units[0]!.id}`);
     await act(async () => { ketuk(akar.querySelector('[data-pelajaran]')); });
     expect(akar.querySelector('.mulai__unit')!.textContent).toBe('Unit 1 · Mandarin Sounds: Pinyin');
   });

@@ -45,6 +45,17 @@ export const PESAN_EN = {
   'bahasa.caraBaca': 'Pronunciation',
 
   // ---- peta belajar ----
+  'belajar.lanjutkan': 'Continue lesson',
+  'belajar.lanjutkan.aria': 'Continue lesson, {judul}',
+  'belajar.tambahan': 'More practice',
+  'belajar.ulang': 'Review {n}',
+  'belajar.tingkat.ket': '{tempat} · {selesai} of {total} lessons',
+  'desa.tempat.kura': 'Kuku\'s School',
+  'desa.tempat.kucing': 'Mimi\'s Café',
+  'desa.tempat.monyet': 'Momo\'s Market',
+  'desa.tempat.kelinci': 'Lili\'s Park',
+  'desa.tempat.beruang': 'Bobo\'s House',
+  'desa.tempat.katak': 'Koko\'s Stage',
   'peta.judul': 'Learning map',
   'peta.belajar': 'Learning:',
   'peta.bahasa': 'Language you are learning',
@@ -68,9 +79,6 @@ export const PESAN_EN = {
   'peta.lompat.judul': 'Jump here?',
   'peta.lompat.isi': 'Lessons you will skip: {jumlah}. You will go straight to "{judul}". Skipped lessons give no XP, but you can still do them any time.',
   'peta.lompat.ya': 'Yes, jump',
-  'peta.main': 'Play',
-  'peta.main.aria': 'Play, {judul}',
-  'peta.keSaatIni': 'Go to my current lesson',
   'peta.semuaSelesai': 'You found every word! Which one do you want to do again?',
 
   // ---- status pelajaran ----
@@ -139,7 +147,6 @@ export const PESAN_EN = {
   'stiker.album.ket': 'Finish a lesson to get your next sticker.',
   'stiker.album.punya': '{nama}, you have {n}',
   'stiker.album.belum': 'Sticker not collected yet',
-  'peta.ayo': 'Go!',
   'peta.ringkasan.berikut': 'Next lesson',
   'peta.ringkasan.lanjut': 'Keep learning',
   'stiker.nama.bambu': 'Bamboo shoot',

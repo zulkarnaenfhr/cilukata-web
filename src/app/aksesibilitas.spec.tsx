@@ -97,9 +97,11 @@ describe('aksesibilitas dasar semua halaman', () => {
   });
 
   it('daftar peta: semua kartu pelajaran adalah tombol bernama lengkap dengan statusnya', async () => {
-    const { akar } = await bukaAlamat(sesiUji(), '/peta');
+    const sesi = sesiUji();
+    const unit = (await sesi.course()).sections[0]!.units[0]!;
+    const { akar } = await bukaAlamat(sesi, `/unit/${encodeURIComponent(unit.id)}`);
     const kartu = [...akar.querySelectorAll<HTMLElement>('[data-pelajaran]')];
-    expect(kartu.length).toBeGreaterThan(100);
+    expect(kartu).toHaveLength(unit.lessons.length);
     expect(kartu.every((k) => /, (selesai|sekarang|terbuka|dilewati|terkunci)/.test(k.getAttribute('aria-label') ?? ''))).toBe(true);
   });
 

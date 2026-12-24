@@ -1,11 +1,10 @@
-// Halaman Peta belajar: kartu tiap Bagian, spanduk unit yang menempel di atas saat digulir, kartu pelajaran,
-// dan satu tombol "Main" di bawah. Di layar lebar (>= 900 px) daftar di kiri dan panel mulai di kanan,
-// di layar sempit panel menjadi lembar bawah. Padanan `HomeView` di iOS, termasuk
-// ajakan tes penempatan, kartu ujian akhir
-// unit, serta tombol Buku kesalahan dan Ulangan kosakata. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
-import { Ikon, Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
+// Halaman Belajar, tiga tingkatan dalam satu komponen: beranda (lanjutkan pelajaran, latihan tambahan, daftar tingkat),
+// satu tingkat (`/peta/:bagian`, daftar unit di "tempat" hewan tuan rumahnya), dan satu unit (`/unit/:unit`, daftar
+// pelajaran). Di layar lebar (>= 900 px) daftar di kiri dan panel mulai di kanan; di layar sempit panel menjadi
+// lembar bawah. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
+import { BatangKemajuan, Ikon, Kartu, LatarDesa, Panda, Peringatan, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
 import { KartuPemberitahuan, KotakTanya } from '@base/components/molecules';
-import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, AlbumStiker, PanelMulai, PemberitahuanAplikasi, RingkasanPeta, type ButirPelajaran } from '@base/components/organisms';
+import { BilahStatistik, DaftarUnit, KartuBagian, AlbumStiker, PanelMulai, PemberitahuanAplikasi, RingkasanPeta, type ButirPelajaran } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templates';
 import { allLessons, isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
@@ -21,8 +20,9 @@ import { tampilkanAjakan } from '@service/placement.service';
 import { albumStiker, stikerUntuk } from '@service/stiker.service';
 import { entriBuku } from '@service/review.service';
 import { kataUlangan } from '@service/vocab-review.service';
-import { Fragment, useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
 import { PilihBahasa } from './pilih-bahasa.component';
+import { TUAN_RUMAH } from './warga.constant';
 import './peta.page.css';
 
 /** Pelajaran yang sedang dipilih beserta unit dan warnanya. */
@@ -39,19 +39,22 @@ function nilaiUjian(terbaik: number | undefined): string {
 }
 
 /** Halaman peta: memuat materi dulu (lewat resolver), lalu menggambar isinya. */
-export function PetaPage() {
+export function PetaPage(props: { bagian?: string; unit?: string }) {
   const session = useSession();
   const course = usePemuat(() => resolvePeta(session), [session]);
-  return course ? <PetaIsi course={course} /> : <PenandaMemuat />;
+  return course ? <PetaIsi course={course} {...props} /> : <PenandaMemuat />;
 }
 
 /** Isi peta setelah materi siap. */
-function PetaIsi({ course }: { course: Course }) {
+function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; bagian?: string; unit?: string }) {
   const session = useSession();
   const router = useRouter();
   const progress = session.progress;
   const versi = useLangganan(progress);
-  const akar = useHalaman<HTMLElement>(pesan('peta.judul'));
+  const semuaUnit = course.sections.flatMap((s) => s.units);
+  const unit = semuaUnit.find((u) => u.id === idUnit);
+  const bagian = course.sections.find((s) => (unit ? s.units.includes(unit) : s.id === idBagian));
+  const akar = useHalaman<HTMLElement>(unit ? label(unit.subtitle) : bagian ? label(bagian.title) : pesan('peta.judul'));
   const [dipilih, setDipilih] = useState<Pilihan | null>(null);
   const { tanya, dialog } = useTanya();
   const pwa = usePwa();
@@ -68,16 +71,15 @@ function PetaIsi({ course }: { course: Course }) {
     [...(akar.current?.querySelectorAll<HTMLElement>('[data-pelajaran]') ?? [])].find((k) => k.dataset.pelajaran === id) ?? null, [akar]);
 
   /** Menggulir ke sebuah pelajaran (bila browser mendukung). */
-  const keKartu = useCallback((lesson: Lesson, halus = true): void => {
+  const keKartu = useCallback((lesson: Lesson): void => {
     const kartu = cariKartu(lesson.id);
-    if (kartu && typeof kartu.scrollIntoView === 'function') kartu.scrollIntoView({ block: 'center', behavior: halus ? 'smooth' : 'instant' });
+    if (kartu && typeof kartu.scrollIntoView === 'function') kartu.scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [cariKartu]);
 
-  // Peta dibuka di pelajaran sekarang; untuk pelajar baru yang masih di pelajaran pertama tetap di atas supaya
-  // sapaan terlihat. Sesudah tes penempatan peta digulir ke tempat mulai yang baru.
+  // Daftar pelajaran sebuah unit dibuka di pelajaran sekarang.
   useEffect(() => {
     const sekarang = progress.currentLesson();
-    if (sekarang && (!progress.isNewLearner || sekarang.id !== allLessons(course)[0]?.id)) keKartu(sekarang, false);
+    if (unit && sekarang && sekarang.id !== unit.lessons[0]?.id) keKartu(sekarang);
   }, []);
 
   // Panel yang baru dibuka menerima fokus pada judulnya.
@@ -108,82 +110,146 @@ function PetaIsi({ course }: { course: Course }) {
   /** "Mulai dari bagian ini": tanya dulu, lalu pelajaran pertama bagian itu menjadi "Sekarang". */
   const mulaiDariBagian = useCallback(async (judul: string, tingkat: string, pertama: Lesson): Promise<void> => {
     const setuju = await tanya({ judul: pesan('peta.mulaiBagian.judul', { bagian: judul }), pesan: pesan('peta.mulaiBagian.isi', { tingkat }), ya: pesan('peta.mulaiBagian.ya') });
-    if (setuju) { progress.jump(pertama); keKartu(pertama); }
-  }, [tanya, progress, keKartu]);
+    if (setuju) progress.jump(pertama);
+  }, [tanya, progress]);
 
   const pilih = useCallback((p: Pilihan) => setDipilih(p), []);
   // Jumlah soal buku yang bisa ditampilkan (bahasa dan mode ini).
   const jumlahSalah = useMemo(() => entriBuku(progress.mistakes, course).length, [course, versi, progress]);
   // Kartu ulangan kosakata yang menunggu.
   const jumlahUlang = useMemo(() => progress.vocabWaiting(kataUlangan(course, progress)).length, [course, versi, progress]);
-  const pelajarBaru = progress.isNewLearner;
-
-  // Daftar bagian dan unit: dibuat ulang hanya bila kemajuan atau materi berubah, bukan tiap kali panel dibuka.
-  const daftar = useMemo(() => {
-    let nomorUnit = 0;
-    return (
-      <>
-        <PilihBahasa bahasa={session.language} onPilih={(b) => { if (session.language !== b) { session.setLanguage(b); router.go('/peta'); } }} />
-        <PemberitahuanAplikasi {...pwa} pembaruan={false} />
-        {tampilkanAjakan(course, progress) ? (
-          <KartuPemberitahuan
-            ringkas judul={pesan('tes.ajakan.judul')}
-            aksi={{ teks: pesan('tes.ajakan.tombol'), onKlik: () => router.go('/tes-penempatan') }}
-            onTutup={() => progress.dismissPlacement()} labelTutup={pesan('tes.ajakan.tutup')}
-          />
-        ) : null}
-        <a className="peta__simak" href="#/menyimak">
-          <Ikon nama="speaker" ukuran={28} />
-          <span><strong>{pesan('simak.judul')}</strong><span className="teks-kedua">{pesan('simak.ajakan')}</span></span>
-        </a>
-        {session.language === 'mandarin' ? (
-          <a className="peta__simak" href="#/nada">
-            <Ikon nama="musik" ukuran={28} />
-            <span><strong>{pesan('nada.judul')}</strong><span className="teks-kedua">{pesan('nada.ajakan')}</span></span>
-          </a>
-        ) : null}
-        {pelajarBaru ? <div className="sapaan"><Panda ukuran={76} /><p className="judul">{pesan('peta.sapaan')}</p></div> : null}
-        {course.sections.map((bagian) => {
-          const semua = bagian.units.flatMap((u) => u.lessons);
-          const pertama = semua[0];
-          const terkunci = pertama ? !progress.isUnlocked(pertama) : false;
-          return (
-            <Fragment key={bagian.id}>
-              <KartuBagian
-                judul={label(bagian.title)} tingkat={bagian.level && label(bagian.level)} beta={tingkatBeta(bagian.level)} subjudul={label(bagian.subtitle)}
-                selesai={semua.filter((l) => progress.isCompleted(l)).length} total={semua.length}
-                hiasan={bagian.zh && session.language !== 'english' ? bagian.zh : undefined}
-                onMulaiDariSini={terkunci && bagian.level && pertama ? () => { void mulaiDariBagian(label(bagian.title), label(bagian.level!), pertama); } : undefined}
-              />
-              {bagian.units.map((unit) => {
-                const warna = warnaUnit(nomorUnit++);
-                const butir: ButirPelajaran[] = unit.lessons.map((lesson) => ({
-                  lesson, status: progress.status(lesson), kata: kataIntip(lesson),
-                  stiker: progress.isCompleted(lesson) ? stikerUntuk(progress.posisi(lesson)) : undefined,
-                }));
-                return (
-                  <DaftarUnit
-                    key={unit.id} nama={label(unit.title)} zh={unit.zh === label(unit.subtitle) ? undefined : unit.zh} judul={label(unit.subtitle)} warna={warna}
-                    selesai={progress.completedCount(unit)} butir={butir} pelajarBaru={pelajarBaru}
-                    onPilih={(lesson) => pilih({ lesson, unit, warna })}
-                    ujian={ujianTersedia(unit, progress) ? {
-                      nilai: nilaiUjian(progress.examBest[unit.id]), lulus: lulusUjian(progress.examBest[unit.id] ?? 0),
-                      onBuka: () => router.go(`/ujian/${encodeURIComponent(unit.id)}`),
-                    } : undefined}
-                    onPanduan={unit.guide && unit.guide.length > 0 ? () => router.go(`/panduan/${encodeURIComponent(unit.id)}`) : undefined}
-                  />
-                );
-              })}
-            </Fragment>
-          );
-        })}
-        {progress.currentLesson() ? <p className="peta__penutup">{pesan('peta.penutup')}</p> : null}
-      </>
-    );
-    // `versi` berubah tiap kemajuan berubah; `progress` dibaca langsung di atas.
-  }, [course, versi, session, router, pilih, mulaiDariBagian, pelajarBaru, progress, session.tampilan.bahasa, pwa.petunjukPasang, pwa.caraPasang]);
 
   const sekarang = progress.currentLesson();
+  const unitSekarang = sekarang && semuaUnit.find((u) => u.lessons.some((l) => l.id === sekarang.id));
+  const selesaiDari = (semua: Lesson[]): number => semua.filter((l) => progress.isCompleted(l)).length;
+
+  /** Beranda: lanjutkan, latihan tambahan, dan daftar tingkat. */
+  const beranda = () => (
+    <>
+      <div className="belajar__panggung">
+        <LatarDesa tempat="taman" />
+        <div className="belajar__warga"><TokohDesa nama="kura" ukuran={72} tunda={1} /><TokohDesa nama="kucing" ukuran={84} /><TokohDesa nama="monyet" ukuran={74} tunda={2} /></div>
+      </div>
+      <PilihBahasa bahasa={session.language} onPilih={(b) => { if (session.language !== b) { session.setLanguage(b); router.go('/peta'); } }} />
+      <PemberitahuanAplikasi {...pwa} pembaruan={false} />
+      {tampilkanAjakan(course, progress) ? (
+        <KartuPemberitahuan
+          ringkas judul={pesan('tes.ajakan.judul')}
+          aksi={{ teks: pesan('tes.ajakan.tombol'), onKlik: () => router.go('/tes-penempatan') }}
+          onTutup={() => progress.dismissPlacement()} labelTutup={pesan('tes.ajakan.tutup')}
+        />
+      ) : null}
+      {progress.isNewLearner ? <div className="sapaan"><Panda ukuran={64} /><p className="judul">{pesan('peta.sapaan')}</p></div> : null}
+      {sekarang && unitSekarang ? (
+        <Kartu kelas="lanjut">
+          <span className="lanjut__huruf pajang" aria-hidden="true">{unitSekarang.zh?.slice(0, 2)}</span>
+          <span className="lanjut__teks"><strong>{label(sekarang.title)}</strong><span className="teks-kedua">{`${label(unitSekarang.title)} · ${label(unitSekarang.subtitle)}`}</span></span>
+          <Tombol kelas="lanjut__tombol" label={pesan('belajar.lanjutkan.aria', { judul: label(sekarang.title) })} onKlik={() => main(sekarang)}>{pesan('belajar.lanjutkan')}</Tombol>
+        </Kartu>
+      ) : (
+        <Kartu kelas="lanjut lanjut--selesai"><Panda ukuran={52} suasana="senang" />{pesan('peta.semuaSelesai')}</Kartu>
+      )}
+      <section className="tambahan" aria-label={pesan('belajar.tambahan')}>
+        <h2 className="judul">{pesan('belajar.tambahan')}</h2>
+        <div className="tambahan__baris">
+          <a className="pintas" href="#/menyimak"><span className="pintas__ikon"><Ikon nama="speaker" /></span>{pesan('simak.judul')}</a>
+          {session.language === 'mandarin' ? <a className="pintas" href="#/nada"><span className="pintas__ikon"><Ikon nama="musik" /></span>{pesan('nada.judul')}</a> : null}
+          {jumlahUlang > 0 ? (
+            <button type="button" className="pintas" aria-label={pesan('kosakata.tombol', { n: jumlahUlang })} onClick={() => router.go('/ulangan')}>
+              <span className="pintas__ikon"><Ikon nama="kamus" /></span>{pesan('belajar.ulang', { n: jumlahUlang })}
+            </button>
+          ) : null}
+          <button type="button" className="pintas" aria-label={jumlahSalah > 0 ? pesan('buku.tombol.aria', { n: jumlahSalah }) : pesan('buku.judul')} onClick={() => router.go('/buku')}>
+            <span className="pintas__ikon"><Ikon nama="buku" /></span>{`${pesan('buku.tombol')}${jumlahSalah > 0 ? ` ${jumlahSalah}` : ''}`}
+          </button>
+        </div>
+      </section>
+      <ul className="tingkat">
+        {course.sections.map((s, i) => {
+          const semua = s.units.flatMap((u) => u.lessons);
+          const tuan = TUAN_RUMAH[i % TUAN_RUMAH.length]!;
+          const terkunci = semua[0] ? !progress.isUnlocked(semua[0]) : false;
+          return (
+            <li key={s.id}>
+              <a className="tingkat__baris" href={`#/peta/${encodeURIComponent(s.id)}`} data-terkunci={terkunci ? 'ya' : undefined}>
+                <span className="tingkat__foto" style={{ background: tuan.warna }}><TokohDesa nama={tuan.tokoh} ukuran={46} /></span>
+                <span className="tingkat__teks">
+                  <strong>{label(s.title)}{tingkatBeta(s.level) ? <span className="tingkat__beta">{pesan('peta.beta')}</span> : null}</strong>
+                  <span className="teks-kedua">{pesan('belajar.tingkat.ket', { tempat: pesan(tuan.tempat), selesai: selesaiDari(semua), total: semua.length })}</span>
+                  {terkunci ? null : <BatangKemajuan nilai={semua.length === 0 ? 0 : selesaiDari(semua) / semua.length} label={pesan('peta.kemajuanBagian', { bagian: label(s.title) })} />}
+                </span>
+                <span className="tingkat__panah"><Ikon nama={terkunci ? 'kunci' : 'kembali'} ukuran={20} /></span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      {sekarang ? <p className="peta__penutup">{pesan('peta.penutup')}</p> : null}
+    </>
+  );
+
+  /** Satu tingkat: tempat tuan rumah dan daftar unitnya. */
+  const tingkat = (s: Course['sections'][number]) => {
+    const semua = s.units.flatMap((u) => u.lessons);
+    const pertama = semua[0];
+    const terkunci = pertama ? !progress.isUnlocked(pertama) : false;
+    const tuan = TUAN_RUMAH[course.sections.indexOf(s) % TUAN_RUMAH.length]!;
+    return (
+      <>
+        <div className="belajar__panggung belajar__panggung--tingkat">
+          <LatarDesa tempat={tuan.latar} />
+          <div className="belajar__warga"><TokohDesa nama={tuan.tokoh} ukuran={132} /></div>
+        </div>
+        <KartuBagian
+          judul={label(s.title)} tingkat={s.level && label(s.level)} beta={tingkatBeta(s.level)} subjudul={label(s.subtitle)}
+          selesai={selesaiDari(semua)} total={semua.length}
+          hiasan={s.zh && session.language !== 'english' ? s.zh : undefined}
+          onMulaiDariSini={terkunci && s.level && pertama ? () => { void mulaiDariBagian(label(s.title), label(s.level!), pertama); } : undefined}
+        />
+        <ul className="tingkat">
+          {s.units.map((u, i) => {
+            const n = progress.completedCount(u);
+            const kunci = u.lessons[0] ? !progress.isUnlocked(u.lessons[0]) : false;
+            return (
+              <li key={u.id}>
+                <a className="tingkat__baris" href={`#/unit/${encodeURIComponent(u.id)}`} data-unit={u.id} data-terkunci={kunci ? 'ya' : undefined}>
+                  <span className="tingkat__foto tingkat__foto--huruf pajang" aria-hidden="true">{u.zh?.slice(0, 2) || i + 1}</span>
+                  <span className="tingkat__teks">
+                    <strong>{label(u.subtitle)}</strong>
+                    <span className="teks-kedua">{`${label(u.title)} · ${pesan('peta.unit.jumlah', { selesai: n, total: u.lessons.length })}`}</span>
+                    {kunci ? null : <BatangKemajuan nilai={u.lessons.length === 0 ? 0 : n / u.lessons.length} label={pesan('peta.kemajuanBagian', { bagian: label(u.title) })} />}
+                  </span>
+                  <span className="tingkat__panah"><Ikon nama={kunci ? 'kunci' : 'kembali'} ukuran={20} /></span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    );
+  };
+
+  /** Satu unit: pelajarannya. */
+  const daftarPelajaran = (u: CourseUnit) => {
+    const warna = warnaUnit(semuaUnit.indexOf(u));
+    const butir: ButirPelajaran[] = u.lessons.map((lesson) => ({
+      lesson, status: progress.status(lesson), kata: kataIntip(lesson),
+      stiker: progress.isCompleted(lesson) ? stikerUntuk(progress.posisi(lesson)) : undefined,
+    }));
+    return (
+      <DaftarUnit
+        nama={label(u.title)} zh={u.zh === label(u.subtitle) ? undefined : u.zh} judul={label(u.subtitle)} warna={warna}
+        selesai={progress.completedCount(u)} butir={butir}
+        onPilih={(lesson) => pilih({ lesson, unit: u, warna })}
+        ujian={ujianTersedia(u, progress) ? {
+          nilai: nilaiUjian(progress.examBest[u.id]), lulus: lulusUjian(progress.examBest[u.id] ?? 0),
+          onBuka: () => router.go(`/ujian/${encodeURIComponent(u.id)}`),
+        } : undefined}
+        onPanduan={u.guide && u.guide.length > 0 ? () => router.go(`/panduan/${encodeURIComponent(u.id)}`) : undefined}
+      />
+    );
+  };
+
   const album = useMemo(() => albumStiker(allLessons(course), (l) => progress.isCompleted(l)), [course, versi, progress]);
   const sempit = window.matchMedia?.('(max-width: 899px)').matches ?? true;
   const lembarTerbuka = dipilih !== null;
@@ -192,16 +258,20 @@ function PetaIsi({ course }: { course: Course }) {
     <TataLetakBertab aktif="belajar" bahasa={session.language}>
       <TataLetakIndukRincian
         akarRef={akar}
-        judul={<h1 className="sr-saja" tabIndex={-1}>{pesan('peta.judul')}</h1>}
+        judul={<h1 className="sr-saja" tabIndex={-1}>{unit ? label(unit.subtitle) : bagian ? label(bagian.title) : pesan('peta.judul')}</h1>}
         kepala={(
           <>
-            <BilahStatistik language={progress.language} todayXP={progress.todayXP} dailyGoal={progress.dailyGoal} streak={progress.displayStreak} xp={progress.xp} />
+            {bagian ? (
+              <a className="belajar__kembali" href={unit ? `#/peta/${encodeURIComponent(bagian.id)}` : '#/peta'}><Ikon nama="kembali" ukuran={20} />{unit ? label(bagian.title) : pesan('nav.belajar')}</a>
+            ) : <BilahStatistik language={progress.language} todayXP={progress.todayXP} dailyGoal={progress.dailyGoal} streak={progress.displayStreak} xp={progress.xp} />}
             <PemberitahuanAplikasi {...pwa} petunjukPasang={false} />
             {session.voiceMissing ? <Peringatan>{teksPeringatanSuara(session.language, session.speech.supported)}</Peringatan> : null}
           </>
         )}
-        daftar={daftar}
-        bawah={<BilahMain ulang={{ jumlah: jumlahUlang, onBuka: () => router.go('/ulangan') }} buku={{ jumlah: jumlahSalah, onBuka: () => router.go('/buku') }} judulSekarang={sekarang ? label(sekarang.title) : null} onMain={() => { if (sekarang) main(sekarang); }} onKeSekarang={() => { if (sekarang) keKartu(sekarang); }} />}
+        daftar={unit ? daftarPelajaran(unit) : bagian ? tingkat(bagian) : beranda()}
+        bawah={unit && sekarang && unitSekarang?.id === unit.id ? (
+          <div className="belajar__bawah"><Tombol label={pesan('belajar.lanjutkan.aria', { judul: label(sekarang.title) })} onKlik={() => main(sekarang)}>{pesan('belajar.lanjutkan')}</Tombol></div>
+        ) : null}
         rincian={dipilih ? (
           <PanelMulai
             judul={label(dipilih.lesson.title)} subjudul={label(dipilih.lesson.subtitle)} ikon={dipilih.lesson.icon}

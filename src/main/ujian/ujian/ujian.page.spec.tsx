@@ -24,7 +24,7 @@ describe('Ujian akhir unit', () => {
   it('kartu tidak muncul selama unit belum selesai, dan alamat langsung ditolak', async () => {
     const sesi = sesiKecil(SOAL);
     sesi.progress.finish({ id: 't-1' }, 10);
-    const { akar } = await bukaAlamat(sesi, '/peta');
+    const { akar } = await bukaAlamat(sesi, '/unit/u1');
     expect(akar.querySelector('.kartu-ujian')).toBeNull();
     const langsung = await bukaAlamat(sesi, '/ujian/u1');
     expect(langsung.akar.textContent).toContain('Ujian belum terbuka');
@@ -33,7 +33,7 @@ describe('Ujian akhir unit', () => {
   it('keterangan, soal salah tidak diulang, hasil, lalu nilai terbaik di kartu tidak tertimpa', async () => {
     const sesi = unitSelesai();
     const xp = sesi.progress.xp;
-    const peta = await bukaAlamat(sesi, '/peta');
+    const peta = await bukaAlamat(sesi, '/unit/u1');
     ketuk(screen.getByRole('button', { name: 'Ujian akhir unit, Belum dicoba' }));
     await waitFor(() => expect(window.location.hash).toBe('#/ujian/u1'));
     expect(peta.akar).toBeTruthy();
@@ -57,7 +57,7 @@ describe('Ujian akhir unit', () => {
     expect(sesi.progress.xp).toBe(xp);
     expect(Object.keys(sesi.progress.mistakes)).toHaveLength(1);
 
-    const lagi = await bukaAlamat(sesi, '/peta');
+    const lagi = await bukaAlamat(sesi, '/unit/u1');
     expect(lagi.akar.querySelector('.kartu-ujian')?.getAttribute('aria-label')).toBe('Ujian akhir unit, Lulus 100%');
   });
 

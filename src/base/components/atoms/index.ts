@@ -2,6 +2,7 @@
 export * from './adegan-panggilan';
 export * from './batang-kemajuan';
 export * from './cincin';
+export * from './desa';
 export * from './goresan-jalan';
 export * from './ikon';
 export * from './kartu';

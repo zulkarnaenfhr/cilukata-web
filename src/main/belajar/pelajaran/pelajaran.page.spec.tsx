@@ -421,7 +421,7 @@ describe('tombol "kembali" di tengah pelajaran', () => {
     await pindah(() => klik(tanya(akar)!, 'Keluar'));
     expect(window.location.hash).toBe('#/peta');
     expect(akar.querySelector('.pelajaran-layar')).toBeNull();
-    expect(akar.querySelector('[data-pelajaran]')).not.toBeNull();
+    expect(akar.querySelector('.tingkat__baris')).not.toBeNull();
   });
 
   it('alamat lain juga ditahan, dan "Keluar" menuju alamat itu', async () => {

@@ -1,11 +1,41 @@
-/* Gaya halaman Peta belajar (sapaan dan pilihan bahasa). */
+/* Gaya halaman Belajar. Warna hanya lewat variabel tema. */
 /* Baris pilihan bahasa: di layar sempit seluruh tombol turun ke baris berikutnya, namanya tidak dipotong. */
 .bahasa__baris { flex-wrap: wrap; justify-content: space-between; }
-.bahasa { display: inline-flex; border: 2px solid var(--garis); border-radius: 999px; overflow: hidden; }
-.bahasa button { border: 0; background: var(--kartu); min-height: 36px; min-width: 44px; padding: 4px 10px; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.bahasa { display: inline-flex; border: 1.5px solid var(--garis-muda); border-radius: 999px; overflow: hidden; }
+.bahasa button { border: 0; background: var(--kartu); min-height: 44px; min-width: 44px; padding: 4px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .bahasa button[aria-pressed="true"] { background: var(--pilihan); color: var(--putih); }
-.sapaan { display: flex; align-items: center; gap: 14px; padding: 16px 16px 0; }
-.sapaan .judul { font-size: 20px; }
+.belajar__panggung { position: relative; height: 180px; overflow: hidden; }
+/* Di halaman tingkat latarnya lebih tinggi supaya seluruh gambar tempatnya terlihat. */
+.belajar__panggung--tingkat { height: 230px; }
+@media (min-width: 560px) and (min-height: 501px) { .belajar__panggung--tingkat { height: 280px; } }
+.belajar__warga { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
+.belajar__kembali { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 16px; color: var(--pilihan); font-weight: 700; text-decoration: none; }
+.belajar__bawah { padding: 10px 16px; border-top: 1px solid var(--garis-muda); background: var(--latar); }
+.sapaan { display: flex; align-items: center; gap: 12px; padding: 12px 16px 0; }
+.sapaan .judul { font-size: 19px; }
+.kartu.lanjut { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; margin: 12px 16px; padding: 14px; }
+.lanjut__huruf { display: grid; place-items: center; min-width: 56px; height: 56px; padding: 0 4px; border-radius: 14px; background: var(--pilihan-muda); font-size: 21px; }
+.lanjut__huruf:empty { display: none; }
+.lanjut__teks { display: flex; flex-direction: column; min-width: 0; }
+.lanjut__teks .teks-kedua { font-size: 13px; }
+.lanjut .btn { grid-column: 1 / -1; }
+.kartu.lanjut--selesai { display: flex; }
+.tambahan { padding: 0 16px; }
+.tambahan .judul { font-size: 16px; margin-bottom: 8px; }
+.tambahan__baris { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; }
+.pintas { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 68px; padding: 0; border: 0; background: none; color: var(--teks); font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; }
+.pintas__ikon { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--garis-muda); border-radius: 50%; background: var(--kartu); color: var(--pilihan); }
+.tingkat { list-style: none; margin: 0; padding: 8px 16px; }
+.tingkat li + li { border-top: 1px solid var(--garis-muda); }
+.tingkat__baris { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 8px 0; color: var(--teks); text-decoration: none; }
+.tingkat__foto { display: flex; flex: none; justify-content: center; align-items: flex-end; width: 48px; height: 48px; overflow: hidden; border-radius: 14px; }
+.tingkat__foto--huruf { align-items: center; background: var(--pilihan-muda); font-size: 19px; white-space: nowrap; }
+.tingkat__baris[data-terkunci="ya"] .tingkat__foto--huruf { background: var(--nonaktif); }
+.tingkat__teks { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
+.tingkat__teks .teks-kedua { font-size: 13px; }
+.tingkat__teks .batang { height: 6px; margin-top: 4px; }
+.tingkat__beta { margin-left: 8px; padding: 1px 8px; border: 1px solid var(--garis); border-radius: 999px; color: var(--teks-kedua); font-size: 12px; }
+.tingkat__panah { flex: none; display: flex; color: var(--teks-kedua); }
+.tingkat__baris:not([data-terkunci="ya"]) .tingkat__panah { transform: scaleX(-1); }
 .peta__penutup { padding: 24px; text-align: center; color: var(--teks-kedua); }
-.peta__simak { display: flex; align-items: center; gap: 12px; margin: 4px 16px 8px; padding: 12px 16px; border-radius: 18px; background: var(--pilihan-muda); color: var(--teks); text-decoration: none; }
-.peta__simak > span { display: flex; flex-direction: column; }
+@media (max-height: 500px) { .belajar__panggung, .belajar__panggung--tingkat { height: 150px; } .belajar__warga .desa__tokoh { max-height: 100px; } }
