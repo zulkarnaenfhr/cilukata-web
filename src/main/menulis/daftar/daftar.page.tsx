@@ -1,7 +1,7 @@
 // Tab Menulis: aksara tiap unit kursus beserta tingkat penguasaannya, lanjutkan latihan, dan latihan dari aksara yang
 // diketik sendiri (Hanzi untuk Mandarin, kana dan kanji untuk Jepang). Padanan `WritingHubView` di iOS.
 import { label } from '@base/helper/message/label.message';
-import { BatangKemajuan, Ikon, PenandaMemuat, Tombol } from '@base/components/atoms';
+import { BatangKemajuan, Ikon, PenandaMemuat, Tombol, PanggungDesa, TokohDesa } from '@base/components/atoms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
@@ -56,6 +56,7 @@ function DaftarIsi({ data }: { data: DataMenulis }) {
   return (
     <TataLetakBertab aktif="menulis">
       <TataLetakSatuKolom akarRef={akar} kelas="tulis">
+        <PanggungDesa tempat="kebun" kelas="panggung-desa--kepala"><TokohDesa nama="katak" ukuran={112} /></PanggungDesa>
         <h1 className="judul judul--besar" tabIndex={-1}>{pesan(session.language === 'japanese' ? 'tulis.kepalaJepang' : 'tulis.kepala')}</h1>
         <p className="teks-kedua">{pesan('tulis.dikuasai', { n: kuasai, total: semua.length })}</p>
         <BatangKemajuan nilai={kuasai / Math.max(1, semua.length)} label={pesan('tulis.dikuasai', { n: kuasai, total: semua.length })} />

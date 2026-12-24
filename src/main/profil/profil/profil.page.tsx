@@ -2,7 +2,7 @@
 // nama di pelajaran, mode bebas, efek suara, pinyin, latihan suara), cadangan kemajuan, tentang, dan atur ulang.
 // Padanan `ProfileView` di iOS, pengingat harian; tanpa PIN orang tua
 // dan buku PDF.
-import { Kartu, BatangKemajuan, PenandaMemuat, SaklarGeser, Tombol } from '@base/components/atoms';
+import { Kartu, BatangKemajuan, PenandaMemuat, SaklarGeser, Tombol, PanggungDesa, TokohDesa } from '@base/components/atoms';
 import { BarisPengaturan, GrupPilihan, KotakAngka, KotakTanya, PilihTampilan, TombolPasang } from '@base/components/molecules';
 import { AlbumStiker, PemberitahuanAplikasi } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
@@ -85,6 +85,7 @@ function ProfilIsi({ course }: { course: Course }) {
       <TataLetakSatuKolom akarRef={akar} kelas="profil">
         <h1 className="sr-saja" tabIndex={-1}>{pesan('profil.judul')}</h1>
         <div className="profil__kolom">
+          <PanggungDesa tempat="taman" kelas="panggung-desa--kepala"><TokohDesa nama="pipit" ukuran={96} /><TokohDesa nama="kura" ukuran={104} tunda={1} /></PanggungDesa>
           <PemberitahuanAplikasi {...pwa} petunjukPasang={false} />
           <KepalaProfil
             nama={progress.userName}

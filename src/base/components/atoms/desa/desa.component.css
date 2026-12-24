@@ -26,6 +26,9 @@
 .panggung-desa[data-reaksi="bingung"] .desa__tokoh { animation: desa-miring 0.8s ease-in-out; transform: rotate(-7deg); transform-origin: bottom center; }
 @keyframes desa-lompat { 40% { transform: translateY(-18px); } 70% { transform: translateY(0); } }
 @keyframes desa-miring { 25% { transform: rotate(7deg); } 60% { transform: rotate(-10deg); } 100% { transform: rotate(-7deg); } }
+/* Kepala halaman tab: kartu panggung di atas judul. */
+.panggung-desa--kepala { height: 150px; border-radius: 20px; }
+@media (max-height: 500px) { .panggung-desa--kepala { display: none; } }
 @media (max-height: 500px) { .panggung-desa { height: 130px; } .panggung-desa .desa__tokoh { height: 100px; width: auto; } }
 @media (prefers-reduced-motion: reduce) {
   .desa, .desa * { animation: none !important; }

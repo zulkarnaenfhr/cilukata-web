@@ -1,6 +1,6 @@
 // Tab Video Call: pilih teman bicara dan topik, lalu mulai panggilan. Padanan `CallHubView` di iOS, tanpa AI dan
 // tanpa kamera. Cerita panjang yang punya babak tersimpan menawarkan "Lanjut" atau "Mulai dari awal".
-import { Ikon, Kartu, PenandaMemuat } from '@base/components/atoms';
+import { Ikon, Kartu, PenandaMemuat, PanggungDesa, TokohDesa } from '@base/components/atoms';
 import { BarisTopik, KartuTokoh } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { JUMLAH_BABAK, type Tokoh } from '@base/entity/panggilan.model';
@@ -86,6 +86,7 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
   return (
     <TataLetakBertab aktif="panggilan" bahasa={muatan.bahasa}>
       <TataLetakSatuKolom akarRef={akar} kelas="hub">
+        <PanggungDesa tempat="malam" kelas="panggung-desa--kepala"><TokohDesa nama="kelinci" ukuran={96} tunda={1} /><TokohDesa nama="kucing" ukuran={112} /><TokohDesa nama="beruang" ukuran={100} tunda={2} /></PanggungDesa>
         <h1 className="judul judul--besar" tabIndex={-1}>{pesan('panggilan.judul')}</h1>
         <div className="hub__kepala">
           <Ikon nama="video" ukuran={32} />
