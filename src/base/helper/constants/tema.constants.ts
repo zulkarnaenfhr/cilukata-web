@@ -28,15 +28,6 @@ export const WARNA = {
   /** Hiasan saja, bukan untuk teks. */
   headphone: '#FF8A1F',
   putih: '#FFFFFF',
-  /** Sisi bawah batu pijakan di peta (hiasan). */
-  aksiTua: '#B87A1C',
-  pilihanTua: '#0A3B3F',
-  /** Hutan bambu di peta (hiasan, bukan untuk teks). */
-  hutanLangit: '#EAF6FF',
-  hutanRumput: '#D3EFCB',
-  hutanBambu: '#8FCB8A',
-  hutanRuas: '#5FA862',
-  hutanJalan: '#E9C98F',
   /** Gambar tokoh Video Call (hiasan). */
   mata: '#2B2B2B',
   mulut: '#7A2E2E',

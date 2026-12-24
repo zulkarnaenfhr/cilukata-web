@@ -10,6 +10,8 @@
 .desa .kilau { animation: desa-kilau 4s ease-in-out infinite alternate; }
 .desa .awan { animation: desa-awan 18s ease-in-out infinite alternate; }
 .desa .uap { animation: desa-uap 3.2s ease-in-out infinite; }
+.panggung-desa__warga { animation: desa-masuk 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes desa-masuk { from { transform: translateY(40px); opacity: 0; } }
 @keyframes desa-napas { 50% { transform: translateY(-3px); } }
 @keyframes desa-kedip { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
 @keyframes desa-ucap { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
@@ -31,5 +33,5 @@
 @media (max-height: 500px) { .panggung-desa--kepala { display: none; } }
 @media (max-height: 500px) { .panggung-desa { height: 130px; } .panggung-desa .desa__tokoh { height: 100px; width: auto; } }
 @media (prefers-reduced-motion: reduce) {
-  .desa, .desa * { animation: none !important; }
+  .desa, .desa *, .panggung-desa__warga { animation: none !important; }
 }
