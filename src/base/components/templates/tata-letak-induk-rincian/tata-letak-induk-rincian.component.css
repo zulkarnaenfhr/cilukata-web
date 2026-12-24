@@ -4,8 +4,8 @@
 .peta__gulir { flex: 1; overflow-y: auto; overscroll-behavior: contain; scroll-padding-top: 130px; }
 .peta__detail { display: none; }
 .latar-lembar { display: none; }
-.peta--lembar .latar-lembar { display: block; position: fixed; inset: 0; z-index: 10; border: 0; background: rgba(42, 30, 92, 0.45); }
-.peta--lembar .peta__detail { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; max-width: 700px; margin: 0 auto; border-radius: 28px 28px 0 0; overflow: hidden; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -4px 24px rgba(42, 30, 92, 0.25); max-height: 90dvh; overflow-y: auto; }
+.peta--lembar .latar-lembar { display: block; position: fixed; inset: 0; z-index: 10; border: 0; background: rgba(12, 36, 39, 0.45); }
+.peta--lembar .peta__detail { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; max-width: 700px; margin: 0 auto; border-radius: 28px 28px 0 0; overflow: hidden; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -4px 24px rgba(12, 36, 39, 0.25); max-height: 90dvh; overflow-y: auto; }
 @media (min-width: 900px) {
   .peta__kolom { flex: none; width: 460px; max-width: none; margin: 0; border-right: 2px solid var(--nonaktif); }
   .peta__detail { display: grid; place-items: center; flex: 1; min-width: 0; padding: 24px; background: var(--latar); overflow-y: auto; }

@@ -3,6 +3,7 @@
 /* Isi tidak diperas saat layar pendek; yang tidak muat digulir. */
 .hasil > :not(.konfeti) { flex-shrink: 0; }
 .panggung-desa--hasil { align-self: stretch; height: 210px; margin: -24px -16px 0; }
+@media (min-width: 560px) { .panggung-desa--hasil { align-self: center; margin: 0; height: 240px; } }
 .hasil__statistik { display: flex; gap: 10px; width: 100%; padding: 0 0; }
 .hasil__kotak { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 14px; }
 .hasil__lingkar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; }

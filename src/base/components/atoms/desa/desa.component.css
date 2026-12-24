@@ -34,7 +34,9 @@
 /* Kepala halaman tab: kartu panggung di atas judul. */
 .panggung-desa--kepala { height: 150px; border-radius: 20px; }
 @media (max-height: 500px) { .panggung-desa--kepala { display: none; } }
-@media (max-height: 500px) { .panggung-desa { height: 130px; } .panggung-desa .desa__tokoh { height: 100px; width: auto; } }
+/* Layar lebar: panggung menjadi kartu di tengah supaya gambar latarnya tidak membesar dan terpotong. */
+@media (min-width: 560px) { .panggung-desa { width: 100%; max-width: 460px; margin-inline: auto; border-radius: 20px; } }
+@media (max-height: 500px) { .panggung-desa { height: 110px; } .panggung-desa .desa__tokoh { height: 88px; width: auto; } }
 @media (prefers-reduced-motion: reduce) {
   .desa, .desa *, .panggung-desa__warga { animation: none !important; }
 }
