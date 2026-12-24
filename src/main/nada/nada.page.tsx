@@ -1,5 +1,5 @@
 // Latihan nada Mandarin (`/nada`): satu suku kata dibunyikan, pelajar memilih nadanya dari bentuk garisnya.
-import { Ikon, Peringatan, Tombol } from '@base/components/atoms';
+import { Ikon, Peringatan, Tombol, PanggungDesa, TokohDesa } from '@base/components/atoms';
 import { TombolKembali } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
@@ -47,6 +47,7 @@ export function NadaPage() {
     <TataLetakBertab aktif="belajar" bahasa={session.language}>
       <TataLetakSatuKolom akarRef={akar} kelas="nada">
         <TombolKembali cadangan={() => router.go('/peta')} />
+        <PanggungDesa tempat="taman" kelas="panggung-desa--kepala"><TokohDesa nama="pipit" ukuran={110} /></PanggungDesa>
         <h1 className="judul judul--besar" tabIndex={-1}>{pesan('nada.judul')}</h1>
         {!session.speech.hasVoice('zh-CN') ? <Peringatan>{pesan('nada.tanpaSuara')}</Peringatan> : null}
         {!soal ? (

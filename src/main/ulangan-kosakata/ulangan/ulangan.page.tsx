@@ -49,7 +49,7 @@ function UlanganIsi({ course }: { course: Course }) {
       {depan ? (
         <KartuUlang key={langkah} sisa={antre.length} kata={depan.word} py={depan.py} arti={depan.meaning} speech={session.speech} suaraDepan onNilai={nilai} />
       ) : (
-        <LayarPesan tingkat={2} judul={pesan('ulang.selesai')} isi={pesan('ulang.hasil', { n: diulas })} suasana="senang">
+        <LayarPesan tempat="kebun" tokoh="kelinci" tingkat={2} judul={pesan('ulang.selesai')} isi={pesan('ulang.hasil', { n: diulas })} suasana="senang">
           <Tombol onKlik={tutup}>{pesan('umum.kembali')}</Tombol>
         </LayarPesan>
       )}

@@ -1,5 +1,5 @@
 // Daftar percakapan untuk disimak (`/menyimak`), dikelompokkan per Bagian materi.
-import { Ikon, PenandaMemuat } from '@base/components/atoms';
+import { Ikon, PenandaMemuat, PanggungDesa, TokohDesa } from '@base/components/atoms';
 import { TombolKembali } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
@@ -29,6 +29,7 @@ function Isi({ course }: { course: Course }) {
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="simak-daftar">
       <TombolKembali cadangan={() => router.go('/peta')} />
+      <PanggungDesa tempat="taman" kelas="panggung-desa--kepala"><TokohDesa nama="kelinci" ukuran={108} /><TokohDesa nama="beruang" ukuran={114} tunda={2} /></PanggungDesa>
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan('simak.judul')}</h1>
       <p className="teks-kedua">{pesan('simak.isi')}</p>
       {bagian.map((b) => (

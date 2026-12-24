@@ -70,7 +70,7 @@ function Keterangan({ tersedia, onMulai, onNanti }: { tersedia: boolean; onMulai
   const akar = useHalaman<HTMLElement>(pesan('tes.judul'));
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="tes">
-      <LayarPesan judul={pesan('tes.judul')} isi={pesan('tes.ket')}>
+      <LayarPesan tempat="kelas" tokoh="kura" judul={pesan('tes.judul')} isi={pesan('tes.ket')}>
         {tersedia ? <Tombol onKlik={onMulai}>{pesan('tes.mulai')}</Tombol> : null}
         <Tombol gaya="kedua" onKlik={onNanti}>{pesan('tes.nanti')}</Tombol>
       </LayarPesan>
@@ -93,7 +93,7 @@ function Saran({ bagian, onTutup }: { bagian: CourseSection; onTutup: () => void
 
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="tes">
-      <LayarPesan judul={judul} isi={label(bagian.subtitle)}>
+      <LayarPesan tempat="kelas" tokoh="kura" judul={judul} isi={label(bagian.subtitle)}>
         <Tombol onKlik={() => selesai(true)}>{pesan('tes.mulaiDiSini')}</Tombol>
         <Tombol gaya="kedua" onKlik={() => selesai(false)}>{pesan('tes.tetap')}</Tombol>
       </LayarPesan>

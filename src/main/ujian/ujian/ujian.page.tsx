@@ -84,7 +84,7 @@ function Keterangan({ unit, onMulai, onNanti }: { unit: CourseUnit; onMulai: () 
   const jumlah = jumlahSoalUjian(unit, session.listeningOff);
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="ujian">
-      <LayarPesan judul={pesan('ujian.judul')} isi={jumlah === 0 ? pesan('ujian.kosong') : pesan('ujian.ket', { n: jumlah, persen: PERSEN_LULUS })}>
+      <LayarPesan tempat="kelas" tokoh="kura" judul={pesan('ujian.judul')} isi={jumlah === 0 ? pesan('ujian.kosong') : pesan('ujian.ket', { n: jumlah, persen: PERSEN_LULUS })}>
         <p className="ujian__unit">{`${label(unit.title)} · ${label(unit.subtitle)}`}</p>
         {jumlah > 0 ? <Tombol onKlik={onMulai}>{pesan('ujian.mulai')}</Tombol> : null}
         <Tombol gaya="kedua" onKlik={onNanti}>{pesan('ujian.nanti')}</Tombol>
@@ -101,7 +101,7 @@ function Hasil({ hasil, onSelesai, onUlangi }: { hasil: HasilUjian; onSelesai: (
   const akar = useHalaman<HTMLElement>(judul);
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="ujian">
-      <LayarPesan judul={judul} suasana={lulus ? 'senang' : 'berpikir'} isi={percent === null ? pesan('ujian.takDijawab') : undefined}>
+      <LayarPesan tempat="kelas" tokoh="kura" judul={judul} suasana={lulus ? 'senang' : 'berpikir'} isi={percent === null ? pesan('ujian.takDijawab') : undefined}>
         {percent !== null ? <p className="ujian__nilai">{percent}%</p> : null}
         {weak.length > 0 ? (
           <Kartu kelas="ujian__lemah">

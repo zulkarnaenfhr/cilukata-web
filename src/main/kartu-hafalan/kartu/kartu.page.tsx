@@ -68,12 +68,12 @@ function KartuIsi({ muatan }: { muatan: Kartu[] }) {
           depan ? (
             <KartuUlang key={sesi.langkah} sisa={sesi.antre.length} kata={depan.word} py={depan.py} arti={depan.meaning} speech={session.speech} onNilai={nilai} />
           ) : (
-            <LayarPesan tingkat={2} judul={pesan('ulang.selesai')} isi={pesan('ulang.hasil', { n: sesi.diulas })}>
+            <LayarPesan tempat="kebun" tokoh="kelinci" tingkat={2} judul={pesan('ulang.selesai')} isi={pesan('ulang.hasil', { n: sesi.diulas })}>
               <Tombol onKlik={() => setSesi(null)}>{pesan('umum.kembali')}</Tombol>
             </LayarPesan>
           )
         ) : kartu.length === 0 ? (
-          <LayarPesan tingkat={2} judul={pesan('kartu.jumlah', { n: 0 })} isi={pesan('kartu.kosong')} suasana="berpikir">
+          <LayarPesan tempat="kebun" tokoh="kelinci" tingkat={2} judul={pesan('kartu.jumlah', { n: 0 })} isi={pesan('kartu.kosong')} suasana="berpikir">
             <Tombol onKlik={() => router.go('/kamus')}>{pesan('kartu.cari')}</Tombol>
           </LayarPesan>
         ) : (
