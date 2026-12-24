@@ -97,6 +97,9 @@ async function utama() {
     await kirim('Network.enable');
     await kirim('Network.setBlockedURLs', { urls: ['*supabase.co*'] });
 
+    const adaPeta = '!!document.querySelector(".tingkat__baris")';
+    const adaTingkat = (id) => `!!document.querySelector('.tingkat__baris[href="#/peta/${id}"]')`;
+
     // 0. Bila hasil bangun ini mewajibkan akun: tanpa masuk hanya layar masuk yang tampil, lalu dipasang sesi tiruan.
     await buka(alamat);
     const wajibMasuk = await tunggu('layar awal', () => jalankan('document.querySelector(".masuk") ? "ya" : document.querySelector("h1") ? "tidak" : false')) === 'ya';
@@ -104,7 +107,7 @@ async function utama() {
     // Sisa uji memeriksa teks Indonesia; pilihan disimpan supaya tidak bergantung pada bawaan.
     await jalankan(`localStorage.setItem('cilukata.tampilan.v1', ${JSON.stringify(JSON.stringify({ v: 1, data: { bahasa: 'id' } }))})`);
     if (wajibMasuk) {
-      periksa('belum masuk: layar masuk tampil, aplikasi tertutup', await jalankan('!document.querySelector("[data-pelajaran]")'));
+      periksa('belum masuk: layar masuk tampil, aplikasi tertutup', await jalankan('!document.querySelector(".tingkat__baris")'));
       // Sesi tiruan yang belum kedaluwarsa, seperti pengguna yang sudah pernah masuk di perangkat ini.
       const sesiTiruan = { sesi: { accessToken: 'uji', refreshToken: 'uji', userId: 'uji', expiresAt: 4102444800000, email: 'uji@contoh.id' }, perangkat: '00000000-0000-4000-8000-000000000000', pemilik: null, jejak: null };
       await jalankan(`localStorage.setItem('cilukata.akun.v1', ${JSON.stringify(JSON.stringify({ v: 1, data: sesiTiruan }))})`);
@@ -116,7 +119,7 @@ async function utama() {
     await tunggu('halaman dimuat', () => jalankan('document.readyState === "complete"'));
     periksa('pemakaian pertama: layar "Mau belajar gimana?" tampil', await tunggu('pilih mode', () => jalankan('document.querySelector("h1")?.textContent === "Mau belajar gimana?"')));
     await jalankan('[...document.querySelectorAll("button")].find(b => b.textContent.startsWith("Tanpa mikrofon")).click()');
-    await tunggu('peta tampil', () => jalankan('!!document.querySelector("[data-pelajaran]")'));
+    await tunggu('peta tampil', () => jalankan(adaPeta));
     await jalankan('navigator.serviceWorker.ready.then(() => true)');
     const daftarSw = fs.readFileSync(path.join(DIST, 'sw.js'), 'utf8');
     const berkas = JSON.parse(daftarSw.match(/const DAFTAR = (\[[\s\S]*?\]);/)[1]);
@@ -136,20 +139,20 @@ async function utama() {
     // Materi Jepang tingkat lanjut: tidak ikut pra-simpan; diambil dan disimpan saat bahasa Jepang dibuka.
     periksa('materi Jepang N4 tidak ikut pra-simpan', !berkas.some((b) => b.startsWith('data/course_ja_')));
     const pilihBahasa = (nama) => jalankan(`[...document.querySelectorAll(".bahasa button")].find(b => b.textContent === "${nama}").click()`);
-    const adaN4 = '!!document.querySelector("[data-pelajaran=ja-b39l1]")';
+    const adaN4 = adaTingkat('ja-s5');
     await tunggu('peta sebelum ganti bahasa', () => jalankan('!!document.querySelector(".bahasa button")'));
     await pilihBahasa('Jepang');
     await tunggu('peta jepang dengan N4', () => jalankan(adaN4));
     periksa('materi Jepang N4 tersimpan saat dipakai', await tunggu('cache materi', () => jalankan('caches.open("materi-cilukata").then(c => c.keys()).then(k => k.some(r => r.url.includes("course_ja_n4.json?v=")))')));
     await pilihBahasa('Mandarin');
-    await tunggu('peta mandarin', () => jalankan('!!document.querySelector("[data-pelajaran]:not([data-pelajaran^=ja-])")'));
+    await tunggu('peta mandarin', () => jalankan(adaTingkat('s1')));
 
     // 2. Server dimatikan: aplikasi tetap terbuka dari cache (peta dan Profil).
     await new Promise((ok) => server.close(ok));
     server.closeAllConnections?.();
     await buka(alamat);
-    await tunggu('peta offline tampil', () => jalankan('document.querySelectorAll("[data-pelajaran]").length > 100'));
-    periksa('offline: peta belajar tampil dengan ratusan pelajaran (materi dari cache)', true);
+    await tunggu('peta offline tampil', () => jalankan('document.querySelectorAll(".tingkat__baris").length >= 6'));
+    periksa('offline: halaman Belajar tampil dengan semua tingkat (materi dari cache)', true);
     await jalankan('location.hash = "#/profil"');
     await tunggu('profil offline tampil', () => jalankan('document.title.startsWith("Profil")'));
     periksa('offline: Profil terbuka dan menyatakan siap dipakai tanpa internet', await tunggu('status offline', () => jalankan('document.body.textContent.includes("Sudah bisa dipakai tanpa internet: kerangka")')));
@@ -178,25 +181,24 @@ async function utama() {
     await kirim('Emulation.clearDeviceMetricsOverride');
     periksa('offline: efek suara tersedia', await jalankan('fetch("./sounds/correct.wav").then(r => r.ok)'));
     await jalankan('location.hash = "#/peta"');
-    await tunggu('peta lagi', () => jalankan('!!document.querySelector("[data-pelajaran]")'));
-    const idPertama = await jalankan('document.querySelector("[data-pelajaran]").dataset.pelajaran');
-    await jalankan(`location.hash = "#/pelajaran/${idPertama}"`);
+    await tunggu('peta lagi', () => jalankan(adaPeta));
+    await jalankan('location.hash = "#/pelajaran/u1l1"');
     periksa('offline: halaman pelajaran terbuka', await tunggu('pelajaran', () => jalankan('!!document.querySelector(".soal, .pelajaran, [data-fokus]") || document.querySelector("main")?.className.includes("pelajaran")')));
     await jalankan('history.back()');
     periksa('"kembali" di tengah pelajaran bertanya dulu', await tunggu('kotak tanya', () => jalankan('!!document.querySelector("[role=alertdialog]") && location.hash.startsWith("#/pelajaran/")')));
     await jalankan('[...document.querySelectorAll("[role=alertdialog] button")].find(b => b.textContent === "Keluar").click()');
-    periksa('sesudah "Keluar" kembali ke peta', await tunggu('peta sesudah keluar', () => jalankan('location.hash === "#/peta" && !!document.querySelector("[data-pelajaran]")')));
+    periksa('sesudah "Keluar" kembali ke peta', await tunggu('peta sesudah keluar', () => jalankan(`location.hash === "#/peta" && ${adaPeta}`)));
 
     // Bahasa Jepang: materinya ikut pra-simpan, jadi bisa dipilih dan dimainkan walau belum pernah dibuka saat online.
     await jalankan('[...document.querySelectorAll(".bahasa button")].find(b => b.textContent === "Jepang").click()');
-    periksa('offline: peta bahasa Jepang tampil', await tunggu('peta jepang', () => jalankan('document.querySelector("[data-pelajaran]")?.dataset.pelajaran.startsWith("ja-")')));
+    periksa('offline: peta bahasa Jepang tampil', await tunggu('peta jepang', () => jalankan(adaTingkat('ja-s1'))));
     periksa('offline: unit N4 yang pernah dimuat tetap ada di peta', await tunggu('N4 offline', () => jalankan(adaN4)));
     await jalankan('location.hash = "#/pelajaran/ja-b1l1"');
     periksa('offline: pelajaran hiragana pertama terbuka', await tunggu('pelajaran jepang', () => jalankan('document.body.textContent.includes("Huruf baru")')));
     await jalankan('history.back()');
     await tunggu('tanya keluar', () => jalankan('!!document.querySelector("[role=alertdialog]")'));
     await jalankan('[...document.querySelectorAll("[role=alertdialog] button")].find(b => b.textContent === "Keluar").click()');
-    await tunggu('peta jepang lagi', () => jalankan('location.hash === "#/peta" && !!document.querySelector("[data-pelajaran]")'));
+    await tunggu('peta jepang lagi', () => jalankan(`location.hash === "#/peta" && ${adaPeta}`));
 
     await jalankan('location.hash = "#/kamus/huruf/%E5%A5%BD"');
     periksa('offline: aksara yang pernah dibuka tetap tampil (dimuat ulang dari cache)', await tunggu('detail offline', async () => {
@@ -209,7 +211,7 @@ async function utama() {
     timpa.set('/sw.js', daftarSw.replace(`const VERSI = '${versi}'`, "const VERSI = 'versi-uji-baru'"));
     server = await mulaiServer(portApp, timpa);
     await jalankan('location.hash = "#/peta"');
-    await tunggu('peta', () => jalankan('!!document.querySelector("[data-pelajaran]")'));
+    await tunggu('peta', () => jalankan(adaPeta));
     await jalankan('navigator.serviceWorker.getRegistration().then(r => r.update()).then(() => true)');
     periksa('versi baru terdeteksi: kartu "Versi baru tersedia" tampil', await tunggu('kartu pembaruan', () => jalankan('!![...document.querySelectorAll("section")].find(s => s.getAttribute("aria-label") === "Versi baru tersedia")')));
     const masihLama = await jalankan('caches.keys().then(k => k.sort().join(","))');
@@ -217,7 +219,7 @@ async function utama() {
     await jalankan('[...document.querySelectorAll("button")].find(b => b.textContent === "Perbarui sekarang").click()');
     const sesudah = await tunggu('cache lama dibuang', () => jalankan('caches.keys().then(k => k.filter(n => n.startsWith("cilukata-")).length === 1 ? k.find(n => n.startsWith("cilukata-")) : false)'));
     periksa('sesudah Perbarui sekarang: hanya cache versi baru tersisa', sesudah === 'cilukata-versi-uji-baru', sesudah);
-    await tunggu('halaman dimuat ulang dan peta tampil', () => jalankan('!!document.querySelector("[data-pelajaran]") && !document.body.textContent.includes("Versi baru tersedia")'));
+    await tunggu('halaman dimuat ulang dan peta tampil', () => jalankan(`${adaPeta} && !document.body.textContent.includes("Versi baru tersedia")`));
     periksa('halaman dimuat ulang dan kartu pembaruan hilang', true);
     periksa('materi N4 yang tersimpan tidak ikut terbuang saat versi aplikasi berganti', await jalankan('caches.keys().then(k => k.includes("materi-cilukata"))'));
     periksa('kamus yang tersimpan tidak ikut terbuang saat versi aplikasi berganti', await jalankan('caches.keys().then(k => k.includes("kamus-cilukata"))'));
