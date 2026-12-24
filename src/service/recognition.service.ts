@@ -41,8 +41,10 @@ export function pembuatMesinBrowser(win: Window = window): PembuatMesin | null {
 
 /** Lama menunggu ucapan pertama sebelum mesin dihentikan (md). */
 export const TUNGGU_BICARA = 10000;
-/** Diam selama ini sesudah ucapan terakhir berarti pelajar sudah selesai bicara (md). */
-export const JEDA_DIAM = 2000;
+/** Diam selama ini sesudah ucapan terakhir berarti pelajar sudah selesai bicara (md). Pelajar sering berpikir di tengah kalimat. */
+export const JEDA_DIAM = 3000;
+/** Paling banyak mesin dinyalakan lagi dalam satu giliran, kalau ia berhenti duluan. */
+const MAKS_LANJUT = 8;
 /** Lama menunggu `onend` sesudah mesin diminta berhenti (md). */
 export const TUNGGU_SELESAI = 2000;
 /** Sesudah `onstart`, selama ini menunggu `onaudiostart` sebelum mesin dianggap siap juga (md). */
@@ -134,10 +136,6 @@ export class RecognitionService implements RecognitionPort {
     this.buang?.();
     let mesin: MesinPengenal;
     try { mesin = this.buat(); } catch { return { stop() {}, cancel() {}, hasil: Promise.resolve({ status: 'galat' }) }; }
-    mesin.lang = bahasa;
-    mesin.continuous = false;
-    mesin.interimResults = true;
-    mesin.maxAlternatives = 5;
     let didengar: string[] = [];
     let galat: HasilDengar | null = null;
     let selesai!: (h: HasilDengar) => void;
@@ -151,6 +149,9 @@ export class RecognitionService implements RecognitionPort {
     let tamat = false;
     let siap = false;
     let cadanganSiap: ReturnType<typeof setTimeout> | undefined;
+    /** Ucapan dari mesin sebelumnya, bila sudah dinyalakan lagi. */
+    let sebelumnya: HasilPotong[] = [];
+    let lanjutanKe = 0;
     /** Mikrofon sudah benar-benar mendengar; layar diberi tahu sekali. */
     const tandaiSiap = (): void => {
       if (siap) return;
@@ -162,17 +163,20 @@ export class RecognitionService implements RecognitionPort {
       clearTimeout(jaga);
       jaga = setTimeout(fn, md);
     };
+    const copot = (): void => {
+      mesin.onstart = null;
+      mesin.onaudiostart = null;
+      mesin.onresult = null;
+      mesin.onerror = null;
+      mesin.onend = null;
+    };
     const lepas = (): void => {
       tamat = true;
       this.buang = null;
       clearTimeout(jaga);
       clearTimeout(batas);
       clearTimeout(cadanganSiap);
-      mesin.onstart = null;
-      mesin.onaudiostart = null;
-      mesin.onresult = null;
-      mesin.onerror = null;
-      mesin.onend = null;
+      copot();
     };
     /** Menutup sesi dengan apa yang sudah didapat. Ucapan yang terlanjur terdengar tidak dibuang. */
     const tutup = (): void => {
@@ -201,9 +205,9 @@ export class RecognitionService implements RecognitionPort {
       try { mesin.stop(); } catch { /* sudah berhenti */ }
     };
 
-    mesin.onresult = (e) => {
+    const hasilMasuk = (e: PeristiwaHasil): void => {
       const sebelum = didengar[0];
-      const baru = kumpulkanUcapan(e.results);
+      const baru = kumpulkanUcapan([...sebelumnya, ...Array.from(e.results)]);
       const utama = baru[0];
       // Safari kadang mengirim hasil kosong di akhir: ucapan yang sudah terdengar tidak boleh terhapus.
       if (!utama) return;
@@ -214,23 +218,55 @@ export class RecognitionService implements RecognitionPort {
       if (!berhenti && utama !== sebelum) jadwalkan(JEDA_DIAM, hentikan);
       onSementara?.(utama);
     };
-    mesin.onerror = (e) => {
+    const galatMasuk = (e: PeristiwaGalat): void => {
       this.catat(`galat ${e.error}`);
       // Hanya izin yang ditolak yang permanen. `audio-capture` dan `service-not-allowed` bisa pulih, jadi boleh dicoba lagi.
-      if (e.error === 'not-allowed') { this.ditolak = true; galat = { status: 'ditolak' }; }
+      // Penolakan saat dinyalakan lagi bukan soal izin (izinnya baru saja dipakai).
+      if (e.error === 'not-allowed' && lanjutanKe === 0) { this.ditolak = true; galat = { status: 'ditolak' }; }
       else if (e.error === 'no-speech') galat = { status: 'tidakAda' };
       else if (e.error === 'aborted') galat = { status: 'batal' };
       else galat = { status: 'galat' };
     };
-    mesin.onstart = () => {
-      this.catat('pengenal menyala');
-      if (!siap) cadanganSiap = setTimeout(tandaiSiap, CADANGAN_SIAP);
+    const pasang = (): void => {
+      mesin.lang = bahasa;
+      // Jangan berhenti di jeda pertama: kapan selesai ditentukan `JEDA_DIAM` atau ketukan pelajar.
+      mesin.continuous = true;
+      mesin.interimResults = true;
+      mesin.maxAlternatives = 5;
+      mesin.onresult = hasilMasuk;
+      mesin.onerror = galatMasuk;
+      mesin.onstart = () => {
+        this.catat('pengenal menyala');
+        if (!siap) cadanganSiap = setTimeout(tandaiSiap, CADANGAN_SIAP);
+      };
+      mesin.onaudiostart = () => {
+        this.catat('suara masuk');
+        tandaiSiap();
+      };
+      mesin.onend = mesinBerhenti;
     };
-    mesin.onaudiostart = () => {
-      this.catat('suara masuk');
-      tandaiSiap();
+    /** Sebagian browser tetap berhenti sendiri saat pelajar jeda: nyalakan mesin baru dan teruskan ucapannya. */
+    const lanjutkan = (): boolean => {
+      lanjutanKe++;
+      this.catat('dilanjutkan');
+      copot();
+      try { mesin.abort(); } catch { /* sudah berhenti */ }
+      // Bahasa Inggris memisahkan kata dengan spasi; Mandarin dan Jepang tidak.
+      sebelumnya = [[{ transcript: `${didengar[0]}${/^(zh|ja)/.test(bahasa) ? '' : ' '}` }]];
+      galat = null;
+      try {
+        mesin = this.buat!();
+        pasang();
+        mesin.start();
+        return true;
+      } catch { return false; }
     };
-    mesin.onend = tutup;
+    const mesinBerhenti = (): void => {
+      const belumSelesai = !berhenti && didengar.length > 0 && (!galat || galat.status === 'tidakAda');
+      if (belumSelesai && lanjutanKe < MAKS_LANJUT && lanjutkan()) return;
+      tutup();
+    };
+    pasang();
     const batalkan = (): void => {
       if (tamat) return;
       lepas();

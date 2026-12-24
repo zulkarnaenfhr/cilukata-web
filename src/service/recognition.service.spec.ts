@@ -76,10 +76,10 @@ describe('kumpulkanUcapan', () => {
 });
 
 describe('RecognitionService', () => {
-  it('mengatur mesin: bahasa, satu ucapan, teks sementara, lima alternatif', () => {
+  it('mengatur mesin: bahasa, terus mendengar walau ada jeda, teks sementara, lima alternatif', () => {
     const { layanan, mesin } = buat();
     layanan.listen('zh-CN');
-    expect(mesin).toMatchObject({ lang: 'zh-CN', continuous: false, interimResults: true, maxAlternatives: 5, dimulai: 1 });
+    expect(mesin).toMatchObject({ lang: 'zh-CN', continuous: true, interimResults: true, maxAlternatives: 5, dimulai: 1 });
   });
 
   it('hasil ok berisi transkripsi terbaik dan alternatif; teks sementara diteruskan', async () => {
@@ -88,6 +88,7 @@ describe('RecognitionService', () => {
     const sesi = layanan.listen('zh-CN', (t) => sementara.push(t));
     mesin.hasil(['你']);
     mesin.hasil(['你好', '泥好']);
+    sesi.stop();
     mesin.onend?.();
     expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好', '泥好'] });
     expect(sementara).toEqual(['你', '你好']);
@@ -185,10 +186,11 @@ describe('pembuatMesinBrowser', () => {
 });
 
 describe('RecognitionService: melepas mikrofon antar giliran (nyangkut di Safari)', () => {
-  it('sesudah mesin selesai sendiri, mesin tetap dibatalkan supaya mikrofon dilepas', async () => {
+  it('sesudah selesai, mesin tetap dibatalkan supaya mikrofon dilepas', async () => {
     const { layanan, mesin } = buat();
     const sesi = layanan.listen('zh-CN');
     mesin.hasil(['你好']);
+    sesi.stop();
     mesin.onend?.();
     expect((await sesi.hasil).status).toBe('ok');
     expect(mesin.dibatalkan).toBe(1);
@@ -211,6 +213,7 @@ describe('RecognitionService: melepas mikrofon antar giliran (nyangkut di Safari
     const layanan = new RecognitionService(() => mesin, (t) => catatan.push(t));
     const sesi = layanan.listen('zh-CN');
     mesin.hasil(['你好']);
+    sesi.stop();
     mesin.onend?.();
     await sesi.hasil;
     expect(catatan.join(' | ')).toContain('mulai zh-CN');
@@ -307,6 +310,7 @@ describe('RecognitionService: ucapan yang sudah terdengar tidak hilang', () => {
     mesin.hasil(['我很喜欢吃米饭']);
     mesin.hasil(['']);
     mesin.hasil();
+    sesi.stop();
     mesin.onend?.();
     expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['我很喜欢吃米饭'] });
     expect(sementara).toEqual(['我很喜欢吃米饭']);
@@ -358,5 +362,74 @@ describe('RecognitionService: suara tokoh yang masih jalan', () => {
     new RecognitionService(() => mesin, (t) => catatan.push(t)).listen('zh-CN');
     expect(jejak).toEqual(urutan);
     expect(catatan.includes('suara tokoh dipotong')).toBe(urutan.length === 2);
+  });
+});
+
+describe('RecognitionService: pelajar belum selesai bicara tetapi mesin berhenti sendiri', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  /** Layanan yang memberi mesin baru tiap diminta; semuanya dicatat di `semua`. */
+  function buatBeruntun(atur: (m: MesinPalsu, ke: number) => void = () => {}) {
+    const semua: MesinPalsu[] = [];
+    const layanan = new RecognitionService(() => { const m = new MesinPalsu(); atur(m, semua.length); semua.push(m); return m; }, () => {});
+    return { layanan, semua };
+  }
+
+  it.each([
+    ['zh-CN', '我叫', '安迪', '我叫安迪'],
+    ['ja-JP', 'わたしは', 'アンディです', 'わたしはアンディです'],
+    ['en-US', 'I like', 'dogs', 'I like dogs'],
+  ])('%s: mendengarkan dilanjutkan dan ucapannya disambung', async (bahasa, awal, lanjutan, utuh) => {
+    const { layanan, semua } = buatBeruntun();
+    const sementara: string[] = [];
+    const sesi = layanan.listen(bahasa, (teks) => sementara.push(teks));
+    semua[0]!.hasil([awal]);
+    semua[0]!.onend?.();
+    expect(semua).toHaveLength(2);
+    expect(semua[1]).toMatchObject({ lang: bahasa, continuous: true, dimulai: 1 });
+    expect(semua[0]!.dibatalkan).toBe(1);
+    semua[1]!.hasil([lanjutan]);
+    expect(sementara.at(-1)).toBe(utuh);
+    vi.advanceTimersByTime(JEDA_DIAM);
+    semua[1]!.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: [utuh] });
+    expect(semua).toHaveLength(2);
+  });
+
+  it('jeda berpikir 2,5 detik di tengah kalimat tidak menghentikan', () => {
+    const { layanan, semua } = buatBeruntun();
+    layanan.listen('zh-CN');
+    semua[0]!.hasil(['我叫']);
+    vi.advanceTimersByTime(2500);
+    expect(semua[0]!.dihentikan).toBe(0);
+  });
+
+  it('berhenti karena diam (no-speech) sesudah mendengar sesuatu juga dilanjutkan', () => {
+    const { layanan, semua } = buatBeruntun();
+    layanan.listen('zh-CN');
+    semua[0]!.hasil(['我叫']);
+    semua[0]!.onerror?.({ error: 'no-speech' });
+    semua[0]!.onend?.();
+    expect(semua).toHaveLength(2);
+  });
+
+  it.each(['gagal dimulai', 'ditolak'])('lanjutan %s: yang sudah terdengar tetap dikirim dan mikrofon tidak dianggap ditolak', async (cara) => {
+    const { layanan, semua } = buatBeruntun((m, ke) => { if (ke === 1 && cara === 'gagal dimulai') m.gagalMulai = true; });
+    const sesi = layanan.listen('zh-CN');
+    semua[0]!.hasil(['我叫']);
+    semua[0]!.onend?.();
+    if (cara === 'ditolak') { semua[1]!.onerror?.({ error: 'not-allowed' }); semua[1]!.onend?.(); }
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['我叫'] });
+    expect(layanan.available).toBe(true);
+  });
+
+  it('mesin yang terus-menerus berhenti tidak dinyalakan ulang tanpa batas', async () => {
+    const { layanan, semua } = buatBeruntun();
+    const sesi = layanan.listen('zh-CN');
+    semua[0]!.hasil(['我叫']);
+    for (let i = 0; i < 40; i++) semua.at(-1)!.onend?.();
+    expect(semua.length).toBeLessThanOrEqual(11);
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['我叫'] });
   });
 });
