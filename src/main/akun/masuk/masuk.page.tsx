@@ -126,7 +126,7 @@ export function MasukPage() {
 
       <div className="masuk__bawah">
         <TombolPasang cara={pwa.caraPasang} pasang={pwa.pasang} />
-        <p className="teks-kedua">{pesan('akun.privasi')} <a className="masuk__privasi" href="./privasi.html">{pesan('akun.privasi.tautan')}</a></p>
+        <p className="teks-kedua">{pesan('akun.privasi')} <a className="masuk__privasi" href={session.tampilan.bahasa === 'en' ? './privasi.html#english' : './privasi.html'}>{pesan('akun.privasi.tautan')}</a></p>
       </div>
     </TataLetakSatuKolom>
   );

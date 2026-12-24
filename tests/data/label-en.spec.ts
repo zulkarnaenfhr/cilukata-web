@@ -6,6 +6,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LABEL_EN } from '@base/helper/message/label-en.message';
 import { LABEL_EN_JEPANG } from '@base/helper/message/label-en-jepang.message';
+import { LABEL_EN_SIMAK } from '@base/helper/message/label-en-simak.message';
 import type { Course, Exercise } from '@base/entity/course.model';
 
 const baca = <T>(nama: string): T => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public/data', nama), 'utf8')) as T;
@@ -70,5 +71,22 @@ describe('padanan Inggris judul materi Jepang', () => {
     expect(Object.keys(LABEL_EN_JEPANG).filter((k) => !dipakai.has(k))).toEqual([]);
     expect(Object.keys(LABEL_EN_JEPANG).filter((k) => Object.hasOwn(LABEL_EN, k))).toEqual([]);
     expect(Object.values(LABEL_EN_JEPANG).filter((v) => !v.trim())).toEqual([]);
+  });
+});
+
+// Judul percakapan (tampil di Menyimak) ada di `label-en-simak.message.ts`; yang Jepang sudah ada di tabel Jepang.
+describe('padanan Inggris judul percakapan Menyimak', () => {
+  const judul = [...new Set(kursus.flatMap(([, k]) => k.sections.flatMap((s) => s.units.flatMap((u) => u.lessons.flatMap((l) =>
+    l.exercises.filter((e) => e.type === 'dialog' && e.lines?.length).map((e) => e.title ?? l.title))))))];
+  const ada = (t: string): boolean => [LABEL_EN, LABEL_EN_JEPANG, LABEL_EN_SIMAK].some((tabel) => Object.hasOwn(tabel, t));
+
+  it('semua judul punya padanan', () => {
+    expect(judul.length).toBeGreaterThan(100);
+    expect(judul.filter((t) => !ada(t))).toEqual([]);
+  });
+
+  it('tidak ada kunci basi, kunci ganda, atau nilai kosong', () => {
+    expect(Object.keys(LABEL_EN_SIMAK).filter((k) => !judul.includes(k) || Object.hasOwn(LABEL_EN, k))).toEqual([]);
+    expect(Object.values(LABEL_EN_SIMAK).filter((v) => !v.trim())).toEqual([]);
   });
 });

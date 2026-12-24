@@ -1,11 +1,12 @@
 // Tes Nonton: daftar, satu episode sampai hasil (ketiga bahasa), isian, dan data episode.
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { pakaiBahasaTampilan } from '@base/helper/message/tampilan.message';
 import { bukaAlamat, ketuk, klik, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { act, fireEvent } from '@testing-library/react';
 import { bintang, bukti, muatEpisode, pemeran, periksaKetik, RAUT } from './nonton.data';
 
-afterEach(tutupSemua);
+afterEach(async () => { await tutupSemua(); pakaiBahasaTampilan('id'); });
 beforeEach(() => localStorage.clear());
 
 describe('Nonton: data', () => {
@@ -85,4 +86,84 @@ describe('Nonton: halaman', () => {
     expect(akar.textContent).toContain('Hampir.');
     expect(akar.querySelector('.nonton__opsi.coret')?.textContent).toBe(e.soal[0]!.salah![0]);
   }, 20000);
+});
+
+/** Kata yang hanya ada di teks Indonesia. */
+const INDONESIA = /(?<![\p{L}])(yang|dan|kamu|belum|tidak|untuk|dengan|selesai|mulai|dari|ini|itu|atau|sudah|lagi|soal|kata|adegan|dengar|ulangi|jeda|putar|lanjut|pelan|tutup|bintang|aksen|transkrip|kosakata|tonton|jawab|sedang|berbicara|pak)(?![\p{L}])/giu;
+
+/** Semua teks yang dilihat atau dibacakan di layar. */
+function teksLayar(akar: HTMLElement): string {
+  const semua = [...akar.querySelectorAll('*')];
+  const atribut = semua.flatMap((e) => ['aria-label', 'placeholder', 'title', 'alt'].map((a) => e.getAttribute(a) ?? ''));
+  const isi = semua.flatMap((e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent));
+  return [document.title, ...atribut, ...isi].join(' | ');
+}
+const sisa = (akar: HTMLElement): string[] => teksLayar(akar).match(INDONESIA) ?? [];
+
+describe('Nonton: menu Inggris', () => {
+  it.each(['mandarin', 'english', 'japanese'] as const)('%s: ringkasan, arti, dan penjelasan berbahasa Inggris', async (bahasa) => {
+    const asli = await muatEpisode(bahasa);
+    pakaiBahasaTampilan('en');
+    const daftar = await muatEpisode(bahasa);
+    const naskahInggris = await muatEpisode('english');
+    for (const [n, e] of daftar.entries()) {
+      const lama = asli[n]!;
+      const diganti = [
+        [e.topik, lama.topik], [e.ringkas, lama.ringkas],
+        ...e.soal.map((s, i) => [s.kenapa, lama.soal[i]!.kenapa]),
+        ...e.kosakata.map(([, arti], i) => [arti, lama.kosakata[i]![1]]),
+      ];
+      for (const [baru, sebelum] of diganti) {
+        expect(baru).toBeTruthy();
+        // Sama di kedua bahasa: kata serapan dan kutipan yang sejak awal berbahasa Inggris.
+        if (baru !== 'sensor' && !/^"[^"]+"$/.test(baru!)) expect(baru).not.toBe(sebelum);
+        expect(baru!.match(INDONESIA)).toBeNull();
+      }
+      expect(e.kosakata.map(([k]) => k)).toEqual(lama.kosakata.map(([k]) => k));
+      // Kursus Inggris: kalimatnya sudah Inggris, jadi tidak perlu arti. Lainnya: arti = naskah Inggris baris itu.
+      expect(e.baris.map((b) => b.arti)).toEqual(bahasa === 'english' ? e.baris.map(() => '') : naskahInggris[n]!.baris.map((b) => b.teks));
+    }
+  });
+
+  it.each(['mandarin', 'english', 'japanese'] as const)('%s: dari daftar sampai hasil tanpa teks Indonesia', async (bahasa) => {
+    const sesi = sesiUji();
+    sesi.tampilan.pilih('en');
+    sesi.progress.setLanguage(bahasa);
+    const daftar = await bukaAlamat(sesi, '/nonton');
+    await tunggu(20);
+    expect(daftar.akar.querySelectorAll('.nonton__kartu')).toHaveLength(8);
+    expect(sisa(daftar.akar)).toEqual([]);
+    await tutupSemua();
+
+    const e = (await muatEpisode(bahasa))[0]!;
+    const { akar } = await bukaAlamat(sesi, '/nonton/1');
+    await tunggu(20);
+    expect(sisa(akar)).toEqual([]);
+    klik(akar, 'Start watching');
+    for (let i = 0; i < e.baris.length; i++) {
+      expect(sisa(akar)).toEqual([]);
+      act(() => sesi.suara.selesaiBicara());
+      await tunggu(420);
+    }
+    klik(akar, 'Answer the questions');
+    for (const [n, s] of e.soal.entries()) {
+      const input = akar.querySelector<HTMLInputElement>('.nonton__ketik');
+      const bersih = (t: string): string => t.replace(/\[[^\]]*\]/g, '');
+      const pilih = (teks: string): void => ketuk([...akar.querySelectorAll('.nonton__opsi')].find((o) => {
+        const salin = o.cloneNode(true) as HTMLElement;
+        salin.querySelectorAll('rt').forEach((r) => r.remove());
+        return salin.textContent === bersih(teks);
+      }));
+      // Jawab salah dulu supaya petunjuk dan umpan balik "coba lagi" ikut diperiksa.
+      if (input) fireEvent.change(input, { target: { value: 'zzz' } }); else pilih(s.salah?.[0] ?? s.kecoh![0]!);
+      klik(akar, 'Check');
+      expect(sisa(akar)).toEqual([]);
+      if (input) fireEvent.change(input, { target: { value: s.kata } }); else pilih(s.benar ?? s.kata!);
+      klik(akar, 'Check');
+      expect(sisa(akar)).toEqual([]);
+      klik(akar, n + 1 < e.soal.length ? 'Next' : 'See results');
+    }
+    expect(akar.querySelector('.nonton__transkrip')).not.toBeNull();
+    expect(sisa(akar)).toEqual([]);
+  }, 30000);
 });

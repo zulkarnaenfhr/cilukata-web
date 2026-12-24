@@ -16,8 +16,10 @@ import numpy as np
 from mlx_audio.tts.utils import load_model
 
 # Bahasa Inggris direkam `rekam-inggris.mjs` (penutur asli).
-# Mandarin: gaya ngobrol biasa. Instruksi pelan membuatnya patah-patah.
-NGOBROL = "用自然、亲切的语气说话，像朋友聊天一样，语速适中。"
+# Mandarin: gaya ngobrol biasa (instruksi pelan membuatnya patah-patah).
+# Jepang: tanpa instruksi; instruksi apa pun menambah bunyi seperti "haa..." atau tawa.
+NGOBROL = {"Chinese": "用自然、亲切的语气说话，像朋友聊天一样，语速适中。",
+           "Japanese": ""}
 # Kalimat instruksi ini yang terukur paling pelan: sekitar 3 huruf Hanzi atau kana per detik.
 PELAN = "Very slow speaking rate. Pause briefly between words. Articulate clearly."
 # Teks sangat pendek dengan instruksi pelan jadi melantur (ketawa, bunyi diulang-ulang), jadi instruksinya lain.
@@ -44,15 +46,17 @@ def batas_wajar(teks, bahasa):
 
 def instruksi(teks, bahasa, gaya=None):
     pendek = len(teks.split()) <= 2 if bahasa == "English" else sum(c.isalnum() for c in teks) <= 4
-    return SINGKAT if pendek else gaya or (NGOBROL if bahasa == "Chinese" else PELAN)
+    return SINGKAT if pendek else gaya or NGOBROL.get(bahasa, PELAN)
 
 
 def rekam(model, x, tujuan):
     paling_cepat, paling_lama = batas_wajar(x["teks"], x["bahasa"])
     hasil_terbaik = None
+    # Model mengeluarkan 12 potong per detik. Tanpa batas ini ia bisa melantur bermenit-menit, hasilnya pun dibuang.
+    paling_potong = int(paling_lama * 12) + 25
     for percobaan in range(3):
         bunyi = []
-        for hasil in model.generate_custom_voice(text=x["teks"], speaker=PEMBICARA[x["suara"]], language=x["bahasa"], instruct=instruksi(x["teks"], x["bahasa"], x.get("gaya")), temperature=0.8 - 0.2 * percobaan):
+        for hasil in model.generate_custom_voice(text=x["teks"], speaker=PEMBICARA[x["suara"]], language=x["bahasa"], instruct=instruksi(x["teks"], x["bahasa"], x.get("gaya")), temperature=0.8 - 0.2 * percobaan, max_tokens=paling_potong):
             laju = hasil.sample_rate
             bunyi.append(np.array(hasil.audio, dtype=np.float32))
         data = np.concatenate(bunyi)

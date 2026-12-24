@@ -2,12 +2,13 @@
 // Padanan `ListeningHubView` dan `ListeningPlayerView` di iOS, untuk Inggris, Mandarin, dan Jepang.
 import { Ikon, PenandaMemuat, TeksFurigana, Tombol } from '@base/components/atoms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
+import { pesan } from '@base/helper/message/id.message';
 import { bacaanJepang } from '@base/helper/util/furigana.util';
 import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
 import { useEffect, useRef, useState } from 'react';
 import { Panggung } from './panggung.component';
 import {
-  AKSEN, bintang, bintangTersimpan, bukti, gambarLatar, muatEpisode, NAMA, pemeran, periksaKetik, simpanBintang, xpNonton,
+  aksenTokoh, bintang, bintangTersimpan, bukti, gambarLatar, muatEpisode, namaTokoh, pemeran, periksaKetik, simpanBintang, xpNonton,
   type Episode, type Soal,
 } from './nonton.data';
 import './nonton.page.css';
@@ -19,15 +20,15 @@ const pilihanSoal = (s: Soal): string[] => (s.benar ? acak([s.benar, ...s.salah!
 export function NontonPage() {
   const session = useSession();
   const router = useRouter();
-  const akar = useHalaman<HTMLElement>('Nonton');
-  const daftar = usePemuat(() => muatEpisode(session.language), [session.language]);
+  const akar = useHalaman<HTMLElement>(pesan('nonton.judulTab'));
+  const daftar = usePemuat(() => muatEpisode(session.language), [session.language, session.tampilan.bahasa]);
   const kode = session.voiceLanguage.slice(0, 2);
   const skor = bintangTersimpan();
   return (
     <TataLetakBertab aktif="panggilan" bahasa={session.language}>
       <TataLetakSatuKolom akarRef={akar} kelas="nonton">
         <h1 className="judul judul--besar" tabIndex={-1}>Starlight Radio Club</h1>
-        <p className="teks-kedua">Lima sahabat siaran radio sekolah. Tonton tiap episode tanpa subtitle, lalu jawab soalnya.</p>
+        <p className="teks-kedua">{pesan('nonton.pembuka')}</p>
         {!daftar ? <PenandaMemuat /> : (
           <ul className="nonton__daftar">
             {daftar.map((e) => (
@@ -38,7 +39,7 @@ export function NontonPage() {
                     <span className="nonton__level">Episode {e.nomor} · {e.level}</span>
                     <span className="nonton__judul"><TeksFurigana teks={e.judul} /></span>
                     <span className="teks-kedua">{e.topik}</span>
-                    <span className="nonton__bintang" aria-label={`${skor[`${kode}-${e.nomor}`] ?? 0} dari 3 bintang`}>
+                    <span className="nonton__bintang" aria-label={pesan('nonton.bintang', { n: skor[`${kode}-${e.nomor}`] ?? 0 })}>
                       {[1, 2, 3].map((n) => <span key={n} className={n <= (skor[`${kode}-${e.nomor}`] ?? 0) ? 'nyala' : ''}>★</span>)}
                     </span>
                   </span>
@@ -55,10 +56,10 @@ export function NontonPage() {
 /** Satu episode. */
 export function TontonPage({ nomor }: { nomor: string }) {
   const session = useSession();
-  const daftar = usePemuat(() => muatEpisode(session.language), [session.language]);
+  const daftar = usePemuat(() => muatEpisode(session.language), [session.language, session.tampilan.bahasa]);
   const e = daftar?.find((x) => String(x.nomor) === nomor);
   if (!daftar) return <TataLetakSatuKolom><PenandaMemuat /></TataLetakSatuKolom>;
-  if (!e) return <TataLetakSatuKolom tengah><p>Episode tidak ada.</p></TataLetakSatuKolom>;
+  if (!e) return <TataLetakSatuKolom tengah><p>{pesan('nonton.tidakAda')}</p></TataLetakSatuKolom>;
   return <Tonton key={`${session.language}-${e.nomor}`} e={e} />;
 }
 
@@ -168,7 +169,7 @@ function Tonton({ e }: { e: Episode }) {
   };
 
   const b = e.baris[indeks]!;
-  const tutup = <button type="button" className="nonton__tutup" aria-label="Tutup" onClick={() => { henti(); router.go('/nonton'); }}><Ikon nama="silang" /></button>;
+  const tutup = <button type="button" className="nonton__tutup" aria-label={pesan('umum.tutup')} onClick={() => { henti(); router.go('/nonton'); }}><Ikon nama="silang" /></button>;
   const raut = bicara ? e.baris[indeks]!.raut : 'biasa';
   const panggung = <Panggung latar={e.latar} pemeran={cast} bicara={bicara} raut={raut} bersuara={bersuara} />;
   const kosakata = (
@@ -190,10 +191,10 @@ function Tonton({ e }: { e: Episode }) {
         <p className="nonton__level">Episode {e.nomor} · {e.level}</p>
         <h1 className="nonton__judul-besar" tabIndex={-1}><TeksFurigana teks={e.judul} /></h1>
         <p>{e.ringkas}</p>
-        <p className="nonton__redup"><Ikon nama="gelombang" ukuran={16} /> {e.baris.length} adegan · {e.soal.length} soal{inggris ? ' · aksen campuran' : ''}</p>
-        <p className="nonton__redup">Tonton dulu tanpa subtitle. Bonus 10 XP kalau kamu tidak menyalakannya sama sekali.</p>
-        <details className="nonton__panel"><summary>Intip kosakata sulit</summary>{kosakata}</details>
-        <Tombol onKlik={() => { setTahap('tonton'); putarDari(0); }}>Mulai menonton</Tombol>
+        <p className="nonton__redup"><Ikon nama="gelombang" ukuran={16} /> {pesan('nonton.jumlah', { adegan: e.baris.length, soal: e.soal.length })}{inggris ? ` · ${pesan('nonton.aksenCampuran')}` : ''}</p>
+        <p className="nonton__redup">{pesan('nonton.bonus')}</p>
+        <details className="nonton__panel"><summary>{pesan('nonton.intip')}</summary>{kosakata}</details>
+        <Tombol onKlik={() => { setTahap('tonton'); putarDari(0); }}>{pesan('nonton.mulai')}</Tombol>
       </div>
     </main>
   );
@@ -203,25 +204,25 @@ function Tonton({ e }: { e: Episode }) {
       <div className="nonton__panggung">{panggung}{tutup}</div>
       <div className="nonton__isi">
         <h1 className="sr-saja" tabIndex={-1}><TeksFurigana teks={e.judul} /></h1>
-        <div className="nonton__adegan" role="img" aria-label={`Adegan ${indeks + 1} dari ${e.baris.length}`}>
+        <div className="nonton__adegan" role="img" aria-label={pesan('nonton.adegan', { i: indeks + 1, n: e.baris.length })}>
           {e.baris.map((_, i) => <span key={i} className={i <= indeks ? 'nyala' : ''} />)}
         </div>
-        <p className="nonton__siapa"><b>{NAMA[b.siapa]}</b>{inggris ? <span className="nonton__redup"> {AKSEN[b.siapa]}</span> : null}</p>
+        <p className="nonton__siapa"><b>{namaTokoh(b.siapa)}</b>{inggris ? <span className="nonton__redup"> {aksenTokoh(b.siapa)}</span> : null}</p>
         <div className="nonton__subtitle" aria-live="polite">
           {subtitle ? <p lang={session.voiceLanguage}><TeksFurigana teks={b.teks} /></p>
-            : <p className="nonton__redup"><span className={`nonton__gelombang${bersuara ? ' nyala' : ''}`}><i /><i /><i /><i /></span> Dengarkan baik-baik…</p>}
+            : <p className="nonton__redup"><span className={`nonton__gelombang${bersuara ? ' nyala' : ''}`}><i /><i /><i /><i /></span> {pesan('nonton.dengarkan')}</p>}
         </div>
         <div className="nonton__kendali">
           <button type="button" aria-pressed={subtitle} onClick={() => { setSubtitle(!subtitle); if (!subtitle) setPernahSub(true); }}><Ikon nama="daftar" />Subtitle</button>
-          <button type="button" onClick={() => lompat(jalan && Date.now() - mulaiBaris.current > 1500 ? 0 : -1)}><Ikon nama="kembali" />Ulangi</button>
-          <button type="button" className="nonton__putar" aria-label={jalan ? 'Jeda' : 'Putar'} onClick={() => (jalan ? henti() : putarDari(tamat && indeks === e.baris.length - 1 ? 0 : indeks))}>
+          <button type="button" onClick={() => lompat(jalan && Date.now() - mulaiBaris.current > 1500 ? 0 : -1)}><Ikon nama="kembali" />{pesan('nonton.ulangi')}</button>
+          <button type="button" className="nonton__putar" aria-label={pesan(jalan ? 'nonton.jeda' : 'nonton.putar')} onClick={() => (jalan ? henti() : putarDari(tamat && indeks === e.baris.length - 1 ? 0 : indeks))}>
             <Ikon nama={jalan ? 'jeda' : 'main'} ukuran={28} />
           </button>
-          <button type="button" disabled={indeks === e.baris.length - 1} onClick={() => lompat(1)}><Ikon nama="lompat" />Lanjut</button>
-          <button type="button" aria-pressed={pelan} onClick={() => { const p = !pelan; setPelan(p); if (jalan) putarDari(indeks, p); }}><Ikon nama="kura" />Pelan</button>
+          <button type="button" disabled={indeks === e.baris.length - 1} onClick={() => lompat(1)}><Ikon nama="lompat" />{pesan('nonton.lompat')}</button>
+          <button type="button" aria-pressed={pelan} onClick={() => { const p = !pelan; setPelan(p); if (jalan) putarDari(indeks, p); }}><Ikon nama="kura" />{pesan('suara.pelan')}</button>
         </div>
-        <Tombol disabled={!tamat} onKlik={mulaiSoal}>Jawab soalnya</Tombol>
-        {!tamat ? <p className="nonton__redup nonton__tengah">Terbuka setelah episode selesai ditonton.</p> : null}
+        <Tombol disabled={!tamat} onKlik={mulaiSoal}>{pesan('nonton.jawab')}</Tombol>
+        {!tamat ? <p className="nonton__redup nonton__tengah">{pesan('nonton.terkunci')}</p> : null}
       </div>
     </main>
   );
@@ -235,22 +236,22 @@ function Tonton({ e }: { e: Episode }) {
         <div className="nonton__atas">{tutup}<div className="nonton__batang"><span style={{ width: `${((q + (tuntas ? 1 : 0)) / e.soal.length) * 100}%` }} /></div></div>
         <div className="nonton__panggung nonton__panggung--kecil">{panggung}</div>
         <div className="nonton__isi">
-          <p className="nonton__level">Soal {q + 1} dari {e.soal.length}</p>
-          <h1 className="nonton__tanya" tabIndex={-1}>{isian ? (soal.kecoh ? 'Kata apa yang kamu dengar?' : 'Ketik bagian yang hilang.') : <TeksFurigana teks={soal.tanya!} />}</h1>
+          <p className="nonton__level">{pesan('nonton.soalKe', { i: q + 1, n: e.soal.length })}</p>
+          <h1 className="nonton__tanya" tabIndex={-1}>{isian ? pesan(soal.kecoh ? 'nonton.kataApa' : 'nonton.ketik') : <TeksFurigana teks={soal.tanya!} />}</h1>
           {bs ? (
             <>
               <div className="nonton__ulang">
-                <button type="button" onClick={() => dengarBukti(false)}><Ikon nama="speaker" ukuran={16} />Dengar</button>
-                <button type="button" onClick={() => dengarBukti(true)}><Ikon nama="kura" ukuran={16} />Pelan</button>
+                <button type="button" onClick={() => dengarBukti(false)}><Ikon nama="speaker" ukuran={16} />{pesan('nonton.dengar')}</button>
+                <button type="button" onClick={() => dengarBukti(true)}><Ikon nama="kura" ukuran={16} />{pesan('suara.pelan')}</button>
               </div>
-              <p className="nonton__kalimat" lang={session.voiceLanguage}>{NAMA[bs.siapa]}: “<TeksFurigana teks={kalimat} />”</p>
+              <p className="nonton__kalimat" lang={session.voiceLanguage}>{namaTokoh(bs.siapa)}: “<TeksFurigana teks={kalimat} />”</p>
             </>
           ) : null}
           {ketikIsian ? (
             <>
-              <input className="nonton__ketik" aria-label="Bagian yang hilang" value={ketik} disabled={tuntas} autoCapitalize="none" autoComplete="off" spellCheck={false}
-                placeholder={`${soal.kata!.split(' ').length} kata`} onChange={(x) => setKetik(x.target.value)} onKeyDown={(x) => { if (x.key === 'Enter' && ketik.trim()) periksa(); }} />
-              {meleset && !tuntas ? <p className="nonton__petunjuk">Petunjuk: {soal.kata!.split(' ').map((k) => k[0] + ' _'.repeat(k.length - 1)).join('   ')}</p> : null}
+              <input className="nonton__ketik" aria-label={pesan('nonton.hilang')} value={ketik} disabled={tuntas} autoCapitalize="none" autoComplete="off" spellCheck={false}
+                placeholder={pesan(soal.kata!.includes(' ') ? 'nonton.jumlahKata' : 'nonton.satuKata', { n: soal.kata!.split(' ').length })} onChange={(x) => setKetik(x.target.value)} onKeyDown={(x) => { if (x.key === 'Enter' && ketik.trim()) periksa(); }} />
+              {meleset && !tuntas ? <p className="nonton__petunjuk">{pesan('nonton.petunjuk', { huruf: soal.kata!.split(' ').map((k) => k[0] + ' _'.repeat(k.length - 1)).join('   ') })}</p> : null}
             </>
           ) : (
             <ul className="nonton__pilihan">
@@ -274,15 +275,15 @@ function Tonton({ e }: { e: Episode }) {
             <div className="nonton__umpan" role="status">
               <div>
                 <p className={`nonton__putusan ${baik ? 'baik' : 'buruk'}`}>
-                  {hasil === 'tepat' ? (meleset ? 'Nah, ketahuan!' : 'Tepat.') : hasil === 'ejaan' ? 'Kena! Cek ejaannya.' : hasil === 'ulang' ? 'Hampir.' : 'Belum kena. Lihat di atas.'}
+                  {pesan(hasil === 'tepat' ? (meleset ? 'nonton.ketahuan' : 'nonton.tepat') : hasil === 'ejaan' ? 'nonton.ejaan' : hasil === 'ulang' ? 'nonton.hampir' : 'nonton.belum')}
                 </p>
-                <p>{hasil === 'ulang' ? 'Dengar lagi bagian ini, lalu coba sekali lagi.' : <TeksFurigana teks={soal.kenapa} />}</p>
+                <p>{hasil === 'ulang' ? pesan('nonton.cobaLagi') : <TeksFurigana teks={soal.kenapa} />}</p>
               </div>
-              <button type="button" className="nonton__bulat" aria-label="Dengar lagi bagian ini" onClick={() => dengarBukti(false)}><Ikon nama="ulang" /></button>
+              <button type="button" className="nonton__bulat" aria-label={pesan('nonton.dengarLagi')} onClick={() => dengarBukti(false)}><Ikon nama="ulang" /></button>
             </div>
           ) : null}
-          {tuntas ? <Tombol onKlik={berikut}>{q + 1 < e.soal.length ? 'Lanjut' : 'Lihat hasil'}</Tombol>
-            : <Tombol disabled={ketikIsian ? !ketik.trim() : !dipilih} onKlik={periksa}>Periksa</Tombol>}
+          {tuntas ? <Tombol onKlik={berikut}>{pesan(q + 1 < e.soal.length ? 'nonton.lompat' : 'nonton.hasil')}</Tombol>
+            : <Tombol disabled={ketikIsian ? !ketik.trim() : !dipilih} onKlik={periksa}>{pesan('nonton.periksa')}</Tombol>}
         </div>
       </main>
     );
@@ -293,25 +294,25 @@ function Tonton({ e }: { e: Episode }) {
     <main ref={akar} className="nonton-layar">
       <div className="nonton__panggung">{panggung}{tutup}</div>
       <div className="nonton__isi">
-        <p className="nonton__bintang nonton__bintang--besar nonton__tengah" aria-label={`${n} dari 3 bintang`}>{[1, 2, 3].map((k) => <span key={k} className={k <= n ? 'nyala' : ''}>★</span>)}</p>
-        <h1 className="nonton__judul-besar nonton__tengah" tabIndex={-1}>{n === 3 ? 'Semua ketahuan!' : n === 2 ? 'Telingamu jeli.' : 'Dengar sekali lagi?'}</h1>
-        <p className="nonton__tengah">{benar} dari {e.soal.length} benar di percobaan pertama · +{xpNonton(benar, pernahSub)} XP{pernahSub ? '' : ' (termasuk bonus tanpa subtitle)'}</p>
+        <p className="nonton__bintang nonton__bintang--besar nonton__tengah" aria-label={pesan('nonton.bintang', { n })}>{[1, 2, 3].map((k) => <span key={k} className={k <= n ? 'nyala' : ''}>★</span>)}</p>
+        <h1 className="nonton__judul-besar nonton__tengah" tabIndex={-1}>{pesan(n === 3 ? 'nonton.nilai.tiga' : n === 2 ? 'nonton.nilai.dua' : 'nonton.nilai.kurang')}</h1>
+        <p className="nonton__tengah">{pesan('nonton.skor', { benar, total: e.soal.length, xp: xpNonton(benar, pernahSub) })}{pernahSub ? '' : ` ${pesan('nonton.skorBonus')}`}</p>
         <div className="nonton__tombol-dua">
-          <Tombol gaya="kedua" onKlik={() => { setTamat(false); setTahap('tonton'); putarDari(0); }}>Tonton lagi</Tombol>
-          <Tombol onKlik={() => router.go('/nonton')}>Selesai</Tombol>
+          <Tombol gaya="kedua" onKlik={() => { setTamat(false); setTahap('tonton'); putarDari(0); }}>{pesan('nonton.tontonLagi')}</Tombol>
+          <Tombol onKlik={() => router.go('/nonton')}>{pesan('nonton.selesai')}</Tombol>
         </div>
-        <details className="nonton__panel" open><summary>Transkrip</summary>
+        <details className="nonton__panel" open><summary>{pesan('nonton.transkrip')}</summary>
           <ol className="nonton__transkrip">
             {e.baris.map((x, i) => (
               <li key={i}>
                 <button type="button" onClick={() => putar(i, i, undefined, false)}>
-                  <b>{NAMA[x.siapa]}</b><span lang={session.voiceLanguage}><TeksFurigana teks={x.teks} /></span><span className="teks-kedua">{x.arti}</span>
+                  <b>{namaTokoh(x.siapa)}</b><span lang={session.voiceLanguage}><TeksFurigana teks={x.teks} /></span>{x.arti ? <span className="teks-kedua">{x.arti}</span> : null}
                 </button>
               </li>
             ))}
           </ol>
         </details>
-        <details className="nonton__panel"><summary>Kosakata</summary>{kosakata}</details>
+        <details className="nonton__panel"><summary>{pesan('nonton.kosakata')}</summary>{kosakata}</details>
       </div>
     </main>
   );

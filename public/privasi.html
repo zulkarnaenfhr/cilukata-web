@@ -12,9 +12,13 @@
   hr { margin: 40px 0; border: 0; border-top: 2px solid #ddd4f5; }
   a { color: #5b3fd6; }
   .tanggal { color: #6b5f8f; font-size: 14px; }
+  /* Dibuka lewat #english (menu Inggris): hanya bagian Inggris yang tampil. */
+  html[lang="en"] .hanya-id { display: none; }
+  html[lang="id"] .hanya-en { display: none; }
 </style>
 </head>
 <body>
+<div class="hanya-id">
 <p><a href="./">Kembali ke Cilukata</a> · <a href="#english">English</a></p>
 
 <h1>Kebijakan Privasi Cilukata</h1>
@@ -47,8 +51,10 @@
 <p><a href="mailto:fahrizulkarnaen1@gmail.com">fahrizulkarnaen1@gmail.com</a></p>
 
 <hr>
+</div>
 
 <div lang="en">
+<p class="hanya-en"><a href="./">Back to Cilukata</a></p>
 <h1 id="english">Cilukata Privacy Policy</h1>
 <p class="tanggal">Effective 23 December 2026</p>
 <p>Cilukata is a language learning app for all ages. If you are a child, create the account together with a parent.</p>
@@ -78,5 +84,14 @@
 <h2>Contact</h2>
 <p><a href="mailto:fahrizulkarnaen1@gmail.com">fahrizulkarnaen1@gmail.com</a></p>
 </div>
+<script>
+  const pilihBahasa = () => {
+    if (location.hash !== '#english') return;
+    document.documentElement.lang = 'en';
+    document.title = 'Privacy Policy - Cilukata';
+  };
+  addEventListener('hashchange', pilihBahasa);
+  pilihBahasa();
+</script>
 </body>
 </html>

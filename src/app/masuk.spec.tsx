@@ -2,11 +2,12 @@
 import { cleanup, fireEvent, render, screen, act } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AkunError, type AkunPort } from '@base/entity/akun.model';
+import { pakaiBahasaTampilan } from '@base/helper/message/tampilan.message';
 import { sesiUji } from '@base/helper/testing/sesi.testing';
 import { AKUN_KOSONG } from '@base/entity/akun.model';
 import { App } from './app.component';
 
-afterEach(cleanup);
+afterEach(() => { cleanup(); pakaiBahasaTampilan('id'); });
 
 /** Akun tiruan yang wajib; `masuk` berubah setelah berhasil. */
 function akunTiruan(ubah: Partial<AkunPort> = {}) {
@@ -38,6 +39,15 @@ describe('wajib masuk', () => {
     expect(screen.getByRole('heading', { name: 'Masuk dulu, yuk' })).toBeTruthy();
     expect(document.querySelector('nav')).toBeNull();
     expect(screen.queryByText('Mau belajar gimana?')).toBeNull();
+  });
+
+  it('menu Inggris menautkan bagian Inggris kebijakan privasi', () => {
+    const { akun } = akunTiruan();
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    const tautan = (): string | null => document.querySelector('.masuk__privasi')!.getAttribute('href');
+    expect(tautan()).toBe('./privasi.html');
+    act(() => { fireEvent.click(screen.getByRole('button', { name: 'English' })); });
+    expect(tautan()).toBe('./privasi.html#english');
   });
 
   it('sandi salah menampilkan sebabnya; yang benar membuka aplikasi', async () => {

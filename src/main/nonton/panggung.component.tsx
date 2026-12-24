@@ -1,7 +1,8 @@
 // Panggung anime: latar dan tokoh dari lembar gambar `public/anime/`, kamera mendekat ke yang bicara.
 // Satu lembar tokoh berisi 4 kolom (diam, kedip, mulut setengah, mulut penuh) x 8 baris raut (urutan `RAUT`).
+import { pesan } from '@base/helper/message/id.message';
 import { useEffect, useState } from 'react';
-import { gambarLatar, NAMA, RAUT, type Raut } from './nonton.data';
+import { gambarLatar, namaTokoh, RAUT, type Raut } from './nonton.data';
 
 const TINGGI = 320;
 
@@ -31,7 +32,7 @@ export function Panggung({ latar, pemeran, bicara = null, raut = 'biasa', bersua
   const zoom = i >= 0 ? 1.5 : lebar;
   const bz = 1.06 + Math.max(0, zoom - 1) * 0.28;
   const geser = Math.max(-28, Math.min(28, (195 - cx) * 0.22));
-  const label = bicara ? `${NAMA[bicara]} sedang berbicara` : 'Adegan anime';
+  const label = bicara ? pesan('nonton.bicara', { nama: namaTokoh(bicara) }) : pesan('nonton.gambar');
   return (
     <svg className="panggung" viewBox={`0 0 390 ${TINGGI}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={label}>
       <g className="panggung__kamera" style={{ transform: `translate(${195 + geser}px, ${(TINGGI - 520) / 2 - 12 * (bz - 1)}px) scale(${bz}) translate(-195px, -10px)` }}>

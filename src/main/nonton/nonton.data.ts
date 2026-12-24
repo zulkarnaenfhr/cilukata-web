@@ -1,6 +1,9 @@
 // Nonton (Starlight Radio Club): episode anime untuk latihan menyimak, sama untuk Inggris, Mandarin, dan Jepang.
 // Isi episode ada di `@base/constants/nonton/nonton-<bahasa>.json`, gambar tokoh dan latar di `public/anime/`.
+// Padanan Inggris untuk teks Indonesianya (menu Inggris) ada di `nonton-inggris.json`, urut episode, kata, dan soalnya.
 import type { AppLanguage } from '@base/entity/app-language.model';
+import { pesan } from '@base/helper/message/id.message';
+import { bahasaTampilan } from '@base/helper/message/tampilan.message';
 import { defaultStorage } from '@base/security/storage.service';
 
 export type Raut = 'biasa' | 'senang' | 'kaget' | 'marah' | 'sedih' | 'sombong' | 'tekad' | 'keringat';
@@ -9,15 +12,30 @@ export interface Baris { siapa: string; raut: Raut; teks: string; arti: string }
 export interface Soal { tanya?: string; benar?: string; salah?: string[]; bukti?: [number, number]; baris?: number; kata?: string; kecoh?: string[]; kenapa: string }
 export interface Episode { nomor: number; judul: string; topik: string; level: string; ringkas: string; latar: string; baris: Baris[]; kosakata: [string, string][]; soal: Soal[] }
 
-/** Episode bahasa itu (dimuat terpisah supaya tidak membebani halaman lain). */
+/** Episode bahasa itu (dimuat terpisah supaya tidak membebani halaman lain), dengan teks menurut bahasa tampilan. */
 export async function muatEpisode(bahasa: AppLanguage): Promise<Episode[]> {
   const m = bahasa === 'english' ? await import('@base/constants/nonton/nonton-en.json')
     : bahasa === 'japanese' ? await import('@base/constants/nonton/nonton-ja.json') : await import('@base/constants/nonton/nonton-zh.json');
-  return m.default as Episode[];
+  const daftar = m.default as Episode[];
+  if (bahasaTampilan() !== 'en') return daftar;
+  const padanan = (await import('@base/constants/nonton/nonton-inggris.json')).default;
+  // Arti tiap baris = naskah Inggris baris yang sama; kursus Inggris tidak perlu arti.
+  const naskah = bahasa === 'english' ? null : (await import('@base/constants/nonton/nonton-en.json')).default;
+  return daftar.map((e, n) => {
+    const { topik, ringkas, [bahasa]: isi } = padanan[n]!;
+    return {
+      ...e, topik, ringkas,
+      baris: e.baris.map((b, i) => ({ ...b, arti: naskah ? naskah[n]!.baris[i]!.teks : '' })),
+      kosakata: e.kosakata.map(([k], i): [string, string] => [k, isi.kosakata[i]!]),
+      soal: e.soal.map((s, i) => ({ ...s, kenapa: isi.kenapa[i]! })),
+    };
+  });
 }
 
-export const NAMA: Record<string, string> = { sora: 'Sora', kaito: 'Kaito', hana: 'Hana', kuroda: 'Pak Kuroda', mochi: 'Mochi' };
-export const AKSEN: Record<string, string> = { sora: 'Aksen Amerika', kaito: 'Aksen Inggris', hana: 'Aksen Australia', kuroda: 'Aksen India', mochi: 'Aksen Irlandia' };
+type Tokoh = 'sora' | 'kaito' | 'hana' | 'kuroda' | 'mochi';
+const NAMA: Record<string, string> = { sora: 'Sora', kaito: 'Kaito', hana: 'Hana', mochi: 'Mochi' };
+export const namaTokoh = (siapa: string): string => NAMA[siapa] ?? pesan('nonton.nama.kuroda');
+export const aksenTokoh = (siapa: string): string => pesan(`nonton.aksen.${siapa as Tokoh}`);
 const LATAR: Record<string, string> = { stasiun: 'station', perpustakaan: 'library', ramen: 'ramen', atap: 'rooftop', pantai: 'beach', festival: 'festival', kelas: 'classroom', observatorium: 'observatory' };
 export const RAUT: readonly Raut[] = ['biasa', 'senang', 'kaget', 'marah', 'sedih', 'sombong', 'tekad', 'keringat'];
 

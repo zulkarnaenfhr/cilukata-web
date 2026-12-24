@@ -1,0 +1,298 @@
+[
+  {
+    "topik": "Travel & snap decisions",
+    "ringkas": "The show wraps up late at night. The platform is empty, and the last train still hasn't come.",
+    "english": {
+      "kosakata": ["empty, with nobody there", "to be delayed", "to remain where you are", "to think, to expect (informal)", "stuck with no way to get home", "to spoil someone's mood or plans", "to leave (a vehicle)"],
+      "kenapa": [
+        "Kaito says the train is \"held up by a signal failure two stations away\": a signal problem is delaying it.",
+        "\"Be held up\" = be delayed. In fast speech the d and the u link up: \"hel-dup\".",
+        "The bus only goes as far as Midori Bridge; the last four kilometres are on foot.",
+        "\"That isn't exactly reassuring\" is a polite way of saying: I'm not convinced.",
+        "\"Stranded\" = stuck somewhere with no way to leave.",
+        "Mochi says the bus already \"pulled out\" (left) while they were still arguing."
+      ]
+    },
+    "mandarin": {
+      "kosakata": ["last train", "to be delayed, held up", "fault, breakdown", "replacement", "where you were, the same spot", "would rather", "to spoil the fun"],
+      "kenapa": [
+        "Kaito: \"两站外的信号出了故障\" = a signal failure two stations away.",
+        "耽搁 (dānge) = delayed. The first syllable has a flat first tone: dān.",
+        "\"只开到绿桥\": the bus only goes as far as Midori Bridge, leaving 4 km to walk.",
+        "\"估计\" = an estimate, not a certainty.",
+        "\"宁可……也不……\" = would rather … than …",
+        "Mochi: \"巴士已经开走了\" (the bus has left), so only one choice remains: wait."
+      ]
+    },
+    "japanese": {
+      "kosakata": ["last train", "signal failure", "replacement bus", "recovery, service restored", "estimate, outlook", "stuck, unable to move on", "to put a damper on things"],
+      "kenapa": [
+        "Kaito: \"信号故障があって\" = there's a signal failure two stations away.",
+        "\"緑橋までしか行かない\": it only goes to Midori Bridge, leaving 4 km to walk.",
+        "復旧 (fukkyuu) = service restored. Careful: it sounds like 復習 (fukushuu), reviewing a lesson.",
+        "\"見込み\" = an estimate, not a certainty.",
+        "水を差す = literally to pour water in, meaning to spoil the mood.",
+        "Mochi: the bus has already left, so the only option is to wait."
+      ]
+    }
+  },
+  {
+    "topik": "The science of sleep & memory",
+    "ringkas": "There's an exam tomorrow. Sora stayed up all night and is sure she has memorised everything.",
+    "english": {
+      "kosakata": ["to stay up all night", "having the opposite of the effect you want", "to strengthen, to make permanent", "to be wasted", "to save what can still be saved", "to make someone answer for something", "to fall asleep without meaning to"],
+      "kenapa": [
+        "According to Hana, memories are made firm during sleep. Without sleep, studying doesn't stick.",
+        "\"Consolidate\" = make firm. Note the -s, because the subject is \"your brain\".",
+        "An essay written but never saved = studied, but never stored in memory.",
+        "\"The illusion of knowing\" = feeling that you know something when you don't.",
+        "\"Salvage\" = to rescue something that was almost lost.",
+        "The exam has been \"postponed\" (moved to later), so Sora has more time."
+      ]
+    },
+    "mandarin": {
+      "kosakata": ["to stay up all night", "to backfire", "to strengthen, to consolidate", "wasted, for nothing", "to win back, to salvage", "illusion, false impression", "to postpone"],
+      "kenapa": [
+        "Hana: the brain \"在睡觉的时候巩固新记忆\" = it stores new memories while you sleep.",
+        "巩固 (gǒnggù) = to strengthen. Both syllables start with g: gǒng-gù.",
+        "Studying without sleep = writing an essay and shutting the laptop without saving it.",
+        "\"也不完全是……也能挽回不少\" = it isn't a total waste.",
+        "错觉 (cuòjué) = illusion. Don't confuse it with 直觉 (zhíjué) = intuition.",
+        "Mochi: \"考试已经延期了\" = the exam has been postponed."
+      ]
+    },
+    "japanese": {
+      "kosakata": ["staying up all night", "backfiring, the opposite effect", "to take root, to stick", "all for nothing", "a short nap", "thinking you have (when you haven't)", "postponement"],
+      "kenapa": [
+        "Hana: new memories \"定着する\" (settle in) while we sleep.",
+        "定着 (teichaku) = to take root. It resembles 到着 (touchaku) = arrival.",
+        "Studying without sleep = writing a report and shutting the laptop without saving it.",
+        "水の泡 = foam on water: effort that vanishes for nothing.",
+        "\"全部じゃないわ……かなり取り戻せる\" = not all is lost; you can get a lot of it back.",
+        "Mochi: \"試験が延期になった\" = the exam has been postponed."
+      ]
+    }
+  },
+  {
+    "topik": "Economics: inflation & small businesses",
+    "ringkas": "Their favourite bowl of ramen has gone up again. Sora is ready to complain to the owner.",
+    "english": {
+      "kosakata": ["an outrageously high price", "to shoot up", "to make neither a profit nor a loss", "to feel bitter about", "to realise, to understand", "pocket money", "how much your money can buy"],
+      "kenapa": [
+        "Wheat, fuel and rent \"have all soared\" (shot up).",
+        "\"Break even\" = income equals costs.",
+        "Smaller portion, same price: shrink + inflation.",
+        "Prices rose but her allowance didn't, so her money buys less. Nobody cut her allowance.",
+        "\"Purchasing power\" = how much your money can buy.",
+        "Here \"negotiate a raise\" means asking for more pocket money."
+      ]
+    },
+    "mandarin": {
+      "kosakata": ["daylight robbery", "to break even", "portion size", "shrinkflation: smaller portion, same price", "resentment, dislike", "purchasing power", "caught off guard"],
+      "kenapa": [
+        "Mr Kuroda: \"小麦、燃料和房租都涨得厉害\" = wheat, fuel and rent have all shot up.",
+        "保本 (bǎoběn) = to break even, no profit and no loss.",
+        "Sora suggests smaller portions at the same price. That is shrinkflation.",
+        "\"物价上涨，收入不变\" = her purchasing power has fallen.",
+        "购买力 (gòumǎilì) = purchasing power.",
+        "Mochi: \"我把你的面吃完了\" (I finished your noodles), and calls it a hidden tax."
+      ]
+    },
+    "japanese": {
+      "kosakata": ["a rip-off", "to soar in price", "to pay for itself, to break even", "a hidden price rise", "to feel resentment", "purchasing power", "to catch someone off guard"],
+      "kenapa": [
+        "Mr Kuroda: \"小麦も燃料も家賃も高騰しています\" = wheat, fuel and rent have all soared.",
+        "採算が取れる = income covers costs, to break even.",
+        "Sora's idea (smaller portions, same price) is exactly ステルス値上げ.",
+        "\"物価が上がって収入が変わらない\" = purchasing power has fallen.",
+        "購買力 (koubairyoku) = purchasing power.",
+        "Mochi: \"ソラのラーメン食べちゃった\" = I ate Sora's ramen."
+      ]
+    }
+  },
+  {
+    "topik": "The ethics of artificial intelligence",
+    "ringkas": "The school wants AI to mark essays. The radio club is split down the middle.",
+    "english": {
+      "kosakata": ["to favour some people over others", "a common misunderstanding", "admittedly (accepting the other side's point)", "to reveal", "the heart of the matter", "to admit the other side is right on one point", "to make the final decision"],
+      "kenapa": [
+        "\"Reproduce that bias on a larger scale\" = repeat the same unfairness, only bigger.",
+        "\"Misconception\" = a wrong idea that many people believe.",
+        "Companies \"hide behind trade secrets\", so nobody can see how it works.",
+        "If a decision can't be explained, nobody answers for it: that is accountability.",
+        "\"Concede a point\" = admit that the other side's argument is right.",
+        "\"The software flags problems, and a teacher has the final say.\""
+      ]
+    },
+    "mandarin": {
+      "kosakata": ["to play favourites", "bias, prejudice", "to examine, to audit", "a shield, an excuse", "to appeal", "to give ground", "to make the final call"],
+      "kenapa": [
+        "\"把那种偏见放大到更大的范围\" = the old bias gets amplified.",
+        "The companies hide behind trade secrets (商业机密).",
+        "拿……当挡箭牌 = to use … as a shield or an excuse.",
+        "Hana's point: if nobody can explain a decision, nobody is responsible for it.",
+        "拍板 (pāibǎn) = to bang the gavel, the final decision.",
+        "\"软件负责标出问题，最后由老师拍板\" = the software flags problems, the teacher decides."
+      ]
+    },
+    "japanese": {
+      "kosakata": ["favouritism", "bias, leaning", "an audit", "to hide behind", "to lodge an objection", "the core of the matter", "to meet halfway"],
+      "kenapa": [
+        "\"その偏りをもっと大きな規模で再現する\" = the old bias gets amplified.",
+        "The companies hide behind 企業秘密 (trade secrets).",
+        "〜を盾にする = to use … as a shield or an excuse.",
+        "Hana's point: if nobody can explain a decision, nobody is responsible for it.",
+        "核心 (kakushin) = the core. Careful with 感心 (kanshin) = being impressed.",
+        "\"ソフトが問題点を指摘して、最終判断は先生が下す\" = the software flags problems, the teacher decides."
+      ]
+    }
+  },
+  {
+    "topik": "Environment: noise in the ocean",
+    "ringkas": "The radio club's underwater microphone picks up a strange sound from the depths.",
+    "english": {
+      "kosakata": ["in a way that stays with you, eerily", "as long as", "a deep, rolling noise", "to be louder than and cover (a sound)", "a baby whale", "a solution, a cure", "to stay for a long time"],
+      "kenapa": [
+        "\"Provided the water is quiet\" = as long as the sea is calm and quiet.",
+        "\"Drown out\" = a louder sound covers another. The object goes in the middle: drown THEM out.",
+        "Navigation, food and calves are mentioned. Collisions with ships are not.",
+        "\"Cuts both noise and fuel\" = less noise and less fuel at the same time.",
+        "\"Linger\" = to stay around. It sounds like /ˈlɪŋɡə/, with an audible g.",
+        "One silent minute from Sora is called a \"scientific breakthrough\" because it's nearly impossible."
+      ]
+    },
+    "mandarin": {
+      "kosakata": ["extraordinary", "humpback whale", "rumble", "to drown out", "navigation", "young animal", "to linger, to remain"],
+      "kenapa": [
+        "\"只要海水够安静\" = as long as the sea is quiet enough.",
+        "The rumble of ships \"把它们的声音都淹没了\" = drowns out their voices.",
+        "淹没 (yānmò) = to submerge; here, to cover up a sound.",
+        "\"靠声音导航、寻找食物，还要靠声音照看幼崽\" = they use sound to navigate, find food and watch their young.",
+        "残留 (cánliú) = to remain. The first syllable is cán, not cān.",
+        "Slow the ships down, and the noise doesn't linger the way plastic does."
+      ]
+    },
+    "japanese": {
+      "kosakata": ["deeply moving", "humpback whale", "a roar, a rumble", "to drown out", "relying on", "to keep track of", "at all, entirely"],
+      "kenapa": [
+        "\"海が静かでさえあれば\" = as long as the sea is quiet.",
+        "轟音 (gouon) = a loud roar.",
+        "\"低い轟音を出して、歌をかき消してしまう\" = ships make a low roar that drowns out the songs.",
+        "\"進路を決め、餌を探し、子どもの居場所を把握する\" = to steer, find food and keep track of their young.",
+        "把握 (haaku) = to grasp, or to know where something is.",
+        "Slow the ships down, and the noise doesn't linger the way plastic does."
+      ]
+    }
+  },
+  {
+    "topik": "Negotiation & budgeting",
+    "ringkas": "The summer festival is a week away, and its budget has just been cut.",
+    "english": {
+      "kosakata": ["to cut drastically", "to pay part of the price in advance", "not open to bargaining", "to make up (a share of)", "never, I won't allow it!", "to offer something of value", "the small details of a contract"],
+      "kenapa": [
+        "\"Slashed by a third\" = cut by one third. \"Nearly half\" is the fireworks' share, not the cut.",
+        "\"Account for\" = make up a share of… Often used with numbers or percentages.",
+        "\"Bring something to the table\" = come with an offer. The shops are quiet, so they need publicity.",
+        "\"Mention them on air in exchange for sponsorship.\"",
+        "\"Evaporate\" = turn into vapour. Figuratively: a promise that simply disappears.",
+        "Kuroda believes Sora can talk, but Hana should be the one to check the contract details."
+      ]
+    },
+    "mandarin": {
+      "kosakata": ["to cut", "deposit", "spending", "bargaining chip", "sponsorship", "in black and white, in writing", "to fizzle out"],
+      "kenapa": [
+        "\"预算砍掉了三分之一\" = the budget was cut by a third.",
+        "定金 (dìngjīn) = a deposit already paid.",
+        "\"烟花差不多占了我们一半的开销\" = fireworks are almost half of our spending.",
+        "Kaito: mention the shops on air in exchange for sponsorship.",
+        "白纸黑字 = written down in black and white.",
+        "\"口头承诺很容易就不了了之\" = spoken promises easily fizzle out."
+      ]
+    },
+    "japanese": {
+      "kosakata": ["to cut, to shave off", "deposit", "expense", "bargaining chip", "sponsorship", "a verbal promise", "to fizzle out"],
+      "kenapa": [
+        "\"予算を三分の一削りました\" = we've cut your budget by a third.",
+        "手付金 (tetsukekin) = a deposit.",
+        "\"花火が出費の半分近くを占めてる\" = fireworks are nearly half of our spending.",
+        "Kaito: mention the shops on air in return for sponsorship.",
+        "口約束 = a verbal promise, which easily 立ち消え (fizzles out).",
+        "\"口約束はすぐ立ち消えになるから\" = because spoken promises soon fizzle out."
+      ]
+    }
+  },
+  {
+    "topik": "History & critical thinking",
+    "ringkas": "A 300-year-old treasure map turns up in the school storeroom. Genuine, or a fake?",
+    "english": {
+      "kosakata": ["a person who makes fakes / to fake", "to require", "genuine", "someone who spoils the fun", "perfect, without a flaw", "to make a careless mistake", "to take great trouble"],
+      "kenapa": [
+        "Forgers tear blank pages out of old books, so the paper really is old.",
+        "\"Impeccable\" = flawless. The stress is on the second syllable: im-PEC-ca-ble.",
+        "A map dated 1692 shows a lighthouse that wasn't built until 1871.",
+        "An anachronism is something that doesn't belong in its time. Medieval knights had no wristwatches.",
+        "\"Deceive\" = trick. Don't mix it up with \"receive\".",
+        "Mochi half admits it: \"I was young, and I was extremely bored.\""
+      ]
+    },
+    "mandarin": {
+      "kosakata": ["treasure map", "storeroom", "to forge", "handwriting", "to give oneself away", "anachronism", "completely worthless"],
+      "kenapa": [
+        "\"手工造的，边缘也黄得深浅不一\" = handmade, with unevenly yellowed edges.",
+        "\"造假的人经常从旧书里撕下空白页\" = forgers often tear blank pages out of old books.",
+        "造假 (zàojiǎ) = to forge, to fake.",
+        "The lighthouse was only built in 1871, yet the map is dated \"1692\".",
+        "露馅 (lòuxiàn) = the filling spills out of the bun, meaning: found out.",
+        "Mochi: \"都别看我。那时候我还年轻……\" (Nobody look at me. I was young then…)"
+      ]
+    },
+    "japanese": {
+      "kosakata": ["extraordinary", "handmade (paper)", "forgery", "handwriting", "to give oneself away", "anachronism", "to deceive"],
+      "kenapa": [
+        "\"手漉きだし、縁の黄ばみ方もまばらだ\" = it's handmade, and the edges have yellowed unevenly.",
+        "偽造 (gizou) = forgery. It resembles 寄贈 (kizou) = donation.",
+        "\"古本から白紙のページを破り取る\" = they tear blank pages out of old books.",
+        "The lighthouse was only built in 1871, yet the map is dated \"1692\".",
+        "ボロを出す = to let the rags show, meaning to give oneself away.",
+        "Mochi: \"若かったし、ものすごく暇だったんだよ\" = I was young and terribly bored."
+      ]
+    }
+  },
+  {
+    "topik": "Space & hard decisions",
+    "ringkas": "A live broadcast of a rocket launch. Eleven minutes before lift-off, something is off.",
+    "english": {
+      "kosakata": ["unpredictable, irregular", "broken, not working properly", "to cancel a launch", "to do something the cheap, quick way", "to cancel", "a very fine crack", "right then, without preparation"],
+      "kenapa": [
+        "\"Erratic\" = jumping up and down unpredictably. The stress is on the second syllable: e-RRA-tic.",
+        "The other three sensors are \"perfectly stable\", so this one is probably faulty.",
+        "The next launch window is 26 months away, more than two years.",
+        "\"Cut corners\" = rush a job by ignoring quality or safety.",
+        "An inverted third conditional (= If they had launched): the opposite of what happened. They didn't launch.",
+        "\"Somebody brave enough to say no\" = the courage to call it off."
+      ]
+    },
+    "mandarin": {
+      "kosakata": ["going up and down erratically", "sensor", "dilemma", "to cut corners", "to call a halt", "unthinkable (consequences)", "on the spot"],
+      "kenapa": [
+        "忽高忽低 = high one moment, low the next; erratic.",
+        "\"另外三个都非常稳定\" (the other three are very stable), so this one is probably faulty.",
+        "The next window is 26 months away, more than two years.",
+        "偷工减料 = to skimp on work and materials, ignoring quality.",
+        "\"要是……\" imagines the opposite of what happened: the launch was called off.",
+        "\"一个敢于说不的人\" = someone who dares to say no."
+      ]
+    },
+    "japanese": {
+      "kosakata": ["live broadcast", "to state for certain", "fault, something wrong", "to cut corners", "a crack", "a catastrophe", "on the spur of the moment"],
+      "kenapa": [
+        "\"ほかの三つは完全に安定してる\" = the other three are perfectly stable.",
+        "The next chance is 26 months away, more than two years.",
+        "手を抜く = to do a sloppy job, to cut corners.",
+        "亀裂 (kiretsu) = a crack.",
+        "\"〜ていたら、〜ていた\" imagines the opposite of what happened: the launch was called off.",
+        "\"やめると言える勇気\" = the courage to say stop."
+      ]
+    }
+  }
+]
