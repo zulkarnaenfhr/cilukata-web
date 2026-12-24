@@ -1,7 +1,7 @@
 /* Gaya komponen navigasi-bawah. Warna hanya lewat variabel tema. Tinggi butir 64 px (juga dipakai tata letak bertab). */
-.navigasi { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; padding: 0 calc(8px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(8px + env(safe-area-inset-left)); border-top: 2px solid var(--nonaktif); background: var(--kartu); }
-.navigasi__butir { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2px; max-width: 240px; height: 64px; border-radius: 14px; color: var(--teks-kedua); text-align: center; line-height: 1.15; font-size: 12px; font-weight: 700; text-decoration: none; }
-.navigasi__butir[aria-current="page"] { color: var(--pilihan); background: var(--pilihan-muda); }
+.navigasi { position: sticky; bottom: 0; z-index: 5; display: flex; justify-content: center; gap: 4px; padding: 0 calc(8px + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(8px + env(safe-area-inset-left)); border-top: 2px solid var(--garis-muda); background: var(--kartu); }
+.navigasi__butir { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 2px; max-width: 240px; height: 64px; margin: 0 2px; border-top: 3px solid transparent; color: var(--teks-kedua); text-align: center; line-height: 1.15; font-size: 12px; font-weight: 600; text-decoration: none; }
+.navigasi__butir[aria-current="page"] { color: var(--pilihan); border-top-color: var(--pilihan); font-weight: 800; }
 /* Layar pendek (ponsel dimiringkan): ikon dan nama berdampingan. Tinggi 44 px juga dipakai tata letak bertab. */
 @media (max-height: 500px) {
   .navigasi__butir { flex-direction: row; gap: 6px; height: 44px; }

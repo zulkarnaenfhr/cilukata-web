@@ -9,7 +9,7 @@
 .opsi__hz { font-family: var(--huruf-hanzi); font-size: 22px; font-weight: 600; }
 .opsi--tinggi .opsi__hz { font-size: 32px; }
 .opsi__sub { font-size: 15px; font-weight: 500; }
-.opsi[data-keadaan="terpilih"] { background: var(--pilihan-muda); color: var(--pilihan); border: 3px solid var(--pilihan); }
+.opsi[data-keadaan="terpilih"] { background: var(--pilihan-muda); color: var(--pilihan); border: 2px solid var(--pilihan); }
 .opsi[data-keadaan="benar"] { background: var(--benar-muda); color: var(--benar-tua); border-color: var(--benar); }
 .opsi[data-keadaan="salah"] { background: var(--salah-muda); color: var(--salah-tua); border-color: var(--salah); }
 .opsi[data-keadaan="nonaktif"] { background: var(--nonaktif); color: var(--teks-nonaktif); border-color: var(--nonaktif); }

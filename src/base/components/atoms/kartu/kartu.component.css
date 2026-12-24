@@ -1,6 +1,6 @@
 /* Gaya komponen kartu. Warna hanya lewat variabel tema. */
 .kartu {
   position: relative; background: var(--kartu); color: var(--teks);
-  border: 2px solid var(--garis); border-radius: 18px;
+  border: 1.5px solid var(--garis-muda); border-radius: 16px;
 }
-.kartu--sekarang { background: var(--pilihan-muda); border: 3px solid var(--pilihan); }
+.kartu--sekarang { background: var(--pilihan-muda); border: 2px solid var(--pilihan); }

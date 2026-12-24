@@ -4,5 +4,5 @@
 .grup-pilihan__hiasan { font-size: 30px; line-height: 1.1; }
 .grup-pilihan__judul { font-size: 16px; font-weight: 800; }
 .grup-pilihan__ket { font-size: 13px; color: var(--teks-kedua); }
-.grup-pilihan__butir--aktif { background: var(--pilihan-muda); border: 3px solid var(--pilihan); color: var(--pilihan); }
+.grup-pilihan__butir--aktif { background: var(--pilihan-muda); border: 2px solid var(--pilihan); color: var(--pilihan); }
 .grup-pilihan__butir--aktif .grup-pilihan__ket { color: var(--teks); }

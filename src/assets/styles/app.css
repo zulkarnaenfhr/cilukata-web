@@ -16,13 +16,16 @@ body {
   overflow-wrap: anywhere;      /* teks panjang turun baris, tidak terpotong */
 }
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: 3px solid var(--pilihan); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--aksi); outline-offset: 2px; }
 .hanzi { font-family: var(--huruf-hanzi); }
+/* Gerak kalem bersama (tokoh, latar); mati bila pengguna mengurangi gerak. */
+@media (prefers-reduced-motion: reduce) { .latar-desa *, .tokoh-desa * { animation: none !important; } }
 :root[data-bahasa='japanese'] .hanzi { font-family: var(--huruf-jepang); }
 .teks-kedua { color: var(--teks-kedua); }
 #app { min-height: 100dvh; }
 .judul { font-family: var(--huruf-judul); font-weight: 800; font-size: 22px; line-height: 1.25; }
-.judul--besar { font-size: 28px; }
+.judul--besar { font-size: 26px; letter-spacing: -0.4px; }
+.pajang { font-family: var(--huruf-pajang); font-weight: 600; }
 .teks-isi { line-height: 1.55; }
 /* Gulir halus, kecuali pengguna meminta gerak dikurangi. Lompatan yang harus seketika (pindah soal, posisi awal peta)
    memakai `behavior: 'instant'` di kodenya. */

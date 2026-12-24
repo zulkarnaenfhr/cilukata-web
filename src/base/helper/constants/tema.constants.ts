@@ -1,34 +1,36 @@
 // Tema aplikasi dari SATU berkas: semua warna dan huruf ada di sini, lalu dipasang sebagai variabel CSS.
 // Berkas `app.css` hanya boleh memakai `var(--nama)`; tes memastikan tidak ada kode warna di sana.
-// Nilainya sama dengan `Theme.swift` di aplikasi iOS supaya nuansanya sama.
+// Tampilan "desa": hijau tua, emas, dan bata. Aplikasi iOS masih memakai warna lama (`Theme.swift`).
 
 /** Warna menurut peran (kode heksa). */
 export const WARNA = {
-  latar: '#FFF9F0',
+  latar: '#FBFBF9',
   kartu: '#FFFFFF',
-  teks: '#2A1E5C',
-  teksKedua: '#62597F',
+  teks: '#152A2F',
+  teksKedua: '#4C6166',
   /** Tautan, pilihan, dan tab aktif. */
-  pilihan: '#6B3FE0',
-  pilihanMuda: '#EEE8FF',
+  pilihan: '#0F5257',
+  pilihanMuda: '#EDF5F3',
   /** Aksi dan hadiah. Jangan dipakai untuk teks atau ikon di latar terang. */
-  aksi: '#FFB81C',
-  benar: '#0B7A6E',
-  benarTua: '#075E55',
-  benarMuda: '#D9F5EF',
-  salah: '#C43A2B',
+  aksi: '#E9A23B',
+  benar: '#24733F',
+  benarTua: '#175232',
+  benarMuda: '#E2F3E6',
+  salah: '#A84A34',
   /** Teks di atas `salahMuda` (`salah` kurang kontras di sana). */
-  salahTua: '#962519',
-  salahMuda: '#FFE3DD',
-  garis: '#8C82AB',
-  nonaktif: '#E9E4F2',
-  teksNonaktif: '#6A6385',
+  salahTua: '#7E3424',
+  salahMuda: '#FBE9E4',
+  garis: '#7C918E',
+  /** Garis pemisah dan tepi kartu (hiasan). */
+  garisMuda: '#DDE4E2',
+  nonaktif: '#E6EBEA',
+  teksNonaktif: '#52666A',
   /** Hiasan saja, bukan untuk teks. */
   headphone: '#FF8A1F',
   putih: '#FFFFFF',
   /** Sisi bawah batu pijakan di peta (hiasan). */
-  aksiTua: '#C98A00',
-  pilihanTua: '#4A26AD',
+  aksiTua: '#B87A1C',
+  pilihanTua: '#0A3B3F',
   /** Hutan bambu di peta (hiasan, bukan untuk teks). */
   hutanLangit: '#EAF6FF',
   hutanRumput: '#D3EFCB',
@@ -59,27 +61,29 @@ export const WARNA = {
   adeganDaunTua: '#4C9A58',
   adeganBunga: '#F7B6CE',
   /** Layar gelap Nonton (cerita anime). */
-  nontonMalam: '#1B1530',
-  nontonPanel: '#2A2145',
-  nontonPilih: '#3D3166',
-  nontonRedup: '#C7BFE6',
+  nontonMalam: '#10262A',
+  nontonPanel: '#183338',
+  nontonPilih: '#24474D',
+  nontonRedup: '#B9CFCD',
   nontonBenar: '#4ADE80',
   nontonBenarTua: '#14532D',
   nontonSalah: '#F87171',
 } as const;
 
-/** Warna unit menurut urutan, lalu berulang: ungu, biru, magenta, nila. Semuanya terbaca dengan teks putih. */
-export const WARNA_UNIT: readonly string[] = ['#6B3FE0', '#2563C9', '#B82C7C', '#2A1E5C'];
+/** Warna unit menurut urutan, lalu berulang: hijau tua, bata, ungu tua, tinta. Semuanya terbaca dengan teks putih. */
+export const WARNA_UNIT: readonly string[] = ['#0F5257', '#A84A34', '#5B4B7A', '#152A2F'];
 
 /** Warna avatar pembicara di percakapan: terbaca sebagai huruf putih di lingkaran dan sebagai nama di gelembung putih. */
-export const WARNA_AVATAR: readonly string[] = ['#2563C9', '#B82C7C', '#075E55', '#962519', '#8A5200', '#2A1E5C'];
+export const WARNA_AVATAR: readonly string[] = ['#1F5E8C', '#8E3B62', '#175232', '#7E3424', '#7A5200', '#152A2F'];
 
-/** Keluarga huruf (huruf bawaan perangkat, tanpa unduhan). */
+/** Keluarga huruf (huruf bawaan perangkat, tanpa unduhan; huruf desain dipakai bila sudah terpasang). */
 export const HURUF = {
-  /** Judul: tebal dan membulat. */
-  judul: 'ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  /** Judul. */
+  judul: '"Plus Jakarta Sans", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
   /** Isi dan keterangan. */
-  isi: 'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  isi: '"Plus Jakarta Sans", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  /** Hanzi besar sebagai hiasan layar (berkait). */
+  pajang: '"Noto Serif SC", "Songti SC", "Hiragino Mincho ProN", STSong, serif',
   /** Hanzi. */
   hanzi: '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif',
   /** Kana dan kanji: huruf Jepang didahulukan supaya bentuk kanjinya bentuk Jepang. */
