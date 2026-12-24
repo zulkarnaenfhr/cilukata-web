@@ -19,6 +19,14 @@
 @keyframes desa-kilau { from { transform: translateX(-10px); opacity: 0.35; } to { transform: translateX(10px); opacity: 0.9; } }
 @keyframes desa-awan { from { transform: translateX(-18px); } to { transform: translateX(26px); } }
 @keyframes desa-uap { 0% { transform: translateY(4px); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(-10px); opacity: 0; } }
+/* Panggung: latar penuh, tokoh berbaris di bawah. */
+.panggung-desa { position: relative; flex: none; height: 180px; overflow: hidden; }
+.panggung-desa__warga { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
+.panggung-desa[data-reaksi="senang"] .desa__tokoh { animation: desa-lompat 0.5s ease-out 2; }
+.panggung-desa[data-reaksi="bingung"] .desa__tokoh { animation: desa-miring 0.8s ease-in-out; transform: rotate(-7deg); transform-origin: bottom center; }
+@keyframes desa-lompat { 40% { transform: translateY(-18px); } 70% { transform: translateY(0); } }
+@keyframes desa-miring { 25% { transform: rotate(7deg); } 60% { transform: rotate(-10deg); } 100% { transform: rotate(-7deg); } }
+@media (max-height: 500px) { .panggung-desa { height: 130px; } .panggung-desa .desa__tokoh { height: 100px; width: auto; } }
 @media (prefers-reduced-motion: reduce) {
   .desa, .desa * { animation: none !important; }
 }

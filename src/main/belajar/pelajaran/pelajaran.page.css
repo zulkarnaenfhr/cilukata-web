@@ -1,6 +1,12 @@
 /* Gaya semua jenis soal di halaman Pelajaran (susun, pasangkan, percakapan, dan lainnya). */
 .soal { display: flex; flex-direction: column; gap: 22px; }
-.soal__petunjuk { font-family: var(--huruf-judul); font-size: 22px; font-weight: 800; line-height: 1.25; }
+.panggung-desa--soal { height: clamp(130px, 24dvh, 230px); margin: -12px -16px 16px; }
+.panggung-desa--soal .desa__tokoh { height: 80%; width: auto; }
+.panggung-desa--soal .panggung-desa__warga { top: 0; }
+/* Soal dengar dan percakapan sudah punya tokoh sendiri; layar pendek butuh tempat untuk soalnya. */
+.pel__isi:has(.penyiar) .panggung-desa--soal { display: none; }
+@media (max-height: 500px) { .panggung-desa--soal { display: none; } }
+.soal__petunjuk { font-family: var(--huruf-judul); font-size: 21px; font-weight: 800; line-height: 1.25; }
 .soal__petunjuk:focus { outline: none; }
 .materi__kotak { padding: 16px; border-radius: 16px; background: var(--pilihan-muda); font-size: 17px; line-height: 1.55; }
 .materi { display: flex; flex-direction: column; gap: 16px; }
@@ -12,7 +18,7 @@
 .dengar__catatan { text-align: center; color: var(--teks-kedua); font-size: 15px; }
 .opsi-daftar { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
 .opsi-daftar--dua { grid-template-columns: 1fr 1fr; }
-.susun__jawab { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; min-height: 112px; padding: 8px 0; border-top: 2px solid var(--garis); border-bottom: 2px solid var(--garis); background-image: linear-gradient(var(--garis) 0 0); background-size: 100% 2px; background-position: 0 54px; background-repeat: no-repeat; }
+.susun__jawab { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; min-height: 112px; padding: 8px 0; border-top: 1.5px solid var(--garis-muda); border-bottom: 1.5px solid var(--garis-muda); background-image: linear-gradient(var(--garis-muda) 0 0); background-size: 100% 2px; background-position: 0 54px; background-repeat: no-repeat; }
 .susun__bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-top: 8px; }
 .pasang { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
 .pasang__kolom { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; list-style: none; }
@@ -31,4 +37,4 @@
 .bicara__terdengar--lulus .ikon { color: var(--benar); }
 .bicara__keterangan { font-size: 15px; font-weight: 600; color: var(--salah-tua); }
 .bicara__privasi { font-size: 13px; color: var(--teks-kedua); text-align: center; }
-.ketik__isian { width: 100%; min-height: 56px; padding: 0 16px; font: inherit; font-size: 22px; color: var(--teks); background: var(--kartu); border: 2px solid var(--nonaktif); border-radius: 16px; }
+.ketik__isian { width: 100%; min-height: 56px; padding: 0 16px; font: inherit; font-size: 22px; color: var(--teks); background: var(--kartu); border: 1.5px solid var(--garis); border-radius: 14px; }

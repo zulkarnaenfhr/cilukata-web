@@ -4,11 +4,8 @@
 .bahasa { display: inline-flex; border: 1.5px solid var(--garis-muda); border-radius: 999px; overflow: hidden; }
 .bahasa button { border: 0; background: var(--kartu); min-height: 44px; min-width: 44px; padding: 4px 12px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .bahasa button[aria-pressed="true"] { background: var(--pilihan); color: var(--putih); }
-.belajar__panggung { position: relative; height: 180px; overflow: hidden; }
-/* Di halaman tingkat latarnya lebih tinggi supaya seluruh gambar tempatnya terlihat. */
-.belajar__panggung--tingkat { height: 230px; }
-@media (min-width: 560px) and (min-height: 501px) { .belajar__panggung--tingkat { height: 280px; } }
-.belajar__warga { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
+.panggung-desa--tingkat { height: 230px; }
+@media (min-width: 560px) and (min-height: 501px) { .panggung-desa--tingkat { height: 280px; } }
 .belajar__kembali { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 16px; color: var(--pilihan); font-weight: 700; text-decoration: none; }
 .belajar__bawah { padding: 10px 16px; border-top: 1px solid var(--garis-muda); background: var(--latar); }
 .sapaan { display: flex; align-items: center; gap: 12px; padding: 12px 16px 0; }
@@ -38,4 +35,4 @@
 .tingkat__panah { flex: none; display: flex; color: var(--teks-kedua); }
 .tingkat__baris:not([data-terkunci="ya"]) .tingkat__panah { transform: scaleX(-1); }
 .peta__penutup { padding: 24px; text-align: center; color: var(--teks-kedua); }
-@media (max-height: 500px) { .belajar__panggung, .belajar__panggung--tingkat { height: 150px; } .belajar__warga .desa__tokoh { max-height: 100px; } }
+@media (max-height: 500px) { .panggung-desa--tingkat { height: 150px; } }

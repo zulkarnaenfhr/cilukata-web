@@ -3,6 +3,7 @@
 import { PenandaMemuat, Tombol } from '@base/components/atoms';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course, Lesson } from '@base/entity/course.model';
+import { tuanRumah } from '../warga.constant';
 import { pesan } from '@base/helper/message/id.message';
 import { label } from '@base/helper/message/label.message';
 import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
@@ -28,12 +29,13 @@ function AlurPelajaran({ lesson, course }: { lesson: Lesson; course: Course }) {
   // Jatah hari ini terpakai begitu pemanasan tampil, selesai atau tidak.
   useEffect(() => { if (pemanasan.length > 0) session.progress.markWarmupShown(); }, []);
   const keluar = (): void => router.go('/peta');
+  const tuan = tuanRumah(course, lesson);
 
   if (pemanasan.length > 0) {
     const lanjut = (): void => setPemanasan([]);
-    return <SesiSoal key="pemanasan" kind="warmup" soal={pemanasan} judul={pesan('pemanasan.judul')} onTutup={lanjut} onSelesai={lanjut} />;
+    return <SesiSoal key="pemanasan" tuan={tuan} kind="warmup" soal={pemanasan} judul={pesan('pemanasan.judul')} onTutup={lanjut} onSelesai={lanjut} />;
   }
-  return <SesiSoal key="pelajaran" kind="lesson" lesson={lesson} soal={lesson.exercises} judul={label(lesson.title)} onTutup={keluar} />;
+  return <SesiSoal key="pelajaran" tuan={tuan} kind="lesson" lesson={lesson} soal={lesson.exercises} judul={label(lesson.title)} onTutup={keluar} />;
 }
 
 /** Layar sederhana dengan satu pesan dan tombol kembali ke peta. */

@@ -1,5 +1,6 @@
 // Tuan rumah tiap tingkat: hewan, latar, dan nama tempatnya. Urutannya mengikuti urutan bagian (sama untuk semua bahasa).
 import type { NamaLatar, NamaTokoh } from '@base/components/atoms';
+import type { Course, Lesson } from '@base/entity/course.model';
 import type { KunciPesan } from '@base/helper/message/id.message';
 
 export interface TuanRumah { tokoh: NamaTokoh; latar: NamaLatar; warna: string; tempat: KunciPesan }
@@ -12,3 +13,9 @@ export const TUAN_RUMAH: readonly TuanRumah[] = [
   { tokoh: 'beruang', latar: 'kebun', warna: '#D5E2EC', tempat: 'desa.tempat.beruang' },
   { tokoh: 'katak', latar: 'bioskop', warna: '#DCD7EA', tempat: 'desa.tempat.katak' },
 ];
+
+/** Tuan rumah bagian yang memuat pelajaran itu. */
+export function tuanRumah(course: Course, lesson: Pick<Lesson, 'id'>): TuanRumah {
+  const i = course.sections.findIndex((s) => s.units.some((u) => u.lessons.some((l) => l.id === lesson.id)));
+  return TUAN_RUMAH[Math.max(i, 0) % TUAN_RUMAH.length]!;
+}

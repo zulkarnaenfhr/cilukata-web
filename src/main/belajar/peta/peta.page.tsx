@@ -2,12 +2,13 @@
 // satu tingkat (`/peta/:bagian`, daftar unit di "tempat" hewan tuan rumahnya), dan satu unit (`/unit/:unit`, daftar
 // pelajaran). Di layar lebar (>= 900 px) daftar di kiri dan panel mulai di kanan; di layar sempit panel menjadi
 // lembar bawah. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
-import { BatangKemajuan, Ikon, Kartu, LatarDesa, Panda, Peringatan, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
+import { BatangKemajuan, Ikon, Kartu, PanggungDesa, Panda, Peringatan, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
 import { KartuPemberitahuan, KotakTanya } from '@base/components/molecules';
 import { BilahStatistik, DaftarUnit, KartuBagian, AlbumStiker, PanelMulai, PemberitahuanAplikasi, RingkasanPeta, type ButirPelajaran } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templates';
 import { allLessons, isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
 import { warnaUnit } from '@base/helper/constants/tema.constants';
+import { TUAN_RUMAH } from '../warga.constant';
 import { pesan } from '@base/helper/message/id.message';
 import { label } from '@base/helper/message/label.message';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
@@ -22,7 +23,6 @@ import { entriBuku } from '@service/review.service';
 import { kataUlangan } from '@service/vocab-review.service';
 import { useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
 import { PilihBahasa } from './pilih-bahasa.component';
-import { TUAN_RUMAH } from './warga.constant';
 import './peta.page.css';
 
 /** Pelajaran yang sedang dipilih beserta unit dan warnanya. */
@@ -126,10 +126,9 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
   /** Beranda: lanjutkan, latihan tambahan, dan daftar tingkat. */
   const beranda = () => (
     <>
-      <div className="belajar__panggung">
-        <LatarDesa tempat="taman" />
-        <div className="belajar__warga"><TokohDesa nama="kura" ukuran={72} tunda={1} /><TokohDesa nama="kucing" ukuran={84} /><TokohDesa nama="monyet" ukuran={74} tunda={2} /></div>
-      </div>
+      <PanggungDesa tempat="taman">
+        <TokohDesa nama="kura" ukuran={72} tunda={1} /><TokohDesa nama="kucing" ukuran={84} /><TokohDesa nama="monyet" ukuran={74} tunda={2} />
+      </PanggungDesa>
       <PilihBahasa bahasa={session.language} onPilih={(b) => { if (session.language !== b) { session.setLanguage(b); router.go('/peta'); } }} />
       <PemberitahuanAplikasi {...pwa} pembaruan={false} />
       {tampilkanAjakan(course, progress) ? (
@@ -196,10 +195,7 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
     const tuan = TUAN_RUMAH[course.sections.indexOf(s) % TUAN_RUMAH.length]!;
     return (
       <>
-        <div className="belajar__panggung belajar__panggung--tingkat">
-          <LatarDesa tempat={tuan.latar} />
-          <div className="belajar__warga"><TokohDesa nama={tuan.tokoh} ukuran={132} /></div>
-        </div>
+        <PanggungDesa tempat={tuan.latar} kelas="panggung-desa--tingkat"><TokohDesa nama={tuan.tokoh} ukuran={132} /></PanggungDesa>
         <KartuBagian
           judul={label(s.title)} tingkat={s.level && label(s.level)} beta={tingkatBeta(s.level)} subjudul={label(s.subtitle)}
           selesai={selesaiDari(semua)} total={semua.length}

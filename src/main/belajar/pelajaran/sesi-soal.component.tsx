@@ -1,11 +1,12 @@
 // Jalannya soal satu per satu: tombol Periksa/Lanjut, umpan balik, lalu hasil. Dipakai pelajaran, latihan buku
 // kesalahan, pemanasan, ujian akhir unit, dan tes penempatan. Aturan sesi (ulang soal salah, XP, simpan) ada di
 // `LessonRun`; komponen ini hanya menampilkan dan meneruskan. Padanan `LessonView` di iOS.
-import { Toast, Tombol } from '@base/components/atoms';
+import { PanggungDesa, Toast, TokohDesa, Tombol } from '@base/components/atoms';
 import { KotakTanya, KepalaPelajaran, TombolLewati } from '@base/components/molecules';
 import { PanelUmpan } from '@base/components/organisms';
 import { BawahPelajaran, IsiPelajaran, TataLetakPelajaran } from '@base/components/templates';
 import { isGraded, type Exercise, type Lesson } from '@base/entity/course.model';
+import type { TuanRumah } from '../warga.constant';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
 import { useHalaman, useRouter, useSession, useTanya } from '@base/hooks';
@@ -31,6 +32,8 @@ export interface PropsSesiSoal {
   cadangan?: readonly Exercise[];
   /** Hanya untuk sesi pelajaran. */
   lesson?: Lesson;
+  /** Hewan dan tempat di atas soal; tanpa ini dipakai panda di pustaka. */
+  tuan?: Pick<TuanRumah, 'tokoh' | 'latar'>;
   /** Judul tab dan judul untuk pembaca layar. */
   judul: string;
   /** Sesi ditutup: keluar di tengah, "Lewati" pemanasan, atau "Lanjut" di layar hasil. */
@@ -54,7 +57,7 @@ interface PesanSingkat {
 }
 
 /** Satu sesi soal. */
-export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup, onSelesai }: PropsSesiSoal) {
+export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup, onSelesai, tuan = { tokoh: 'panda', latar: 'pustaka' } }: PropsSesiSoal) {
   const session = useSession();
   const progress = session.progress;
   const akar = useHalaman<HTMLElement>(judul);
@@ -107,7 +110,7 @@ export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup,
     void session.requestPersistence();
     session.sound.play('complete');
     const detik = (session.now() - mulaiMs) / 1000;
-    setHasil({ xp: lesson ? run.earnedXP : null, ketepatan: run.accuracy, detik, sempurna: run.mistakes === 0, latihan: kind === 'review', stiker, onLanjut: onTutup });
+    setHasil({ xp: lesson ? run.earnedXP : null, ketepatan: run.accuracy, detik, sempurna: run.mistakes === 0, latihan: kind === 'review', stiker, tuan, onLanjut: onTutup });
   };
 
   // Pelajaran tanpa soal sama sekali langsung selesai.
@@ -204,6 +207,9 @@ export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup,
         onLewati={kind === 'warmup' ? () => { session.speech.stop(); onTutup(); } : undefined}
       />
       <IsiPelajaran isiRef={isiRef}>
+        <PanggungDesa tempat={tuan.latar} kelas="panggung-desa--soal" reaksi={umpan ? (umpan.benar ? 'senang' : 'bingung') : undefined}>
+          <TokohDesa nama={tuan.tokoh} ukuran={132} bicara={umpan?.benar === true} />
+        </PanggungDesa>
         {soal ? <SoalView key={langkah} soal={soal} session={session} ubahDraf={setDraf} diperiksa={umpan !== null} lewatiBicara={lewatiKarenaMik} /> : null}
       </IsiPelajaran>
       <BawahPelajaran umpan={umpan !== null}>
