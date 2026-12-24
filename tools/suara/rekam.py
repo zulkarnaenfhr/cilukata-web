@@ -20,6 +20,10 @@ PELAN = "Very slow speaking rate. Pause briefly between words. Articulate clearl
 # Teks sangat pendek dengan instruksi pelan jadi melantur (ketawa, bunyi diulang-ulang), jadi instruksinya lain.
 SINGKAT = "Say it once, clearly, in a calm neutral voice. Read only the given word."
 PEMBICARA = {"zh-w": "serena", "zh-p": "uncle_fu", "en-w": "serena", "en-p": "aiden", "ja-w": "ono_anna", "ja-p": "uncle_fu"}
+# Tokoh cerita Nonton (`en-sora`, `zh-kaito`, …).
+for _b in ("zh", "en", "ja"):
+    PEMBICARA.update({f"{_b}-sora": "ono_anna" if _b == "ja" else "vivian", f"{_b}-hana": "serena", f"{_b}-kaito": "ryan",
+                      f"{_b}-kuroda": "uncle_fu", f"{_b}-mochi": "sohee"})
 FOLDER = "public/suara"
 DAFTAR = "src/base/constants/rekaman.json"
 # Nama di Hugging Face, atau folder salinannya bila diunduh sendiri.
@@ -35,9 +39,9 @@ def batas_wajar(teks, bahasa):
     return huruf / 5, 3 + huruf * 0.6
 
 
-def instruksi(teks, bahasa):
+def instruksi(teks, bahasa, gaya=None):
     pendek = len(teks.split()) <= 2 if bahasa == "English" else sum(c.isalnum() for c in teks) <= 4
-    return SINGKAT if pendek else PELAN
+    return SINGKAT if pendek else gaya or PELAN
 
 
 def rekam(model, x, tujuan):
@@ -45,7 +49,7 @@ def rekam(model, x, tujuan):
     hasil_terbaik = None
     for percobaan in range(3):
         bunyi = []
-        for hasil in model.generate_custom_voice(text=x["teks"], speaker=PEMBICARA[x["suara"]], language=x["bahasa"], instruct=instruksi(x["teks"], x["bahasa"]), temperature=0.9 - 0.2 * percobaan):
+        for hasil in model.generate_custom_voice(text=x["teks"], speaker=PEMBICARA[x["suara"]], language=x["bahasa"], instruct=instruksi(x["teks"], x["bahasa"], x.get("gaya")), temperature=0.9 - 0.2 * percobaan):
             laju = hasil.sample_rate
             bunyi.append(np.array(hasil.audio, dtype=np.float32))
         data = np.concatenate(bunyi)

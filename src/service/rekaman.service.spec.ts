@@ -19,9 +19,24 @@ import { kunciRekaman } from './rekaman.service';
 const data = panggilanNyata();
 const tabel = pinyinNyata();
 
+/** Satu kalimat yang direkam; `gaya` menggantikan instruksi bawaan (pelan) untuk tokoh cerita. */
+interface Ucapan { suara: string; bahasa: string; teks: string; gaya?: string }
+
+const GAYA_TOKOH: Record<string, string> = {
+  sora: 'Bright, energetic anime schoolgirl, natural speaking pace.',
+  hana: 'Gentle, thoughtful anime girl, natural speaking pace.',
+  kaito: 'Laid-back, teasing anime boy, natural speaking pace.',
+  kuroda: 'Calm, dry adult teacher, natural speaking pace.',
+  mochi: 'Cute, cheeky mascot cat, lively and natural speaking pace.',
+};
+const GAYA_RAUT: Record<string, string> = {
+  senang: 'Sounds happy.', kaget: 'Sounds surprised.', marah: 'Sounds annoyed.', sedih: 'Sounds sad.',
+  sombong: 'Sounds smug.', tekad: 'Sounds determined.', keringat: 'Sounds nervous.',
+};
+
 /** Kumpulan `kunci -> {suara, bahasa, teks}` dari naskah dan permainan semua topik. */
-function kumpulkan(): Map<string, { suara: string; bahasa: string; teks: string }> {
-  const hasil = new Map<string, { suara: string; bahasa: string; teks: string }>();
+function kumpulkan(): Map<string, Ucapan> {
+  const hasil = new Map<string, Ucapan>();
   const catat = (awalan: 'zh' | 'en' | 'ja', tokoh: Pick<Tokoh, 'suara'>, hz: string): void => {
     const suara = `${awalan}-${tokoh.suara}`;
     for (const teks of teksSuaraPerKalimat(awalan === 'ja' ? bacaanJepang(hz) : hz)) {
@@ -85,6 +100,17 @@ function kumpulkan(): Map<string, { suara: string; bahasa: string; teks: string 
       }
     };
     pelajaran(materiNyata(bahasa));
+  }
+  // Cerita Nonton: tiap tokoh punya suara sendiri (`en-sora`, `zh-kaito`, …) dan dibacakan sesuai rautnya.
+  for (const [kode, awalan] of [['zh', 'zh'], ['en', 'en'], ['ja', 'ja']] as const) {
+    const episode = JSON.parse(fs.readFileSync(`src/base/constants/nonton/nonton-${kode}.json`, 'utf8')) as { baris: { siapa: string; teks: string; raut: string }[] }[];
+    for (const b of episode.flatMap((e) => e.baris)) {
+      catat(awalan, { suara: b.siapa as Tokoh['suara'] }, b.teks);
+      for (const teks of teksSuaraPerKalimat(awalan === 'ja' ? bacaanJepang(b.teks) : b.teks)) {
+        const x = hasil.get(kunciRekaman(`${awalan}-${b.siapa}`, teks));
+        if (x) x.gaya = `${GAYA_TOKOH[b.siapa]} ${GAYA_RAUT[b.raut] ?? ''}`.trim();
+      }
+    }
   }
   return hasil;
 }
