@@ -16,6 +16,12 @@ butuh('@huggingface/transformers').env.localModelPath = `${MESIN}/model/`;
 butuh('@huggingface/transformers').env.allowRemoteModels = false;
 
 const PEMBICARA = { 'en-w': 'af_heart', 'en-p': 'am_michael' };
+/** Kokoro membacakan lambangnya ("slash", "right arrow") dan catatan berbahasa Indonesia dalam kurung. */
+const bacaan = (teks) => {
+  const t = teks.replace(/\([^)]*\)|（[^）]*）/g, ' ').replace(/[→–—]|\//g, ', ').replace(/\s+/g, ' ').replace(/(\s*,)+/g, ',').replace(/^[\s,]+|[\s,]+$/g, '');
+  return /[.!?…"”]$/.test(t) || !t ? t : `${t}.`;
+};
+const KECEPATAN = Number(process.env.KECEPATAN ?? 0.95);
 const tts = await KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX', { dtype: 'q8', device: 'cpu' });
 const belum = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
   .filter((x) => PEMBICARA[x.suara] && !fs.existsSync(`public/suara/${x.kunci}.m4a`));
@@ -23,7 +29,8 @@ const sementara = path.join(os.tmpdir(), `rekam-inggris-${process.pid}.wav`);
 const gagal = [];
 fs.mkdirSync('public/suara', { recursive: true });
 for (const [i, x] of belum.entries()) {
-  const { audio, sampling_rate: laju } = await tts.generate(x.teks, { voice: PEMBICARA[x.suara], speed: 0.95 });
+  if (!bacaan(x.teks)) continue; // hanya catatan dalam kurung: tidak ada yang perlu dibacakan
+  const { audio, sampling_rate: laju } = await tts.generate(bacaan(x.teks), { voice: PEMBICARA[x.suara], speed: KECEPATAN });
   const puncak = audio.reduce((m, v) => Math.max(m, Math.abs(v)), 0);
   if (puncak <= 0.05) gagal.push(x.teks);
   else {

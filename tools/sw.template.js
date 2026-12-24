@@ -35,7 +35,7 @@ const CACHE_KAMUS = 'kamus-cilukata';
 const AWAL_MATERI = alamat('data/course_ja_');
 const CACHE_MATERI = 'materi-cilukata';
 // Bila rekaman yang sudah terbit direkam ulang dengan nama sama, naikkan angkanya supaya salinan lama tidak dipakai.
-const CACHE_SUARA = 'suara-cilukata-1';
+const CACHE_SUARA = 'suara-cilukata-2';
 /** Kamus bahasa Jepang (sekitar 2,5 MB) dan goresan aksara Jepang (sekitar 2 MB): tidak ikut pra-simpan, tersimpan di cache kamus saat dipakai. */
 const KAMUS_JEPANG = alamat('data/kamus_ja.json');
 const GORESAN_JEPANG = alamat('data/goresan_ja.json');
