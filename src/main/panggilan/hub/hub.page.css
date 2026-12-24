@@ -12,3 +12,6 @@
 .hub__latar { position: fixed; inset: 0; z-index: 20; display: grid; place-items: end center; background: var(--latar); background: color-mix(in srgb, var(--teks) 45%, transparent); }
 .hub__lembar { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; background: var(--latar); }
 .hub__lembar-babak { font-weight: 800; }
+.hub__nonton { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 2px solid var(--garis); border-radius: 18px; background: var(--kartu); color: var(--teks); text-decoration: none; }
+.hub__nonton:hover { border-color: var(--teks); }
+.hub__nonton > span:last-child { display: grid; }

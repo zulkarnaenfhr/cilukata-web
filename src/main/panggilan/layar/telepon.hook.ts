@@ -15,7 +15,9 @@ import { SpeechGrader } from '@service/speech-grader.service';
 import { jawabanKosong, MAKS_JAWABAN } from '@service/teks-panggilan.service';
 import { nilaiJepang, sasaranJepang } from '@service/japanese-grader.service';
 import { bacaanJepang } from '@base/helper/util/furigana.util';
+import { perkiraanBaca } from '@base/helper/util/kalimat.util';
 import { useEffect, useRef, useState } from 'react';
+import { PAS_UNTUK_MISI, SAPAAN } from './misi.component';
 import { jawabanDiterima } from './reaksi.util';
 
 /** Lama nada dering (md). */
@@ -40,12 +42,6 @@ export interface BahanTelepon {
   topik: TopikTampil;
   /** Babak awal cerita panjang (diabaikan untuk topik lain). */
   babak: number;
-}
-
-/** Perkiraan lama bacaan (md), dipakai bila browser tidak memberi tahu bahwa suaranya selesai. */
-function perkiraanBaca(teks: string, inggris: boolean): number {
-  const isi = inggris ? teks.split(/\s+/).length * 0.6 : [...teks].length * 0.45;
-  return Math.round((4 + isi) * 1000);
 }
 
 /** Keadaan dan tindakan satu panggilan. */
@@ -82,6 +78,8 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   /** Balasan yang masih dipikirkan tokoh. */
   const tertunda = useRef<Giliran | null>(null);
   const [jumlah, setJumlah] = useState(0);
+  /** Bahan misi: sudah menyapa, berapa jawaban yang pas, dan naskahnya sampai tamat. */
+  const [capaian, setCapaian] = useState({ sapa: false, pas: 0, tuntas: false });
   const tunda = useTunda();
   /** Nomor giliran: pemberitahuan suara yang datang terlambat diabaikan. */
   const ke = useRef(0);
@@ -190,6 +188,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
       catatSelesai(g);
     }
     const diterima = giliran !== null && jawabanDiterima(mesin.jenis, giliran, g, bersih, muatan.data.mintaUlang);
+    setCapaian((c) => ({ sapa: c.sapa || SAPAAN.test(bersih), pas: c.pas + (diterima ? 1 : 0), tuntas: c.tuntas || g.tamat || g.akhirBabak }));
     // Tokoh menimbang jawabannya sebentar, baru membalas.
     const nomor = ++ke.current;
     session.speech.stop();
@@ -302,6 +301,7 @@ export function useTelepon({ session, muatan, tokoh, topik, babak }: BahanTelepo
   const ekspresi: EkspresiTokoh = fase === 'berpikir' || memeriksa ? 'berpikir' : senang ? 'senang' : 'biasa';
 
   return {
+    misi: { sapa: capaian.sapa, pas: capaian.pas >= PAS_UNTUK_MISI, tuntas: capaian.tuntas },
     ekspresi, memeriksa, fase, giliran, jawaban, galat, merekam, sementara, siap, jumlah, cerita, jenis: mesin.jenis,
     mikAda: !session.speakingOff && !mikDitolak,
     bisaBicara,

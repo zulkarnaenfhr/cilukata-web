@@ -1,0 +1,1444 @@
+[
+ {
+  "nomor": 1,
+  "topik": "Perjalanan & keputusan mendadak",
+  "ringkas": "Siaran selesai larut malam. Peron kosong, dan kereta terakhir belum juga datang.",
+  "latar": "stasiun",
+  "judul": "末班车",
+  "level": "HSK 5",
+  "baris": [
+   {
+    "arti": "Tunggu, peronnya sepi. Tolong jangan bilang kita ketinggalan kereta terakhir!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "等等，站台上一个人都没有。千万别告诉我，我们错过了末班车！"
+   },
+   {
+    "arti": "Secara teknis, belum. Seharusnya tiba pukul 23.40, tapi tertahan gangguan sinyal dua stasiun dari sini.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "严格来说，还没有。它本来十一点四十到站，可是两站外的信号出了故障，被耽搁了。"
+   },
+   {
+    "arti": "Dan tidak ada yang terpikir untuk mengumumkannya?",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "那怎么没人想到广播一下？"
+   },
+   {
+    "arti": "Sudah diumumkan. Kamu terlalu sibuk bertengkar dengan mesin minuman.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "广播过了。你当时正忙着跟自动售货机吵架。"
+   },
+   {
+    "arti": "Mesin itu menelan koin terakhirku! Ya sudah, apa saja pilihan kita?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "它吞了我最后一枚硬币！总之，我们现在有什么办法？"
+   },
+   {
+    "arti": "Ada bus pengganti, tapi hanya sampai Jembatan Midori. Kita harus jalan kaki empat kilometer sisanya.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "有一趟替代巴士，不过只开到绿桥。剩下的四公里得走过去。"
+   },
+   {
+    "arti": "Atau kita tetap di sini. Katanya jalurnya akan bersih pukul 00.15.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "要不然，我们就原地等着。他们估计十二点一刻线路就能恢复。"
+   },
+   {
+    "arti": "Katanya? Itu tidak terlalu menenangkan.",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "他们估计？这话可不怎么让人放心。"
+   },
+   {
+    "arti": "Kalau mereka salah, kita akan terdampar sampai jam lima. Aku lebih baik jalan kaki daripada tidur di bangku.",
+    "raut": "sedih",
+    "siapa": "hana",
+    "teks": "要是他们估计错了，我们就得困在这儿等到五点。我宁可走路，也不想睡长椅。"
+   },
+   {
+    "arti": "Maaf merusak suasana, tapi busnya sudah berangkat waktu kalian berdebat.",
+    "raut": "keringat",
+    "siapa": "mochi",
+    "teks": "我不想扫你们的兴，不过你们争论的时候，巴士已经开走了。"
+   },
+   {
+    "arti": "Nah, sudah diputuskan. Siapa mau kopi kaleng?",
+    "raut": "senang",
+    "siapa": "kaito",
+    "teks": "好吧，这下不用选了。谁想来罐咖啡？"
+   }
+  ],
+  "kosakata": [
+   [
+    "末班车 (mòbānchē)",
+    "kereta terakhir"
+   ],
+   [
+    "耽搁 (dānge)",
+    "tertunda, tertahan"
+   ],
+   [
+    "故障 (gùzhàng)",
+    "kerusakan, gangguan"
+   ],
+   [
+    "替代 (tìdài)",
+    "pengganti"
+   ],
+   [
+    "原地 (yuándì)",
+    "di tempat semula"
+   ],
+   [
+    "宁可 (nìngkě)",
+    "lebih baik (memilih)"
+   ],
+   [
+    "扫兴 (sǎoxìng)",
+    "merusak kesenangan"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "火车为什么还没到？",
+    "benar": "前面的线路出了技术故障。",
+    "salah": [
+     "司机拒绝开最后一班。",
+     "火车提前开走了，没人发现。",
+     "火车在等替代巴士。"
+    ],
+    "kenapa": "Kaito: \"两站外的信号出了故障\" = gangguan sinyal dua stasiun dari sini.",
+    "bukti": [
+     1,
+     1
+    ]
+   },
+   {
+    "baris": 1,
+    "kata": "耽搁",
+    "kecoh": [
+     "担心",
+     "胆怯",
+     "搭配"
+    ],
+    "kenapa": "耽搁 (dānge) = tertunda. Nada ke-2 suku pertamanya datar: dān."
+   },
+   {
+    "tanya": "替代巴士有什么问题？",
+    "benar": "它不能把他们送到目的地。",
+    "salah": [
+     "它要等到五点才发车。",
+     "车票太贵了。",
+     "车上已经坐满了人。"
+    ],
+    "kenapa": "\"只开到绿桥\": bus hanya sampai Jembatan Midori, sisa 4 km harus jalan kaki.",
+    "bukti": [
+     5,
+     5
+    ]
+   },
+   {
+    "tanya": "Sora 为什么不放心？",
+    "benar": "恢复的时间只是估计。",
+    "salah": [
+     "她不相信巴士司机。",
+     "她的手机快没电了。",
+     "她觉得广播太小声。"
+    ],
+    "kenapa": "\"估计\" = perkiraan, bukan kepastian.",
+    "bukti": [
+     6,
+     7
+    ]
+   },
+   {
+    "baris": 8,
+    "kata": "宁可",
+    "kecoh": [
+     "宁静",
+     "凝固",
+     "拧开"
+    ],
+    "kenapa": "\"宁可……也不……\" = lebih baik … daripada …"
+   },
+   {
+    "tanya": "最后为什么\"不用选了\"？",
+    "benar": "巴士已经开走了。",
+    "salah": [
+     "火车马上就到了。",
+     "有人开车来接他们。",
+     "他们决定睡在长椅上。"
+    ],
+    "kenapa": "Mochi: \"巴士已经开走了\", jadi tinggal satu pilihan: menunggu.",
+    "bukti": [
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 2,
+  "topik": "Sains tidur & ingatan",
+  "ringkas": "Besok ujian. Sora begadang semalaman dan yakin ia sudah hafal semuanya.",
+  "latar": "perpustakaan",
+  "judul": "我们为什么会忘记",
+  "level": "HSK 5",
+  "baris": [
+   {
+    "arti": "Aku begadang semalaman! Tiga ratus kartu hafalan, tanpa tidur. Ujian besok tak akan berkutik.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "我熬了个通宵！三百张单词卡，一分钟都没睡。明天的考试我稳赢。"
+   },
+   {
+    "arti": "Sora, itu mungkin hal paling kontraproduktif yang pernah kamu lakukan.",
+    "raut": "keringat",
+    "siapa": "hana",
+    "teks": "Sora，这大概是你做过的最适得其反的事了。"
+   },
+   {
+    "arti": "Apa? Aku membaca setiap kartu dua kali!",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "你说什么？每一张卡片我都看了两遍！"
+   },
+   {
+    "arti": "Membaca tidak sama dengan menyimpan. Justru saat tidurlah otakmu memantapkan ingatan baru.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "看过不等于记住。大脑恰恰是在睡觉的时候巩固新记忆的。"
+   },
+   {
+    "arti": "Dengan kata lain, kamu menulis satu esai utuh lalu menutup laptop tanpa menyimpannya.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "换句话说，你写完了一整篇论文，没保存就把电脑合上了。"
+   },
+   {
+    "arti": "Jadi semua usaha itu sia-sia?",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "那我的努力岂不是全白费了？"
+   },
+   {
+    "arti": "Tidak sepenuhnya. Tidur siang sembilan puluh menit saja bisa menyelamatkan cukup banyak.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "也不完全是。哪怕小睡九十分钟，也能挽回不少。"
+   },
+   {
+    "arti": "Dan lain kali, uji dirimu, jangan baca ulang. Membaca ulang terasa produktif, padahal cuma memberi ilusi bahwa kita tahu.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "还有，下次要自己考自己，别只是重读。重读让人觉得很充实，其实只是一种都会了的错觉。"
+   },
+   {
+    "arti": "Baik. Aku tidur dulu, lalu kalian kuis aku. Kalau aku kebablasan, kalian yang tanggung jawab.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "好吧。我先睡一会儿，然后你们俩来考我。要是我睡过头了，就唯你们是问。"
+   },
+   {
+    "arti": "Dia tertidur begitu kepalanya menyentuh meja. Perlu kita beri tahu kalau ujiannya ditunda?",
+    "raut": "senang",
+    "siapa": "mochi",
+    "teks": "她头一碰到桌子就睡着了。要不要告诉她考试已经延期了？"
+   }
+  ],
+  "kosakata": [
+   [
+    "熬通宵 (áo tōngxiāo)",
+    "begadang semalaman"
+   ],
+   [
+    "适得其反 (shìdéqífǎn)",
+    "hasilnya malah berlawanan"
+   ],
+   [
+    "巩固 (gǒnggù)",
+    "memperkuat, mengendapkan"
+   ],
+   [
+    "白费 (báifèi)",
+    "sia-sia"
+   ],
+   [
+    "挽回 (wǎnhuí)",
+    "menyelamatkan kembali"
+   ],
+   [
+    "错觉 (cuòjué)",
+    "ilusi, kesan keliru"
+   ],
+   [
+    "延期 (yánqī)",
+    "ditunda"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "睡觉对记忆有什么作用？",
+    "benar": "大脑在睡眠中巩固新记忆。",
+    "salah": [
+     "睡觉会让人忘掉旧知识。",
+     "睡觉时大脑完全停止工作。",
+     "只有十点前睡觉才有用。"
+    ],
+    "kenapa": "Hana: otak \"在睡觉的时候巩固新记忆\" = mengendapkan ingatan baru saat tidur.",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "baris": 3,
+    "kata": "巩固",
+    "kecoh": [
+     "公布",
+     "攻击",
+     "贡献"
+    ],
+    "kenapa": "巩固 (gǒnggù) = memperkuat. Dua suku berawalan g: gǒng-gù."
+   },
+   {
+    "tanya": "Kaito 用\"没保存的论文\"比喻什么？",
+    "benar": "学了，可是大脑没有存下来。",
+    "salah": [
+     "考试题目被弄丢了。",
+     "电脑坏了要修理。",
+     "Sora 写字太慢了。"
+    ],
+    "kenapa": "Belajar tanpa tidur = menulis esai lalu menutup laptop tanpa menyimpan.",
+    "bukti": [
+     4,
+     4
+    ]
+   },
+   {
+    "tanya": "Hana 认为通宵的努力怎么样？",
+    "benar": "还能挽回一部分。",
+    "salah": [
+     "全部白费了。",
+     "比睡觉效果更好。",
+     "只对数学有用。"
+    ],
+    "kenapa": "\"也不完全是……也能挽回不少\" = tidak sepenuhnya sia-sia.",
+    "bukti": [
+     6,
+     6
+    ]
+   },
+   {
+    "baris": 7,
+    "kata": "错觉",
+    "kecoh": [
+     "错过",
+     "措施",
+     "直觉"
+    ],
+    "kenapa": "错觉 (cuòjué) = ilusi. Jangan tertukar dengan 直觉 (zhíjué) = intuisi."
+   },
+   {
+    "tanya": "最后有什么令人意外的消息？",
+    "benar": "考试已经延期了。",
+    "salah": [
+     "考试提前了。",
+     "Hana 也没睡觉。",
+     "卡片全丢了。"
+    ],
+    "kenapa": "Mochi: \"考试已经延期了\" = ujiannya sudah ditunda.",
+    "bukti": [
+     9,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 3,
+  "topik": "Ekonomi: inflasi & bisnis kecil",
+  "ringkas": "Semangkuk ramen favorit naik harga lagi. Sora siap protes ke pemilik kedai.",
+  "latar": "ramen",
+  "judul": "拉面的价格",
+  "level": "HSK 5",
+  "baris": [
+   {
+    "arti": "Sembilan ratus lima puluh yen? Musim semi lalu tujuh ratus! Ini perampokan terang-terangan!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "九百五十日元？去年春天才七百！这简直是明抢！"
+   },
+   {
+    "arti": "Sebelum kamu menyerbu dapur, pikirkan apa yang mendorong harganya. Gandum, bahan bakar, dan sewa semuanya melonjak.",
+    "raut": "biasa",
+    "siapa": "kuroda",
+    "teks": "在你冲进厨房之前，先想想是什么在推高价格。小麦、燃料和房租都涨得厉害。"
+   },
+   {
+    "arti": "Jadi pemiliknya tidak untung besar. Dia nyaris cuma balik modal.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "所以老板根本没发财，他只是勉强保本。"
+   },
+   {
+    "arti": "Kalau begitu, kenapa tidak porsinya saja dikecilkan dan harganya dibiarkan?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "那为什么不把分量减少，价格保持不变？"
+   },
+   {
+    "arti": "Banyak perusahaan melakukan persis itu. Namanya shrinkflation, dan pelanggan biasanya kesal begitu sadar.",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "很多公司正是这么做的。这叫缩水式通胀，顾客一旦发现，往往会很反感。"
+   },
+   {
+    "arti": "Berbeda dengan Sora, yang langsung kesal dengan volume penuh.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "不像 Sora，她是马上就反感，而且音量开到最大。"
+   },
+   {
+    "arti": "Tapi uang sakuku tidak naik! Kalau harga naik dan pemasukanku tidak, aku sebenarnya makin miskin.",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "可是我的零花钱没涨啊！物价上涨，收入不变，我实际上就是变穷了。"
+   },
+   {
+    "arti": "Selamat. Kamu baru saja mendefinisikan turunnya daya beli, lebih baik dari kebanyakan murid saya.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "恭喜你。你刚刚给购买力下降下了定义，我大多数学生都做不到。"
+   },
+   {
+    "arti": "Kalau begitu, aku mau negosiasi kenaikan. Ibuku tidak akan siap.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "既然这样，我要去谈加薪。我妈肯定会措手不及。"
+   },
+   {
+    "arti": "Selagi kalian berceramah, mi kalian kuhabiskan. Anggap saja pajak tersembunyi.",
+    "raut": "senang",
+    "siapa": "mochi",
+    "teks": "你们讲大道理的时候，我把你的面吃完了。就当是一种隐形税吧。"
+   }
+  ],
+  "kosakata": [
+   [
+    "明抢 (míngqiǎng)",
+    "merampok terang-terangan"
+   ],
+   [
+    "保本 (bǎoběn)",
+    "balik modal"
+   ],
+   [
+    "分量 (fènliang)",
+    "porsi"
+   ],
+   [
+    "缩水式通胀 (suōshuǐshì tōngzhàng)",
+    "shrinkflation: porsi mengecil, harga tetap"
+   ],
+   [
+    "反感 (fǎngǎn)",
+    "kesal, tidak suka"
+   ],
+   [
+    "购买力 (gòumǎilì)",
+    "daya beli"
+   ],
+   [
+    "措手不及 (cuòshǒubùjí)",
+    "tak sempat bersiap"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "拉面为什么涨价？",
+    "benar": "原料、燃料和房租都涨了。",
+    "salah": [
+     "老板想发大财。",
+     "店里请了新厨师。",
+     "顾客太多了。"
+    ],
+    "kenapa": "Pak Kuroda: \"小麦、燃料和房租都涨得厉害\".",
+    "bukti": [
+     1,
+     1
+    ]
+   },
+   {
+    "baris": 2,
+    "kata": "保本",
+    "kecoh": [
+     "宝贝",
+     "报表",
+     "保镖"
+    ],
+    "kenapa": "保本 (bǎoběn) = balik modal, tidak untung tidak rugi."
+   },
+   {
+    "tanya": "什么是缩水式通胀？",
+    "benar": "价格不变，分量变少。",
+    "salah": [
+     "价格和分量一起增加。",
+     "面条煮太久缩小了。",
+     "店里的座位越来越少。"
+    ],
+    "kenapa": "Sora mengusulkan porsi dikurangi, harga tetap. Itulah shrinkflation.",
+    "bukti": [
+     3,
+     4
+    ]
+   },
+   {
+    "tanya": "Sora 为什么说自己变穷了？",
+    "benar": "物价涨了，她的收入没变。",
+    "salah": [
+     "她把钱包弄丢了。",
+     "她每天吃两碗拉面。",
+     "妈妈减少了她的零花钱。"
+    ],
+    "kenapa": "\"物价上涨，收入不变\" = daya belinya turun.",
+    "bukti": [
+     6,
+     6
+    ]
+   },
+   {
+    "baris": 7,
+    "kata": "购买力",
+    "kecoh": [
+     "购物车",
+     "公开课",
+     "生产力"
+    ],
+    "kenapa": "购买力 (gòumǎilì) = daya beli."
+   },
+   {
+    "tanya": "最后 Mochi 做了什么？",
+    "benar": "把 Sora 的面吃完了。",
+    "salah": [
+     "替大家付了钱。",
+     "跟老板讨价还价。",
+     "帮老板洗碗。"
+    ],
+    "kenapa": "Mochi: \"我把你的面吃完了\", lalu menyebutnya pajak tersembunyi.",
+    "bukti": [
+     9,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 4,
+  "topik": "Etika kecerdasan buatan",
+  "ringkas": "Sekolah ingin memakai AI untuk menilai esai. Klub radio terbelah dua.",
+  "latar": "atap",
+  "judul": "天台辩论",
+  "level": "HSK 6",
+  "baris": [
+   {
+    "arti": "Aku sepenuhnya setuju. Algoritma tidak lelah dan tidak pilih kasih.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "我完全赞成。算法不会累，也不会偏心。"
+   },
+   {
+    "arti": "Itu salah kaprah yang umum. Kalau ia dilatih dari penilaian yang bias, ia hanya akan mengulang bias itu dalam skala lebih besar.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "这是个常见的误解。如果它是用带有偏见的评分训练出来的，只会把那种偏见放大到更大的范围。"
+   },
+   {
+    "arti": "Memang benar, tapi guru manusia juga bias. Setidaknya perangkat lunak bisa diaudit.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "这一点我承认，但人类老师也有偏见。至少软件是可以审查的。"
+   },
+   {
+    "arti": "Hanya kalau perusahaannya mau mengungkap cara kerjanya, dan kebanyakan berlindung di balik rahasia dagang.",
+    "raut": "tekad",
+    "siapa": "hana",
+    "teks": "前提是公司愿意公开它的工作原理，而大多数公司都拿商业机密当挡箭牌。"
+   },
+   {
+    "arti": "Sebentar. Misalkan AI itu tidak meluluskanku secara tidak adil. Aku protes ke siapa, ruang server?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "等一下。假如它不公平地给我打了不及格，我找谁申诉？找机房吗？"
+   },
+   {
+    "arti": "Tepat! Itulah inti masalahnya. Kalau tak ada yang bisa menjelaskan keputusan, tak ada yang bisa dimintai tanggung jawab.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "没错！这正是问题的关键。如果谁都解释不了一个决定，就没有人能为它负责。"
+   },
+   {
+    "arti": "Baiklah, poin itu kuakui. Tapi menilai dua ratus esai secara manual membuat guru-guru kita kelelahan.",
+    "raut": "keringat",
+    "siapa": "kaito",
+    "teks": "好吧，这一点我让步。可是手工批改两百篇作文，快把老师们累垮了。"
+   },
+   {
+    "arti": "Kalau begitu kita ambil jalan tengah. Perangkat lunak menandai masalah, guru yang memutuskan.",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "那我们各让一步吧。软件负责标出问题，最后由老师拍板。"
+   },
+   {
+    "arti": "Sora, itu luar biasa masuk akal. Kamu sehat?",
+    "raut": "sombong",
+    "siapa": "hana",
+    "teks": "Sora，你刚才说得非常有道理。你没事吧？"
+   },
+   {
+    "arti": "Aku kadang-kadang hebat. Lagi pula, aku tak akan membiarkan kalian berdebat sampai lewat makan malam.",
+    "raut": "sombong",
+    "siapa": "sora",
+    "teks": "我偶尔也有灵光一闪的时候。再说，我可不想让你们俩一直吵到晚饭以后。"
+   }
+  ],
+  "kosakata": [
+   [
+    "偏心 (piānxīn)",
+    "pilih kasih"
+   ],
+   [
+    "偏见 (piānjiàn)",
+    "bias, prasangka"
+   ],
+   [
+    "审查 (shěnchá)",
+    "memeriksa, mengaudit"
+   ],
+   [
+    "挡箭牌 (dǎngjiànpái)",
+    "tameng, dalih"
+   ],
+   [
+    "申诉 (shēnsù)",
+    "mengajukan banding"
+   ],
+   [
+    "让步 (ràngbù)",
+    "mengalah"
+   ],
+   [
+    "拍板 (pāibǎn)",
+    "mengambil keputusan akhir"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "Hana 认为用 AI 评分有什么风险？",
+    "benar": "它会把已有的不公平扩大。",
+    "salah": [
+     "它很快就会累。",
+     "它对学校来说太贵了。",
+     "它总是比老师更公平。"
+    ],
+    "kenapa": "\"把那种偏见放大到更大的范围\" = bias lama ikut diperbesar.",
+    "bukti": [
+     1,
+     1
+    ]
+   },
+   {
+    "tanya": "审查软件有什么困难？",
+    "benar": "很多公司不愿公开工作原理。",
+    "salah": [
+     "软件太复杂，老师看不懂。",
+     "审查要花好几年。",
+     "法律禁止审查软件。"
+    ],
+    "kenapa": "Perusahaan berlindung di balik rahasia dagang (商业机密).",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "baris": 3,
+    "kata": "挡箭牌",
+    "kecoh": [
+     "打靶场",
+     "当家人",
+     "档案袋"
+    ],
+    "kenapa": "拿……当挡箭牌 = menjadikan … tameng atau dalih."
+   },
+   {
+    "tanya": "Sora 问\"找机房吗\"，她想说明什么？",
+    "benar": "机器做的决定没人负责。",
+    "salah": [
+     "她想参观学校的机房。",
+     "她的电脑坏了。",
+     "她觉得机房太吵。"
+    ],
+    "kenapa": "Hana menegaskan: kalau tak ada yang bisa menjelaskan, tak ada yang bertanggung jawab.",
+    "bukti": [
+     4,
+     5
+    ]
+   },
+   {
+    "baris": 7,
+    "kata": "拍板",
+    "kecoh": [
+     "白板",
+     "排班",
+     "拍照"
+    ],
+    "kenapa": "拍板 (pāibǎn) = mengetuk palu, keputusan akhir."
+   },
+   {
+    "tanya": "最后大家想出了什么办法？",
+    "benar": "软件找问题，老师做最后决定。",
+    "salah": [
+     "完全不用软件。",
+     "只让软件打分。",
+     "让学生自己打分。"
+    ],
+    "kenapa": "\"软件负责标出问题，最后由老师拍板\".",
+    "bukti": [
+     7,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 5,
+  "topik": "Lingkungan: suara di lautan",
+  "ringkas": "Mikrofon bawah air klub radio menangkap suara aneh dari dasar laut.",
+  "latar": "pantai",
+  "judul": "深海回声",
+  "level": "HSK 6",
+  "baris": [
+   {
+    "arti": "Dengar ini. Mikrofon bawah air kubiarkan menyala semalaman, dan ia menangkap sesuatu yang luar biasa.",
+    "raut": "kaget",
+    "siapa": "hana",
+    "teks": "你们听听这个。我让水下麦克风开了一整夜，它录到了一些非同寻常的声音。"
+   },
+   {
+    "arti": "Indah sekaligus bikin merinding. Itu paus?",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "美得让人心里发颤。是鲸鱼吗？"
+   },
+   {
+    "arti": "Kemungkinan besar paus bungkuk. Nyanyiannya bisa terdengar ratusan kilometer, asalkan lautnya tenang.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "很可能是座头鲸。只要海水够安静，它们的歌声能传几百公里。"
+   },
+   {
+    "arti": "Padahal sekarang jarang begitu. Kapal kargo menghasilkan gemuruh rendah terus-menerus yang menenggelamkan suara mereka.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "可现在的海很少安静。货轮不停地发出低沉的轰鸣，把它们的声音都淹没了。"
+   },
+   {
+    "arti": "Jadi seperti mencoba memanggil teman di stadion yang penuh sesak.",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "这就像在挤满人的体育场里，想隔着全场跟朋友打电话。"
+   },
+   {
+    "arti": "Dan akibatnya lebih dari sekadar komunikasi. Paus mengandalkan suara untuk navigasi, mencari makan, dan menjaga anak mereka.",
+    "raut": "sedih",
+    "siapa": "hana",
+    "teks": "影响还不只是交流。鲸鱼靠声音导航、寻找食物，还要靠声音照看幼崽。"
+   },
+   {
+    "arti": "Kabar baiknya, solusinya ternyata sederhana. Memperlambat kapal mengurangi bising sekaligus bahan bakar.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "好消息是，解决办法出奇地简单。让船开慢一点，噪音和油耗都会减少。"
+   },
+   {
+    "arti": "Tidak seperti plastik, kebisingan tidak menetap. Begitu dihentikan, langsung hilang.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "噪音跟塑料不一样，它不会残留。只要一停下来，它就消失了。"
+   },
+   {
+    "arti": "Kalau begitu siaran malam ini sudah jadi sendiri. Satu menit nyanyian paus, tanpa bicara sama sekali.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "那今晚的节目根本不用想了。一分钟的鲸鱼歌声，一个字都不说。"
+   },
+   {
+    "arti": "Sora, diam satu menit penuh? Nah, itu baru terobosan ilmiah.",
+    "raut": "kaget",
+    "siapa": "mochi",
+    "teks": "Sora 整整一分钟不说话？那可真是科学上的重大突破。"
+   }
+  ],
+  "kosakata": [
+   [
+    "非同寻常 (fēitóngxúncháng)",
+    "luar biasa"
+   ],
+   [
+    "座头鲸 (zuòtóujīng)",
+    "paus bungkuk"
+   ],
+   [
+    "轰鸣 (hōngmíng)",
+    "gemuruh"
+   ],
+   [
+    "淹没 (yānmò)",
+    "menenggelamkan"
+   ],
+   [
+    "导航 (dǎoháng)",
+    "navigasi"
+   ],
+   [
+    "幼崽 (yòuzǎi)",
+    "anak hewan"
+   ],
+   [
+    "残留 (cánliú)",
+    "tersisa, membekas"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "鲸鱼的歌声在什么条件下能传得很远？",
+    "benar": "海水安静的时候。",
+    "salah": [
+     "晚上的时候。",
+     "水温很高的时候。",
+     "船很多的时候。"
+    ],
+    "kenapa": "\"只要海水够安静\" = asal lautnya cukup tenang.",
+    "bukti": [
+     2,
+     2
+    ]
+   },
+   {
+    "tanya": "货轮带来了什么问题？",
+    "benar": "持续的噪音盖过了鲸鱼的声音。",
+    "salah": [
+     "货轮会撞伤鲸鱼。",
+     "货轮把食物都运走了。",
+     "货轮的灯光吓跑了鲸鱼。"
+    ],
+    "kenapa": "Gemuruh kapal \"把它们的声音都淹没了\".",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "baris": 3,
+    "kata": "淹没",
+    "kecoh": [
+     "演员",
+     "研磨",
+     "眼眉"
+    ],
+    "kenapa": "淹没 (yānmò) = menenggelamkan, di sini: menutupi suara."
+   },
+   {
+    "tanya": "对鲸鱼来说，声音有什么用？",
+    "benar": "导航、找食物和照看幼崽。",
+    "salah": [
+     "只用来唱歌求偶。",
+     "用来赶走鲨鱼。",
+     "用来测量水温。"
+    ],
+    "kenapa": "\"靠声音导航、寻找食物，还要靠声音照看幼崽\".",
+    "bukti": [
+     5,
+     5
+    ]
+   },
+   {
+    "baris": 7,
+    "kata": "残留",
+    "kecoh": [
+     "参谋",
+     "惨烈",
+     "长流"
+    ],
+    "kenapa": "残留 (cánliú) = tersisa. Bunyi pertamanya cán, bukan cān."
+   },
+   {
+    "tanya": "为什么说噪音问题容易解决？",
+    "benar": "船开慢就行，噪音一停就消失。",
+    "salah": [
+     "鲸鱼很快就习惯了。",
+     "噪音会被塑料吸收。",
+     "政府已经禁止了货轮。"
+    ],
+    "kenapa": "Kapal diperlambat, dan kebisingan tidak membekas seperti plastik.",
+    "bukti": [
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 6,
+  "topik": "Negosiasi & anggaran",
+  "ringkas": "Festival musim panas tinggal seminggu, dan anggarannya baru saja dipotong.",
+  "latar": "festival",
+  "judul": "预算有限的祭典",
+  "level": "HSK 6",
+  "baris": [
+   {
+    "arti": "Saya khawatir membawa kabar buruk. Dewan memangkas anggaran festival kalian sepertiga.",
+    "raut": "sedih",
+    "siapa": "kuroda",
+    "teks": "恐怕我带来了一个坏消息。委员会把你们的祭典预算砍掉了三分之一。"
+   },
+   {
+    "arti": "Sepertiga? Tinggal seminggu? Kami sudah bayar uang muka panggung!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "三分之一？只剩一个星期了！我们已经付了舞台的定金！"
+   },
+   {
+    "arti": "Jangan panik. Apa yang tidak bisa ditawar, dan apa yang bisa kita relakan?",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "先别慌。哪些是没得商量的，哪些是可以不要的？"
+   },
+   {
+    "arti": "Keselamatan dan tata suara itu pokok. Sebaliknya, kembang api memakan hampir separuh pengeluaran kita.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "安全和音响是必不可少的。不过，烟花差不多占了我们一半的开销。"
+   },
+   {
+    "arti": "Langkahi dulu mayatku! Festival musim panas tanpa kembang api cuma orang berkeringat di lapangan.",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "除非我死了！没有烟花的夏日祭典，就只是一群人在空地上流汗而已。"
+   },
+   {
+    "arti": "Kalau begitu, tawarkan sesuatu. Toko-toko di pelabuhan sedang sepi. Kira-kira apa yang mereka inginkan dari kalian?",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "那就拿出点筹码来。港口一带的商店最近生意不好。他们会想从你们这里得到什么？"
+   },
+   {
+    "arti": "Publisitas. Kita punya dua belas ribu pendengar. Kita bisa menyebut mereka di siaran sebagai imbalan sponsor.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "宣传。我们有一万两千名听众。我们可以在节目里提他们的名字，换取赞助。"
+   },
+   {
+    "arti": "Itu sama-sama untung, asalkan ada hitam di atas putih. Janji lisan sering menguap.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "这是双赢，前提是要白纸黑字写下来。口头承诺很容易就不了了之。"
+   },
+   {
+    "arti": "Urusan bicara serahkan padaku. Aku bisa menjual payung di gurun.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "谈判交给我吧。我连在沙漠里卖雨伞都卖得出去。"
+   },
+   {
+    "arti": "Saya tidak meragukannya. Pastikan saja Hana membaca detail kecilnya sebelum kalian berjabat tangan.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "这点我毫不怀疑。只是握手之前，一定要让 Hana 把细则看清楚。"
+   }
+  ],
+  "kosakata": [
+   [
+    "砍 (kǎn)",
+    "memangkas"
+   ],
+   [
+    "定金 (dìngjīn)",
+    "uang muka"
+   ],
+   [
+    "开销 (kāixiāo)",
+    "pengeluaran"
+   ],
+   [
+    "筹码 (chóumǎ)",
+    "modal tawar"
+   ],
+   [
+    "赞助 (zànzhù)",
+    "sponsor"
+   ],
+   [
+    "白纸黑字 (báizhǐhēizì)",
+    "hitam di atas putih"
+   ],
+   [
+    "不了了之 (bùliǎoliǎozhī)",
+    "berakhir begitu saja"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "坏消息是什么？",
+    "benar": "预算被砍掉了三分之一。",
+    "salah": [
+     "祭典被取消了。",
+     "舞台被别人订走了。",
+     "下周会下大雨。"
+    ],
+    "kenapa": "\"预算砍掉了三分之一\" = anggaran dipotong sepertiga.",
+    "bukti": [
+     0,
+     0
+    ]
+   },
+   {
+    "baris": 1,
+    "kata": "定金",
+    "kecoh": [
+     "定价",
+     "挺进",
+     "订婚"
+    ],
+    "kenapa": "定金 (dìngjīn) = uang muka yang sudah dibayar."
+   },
+   {
+    "tanya": "什么花掉了将近一半的钱？",
+    "benar": "烟花",
+    "salah": [
+     "舞台",
+     "音响",
+     "安全保卫"
+    ],
+    "kenapa": "\"烟花差不多占了我们一半的开销\".",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "tanya": "他们打算给商店什么作为交换？",
+    "benar": "在节目里为商店做宣传。",
+    "salah": [
+     "免费的烟花票。",
+     "祭典上的摊位。",
+     "一半的门票收入。"
+    ],
+    "kenapa": "Kaito: menyebut nama toko di siaran untuk ditukar sponsor.",
+    "bukti": [
+     5,
+     6
+    ]
+   },
+   {
+    "baris": 7,
+    "kata": "白纸黑字",
+    "kecoh": [
+     "百发百中",
+     "白手起家",
+     "黑白分明"
+    ],
+    "kenapa": "白纸黑字 = tertulis hitam di atas putih."
+   },
+   {
+    "tanya": "Hana 为什么坚持要写下来？",
+    "benar": "口头承诺很容易落空。",
+    "salah": [
+     "商店老板记性不好。",
+     "法律要求签合同。",
+     "她喜欢收集文件。"
+    ],
+    "kenapa": "\"口头承诺很容易就不了了之\".",
+    "bukti": [
+     7,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 7,
+  "topik": "Sejarah & berpikir kritis",
+  "ringkas": "Peta harta karun berusia 300 tahun ditemukan di gudang sekolah. Asli, atau palsu?",
+  "latar": "kelas",
+  "judul": "伪造的地图",
+  "level": "HSK 6",
+  "baris": [
+   {
+    "arti": "Saksikan! Peta harta karun dari tahun 1692, terkubur di gudang selama ini!",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "看哪！一张一六九二年的藏宝图，一直埋在储藏室里！"
+   },
+   {
+    "arti": "Temuan yang hebat. Namun, klaim luar biasa menuntut bukti luar biasa.",
+    "raut": "biasa",
+    "siapa": "kuroda",
+    "teks": "真是了不起的发现。不过，非同寻常的说法，需要非同寻常的证据。"
+   },
+   {
+    "arti": "Kertasnya tampak asli. Buatan tangan, dan tepinya menguning tidak merata.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "纸看起来是真的。是手工造的，边缘也黄得深浅不一。"
+   },
+   {
+    "arti": "Kertas tua tidak membuktikan apa-apa. Pemalsu biasa merobek halaman kosong dari buku-buku lama.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "旧纸什么都证明不了。造假的人经常从旧书里撕下空白页。"
+   },
+   {
+    "arti": "Kamu perusak kesenangan! Bagaimana dengan tulisannya? Sempurna!",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "你真扫兴！那字迹呢？简直完美无缺！"
+   },
+   {
+    "arti": "Justru mencurigakan. Dan coba lihat pelabuhannya. Di situ ada mercusuar.",
+    "raut": "sombong",
+    "siapa": "hana",
+    "teks": "完美得可疑。还有，你们看看港口。上面画着一座灯塔。"
+   },
+   {
+    "arti": "Padahal mercusuar kita baru dibangun tahun 1871! Siapa pun yang menggambarnya keceplosan.",
+    "raut": "kaget",
+    "siapa": "kaito",
+    "teks": "可是我们的灯塔一八七一年才建成！画这张图的人露馅了。"
+   },
+   {
+    "arti": "Jeli sekali. Itulah yang disebut sejarawan anakronisme: sesuatu yang tidak cocok dengan zamannya.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "观察得好。这就是历史学家所说的时代错误：不属于那个时代的东西。"
+   },
+   {
+    "arti": "Jadi tidak ada harganya. Padahal aku sudah memilih kapal pesiar.",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "那它一文不值了。我连游艇都挑好了。"
+   },
+   {
+    "arti": "Justru sebaliknya. Seseorang bersusah payah menipu kita, dan saya sangat ingin tahu alasannya.",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "恰恰相反。有人费尽心思想骗我们，我非常想知道为什么。"
+   },
+   {
+    "arti": "Jangan ada yang melihatku. Waktu itu aku masih muda dan bosan sekali.",
+    "raut": "keringat",
+    "siapa": "mochi",
+    "teks": "都别看我。那时候我还年轻，而且无聊得要命。"
+   }
+  ],
+  "kosakata": [
+   [
+    "藏宝图 (cángbǎotú)",
+    "peta harta karun"
+   ],
+   [
+    "储藏室 (chǔcángshì)",
+    "gudang"
+   ],
+   [
+    "造假 (zàojiǎ)",
+    "memalsukan"
+   ],
+   [
+    "字迹 (zìjì)",
+    "tulisan tangan"
+   ],
+   [
+    "露馅 (lòuxiàn)",
+    "ketahuan belangnya"
+   ],
+   [
+    "时代错误 (shídài cuòwù)",
+    "anakronisme"
+   ],
+   [
+    "一文不值 (yìwénbùzhí)",
+    "tak berharga sama sekali"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "为什么纸张看起来像真的？",
+    "benar": "是手工纸，边缘发黄不均匀。",
+    "salah": [
+     "上面有国王的印章。",
+     "纸上写着年份。",
+     "它是从博物馆借来的。"
+    ],
+    "kenapa": "\"手工造的，边缘也黄得深浅不一\".",
+    "bukti": [
+     2,
+     2
+    ]
+   },
+   {
+    "tanya": "Hana 为什么说旧纸证明不了什么？",
+    "benar": "造假的人会用旧书里的空白页。",
+    "salah": [
+     "旧纸很容易买到。",
+     "纸太薄了。",
+     "储藏室太潮湿。"
+    ],
+    "kenapa": "\"造假的人经常从旧书里撕下空白页\".",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "baris": 3,
+    "kata": "造假",
+    "kecoh": [
+     "招架",
+     "早下",
+     "找价"
+    ],
+    "kenapa": "造假 (zàojiǎ) = memalsukan."
+   },
+   {
+    "tanya": "地图哪里露出了破绽？",
+    "benar": "画了当时还不存在的灯塔。",
+    "salah": [
+     "字迹太难看了。",
+     "港口的位置画错了。",
+     "地图上没有日期。"
+    ],
+    "kenapa": "Mercusuar baru dibangun tahun 1871, padahal petanya \"1692\".",
+    "bukti": [
+     5,
+     6
+    ]
+   },
+   {
+    "baris": 6,
+    "kata": "露馅",
+    "kecoh": [
+     "路线",
+     "录像",
+     "露天"
+    ],
+    "kenapa": "露馅 (lòuxiàn) = isi bakpao keluar, artinya: ketahuan."
+   },
+   {
+    "tanya": "最后谁可能是造假的人？",
+    "benar": "Mochi",
+    "salah": [
+     "黑田老师",
+     "储藏室的管理员",
+     "Kaito"
+    ],
+    "kenapa": "Mochi: \"都别看我。那时候我还年轻……\"",
+    "bukti": [
+     10,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 8,
+  "topik": "Antariksa & keputusan sulit",
+  "ringkas": "Siaran langsung peluncuran roket. Sebelas menit sebelum lepas landas, ada yang janggal.",
+  "latar": "observatorium",
+  "judul": "发射窗口",
+  "level": "HSK 6",
+  "baris": [
+   {
+    "arti": "Selamat malam, pendengar! Kami siaran langsung dari observatorium, roketnya dijadwalkan lepas landas sebelas menit lagi!",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "各位听众晚上好！我们正在天文台现场直播，火箭预计十一分钟后升空！"
+   },
+   {
+    "arti": "Jangan terlalu pasti, Sora. Salah satu sensor tekanan menunjukkan angka yang tidak menentu.",
+    "raut": "keringat",
+    "siapa": "kaito",
+    "teks": "别说得太肯定，Sora。有一个压力传感器的读数忽高忽低。"
+   },
+   {
+    "arti": "Tangki bahan bakarnya, atau sensornya yang rusak?",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "是燃料箱出问题了，还是传感器本身坏了？"
+   },
+   {
+    "arti": "Itulah dilemanya. Tiga sensor lain stabil sempurna, yang mengarah ke sensor rusak.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "这就是两难的地方。另外三个都非常稳定，所以很可能是传感器出了故障。"
+   },
+   {
+    "arti": "Tapi kalau peluncuran malam ini dibatalkan, jendela berikutnya baru terbuka dua puluh enam bulan lagi.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "可是如果今晚取消发射，下一个窗口要再等二十六个月才会打开。"
+   },
+   {
+    "arti": "Dan justru saat itulah orang mengambil jalan pintas. Makin besar tekanan untuk lanjut, makin skeptis kita seharusnya.",
+    "raut": "tekad",
+    "siapa": "kuroda",
+    "teks": "而人们恰恰是在这种时候偷工减料。越是急着往前推，越应该保持怀疑。"
+   },
+   {
+    "arti": "Tunggu, mereka membatalkannya! Direkturnya bilang lebih baik terlambat daripada menyesal.",
+    "raut": "kaget",
+    "siapa": "hana",
+    "teks": "等等，他们叫停了！主任说，她宁愿晚一点，也不愿后悔。"
+   },
+   {
+    "arti": "Dan dia benar. Mereka baru menemukan retak rambut di katupnya. Seandainya diluncurkan, akibatnya akan dahsyat.",
+    "raut": "kaget",
+    "siapa": "kaito",
+    "teks": "她是对的。他们刚在阀门上发现了一条细微的裂缝。要是发射了，后果不堪设想。"
+   },
+   {
+    "arti": "Pendengar, malam ini kalian tidak mendengar roket. Yang baru kalian dengar jauh lebih langka: orang yang cukup berani berkata tidak.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "各位听众，今晚你们听不到火箭的声音了。但你们刚刚听到的东西要稀有得多：一个敢于说不的人。"
+   },
+   {
+    "arti": "Indah sekali kata-katanya. Kamu mengarangnya spontan?",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "说得太美了。是你临场想出来的吗？"
+   },
+   {
+    "arti": "Tentu saja. Nah, tolong ada yang bantu aku mengisi sebelas menit berikutnya?",
+    "raut": "sombong",
+    "siapa": "sora",
+    "teks": "那当然。好了，谁来帮我把接下来的十一分钟填满？"
+   }
+  ],
+  "kosakata": [
+   [
+    "忽高忽低 (hūgāo hūdī)",
+    "naik turun tak menentu"
+   ],
+   [
+    "传感器 (chuángǎnqì)",
+    "sensor"
+   ],
+   [
+    "两难 (liǎngnán)",
+    "dilema"
+   ],
+   [
+    "偷工减料 (tōugōngjiǎnliào)",
+    "mengambil jalan pintas"
+   ],
+   [
+    "叫停 (jiàotíng)",
+    "menghentikan"
+   ],
+   [
+    "不堪设想 (bùkānshèxiǎng)",
+    "akibatnya tak terbayangkan"
+   ],
+   [
+    "临场 (línchǎng)",
+    "spontan di tempat"
+   ]
+  ],
+  "soal": [
+   {
+    "baris": 1,
+    "kata": "忽高忽低",
+    "kecoh": [
+     "忽冷忽热",
+     "不高不低",
+     "东张西望"
+    ],
+    "kenapa": "忽高忽低 = sebentar tinggi sebentar rendah, tidak menentu."
+   },
+   {
+    "tanya": "为什么大家认为是传感器坏了？",
+    "benar": "另外三个传感器都很稳定。",
+    "salah": [
+     "传感器是昨天才装的。",
+     "燃料箱是空的。",
+     "二十六个月前也发生过。"
+    ],
+    "kenapa": "\"另外三个都非常稳定\", jadi yang satu ini diduga rusak.",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "tanya": "为什么会有压力要继续发射？",
+    "benar": "下一次机会要两年多以后。",
+    "salah": [
+     "听众等得不耐烦了。",
+     "对手马上也要发射。",
+     "燃料明早就会过期。"
+    ],
+    "kenapa": "Jendela berikutnya 26 bulan lagi, lebih dari dua tahun.",
+    "bukti": [
+     4,
+     4
+    ]
+   },
+   {
+    "baris": 5,
+    "kata": "偷工减料",
+    "kecoh": [
+     "同甘共苦",
+     "精打细算",
+     "投机取巧"
+    ],
+    "kenapa": "偷工减料 = mengurangi kerja dan bahan, mengabaikan mutu."
+   },
+   {
+    "tanya": "\"要是发射了，后果不堪设想。\"实际发生了什么？",
+    "benar": "没有发射，避免了灾难。",
+    "salah": [
+     "发射了，结果出了大事。",
+     "发射非常成功。",
+     "今晚晚些时候会发射。"
+    ],
+    "kenapa": "\"要是……\" berandai-andai, kebalikan dari kenyataan: peluncuran dibatalkan.",
+    "bukti": [
+     6,
+     7
+    ]
+   },
+   {
+    "tanya": "Sora 在节目里称赞了什么？",
+    "benar": "敢于叫停的勇气",
+    "salah": [
+     "现代火箭的速度",
+     "听众的忠诚",
+     "传感器的准确"
+    ],
+    "kenapa": "\"一个敢于说不的人\" = orang yang berani berkata tidak.",
+    "bukti": [
+     8,
+     8
+    ]
+   }
+  ]
+ }
+]

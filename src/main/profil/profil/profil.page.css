@@ -29,3 +29,11 @@
   .profil__kolom { flex: 1; }
   .profil__kolom + .profil__kolom { margin-top: 0; }
 }
+/* Laporan mingguan: tujuh batang XP. */
+.minggu__batang { display: flex; align-items: flex-end; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.minggu__batang li { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 96px; font-size: 11px; font-weight: 800; color: var(--teks-kedua); }
+.minggu__batang i { width: 100%; max-width: 26px; height: var(--tinggi); min-height: 4px; border-radius: 8px 8px 4px 4px; background: var(--pilihan); }
+@media (prefers-reduced-motion: no-preference) {
+  .minggu__batang i { transform-origin: bottom; animation: minggu-tumbuh 0.6s ease-out both; }
+  @keyframes minggu-tumbuh { from { transform: scaleY(0); } }
+}

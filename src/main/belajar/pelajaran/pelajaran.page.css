@@ -6,6 +6,9 @@
 .materi { display: flex; flex-direction: column; gap: 16px; }
 .materi__kepala { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .dengar { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 8px 0; }
+.penyiar { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px; border-radius: 22px; background: var(--pilihan-muda); transition: transform 0.25s; }
+.penyiar .gelombang { visibility: visible; }
+.penyiar[data-bicara="ya"] { transform: scale(1.03); }
 .dengar__catatan { text-align: center; color: var(--teks-kedua); font-size: 15px; }
 .opsi-daftar { display: grid; gap: 12px; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
 .opsi-daftar--dua { grid-template-columns: 1fr 1fr; }

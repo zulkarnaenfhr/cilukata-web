@@ -90,4 +90,18 @@ describe('wajib masuk', () => {
     render(<App sesi={sesiUji({ pengunjungBaru: true })} />);
     expect(screen.getByText('Mau belajar gimana?')).toBeTruthy();
   });
+
+  it('pengirim email belum dipasang: tidak bisa daftar atau lupa sandi, akun lama tetap bisa masuk', async () => {
+    const { akun, masukSandi } = akunTiruan({ emailSiap: false });
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    expect(screen.getByRole('button', { name: 'Masuk dengan Google' })).toBeTruthy();
+    expect(screen.queryByLabelText('Email')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Belum punya akun? Buat akun' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Sudah punya akun email?' }));
+    expect(screen.queryByRole('button', { name: 'Lupa kata sandi?' })).toBeNull();
+    tulis('Email', 'ortu@contoh.id');
+    tulis('Kata sandi (minimal 8)', 'rahasia-benar');
+    await kirim();
+    expect(masukSandi).toHaveBeenCalledWith('ortu@contoh.id', 'rahasia-benar');
+  });
 });

@@ -4,6 +4,7 @@ import { OpsiJawaban, type KeadaanOpsi } from '@base/components/molecules';
 import type { Kalimat } from '@base/entity/panggilan.model';
 import { pesan } from '@base/helper/message/id.message';
 import { useState } from 'react';
+import './tes-dengar.component.css';
 
 const MAKS_SOAL = 5;
 const JUMLAH_PILIHAN = 3;

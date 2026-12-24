@@ -39,3 +39,11 @@
   @keyframes tokoh-kedip { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
   @keyframes tokoh-ucap { from { transform: scaleY(0.35); } to { transform: scaleY(1.15); } }
 }
+/* Gelombang suara di sebelah tokoh yang sedang bicara (Menyimak dan soal dengar). */
+.gelombang { display: flex; align-items: center; gap: 3px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--kartu); visibility: hidden; }
+.gelombang i { width: 4px; height: 8px; border-radius: 2px; background: var(--pilihan); }
+[data-bicara="ya"] > .gelombang { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-bicara="ya"] > .gelombang i { animation: gelombang 0.5s ease-in-out calc(var(--n) * 0.09s) infinite alternate; }
+  @keyframes gelombang { from { height: 6px; } to { height: 20px; } }
+}

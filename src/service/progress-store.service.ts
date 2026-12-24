@@ -47,6 +47,20 @@ export interface KemajuanCerita {
   done: boolean;
 }
 
+/** Ringkasan tujuh hari terakhir untuk Profil. */
+export interface LaporanMingguan {
+  /** Tujuh hari, yang terakhir hari ini. */
+  hari: { tanggal: string; xp: number }[];
+  xp: number;
+  hariBelajar: number;
+  /** Soal yang salah dalam tujuh hari ini. */
+  salah: number;
+  /** Kata ulangan yang sudah nempel (lolos minimal dua kotak). */
+  kata: number;
+  disimak: number;
+  saran: 'buku' | 'rutin' | 'simak' | 'panggilan';
+}
+
 /** Paling banyak kata baru yang dikenalkan ulangan kosakata per hari. */
 export const KATA_BARU_PER_HARI = 10;
 
@@ -85,6 +99,8 @@ export interface ProgressData {
   reminderMinutes: number;
   /** Id topik Video Call yang pernah diselesaikan (T29). */
   callsDone: string[];
+  /** Id percakapan Menyimak yang sudah diputar sampai habis; tidak ada bila belum satu pun. */
+  listened?: string[];
   /** Kemajuan cerita panjang per id topik (T29). */
   stories: Record<string, KemajuanCerita>;
 }
@@ -186,6 +202,7 @@ export function validateProgress(raw: unknown): ProgressData | null {
     reminderMinutes: isCount(raw.reminderMinutes) && raw.reminderMinutes < 24 * 60 ? Math.floor(raw.reminderMinutes) : d.reminderMinutes,
     callsDone: Array.isArray(raw.callsDone) ? [...new Set(raw.callsDone.filter((x): x is string => typeof x === 'string'))] : [],
     stories: ceritaMap(raw.stories),
+    ...(Array.isArray(raw.listened) && raw.listened.length ? { listened: [...new Set(raw.listened.filter((x): x is string => typeof x === 'string'))] } : {}),
   };
 }
 
@@ -422,6 +439,23 @@ export class ProgressStore {
   /** XP yang didapat hari ini. */
   get todayXP(): number { return this.data.dailyXP[this.todayKey] ?? 0; }
 
+  laporanMingguan(): LaporanMingguan {
+    const sekarang = this.clock().getTime();
+    const hari = [6, 5, 4, 3, 2, 1, 0].map((n) => {
+      const tanggal = dayKey(new Date(sekarang - n * 86_400_000), this.timeZone());
+      return { tanggal, xp: this.data.dailyXP[tanggal] ?? 0 };
+    });
+    const hariBelajar = hari.filter((h) => h.xp > 0).length;
+    const salah = Object.values(this.data.mistakes).filter((m) => sekarang / 1000 - m.lastWrong < 7 * 86_400).length;
+    const disimak = this.data.listened?.length ?? 0;
+    return {
+      hari, hariBelajar, salah, disimak,
+      xp: hari.reduce((t, h) => t + h.xp, 0),
+      kata: Object.values(this.data.vocab).filter((j) => j.box >= 2).length,
+      saran: salah >= 5 ? 'buku' : hariBelajar < 4 ? 'rutin' : disimak === 0 ? 'simak' : 'panggilan',
+    };
+  }
+
   // MARK: Buku kesalahan
 
   /**
@@ -522,6 +556,16 @@ export class ProgressStore {
 
   /** Topik panggilan ini pernah diselesaikan. */
   callDone(topicId: string): boolean { return this.data.callsDone.includes(topicId); }
+
+  sudahDisimak(id: string): boolean { return this.data.listened?.includes(id) ?? false; }
+
+  /** Percakapan Menyimak pertama kali diputar sampai habis: dicatat dan diberi 5 XP. */
+  catatSimak(id: string): void {
+    this.segarkan();
+    if (this.sudahDisimak(id)) return;
+    this.data.listened = [...(this.data.listened ?? []), id];
+    this.addXP(5);
+  }
 
   /** Mencatat panggilan pertama yang selesai untuk satu topik. */
   finishCall(topicId: string): void {

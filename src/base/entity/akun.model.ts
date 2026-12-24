@@ -37,6 +37,8 @@ export interface RingkasanKemajuan {
 export interface AkunPort {
   /** True bila aplikasi mewajibkan masuk. */
   readonly aktif: boolean;
+  /** false bila server belum bisa mengirim email: daftar dan lupa sandi disembunyikan. Bawaan: bisa. */
+  readonly emailSiap?: boolean;
   readonly masuk: boolean;
   readonly email: string;
   readonly status: StatusSimpan;

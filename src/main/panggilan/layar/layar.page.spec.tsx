@@ -676,3 +676,30 @@ describe('layar telepon: tes dengar di ringkasan', () => {
     expect(tombolBerteks(akar, 'Tes dengar')).toBeNull();
   });
 });
+
+describe('layar telepon: misi', () => {
+  const tercapai = (akar: HTMLElement): string[] => [...akar.querySelectorAll('.misi li[data-tercapai="ya"]')].map((li) => li.getAttribute('data-misi')!);
+
+  it('tiga misi tampil; sapaan, tiga jawaban pas, dan naskah tamat menyalakan bintangnya', async () => {
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    expect(akar.querySelectorAll('.misi li')).toHaveLength(3);
+    expect(tercapai(akar)).toEqual([]);
+    ketik(akar, '你好！');
+    selesaiBicara(sesi);
+    expect(tercapai(akar)).toContain('sapa');
+    sampaiSelesai(sesi, akar);
+    expect(akar.querySelector('.ringkasan')).toBeTruthy();
+    expect(tercapai(akar)).toEqual(['sapa', 'pas', 'tuntas']);
+    expect(akar.querySelector('.ringkasan')!.textContent).toContain('3 dari 3 misi');
+  });
+
+  it('jawaban yang meleset tidak menambah hitungan; diakhiri sendiri tidak menyalakan "sampai tamat"', async () => {
+    const sesi = sesiUji();
+    const akar = await telepon(sesi, '/panggilan/lina/b1');
+    for (let i = 0; i < 4; i++) { ketik(akar, 'xyz'); selesaiBicara(sesi); }
+    expect(tercapai(akar)).toEqual([]);
+    klik(akar, 'Akhiri');
+    expect(akar.querySelector('.ringkasan')!.textContent).toContain('0 dari 3 misi');
+  });
+});

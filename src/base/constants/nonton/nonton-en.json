@@ -1,0 +1,1364 @@
+[
+ {
+  "baris": [
+   {
+    "arti": "Tunggu, peronnya sepi. Tolong jangan bilang kita ketinggalan kereta terakhir!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "Wait, the platform's deserted. Please don't tell me we've missed the last train!"
+   },
+   {
+    "arti": "Secara teknis, belum. Seharusnya tiba pukul 23.40, tapi tertahan gangguan sinyal dua stasiun dari sini.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "Technically, we haven't. It was due at eleven forty, but it's been held up by a signal failure two stations away."
+   },
+   {
+    "arti": "Dan tidak ada yang terpikir untuk mengumumkannya?",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "And nobody thought to make an announcement?"
+   },
+   {
+    "arti": "Sudah diumumkan. Kamu terlalu sibuk bertengkar dengan mesin minuman.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "They did. You were too busy arguing with the vending machine."
+   },
+   {
+    "arti": "Mesin itu menelan koin terakhirku! Ya sudah, apa saja pilihan kita?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "It swallowed my last coin! Anyway, what are our options?"
+   },
+   {
+    "arti": "Ada bus pengganti, tapi hanya sampai Jembatan Midori. Kita harus jalan kaki empat kilometer sisanya.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "There's a replacement bus, but it only goes as far as Midori Bridge. We'd have to walk the remaining four kilometres."
+   },
+   {
+    "arti": "Atau kita tetap di sini. Katanya jalurnya akan bersih pukul 00.15.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "Alternatively, we stay put. They reckon the line will be cleared by quarter past twelve."
+   },
+   {
+    "arti": "Katanya? Itu tidak terlalu menenangkan.",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "They reckon? That isn't exactly reassuring."
+   },
+   {
+    "arti": "Kalau mereka salah, kita akan terdampar sampai jam lima. Aku lebih baik jalan kaki daripada tidur di bangku.",
+    "raut": "sedih",
+    "siapa": "hana",
+    "teks": "If they're wrong, we'll be stranded until five. I'd sooner walk than sleep on a bench."
+   },
+   {
+    "arti": "Maaf merusak suasana, tapi busnya sudah berangkat waktu kalian berdebat.",
+    "raut": "keringat",
+    "siapa": "mochi",
+    "teks": "I hate to rain on your parade, but the bus pulled out while you were debating."
+   },
+   {
+    "arti": "Nah, sudah diputuskan. Siapa mau kopi kaleng?",
+    "raut": "senang",
+    "siapa": "kaito",
+    "teks": "Well, that settles it. Who's up for canned coffee?"
+   }
+  ],
+  "judul": "The Last Train",
+  "kosakata": [
+   [
+    "deserted",
+    "sepi, tidak ada orang"
+   ],
+   [
+    "be held up",
+    "tertahan, terlambat"
+   ],
+   [
+    "stay put",
+    "tetap di tempat"
+   ],
+   [
+    "reckon",
+    "memperkirakan (informal)"
+   ],
+   [
+    "stranded",
+    "terdampar, tidak bisa pulang"
+   ],
+   [
+    "rain on someone's parade",
+    "merusak suasana / rencana orang"
+   ],
+   [
+    "pull out",
+    "berangkat (kendaraan)"
+   ]
+  ],
+  "latar": "stasiun",
+  "level": "B2",
+  "nomor": 1,
+  "ringkas": "Siaran selesai larut malam. Peron kosong, dan kereta terakhir belum juga datang.",
+  "soal": [
+   {
+    "benar": "There is a technical fault further along the line.",
+    "bukti": [
+     1,
+     1
+    ],
+    "kenapa": "Kaito bilang kereta \"held up by a signal failure two stations away\" = tertahan gangguan sinyal.",
+    "salah": [
+     "The driver refused to start the last shift.",
+     "It left early and nobody noticed.",
+     "It is waiting for the replacement bus to arrive."
+    ],
+    "tanya": "Why hasn't the train arrived?"
+   },
+   {
+    "baris": 1,
+    "kata": "held up",
+    "kenapa": "\"Be held up\" = tertahan. Di ucapan cepat, d dan u menyambung: \"hel-dup\"."
+   },
+   {
+    "benar": "It stops well short of where they need to go.",
+    "bukti": [
+     5,
+     5
+    ],
+    "kenapa": "Bus hanya sampai Midori Bridge, sisanya empat kilometer jalan kaki.",
+    "salah": [
+     "It is far more expensive than the train.",
+     "It won't leave until five in the morning.",
+     "It has no seats left for all of them."
+    ],
+    "tanya": "What is the drawback of the bus?"
+   },
+   {
+    "benar": "Sceptical",
+    "bukti": [
+     6,
+     7
+    ],
+    "kenapa": "\"That isn't exactly reassuring\" adalah cara halus untuk berkata: aku tidak yakin.",
+    "salah": [
+     "Relieved",
+     "Indifferent",
+     "Impressed"
+    ],
+    "tanya": "How does Sora feel about the estimated time?"
+   },
+   {
+    "baris": 8,
+    "kata": "stranded",
+    "kenapa": "\"Stranded\" = terjebak di suatu tempat tanpa cara untuk pergi."
+   },
+   {
+    "benar": "The alternative is no longer available.",
+    "bukti": [
+     9,
+     10
+    ],
+    "kenapa": "Mochi: bus sudah \"pulled out\" (berangkat) ketika mereka masih berdebat.",
+    "salah": [
+     "Hana finally changes her mind about walking.",
+     "The line has just been cleared.",
+     "Kaito refuses to leave without coffee."
+    ],
+    "tanya": "Why do they end up waiting for the train?"
+   }
+  ],
+  "topik": "Perjalanan & keputusan mendadak"
+ },
+ {
+  "baris": [
+   {
+    "arti": "Aku begadang semalaman! Tiga ratus kartu hafalan, tanpa tidur. Ujian besok tak akan berkutik.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "I pulled an all-nighter! Three hundred flashcards, zero sleep. Tomorrow's exam doesn't stand a chance."
+   },
+   {
+    "arti": "Sora, itu mungkin hal paling kontraproduktif yang pernah kamu lakukan.",
+    "raut": "keringat",
+    "siapa": "hana",
+    "teks": "Sora, that may be the most counterproductive thing you've ever done."
+   },
+   {
+    "arti": "Apa? Aku membaca setiap kartu dua kali!",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "Excuse me? I went through every single card twice!"
+   },
+   {
+    "arti": "Membaca tidak sama dengan menyimpan. Justru saat tidurlah otakmu memantapkan ingatan baru.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "Going through them isn't the same as storing them. It's while you're asleep that your brain consolidates new memories."
+   },
+   {
+    "arti": "Dengan kata lain, kamu menulis satu esai utuh lalu menutup laptop tanpa menyimpannya.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "In other words, you've written an entire essay and shut the laptop without saving it."
+   },
+   {
+    "arti": "Jadi semua usaha itu sia-sia?",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "So all that effort has gone down the drain?"
+   },
+   {
+    "arti": "Tidak sepenuhnya. Tidur siang sembilan puluh menit saja bisa menyelamatkan cukup banyak.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "Not entirely. Even a ninety-minute nap can salvage a good deal of it."
+   },
+   {
+    "arti": "Dan lain kali, uji dirimu, jangan baca ulang. Membaca ulang terasa produktif, padahal cuma memberi ilusi bahwa kita tahu.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "And next time, test yourself instead of rereading. Rereading feels productive, but it merely gives you the illusion of knowing."
+   },
+   {
+    "arti": "Baik. Aku tidur dulu, lalu kalian kuis aku. Kalau aku kebablasan, kalian yang tanggung jawab.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "Fine. I'll nap first, then you two quiz me. If I oversleep, I'm holding you accountable."
+   },
+   {
+    "arti": "Dia tertidur begitu kepalanya menyentuh meja. Perlu kita beri tahu kalau ujiannya ditunda?",
+    "raut": "senang",
+    "siapa": "mochi",
+    "teks": "She nodded off the second her head touched the desk. Should we tell her the exam's been postponed?"
+   }
+  ],
+  "judul": "Why We Forget",
+  "kosakata": [
+   [
+    "pull an all-nighter",
+    "begadang semalaman"
+   ],
+   [
+    "counterproductive",
+    "malah merugikan tujuan"
+   ],
+   [
+    "consolidate",
+    "memantapkan, memperkuat"
+   ],
+   [
+    "go down the drain",
+    "terbuang sia-sia"
+   ],
+   [
+    "salvage",
+    "menyelamatkan (yang tersisa)"
+   ],
+   [
+    "hold someone accountable",
+    "menuntut tanggung jawab"
+   ],
+   [
+    "nod off",
+    "tertidur tanpa sengaja"
+   ]
+  ],
+  "latar": "perpustakaan",
+  "level": "B2",
+  "nomor": 2,
+  "ringkas": "Besok ujian. Sora begadang semalaman dan yakin ia sudah hafal semuanya.",
+  "soal": [
+   {
+    "benar": "Skipping sleep stops the brain from keeping what it learned.",
+    "bukti": [
+     1,
+     3
+    ],
+    "kenapa": "Menurut Hana, ingatan dimantapkan saat tidur. Tanpa tidur, belajar jadi kurang menempel.",
+    "salah": [
+     "Three hundred cards are too few for the exam.",
+     "Flashcards are an outdated way to study.",
+     "Sora should have studied in a group."
+    ],
+    "tanya": "What is Hana's main objection?"
+   },
+   {
+    "baris": 3,
+    "kata": "consolidates",
+    "kenapa": "\"Consolidate\" = memantapkan. Ingat akhiran -s karena subjeknya \"your brain\"."
+   },
+   {
+    "benar": "Work that is done but not retained",
+    "bukti": [
+     4,
+     4
+    ],
+    "kenapa": "Esai ditulis tapi tidak disimpan = sudah belajar, tapi tidak masuk ke ingatan.",
+    "salah": [
+     "Work that is copied from others",
+     "A task that technology does better",
+     "A machine that needs replacing"
+    ],
+    "tanya": "What does Kaito's laptop comparison illustrate?"
+   },
+   {
+    "benar": "It makes you overestimate what you know.",
+    "bukti": [
+     7,
+     7
+    ],
+    "kenapa": "\"The illusion of knowing\" = merasa tahu padahal belum.",
+    "salah": [
+     "It takes longer than testing yourself.",
+     "It only works late at night.",
+     "It damages your long-term memory."
+    ],
+    "tanya": "According to Kaito, what is wrong with rereading?"
+   },
+   {
+    "baris": 6,
+    "kata": "salvage",
+    "kenapa": "\"Salvage\" = menyelamatkan sesuatu yang hampir hilang."
+   },
+   {
+    "benar": "She has more time than she thinks.",
+    "bukti": [
+     9,
+     9
+    ],
+    "kenapa": "Ujiannya \"postponed\" (ditunda), jadi Sora punya waktu lebih.",
+    "salah": [
+     "The exam has already started.",
+     "The flashcards were for another subject.",
+     "Hana wrote the exam questions."
+    ],
+    "tanya": "What does Mochi know that Sora doesn't?"
+   }
+  ],
+  "topik": "Sains tidur & ingatan"
+ },
+ {
+  "baris": [
+   {
+    "arti": "Sembilan ratus lima puluh yen? Musim semi lalu tujuh ratus! Ini perampokan terang-terangan!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "Nine hundred and fifty yen? It was seven hundred last spring! This is daylight robbery!"
+   },
+   {
+    "arti": "Sebelum kamu menyerbu dapur, pikirkan apa yang mendorong harganya. Gandum, bahan bakar, dan sewa semuanya melonjak.",
+    "raut": "biasa",
+    "siapa": "kuroda",
+    "teks": "Before you storm into the kitchen, consider what's driving the price. Wheat, fuel and rent have all soared."
+   },
+   {
+    "arti": "Jadi pemiliknya tidak untung besar. Dia nyaris cuma balik modal.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "So the owner isn't making a fortune. He's barely breaking even."
+   },
+   {
+    "arti": "Kalau begitu, kenapa tidak porsinya saja dikecilkan dan harganya dibiarkan?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "Then why not shrink the portions and leave the price alone?"
+   },
+   {
+    "arti": "Banyak perusahaan melakukan persis itu. Namanya shrinkflation, dan pelanggan biasanya kesal begitu sadar.",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "Many companies do precisely that. It's called shrinkflation, and customers tend to resent it once they catch on."
+   },
+   {
+    "arti": "Berbeda dengan Sora, yang langsung kesal dengan volume penuh.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "As opposed to Sora, who resents it immediately and at full volume."
+   },
+   {
+    "arti": "Tapi uang sakuku tidak naik! Kalau harga naik dan pemasukanku tidak, aku sebenarnya makin miskin.",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "My allowance hasn't gone up, though! If prices rise and my income doesn't, I'm effectively getting poorer."
+   },
+   {
+    "arti": "Selamat. Kamu baru saja mendefinisikan turunnya daya beli, lebih baik dari kebanyakan murid saya.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "Congratulations. You've just defined a fall in purchasing power, which is more than most of my students manage."
+   },
+   {
+    "arti": "Kalau begitu, aku mau negosiasi kenaikan. Ibuku tidak akan siap.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "In that case, I'd like to negotiate a raise. My mother won't know what hit her."
+   },
+   {
+    "arti": "Selagi kalian berceramah, mi kalian kuhabiskan. Anggap saja pajak tersembunyi.",
+    "raut": "senang",
+    "siapa": "mochi",
+    "teks": "While you were lecturing, I finished your noodles. Consider it a hidden tax."
+   }
+  ],
+  "judul": "The Price of Ramen",
+  "kosakata": [
+   [
+    "daylight robbery",
+    "harga yang keterlaluan mahal"
+   ],
+   [
+    "soar",
+    "melonjak"
+   ],
+   [
+    "break even",
+    "balik modal, tidak untung tidak rugi"
+   ],
+   [
+    "resent",
+    "kesal, tidak terima"
+   ],
+   [
+    "catch on",
+    "mulai sadar / paham"
+   ],
+   [
+    "allowance",
+    "uang saku"
+   ],
+   [
+    "purchasing power",
+    "daya beli"
+   ]
+  ],
+  "latar": "ramen",
+  "level": "B2",
+  "nomor": 3,
+  "ringkas": "Semangkuk ramen favorit naik harga lagi. Sora siap protes ke pemilik kedai.",
+  "soal": [
+   {
+    "benar": "The owner's costs have risen sharply.",
+    "bukti": [
+     1,
+     1
+    ],
+    "kenapa": "Gandum, bahan bakar, dan sewa \"have all soared\" (melonjak).",
+    "salah": [
+     "The owner used to be his student.",
+     "The recipe has been improved.",
+     "The portions are now much larger."
+    ],
+    "tanya": "Why does Mr. Kuroda defend the owner?"
+   },
+   {
+    "baris": 2,
+    "kata": "breaking even",
+    "kenapa": "\"Break even\" = pendapatan sama dengan biaya."
+   },
+   {
+    "benar": "Selling less for the same price",
+    "bukti": [
+     3,
+     4
+    ],
+    "kenapa": "Porsi dikecilkan, harga tetap. Shrink + inflation.",
+    "salah": [
+     "Raising prices every season",
+     "Lowering prices to attract customers",
+     "Closing shops that lose money"
+    ],
+    "tanya": "What is \"shrinkflation\"?"
+   },
+   {
+    "benar": "Her money buys less than it used to.",
+    "bukti": [
+     6,
+     7
+    ],
+    "kenapa": "Harga naik tapi uang saku tetap = daya beli turun. Uang sakunya tidak dipotong.",
+    "salah": [
+     "Her allowance has been cut.",
+     "She has borrowed from Kaito.",
+     "She has been paying for everyone's meals."
+    ],
+    "tanya": "Why does Sora say she is \"getting poorer\"?"
+   },
+   {
+    "baris": 7,
+    "kata": "purchasing power",
+    "kenapa": "\"Purchasing power\" = daya beli, seberapa banyak barang yang bisa dibeli uangmu."
+   },
+   {
+    "benar": "Ask her mother for more money",
+    "bukti": [
+     8,
+     8
+    ],
+    "kenapa": "\"Negotiate a raise\" di sini maksudnya minta uang saku dinaikkan.",
+    "salah": [
+     "Complain to the ramen chef",
+     "Look for a part-time job",
+     "Stop eating out altogether"
+    ],
+    "tanya": "What is Sora planning to do next?"
+   }
+  ],
+  "topik": "Ekonomi: inflasi & bisnis kecil"
+ },
+ {
+  "baris": [
+   {
+    "arti": "Aku sepenuhnya setuju. Algoritma tidak lelah dan tidak pilih kasih.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "I'm all for it. An algorithm doesn't get tired, and it doesn't play favourites."
+   },
+   {
+    "arti": "Itu salah kaprah yang umum. Kalau ia dilatih dari penilaian yang bias, ia hanya akan mengulang bias itu dalam skala lebih besar.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "That's a common misconception. If it was trained on biased marking, it will simply reproduce that bias on a larger scale."
+   },
+   {
+    "arti": "Memang benar, tapi guru manusia juga bias. Setidaknya perangkat lunak bisa diaudit.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "Granted, but human teachers are biased too. At least software can be audited."
+   },
+   {
+    "arti": "Hanya kalau perusahaannya mau mengungkap cara kerjanya, dan kebanyakan berlindung di balik rahasia dagang.",
+    "raut": "tekad",
+    "siapa": "hana",
+    "teks": "Only if the company is willing to disclose how it works, and most of them hide behind trade secrets."
+   },
+   {
+    "arti": "Sebentar. Misalkan AI itu tidak meluluskanku secara tidak adil. Aku protes ke siapa, ruang server?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "Hang on. Suppose it fails me unfairly. Who do I appeal to, a server room?"
+   },
+   {
+    "arti": "Tepat! Itulah inti masalahnya. Kalau tak ada yang bisa menjelaskan keputusan, tak ada yang bisa dimintai tanggung jawab.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "Exactly! That's the crux of the matter. When nobody can explain a decision, nobody can be held responsible for it."
+   },
+   {
+    "arti": "Baiklah, poin itu kuakui. Tapi menilai dua ratus esai secara manual membuat guru-guru kita kelelahan.",
+    "raut": "keringat",
+    "siapa": "kaito",
+    "teks": "All right, I'll concede that point. But marking two hundred essays by hand is wearing our teachers out."
+   },
+   {
+    "arti": "Kalau begitu kita ambil jalan tengah. Perangkat lunak menandai masalah, guru yang memutuskan.",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "Then let's meet halfway. The software flags problems, and a teacher has the final say."
+   },
+   {
+    "arti": "Sora, itu luar biasa masuk akal. Kamu sehat?",
+    "raut": "sombong",
+    "siapa": "hana",
+    "teks": "Sora, that was remarkably sensible. Are you feeling all right?"
+   },
+   {
+    "arti": "Aku kadang-kadang hebat. Lagi pula, aku tak akan membiarkan kalian berdebat sampai lewat makan malam.",
+    "raut": "sombong",
+    "siapa": "sora",
+    "teks": "I have my moments. Besides, I wasn't about to let you two argue past dinner."
+   }
+  ],
+  "judul": "The Rooftop Debate",
+  "kosakata": [
+   [
+    "play favourites",
+    "pilih kasih"
+   ],
+   [
+    "misconception",
+    "salah paham yang umum"
+   ],
+   [
+    "granted",
+    "memang benar (mengakui poin lawan)"
+   ],
+   [
+    "disclose",
+    "mengungkapkan"
+   ],
+   [
+    "the crux of the matter",
+    "inti persoalan"
+   ],
+   [
+    "concede a point",
+    "mengakui poin lawan"
+   ],
+   [
+    "have the final say",
+    "memegang keputusan akhir"
+   ]
+  ],
+  "latar": "atap",
+  "level": "C1",
+  "nomor": 4,
+  "ringkas": "Sekolah ingin memakai AI untuk menilai esai. Klub radio terbelah dua.",
+  "soal": [
+   {
+    "benar": "They can spread existing unfairness more widely.",
+    "bukti": [
+     1,
+     1
+    ],
+    "kenapa": "\"Reproduce that bias on a larger scale\" = mengulang bias dalam skala lebih besar.",
+    "salah": [
+     "They are always fairer than teachers.",
+     "They become tired when overused.",
+     "They are too expensive for schools."
+    ],
+    "tanya": "What does Hana say about trained algorithms?"
+   },
+   {
+    "baris": 1,
+    "kata": "misconception",
+    "kenapa": "\"Misconception\" = anggapan keliru yang dipercaya banyak orang."
+   },
+   {
+    "benar": "Companies keep its inner workings secret.",
+    "bukti": [
+     2,
+     3
+    ],
+    "kenapa": "Perusahaan \"hide behind trade secrets\" = berlindung di balik rahasia dagang.",
+    "salah": [
+     "Schools cannot afford inspectors.",
+     "Teachers don't understand computers.",
+     "Audits are banned by law."
+    ],
+    "tanya": "Why does Hana doubt that the software can be audited?"
+   },
+   {
+    "benar": "A lack of accountability",
+    "bukti": [
+     4,
+     5
+    ],
+    "kenapa": "Kalau keputusan tidak bisa dijelaskan, tidak ada yang bertanggung jawab = accountability.",
+    "salah": [
+     "The cost of the system",
+     "The speed of marking",
+     "The quality of the essays"
+    ],
+    "tanya": "What is the crux of the matter for Hana?"
+   },
+   {
+    "baris": 6,
+    "kata": "concede",
+    "kenapa": "\"Concede a point\" = mengakui bahwa argumen lawan benar."
+   },
+   {
+    "benar": "Software assists, but a person decides.",
+    "bukti": [
+     7,
+     7
+    ],
+    "kenapa": "\"The software flags problems, and a teacher has the final say.\"",
+    "salah": [
+     "Teachers mark half, software marks half.",
+     "Students vote on their own grades.",
+     "Essays are replaced by oral exams."
+    ],
+    "tanya": "What compromise does Sora propose?"
+   }
+  ],
+  "topik": "Etika kecerdasan buatan"
+ },
+ {
+  "baris": [
+   {
+    "arti": "Dengar ini. Mikrofon bawah air kubiarkan menyala semalaman, dan ia menangkap sesuatu yang luar biasa.",
+    "raut": "kaget",
+    "siapa": "hana",
+    "teks": "Listen to this. I left the underwater microphone running overnight, and it picked up something extraordinary."
+   },
+   {
+    "arti": "Indah sekaligus bikin merinding. Itu paus?",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "It's hauntingly beautiful. Is that a whale?"
+   },
+   {
+    "arti": "Kemungkinan besar paus bungkuk. Nyanyiannya bisa terdengar ratusan kilometer, asalkan lautnya tenang.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "A humpback, most likely. Their songs can carry for hundreds of kilometres, provided the water is quiet."
+   },
+   {
+    "arti": "Padahal sekarang jarang begitu. Kapal kargo menghasilkan gemuruh rendah terus-menerus yang menenggelamkan suara mereka.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "Which it rarely is these days. Cargo ships produce a constant low rumble that drowns them out."
+   },
+   {
+    "arti": "Jadi seperti mencoba memanggil teman di stadion yang penuh sesak.",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "So it's like trying to call a friend across a crowded stadium."
+   },
+   {
+    "arti": "Dan akibatnya lebih dari sekadar komunikasi. Paus mengandalkan suara untuk navigasi, mencari makan, dan menjaga anak mereka.",
+    "raut": "sedih",
+    "siapa": "hana",
+    "teks": "And the consequences go beyond conversation. Whales rely on sound to navigate, to find food and to keep track of their calves."
+   },
+   {
+    "arti": "Kabar baiknya, solusinya ternyata sederhana. Memperlambat kapal mengurangi bising sekaligus bahan bakar.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "The good news is that the remedy is surprisingly straightforward. Slowing ships down cuts both noise and fuel."
+   },
+   {
+    "arti": "Tidak seperti plastik, kebisingan tidak menetap. Begitu dihentikan, langsung hilang.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "Unlike plastic, noise doesn't linger. The moment you stop making it, it's gone."
+   },
+   {
+    "arti": "Kalau begitu siaran malam ini sudah jadi sendiri. Satu menit nyanyian paus, tanpa bicara sama sekali.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "Then tonight's broadcast writes itself. One minute of whale song, no talking whatsoever."
+   },
+   {
+    "arti": "Sora, diam satu menit penuh? Nah, itu baru terobosan ilmiah.",
+    "raut": "kaget",
+    "siapa": "mochi",
+    "teks": "Sora, silent for a full minute? Now that would be a scientific breakthrough."
+   }
+  ],
+  "judul": "Echoes in the Deep",
+  "kosakata": [
+   [
+    "hauntingly",
+    "dengan cara yang membekas / merinding"
+   ],
+   [
+    "provided (that)",
+    "asalkan"
+   ],
+   [
+    "rumble",
+    "gemuruh"
+   ],
+   [
+    "drown out",
+    "menenggelamkan (suara)"
+   ],
+   [
+    "calf / calves",
+    "anak paus"
+   ],
+   [
+    "remedy",
+    "solusi, obat"
+   ],
+   [
+    "linger",
+    "menetap lama"
+   ]
+  ],
+  "latar": "pantai",
+  "level": "C1",
+  "nomor": 5,
+  "ringkas": "Mikrofon bawah air klub radio menangkap suara aneh dari dasar laut.",
+  "soal": [
+   {
+    "benar": "When there is little background noise",
+    "bukti": [
+     2,
+     2
+    ],
+    "kenapa": "\"Provided the water is quiet\" = asalkan lautnya tenang.",
+    "salah": [
+     "When the water is very deep",
+     "When several whales sing together",
+     "When the sea is warm"
+    ],
+    "tanya": "Under what condition can whale songs travel very far?"
+   },
+   {
+    "baris": 3,
+    "kata": "drowns them out",
+    "kenapa": "\"Drown out\" = suara yang lebih keras menutupi suara lain. Objeknya masuk di tengah: drown THEM out."
+   },
+   {
+    "benar": "Whales colliding with ships",
+    "bukti": [
+     5,
+     5
+    ],
+    "kenapa": "Yang disebut: navigasi, makanan, dan anak paus. Tabrakan dengan kapal tidak disebut.",
+    "salah": [
+     "Whales losing track of their young",
+     "Whales struggling to find food",
+     "Whales finding it hard to navigate"
+    ],
+    "tanya": "Which problem is NOT mentioned?"
+   },
+   {
+    "benar": "It solves two problems at once.",
+    "bukti": [
+     6,
+     6
+    ],
+    "kenapa": "\"Cuts both noise and fuel\" = mengurangi bising dan bahan bakar sekaligus.",
+    "salah": [
+     "It keeps the crew safer.",
+     "It lets passengers watch whales.",
+     "It is already required by law."
+    ],
+    "tanya": "Why does Kaito recommend slower ships?"
+   },
+   {
+    "baris": 7,
+    "kata": "linger",
+    "kenapa": "\"Linger\" = bertahan lama. Bunyinya /ˈlɪŋɡə/, dengan g yang terdengar."
+   },
+   {
+    "benar": "Sora is hardly ever quiet.",
+    "bukti": [
+     8,
+     9
+    ],
+    "kenapa": "Sora diam satu menit disebut \"terobosan ilmiah\" karena hampir mustahil.",
+    "salah": [
+     "Sora dislikes science.",
+     "The broadcast will be cancelled.",
+     "Whales are easier to record than people."
+    ],
+    "tanya": "What does Mochi's joke imply?"
+   }
+  ],
+  "topik": "Lingkungan: suara di lautan"
+ },
+ {
+  "baris": [
+   {
+    "arti": "Saya khawatir membawa kabar buruk. Dewan memangkas anggaran festival kalian sepertiga.",
+    "raut": "sedih",
+    "siapa": "kuroda",
+    "teks": "I'm afraid I come bearing bad news. The council has slashed your festival budget by a third."
+   },
+   {
+    "arti": "Sepertiga? Tinggal seminggu? Kami sudah bayar uang muka panggung!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "A third? With a week to go? We've already put down a deposit on the stage!"
+   },
+   {
+    "arti": "Jangan panik. Apa yang tidak bisa ditawar, dan apa yang bisa kita relakan?",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "Let's not panic. What's non-negotiable, and what could we do without?"
+   },
+   {
+    "arti": "Keselamatan dan tata suara itu pokok. Sebaliknya, kembang api memakan hampir separuh pengeluaran kita.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "Safety and sound are essential. The fireworks, on the other hand, account for nearly half of our spending."
+   },
+   {
+    "arti": "Langkahi dulu mayatku! Festival musim panas tanpa kembang api cuma orang berkeringat di lapangan.",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "Over my dead body! A summer festival without fireworks is just people sweating in a field."
+   },
+   {
+    "arti": "Kalau begitu, tawarkan sesuatu. Toko-toko di pelabuhan sedang sepi. Kira-kira apa yang mereka inginkan dari kalian?",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "Then bring something to the table. The shops along the harbour have been struggling. What might they want from you?"
+   },
+   {
+    "arti": "Publisitas. Kita punya dua belas ribu pendengar. Kita bisa menyebut mereka di siaran sebagai imbalan sponsor.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "Publicity. We have twelve thousand listeners. We could mention them on air in exchange for sponsorship."
+   },
+   {
+    "arti": "Itu sama-sama untung, asalkan ada hitam di atas putih. Janji lisan sering menguap.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "That's a win-win, so long as we get it in writing. Verbal promises have a habit of evaporating."
+   },
+   {
+    "arti": "Urusan bicara serahkan padaku. Aku bisa menjual payung di gurun.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "Leave the talking to me. I could sell umbrellas in a desert."
+   },
+   {
+    "arti": "Saya tidak meragukannya. Pastikan saja Hana membaca detail kecilnya sebelum kalian berjabat tangan.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "I don't doubt it. Just make sure Hana reads the fine print before you shake hands."
+   }
+  ],
+  "judul": "Festival on a Budget",
+  "kosakata": [
+   [
+    "slash",
+    "memangkas drastis"
+   ],
+   [
+    "put down a deposit",
+    "membayar uang muka"
+   ],
+   [
+    "non-negotiable",
+    "tidak bisa ditawar"
+   ],
+   [
+    "account for",
+    "mencakup, merupakan (bagian)"
+   ],
+   [
+    "over my dead body",
+    "tidak akan kubiarkan!"
+   ],
+   [
+    "bring something to the table",
+    "menawarkan sesuatu yang bernilai"
+   ],
+   [
+    "the fine print",
+    "detail kecil dalam kontrak"
+   ]
+  ],
+  "latar": "festival",
+  "level": "C1",
+  "nomor": 6,
+  "ringkas": "Festival musim panas tinggal seminggu, dan anggarannya baru saja dipotong.",
+  "soal": [
+   {
+    "benar": "It has been cut by about thirty-three per cent.",
+    "bukti": [
+     0,
+     0
+    ],
+    "kenapa": "\"Slashed by a third\" = dipotong sepertiga. \"Nearly half\" itu porsi kembang api, bukan potongannya.",
+    "salah": [
+     "It has been cut in half.",
+     "It has been frozen until next year.",
+     "It has been given to the harbour shops."
+    ],
+    "tanya": "What has happened to the budget?"
+   },
+   {
+    "baris": 3,
+    "kata": "account for",
+    "kenapa": "\"Account for\" = merupakan bagian sebesar… Sering dipakai dengan angka atau persen."
+   },
+   {
+    "benar": "Offer them something they need.",
+    "bukti": [
+     5,
+     6
+    ],
+    "kenapa": "\"Bring something to the table\" = datang dengan tawaran. Toko sedang sepi, jadi butuh promosi.",
+    "salah": [
+     "Ask them to lend a stage.",
+     "Move the festival to the harbour.",
+     "Buy supplies from them at a discount."
+    ],
+    "tanya": "What is Mr. Kuroda suggesting when he mentions the shops?"
+   },
+   {
+    "benar": "Advertising in return for money",
+    "bukti": [
+     6,
+     6
+    ],
+    "kenapa": "\"Mention them on air in exchange for sponsorship.\"",
+    "salah": [
+     "Free tickets in return for food",
+     "Volunteers in return for equipment",
+     "A loan to be repaid after the festival"
+    ],
+    "tanya": "What deal do they settle on?"
+   },
+   {
+    "baris": 7,
+    "kata": "evaporating",
+    "kenapa": "\"Evaporate\" = menguap. Secara kiasan: janji yang hilang begitu saja."
+   },
+   {
+    "benar": "She may overlook important details.",
+    "bukti": [
+     8,
+     9
+    ],
+    "kenapa": "Ia percaya Sora pandai bicara, tapi Hana yang harus memeriksa detail kontrak.",
+    "salah": [
+     "She is too shy to negotiate.",
+     "She can't be trusted with money.",
+     "She has signed the contract already."
+    ],
+    "tanya": "What does Mr. Kuroda's last remark suggest about Sora?"
+   }
+  ],
+  "topik": "Negosiasi & anggaran"
+ },
+ {
+  "baris": [
+   {
+    "arti": "Saksikan! Peta harta karun dari tahun 1692, terkubur di gudang selama ini!",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "Behold! A treasure map from sixteen ninety-two, buried in the storeroom all this time!"
+   },
+   {
+    "arti": "Temuan yang hebat. Namun, klaim luar biasa menuntut bukti luar biasa.",
+    "raut": "biasa",
+    "siapa": "kuroda",
+    "teks": "It's a splendid find. However, extraordinary claims call for extraordinary evidence."
+   },
+   {
+    "arti": "Kertasnya tampak asli. Buatan tangan, dan tepinya menguning tidak merata.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "The paper seems authentic. It's handmade, and the edges have yellowed unevenly."
+   },
+   {
+    "arti": "Kertas tua tidak membuktikan apa-apa. Pemalsu biasa merobek halaman kosong dari buku-buku lama.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "Old paper proves nothing. Forgers routinely tear blank pages out of old books."
+   },
+   {
+    "arti": "Kamu perusak kesenangan! Bagaimana dengan tulisannya? Sempurna!",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "You're such a killjoy! What about the handwriting? It's impeccable!"
+   },
+   {
+    "arti": "Justru mencurigakan. Dan coba lihat pelabuhannya. Di situ ada mercusuar.",
+    "raut": "sombong",
+    "siapa": "hana",
+    "teks": "Suspiciously so. And have a look at the harbour. There's a lighthouse on it."
+   },
+   {
+    "arti": "Padahal mercusuar kita baru dibangun tahun 1871! Siapa pun yang menggambarnya keceplosan.",
+    "raut": "kaget",
+    "siapa": "kaito",
+    "teks": "But our lighthouse wasn't built until eighteen seventy-one! Whoever drew this slipped up."
+   },
+   {
+    "arti": "Jeli sekali. Itulah yang disebut sejarawan anakronisme: sesuatu yang tidak cocok dengan zamannya.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "Well spotted. That is what historians call an anachronism: something that doesn't belong in its time."
+   },
+   {
+    "arti": "Jadi tidak ada harganya. Padahal aku sudah memilih kapal pesiar.",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "So it's worthless. I'd already picked out a yacht."
+   },
+   {
+    "arti": "Justru sebaliknya. Seseorang bersusah payah menipu kita, dan saya sangat ingin tahu alasannya.",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "On the contrary. Someone went to great lengths to deceive us, and I'd very much like to know why."
+   },
+   {
+    "arti": "Jangan ada yang melihatku. Waktu itu aku masih muda dan bosan sekali.",
+    "raut": "keringat",
+    "siapa": "mochi",
+    "teks": "Nobody look at me. I was young, and I was extremely bored."
+   }
+  ],
+  "judul": "The Forged Map",
+  "kosakata": [
+   [
+    "forger / forge",
+    "pemalsu / memalsukan"
+   ],
+   [
+    "call for",
+    "menuntut, membutuhkan"
+   ],
+   [
+    "authentic",
+    "asli"
+   ],
+   [
+    "killjoy",
+    "perusak kesenangan"
+   ],
+   [
+    "impeccable",
+    "sempurna tanpa cela"
+   ],
+   [
+    "slip up",
+    "membuat kesalahan ceroboh"
+   ],
+   [
+    "go to great lengths",
+    "bersusah payah"
+   ]
+  ],
+  "latar": "kelas",
+  "level": "C1",
+  "nomor": 7,
+  "ringkas": "Peta harta karun berusia 300 tahun ditemukan di gudang sekolah. Asli, atau palsu?",
+  "soal": [
+   {
+    "benar": "Genuine old paper is easy for forgers to obtain.",
+    "bukti": [
+     2,
+     3
+    ],
+    "kenapa": "Pemalsu merobek halaman kosong dari buku lama, jadi kertasnya memang tua.",
+    "salah": [
+     "The paper was made by a machine.",
+     "The edges have been burnt on purpose.",
+     "The paper is clearly from 1871."
+    ],
+    "tanya": "Why isn't Hana convinced by the paper?"
+   },
+   {
+    "baris": 4,
+    "kata": "impeccable",
+    "kenapa": "\"Impeccable\" = tanpa cela. Tekanan di suku kedua: im-PEC-ca-ble."
+   },
+   {
+    "benar": "It shows a building that didn't exist yet.",
+    "bukti": [
+     5,
+     6
+    ],
+    "kenapa": "Peta \"1692\" memuat mercusuar yang baru dibangun 1871.",
+    "salah": [
+     "It names the wrong harbour.",
+     "It is signed by a modern artist.",
+     "It uses ink that fades quickly."
+    ],
+    "tanya": "What proves the map is a fake?"
+   },
+   {
+    "benar": "A knight checking his wristwatch",
+    "bukti": [
+     7,
+     7
+    ],
+    "kenapa": "Anakronisme = benda yang tidak cocok dengan zamannya. Ksatria abad pertengahan belum punya jam tangan.",
+    "salah": [
+     "A sailor using a wooden boat",
+     "A forger copying a signature",
+     "A teacher collecting old coins"
+    ],
+    "tanya": "Which of these would be an anachronism?"
+   },
+   {
+    "baris": 9,
+    "kata": "deceive",
+    "kenapa": "\"Deceive\" = menipu. Jangan tertukar dengan \"receive\" (menerima)."
+   },
+   {
+    "benar": "Mochi",
+    "bukti": [
+     9,
+     10
+    ],
+    "kenapa": "Mochi mengaku secara tidak langsung: \"I was young, and I was extremely bored.\"",
+    "salah": [
+     "Mr. Kuroda",
+     "A pirate from 1692",
+     "Hana"
+    ],
+    "tanya": "Who most likely made the map?"
+   }
+  ],
+  "topik": "Sejarah & berpikir kritis"
+ },
+ {
+  "baris": [
+   {
+    "arti": "Selamat malam, pendengar! Kami siaran langsung dari observatorium, roketnya dijadwalkan lepas landas sebelas menit lagi!",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "Good evening, listeners! We're live from the observatory, where the rocket is due to lift off in eleven minutes!"
+   },
+   {
+    "arti": "Jangan terlalu pasti, Sora. Salah satu sensor tekanan menunjukkan angka yang tidak menentu.",
+    "raut": "keringat",
+    "siapa": "kaito",
+    "teks": "Keep it vague, Sora. One of the pressure sensors is giving erratic readings."
+   },
+   {
+    "arti": "Tangki bahan bakarnya, atau sensornya yang rusak?",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "Is it the fuel tank, or is the sensor itself on the blink?"
+   },
+   {
+    "arti": "Itulah dilemanya. Tiga sensor lain stabil sempurna, yang mengarah ke sensor rusak.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "That's the dilemma. The other three are perfectly stable, which points to a faulty sensor."
+   },
+   {
+    "arti": "Tapi kalau peluncuran malam ini dibatalkan, jendela berikutnya baru terbuka dua puluh enam bulan lagi.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "But if they scrub the launch tonight, the next window won't open for another twenty-six months."
+   },
+   {
+    "arti": "Dan justru saat itulah orang mengambil jalan pintas. Makin besar tekanan untuk lanjut, makin skeptis kita seharusnya.",
+    "raut": "tekad",
+    "siapa": "kuroda",
+    "teks": "And that is precisely when people cut corners. The greater the pressure to proceed, the more sceptical one ought to be."
+   },
+   {
+    "arti": "Tunggu, mereka membatalkannya! Direkturnya bilang lebih baik terlambat daripada menyesal.",
+    "raut": "kaget",
+    "siapa": "hana",
+    "teks": "Hold on, they've called it off! The director says she would rather be late than sorry."
+   },
+   {
+    "arti": "Dan dia benar. Mereka baru menemukan retak rambut di katupnya. Seandainya diluncurkan, akibatnya akan dahsyat.",
+    "raut": "kaget",
+    "siapa": "kaito",
+    "teks": "And she was right. They've just found a hairline crack in the valve. Had they launched, it would have been catastrophic."
+   },
+   {
+    "arti": "Pendengar, malam ini kalian tidak mendengar roket. Yang baru kalian dengar jauh lebih langka: orang yang cukup berani berkata tidak.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "Listeners, you won't hear a rocket tonight. What you've just heard is far rarer: somebody brave enough to say no."
+   },
+   {
+    "arti": "Indah sekali kata-katanya. Kamu mengarangnya spontan?",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "That was beautifully put. Did you come up with it on the spot?"
+   },
+   {
+    "arti": "Tentu saja. Nah, tolong ada yang bantu aku mengisi sebelas menit berikutnya?",
+    "raut": "sombong",
+    "siapa": "sora",
+    "teks": "Naturally. Now, would somebody please help me fill the next eleven minutes?"
+   }
+  ],
+  "judul": "Launch Window",
+  "kosakata": [
+   [
+    "erratic",
+    "tidak menentu"
+   ],
+   [
+    "on the blink",
+    "rusak, sering ngadat"
+   ],
+   [
+    "scrub a launch",
+    "membatalkan peluncuran"
+   ],
+   [
+    "cut corners",
+    "mengambil jalan pintas"
+   ],
+   [
+    "call off",
+    "membatalkan"
+   ],
+   [
+    "hairline crack",
+    "retak halus sekali"
+   ],
+   [
+    "on the spot",
+    "spontan, saat itu juga"
+   ]
+  ],
+  "latar": "observatorium",
+  "level": "C1",
+  "nomor": 8,
+  "ringkas": "Siaran langsung peluncuran roket. Sebelas menit sebelum lepas landas, ada yang janggal.",
+  "soal": [
+   {
+    "baris": 1,
+    "kata": "erratic",
+    "kenapa": "\"Erratic\" = naik turun tak menentu. Tekanan di suku kedua: e-RRA-tic."
+   },
+   {
+    "benar": "The other sensors show nothing unusual.",
+    "bukti": [
+     3,
+     3
+    ],
+    "kenapa": "Tiga sensor lain \"perfectly stable\", jadi yang satu ini diduga rusak.",
+    "salah": [
+     "The sensor was installed only yesterday.",
+     "The tank is completely empty.",
+     "The same thing happened 26 months ago."
+    ],
+    "tanya": "Why does a faulty sensor seem the likely explanation?"
+   },
+   {
+    "benar": "Another chance won't come for over two years.",
+    "bukti": [
+     4,
+     4
+    ],
+    "kenapa": "Jendela peluncuran berikutnya 26 bulan lagi, lebih dari dua tahun.",
+    "salah": [
+     "The listeners are losing patience.",
+     "A rival team is about to launch.",
+     "The fuel will expire by morning."
+    ],
+    "tanya": "Why is there pressure to go ahead?"
+   },
+   {
+    "baris": 5,
+    "kata": "cut corners",
+    "kenapa": "\"Cut corners\" = mengerjakan asal cepat dengan mengabaikan mutu atau keselamatan."
+   },
+   {
+    "benar": "They didn't launch, so disaster was avoided.",
+    "bukti": [
+     6,
+     7
+    ],
+    "kenapa": "Inversi kondisional tipe 3 (= If they had launched): kebalikan dari kenyataan. Nyatanya tidak diluncurkan.",
+    "salah": [
+     "They launched, and it was a disaster.",
+     "They launched successfully.",
+     "They will launch later tonight."
+    ],
+    "tanya": "\"Had they launched, it would have been catastrophic.\" What actually happened?"
+   },
+   {
+    "benar": "The courage to stop",
+    "bukti": [
+     8,
+     8
+    ],
+    "kenapa": "\"Somebody brave enough to say no\" = keberanian membatalkan.",
+    "salah": [
+     "The speed of modern rockets",
+     "The loyalty of her listeners",
+     "The accuracy of the sensors"
+    ],
+    "tanya": "What does Sora praise in her broadcast?"
+   }
+  ],
+  "topik": "Antariksa & keputusan sulit"
+ }
+]

@@ -19,6 +19,7 @@ import { albumStiker } from '@service/stiker.service';
 import { useRef, useState } from 'react';
 import { BagianAkun } from './bagian-akun.component';
 import { BagianCadangan } from './bagian-cadangan.component';
+import { BagianMingguan } from './bagian-mingguan.component';
 import { BagianPengingat } from './bagian-pengingat.component';
 import { BagianSuara } from './bagian-suara.component';
 import { KartuNama } from './kartu-nama.component';
@@ -114,6 +115,8 @@ function ProfilIsi({ course }: { course: Course }) {
               <KotakAngka ikon="toga" nilai={`${angka(selesai)}/${angka(semua.length)}`} label={pesan('profil.statistik.selesai')} />
             </div>
           </section>
+
+          <BagianMingguan laporan={progress.laporanMingguan()} bahasaTampilan={session.tampilan.bahasa} />
 
           <AlbumStiker album={albumStiker(semua, (l) => progress.isCompleted(l))} />
 

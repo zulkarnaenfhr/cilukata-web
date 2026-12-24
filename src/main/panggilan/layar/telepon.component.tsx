@@ -13,6 +13,7 @@ import { MAKS_JAWABAN } from '@service/teks-panggilan.service';
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { JedaBabak } from './jeda-babak.component';
 import { KartuUcapan } from './kartu-ucapan.component';
+import { DaftarMisi, jumlahMisi } from './misi.component';
 import { Ringkasan } from './ringkasan.component';
 import { TesDengar } from './tes-dengar.component';
 import { useTelepon, type BahanTelepon, type Telepon } from './telepon.hook';
@@ -121,7 +122,13 @@ export function LayarTelepon(bahan: BahanTelepon) {
               : pesan(DADAH[muatan.bahasa])}
             koreksi={penutup ? g.koreksi : ''} penutup={penutup ? kartu() : null}
             rangkuman={g?.rangkuman ?? []} lama={jamTelepon(lama)} jumlah={t.jumlah} onSelesai={keDaftar}
-            latihan={tanpaSuara ? null : <TesDengar didengar={[...didengar.current.values()]} bahasa={bahasaSuara} tampilPinyin={session.showPinyin} onDengar={t.dengar} />}
+            latihan={(
+              <>
+                <p className="ringkasan__misi">{pesan('misi.hasil', { n: jumlahMisi(t.misi) })}</p>
+                <DaftarMisi misi={t.misi} />
+                {tanpaSuara ? null : <TesDengar didengar={[...didengar.current.values()]} bahasa={bahasaSuara} tampilPinyin={session.showPinyin} onDengar={t.dengar} />}
+              </>
+            )}
           />
         </IsiPelajaran>
       </TataLetakPelajaran>
@@ -143,6 +150,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
       <div className="telepon__panggung" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
         <AdeganPanggilan nama={adeganTokoh(tokoh)} />
         <div className="telepon__teman">{gambar(260)}</div>
+        <DaftarMisi misi={t.misi} />
       </div>
       <IsiPelajaran>
         <div className="telepon__isi">

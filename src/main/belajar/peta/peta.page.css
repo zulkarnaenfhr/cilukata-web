@@ -7,3 +7,5 @@
 .sapaan { display: flex; align-items: center; gap: 14px; padding: 16px 16px 0; }
 .sapaan .judul { font-size: 20px; }
 .peta__penutup { padding: 24px; text-align: center; color: var(--teks-kedua); }
+.peta__simak { display: flex; align-items: center; gap: 12px; margin: 4px 16px 8px; padding: 12px 16px; border-radius: 18px; background: var(--pilihan-muda); color: var(--teks); text-decoration: none; }
+.peta__simak > span { display: flex; flex-direction: column; }

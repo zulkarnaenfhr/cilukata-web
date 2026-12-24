@@ -6,6 +6,7 @@ export const BENTUK: Record<string, string> = {
   periksa: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   silang: '<path d="M6 6l12 12M18 6L6 18"/>',
   main: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  jeda: '<path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/>',
   kunci: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   kunciTerbuka: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>',
   lompat: '<path d="M5 6l7 6-7 6zM12 6l7 6-7 6z" fill="currentColor"/>',

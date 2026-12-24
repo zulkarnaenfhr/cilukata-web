@@ -1,0 +1,4 @@
+/* Gaya tes dengar (ringkasan Video Call dan Menyimak). */
+.tes-dengar { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 100%; }
+.tes-dengar .telepon__ulangan { justify-content: center; }
+.tes-dengar .telepon__ulangan { display: flex; gap: 12px; }

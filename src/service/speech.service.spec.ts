@@ -520,3 +520,16 @@ describe('SpeechService: rekaman tokoh Video Call', () => {
     expect(selesai()).toBe(0);
   });
 });
+
+describe('suara perangkat diminta', () => {
+  it('rekaman diabaikan', () => {
+    const diucapkan: string[] = [];
+    const mesin = { speaking: false, pending: false, getVoices: () => [], addEventListener: () => {}, cancel: () => {}, speak: (u: { text?: string }) => { diucapkan.push(u.text!); } };
+    const s = new SpeechService({
+      mesin, buatUcapan: (text) => ({ text }) as never, pemutar: { play: () => Promise.resolve(), pause: () => {} } as never,
+      cari: () => [{ kalimat: '妈', alamat: 'suara/x.m4a' }],
+    });
+    s.speak('妈', { perangkat: true });
+    expect(diucapkan).toEqual(['妈']);
+  });
+});

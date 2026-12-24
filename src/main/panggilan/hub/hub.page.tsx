@@ -99,6 +99,10 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
           <p className="teks-kedua">{keteranganStatus(anak, muatan.bahasa)}</p>
         </Kartu>
         {mati ? <p className="hub__mati">{mati}</p> : null}
+        <a className="hub__nonton" href="#/nonton">
+          <Ikon nama="main" ukuran={24} />
+          <span><b>{pesan('nonton.judul')}</b><span className="teks-kedua">{pesan('nonton.isi')}</span></span>
+        </a>
 
         <h2 className="judul">{pesan('panggilan.pilihTokoh')}</h2>
         <ul className="hub__tokoh">

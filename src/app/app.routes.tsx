@@ -1,5 +1,8 @@
 // Daftar rute aplikasi. Rute yang tidak ada menampilkan halaman "tidak ketemu" (lihat `router.tsx`).
 import { KartuPage } from '@main/kartu-hafalan/kartu/kartu.page';
+import { DaftarSimakPage } from '@main/menyimak/daftar/daftar.page';
+import { SimakPage } from '@main/menyimak/simak/simak.page';
+import { NontonPage, TontonPage } from '@main/nonton/nonton.page';
 import { HubPanggilanPage } from '@main/panggilan/hub/hub.page';
 import { LayarPanggilanPage } from '@main/panggilan/layar/layar.page';
 import { BukuPage } from '@main/buku-kesalahan/buku/buku.page';
@@ -12,6 +15,7 @@ import { KataPage } from '@main/kamus/kata/kata.page';
 import { DaftarTulisPage } from '@main/menulis/daftar/daftar.page';
 import { TulisHurufPage } from '@main/menulis/huruf/huruf.page';
 import { LatihanPage } from '@main/menulis/latihan/latihan.page';
+import { NadaPage } from '@main/nada/nada.page';
 import { PanduanUnitPage } from '@main/belajar/panduan-unit/panduan-unit.page';
 import { PelajaranPage } from '@main/belajar/pelajaran/pelajaran.page';
 import { PetaPage } from '@main/belajar/peta/peta.page';
@@ -27,6 +31,8 @@ export const RUTE_APLIKASI: readonly Rute[] = [
   { pola: '/panggilan', tampil: () => <HubPanggilanPage /> },
   { pola: '/panggilan/:tokoh/:topik', tampil: (param) => <LayarPanggilanPage tokoh={param.tokoh ?? ''} topik={param.topik ?? ''} /> },
   { pola: '/panggilan/:tokoh/:topik/:babak', tampil: (param) => <LayarPanggilanPage tokoh={param.tokoh ?? ''} topik={param.topik ?? ''} babak={param.babak ?? ''} /> },
+  { pola: '/nonton', tampil: () => <NontonPage /> },
+  { pola: '/nonton/:nomor', tampil: (param) => <TontonPage nomor={param.nomor ?? ''} /> },
   { pola: '/kamus', tampil: () => <CariPage /> },
   { pola: '/kamus/kata/:kata/:id', tampil: (param) => <KataPage kata={param.kata ?? ''} id={param.id ?? ''} /> },
   { pola: '/kamus/huruf/:ch', tampil: (param) => <HurufPage ch={param.ch ?? ''} /> },
@@ -35,6 +41,9 @@ export const RUTE_APLIKASI: readonly Rute[] = [
   { pola: '/tes-penempatan', tampil: () => <TesPenempatanPage /> },
   { pola: '/ulangan', tampil: () => <UlanganPage /> },
   { pola: '/kartu', tampil: () => <KartuPage /> },
+  { pola: '/nada', tampil: () => <NadaPage /> },
+  { pola: '/menyimak', tampil: () => <DaftarSimakPage /> },
+  { pola: '/menyimak/:id', tampil: (param) => <SimakPage id={param.id ?? ''} /> },
   { pola: '/menulis', tampil: () => <DaftarTulisPage /> },
   { pola: '/menulis/huruf/:ch', tampil: (param) => <TulisHurufPage ch={param.ch ?? ''} /> },
   { pola: '/menulis/latihan/:huruf', tampil: (param) => <LatihanPage huruf={param.huruf ?? ''} /> },

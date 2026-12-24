@@ -13,7 +13,7 @@ import { validateProgress, type ProgressData, type ProgressStore } from './progr
 /** Penanda isi simpanan online dari versi web. */
 const PENANDA = 'cilukata-web';
 /** Kolom kemajuan yang ikut ke akun (hanya data belajar). */
-const KOLOM = ['completed', 'skipped', 'xp', 'streak', 'lastStudyKey', 'dailyXP', 'mistakes', 'examBest', 'vocab', 'callsDone', 'stories'] as const;
+const KOLOM = ['completed', 'skipped', 'xp', 'streak', 'lastStudyKey', 'dailyXP', 'mistakes', 'examBest', 'vocab', 'callsDone', 'stories', 'listened'] as const;
 /** Jeda sesudah perubahan terakhir sebelum menyimpan (md). */
 export const JEDA_SIMPAN = 2000;
 /** Token diperpanjang bila sisa umurnya kurang dari ini (md). */
@@ -74,7 +74,7 @@ export function sidik(v: unknown): string {
 function kosong(m: Muatan): boolean {
   const p = m.progress;
   const tanpa = (o: object | undefined): boolean => Object.keys(o ?? {}).length === 0;
-  return !p.xp && tanpa(p.completed) && tanpa(p.skipped) && tanpa(p.callsDone) && tanpa(p.mistakes) && tanpa(p.stories)
+  return !p.xp && tanpa(p.completed) && tanpa(p.skipped) && tanpa(p.callsDone) && tanpa(p.listened) && tanpa(p.mistakes) && tanpa(p.stories)
     && tanpa(p.vocab) && tanpa(p.examBest) && tanpa(m.pustaka.cards) && tanpa(m.pustaka.writing);
 }
 
@@ -108,6 +108,8 @@ const base64Alamat = (b: Uint8Array): string => btoa(String.fromCharCode(...b)).
 
 /** Bahan layanan akun. */
 export interface BahanAkun {
+  /** false bila pengirim email di server belum dipasang. */
+  emailSiap?: boolean;
   server: ServerAkun;
   storage: KeyValueStore;
   progress: ProgressStore;
@@ -139,6 +141,7 @@ export class AkunService implements AkunPort {
     this.data = this.store.load().data ?? { sesi: null, perangkat: (bahan.uuid ?? uuidAcak)(), pemilik: null, jejak: null };
   }
 
+  get emailSiap(): boolean { return this.bahan.emailSiap ?? true; }
   get masuk(): boolean { return this.data.sesi !== null; }
   get email(): string { return this.data.sesi?.email ?? ''; }
   get status(): StatusSimpan { return this.keadaan; }

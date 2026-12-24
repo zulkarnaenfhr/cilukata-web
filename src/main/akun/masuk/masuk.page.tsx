@@ -32,6 +32,9 @@ export function MasukPage() {
   const [galat, setGalat] = useState(() => (akun.galatAwal ? pesan(`akun.galat.${akun.galatAwal}`) : ''));
   const [kabar, setKabar] = useState('');
   const [sibuk, setSibuk] = useState(false);
+  // Tanpa pengirim email, formulir email hanya untuk akun yang sudah ada dan baru tampil bila diminta.
+  const emailSiap = akun.emailSiap !== false;
+  const [pakaiEmail, setPakaiEmail] = useState(emailSiap);
 
   /** Pindah tahap; sandi, kode, dan pesan lama dibuang. */
   const ke = (t: Tahap): void => { setTahap(t); setSandi(''); setKode(''); setGalat(''); setKabar(''); };
@@ -80,11 +83,11 @@ export function MasukPage() {
         <div className="masuk__google">
           {pwa.caraPasang === 'dalam-aplikasi' ? <Peringatan>{pesan('akun.google.dalamAplikasi')}</Peringatan> : null}
           <Tombol gaya="kedua" disabled={sibuk} onKlik={() => { void jalankan(() => akun.masukGoogle()); }}>{pesan('akun.google')}</Tombol>
-          <p className="masuk__atau teks-kedua">{pesan('akun.atau')}</p>
+          {pakaiEmail ? <p className="masuk__atau teks-kedua">{pesan('akun.atau')}</p> : null}
         </div>
       ) : null}
 
-      <form className="masuk__form" onSubmit={kirim}>
+      {pakaiEmail ? <form className="masuk__form" onSubmit={kirim}>
         {perluEmail ? (
           <label className="masuk__kolom">{pesan('akun.email')}
             <input type="email" name="email" autoComplete="email" autoCapitalize="none" required value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -105,14 +108,15 @@ export function MasukPage() {
         ) : null}
         {galat ? <Peringatan>{galat}</Peringatan> : null}
         <button type="submit" className="btn btn--utama" disabled={sibuk}>{pesan(sibuk ? 'akun.tunggu' : TOMBOL[tahap])}</button>
-      </form>
+      </form> : <button type="button" className="masuk__tautan" onClick={() => setPakaiEmail(true)}>{pesan('akun.punyaEmail')}</button>}
       <p role="status" className="masuk__kabar teks-kedua">{kabar}</p>
 
+      {galat && !pakaiEmail ? <Peringatan>{galat}</Peringatan> : null}
       {tahap === 'masuk' ? (
-        <div className="masuk__pilihan">
+        emailSiap ? <div className="masuk__pilihan">
           <button type="button" className="masuk__tautan masuk__tautan--utama" onClick={() => ke('daftar')}>{pesan('akun.keDaftar')}</button>
           <button type="button" className="masuk__tautan" onClick={() => ke('lupa')}>{pesan('akun.lupa')}</button>
-        </div>
+        </div> : null
       ) : (
         <button type="button" className="masuk__tautan" onClick={() => ke('masuk')}>{pesan('akun.keMasuk')}</button>
       )}

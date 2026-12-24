@@ -8,7 +8,7 @@ import { SpeechService, type MesinSuara, type UcapanBrowser } from './speech.ser
 import { PetunjukPasang, lingkunganDariJendela } from './petunjuk-pasang.service';
 import { buatNotifBrowser, Pengingat } from './reminder.service';
 import { Session } from './session.service';
-import { environment } from '@env/environment';
+import { environment, type Environment } from '@env/environment';
 import type { AkunPort } from '@base/entity/akun.model';
 import { SupabaseServer } from './akun-server.service';
 import { AkunService } from './akun.service';
@@ -31,7 +31,7 @@ export interface BahanBrowser {
   /** PWA; bawaan: service worker milik browser (belum mendaftar sampai `mulaiPwa()` dipanggil). */
   pwa?: PwaService;
   /** Proyek akun; bawaan dari pengaturan lingkungan. */
-  akun?: { url: string; kunci: string } | null;
+  akun?: Environment['akun'];
 }
 
 /** Sesi browser beserta fungsi memasang pembuka kunci suara (ketukan pertama). */
@@ -77,7 +77,7 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
   const akun = proyek
     ? (progress: Session['progress'], library: Session['library']): AkunPort =>
       (akunNyata = new AkunService({
-        server: new SupabaseServer(proyek.url, proyek.kunci), storage, progress, library,
+        server: new SupabaseServer(proyek.url, proyek.kunci), storage, progress, library, emailSiap: proyek.emailSiap,
         peramban: {
           alamat: () => win.location.href,
           buka: (url) => win.location.assign(url),

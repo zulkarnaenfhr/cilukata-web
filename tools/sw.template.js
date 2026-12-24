@@ -15,6 +15,7 @@
 //   dulu, salinan disimpan di `kamus-cilukata` untuk saat putus.
 // - Materi Jepang tingkat lanjut (`data/course_ja_*.json`) juga tidak ikut DAFTAR: disimpan saat pertama dipakai di cache
 //   `materi-cilukata`, beralamat `?v=<versi isi>`. Versi baru menggantikan yang lama; saat putus versi lama tetap dipakai.
+// - Rekaman suara (`suara/`, ratusan MB) juga tidak ikut DAFTAR: disimpan satu per satu saat pertama diputar.
 // - Hanya permintaan GET ke alamat yang sama (same-origin) yang dilayani. Halaman (navigasi) selalu dijawab `index.html`
 //   dari cache karena aplikasi satu halaman dengan alamat `#/rute`. Yang tidak ada di cache diambil dari jaringan.
 const VERSI = '__VERSI__';
@@ -33,6 +34,8 @@ const INDEKS_KAMUS = FOLDER_KAMUS + 'indeks.json';
 const CACHE_KAMUS = 'kamus-cilukata';
 const AWAL_MATERI = alamat('data/course_ja_');
 const CACHE_MATERI = 'materi-cilukata';
+// Bila rekaman yang sudah terbit direkam ulang dengan nama sama, naikkan angkanya supaya salinan lama tidak dipakai.
+const CACHE_SUARA = 'suara-cilukata-1';
 /** Kamus bahasa Jepang (sekitar 2,5 MB) dan goresan aksara Jepang (sekitar 2 MB): tidak ikut pra-simpan, tersimpan di cache kamus saat dipakai. */
 const KAMUS_JEPANG = alamat('data/kamus_ja.json');
 const GORESAN_JEPANG = alamat('data/goresan_ja.json');
@@ -102,6 +105,34 @@ async function materiLanjutan(permintaan) {
   }
 }
 
+/**
+ * Rekaman suara: disimpan utuh saat pertama diputar supaya tetap terdengar tanpa internet. Safari memutar audio lewat
+ * permintaan potongan (Range), jadi potongannya diiris sendiri dari salinan utuh.
+ */
+async function rekamanSuara(permintaan) {
+  const cache = await caches.open(CACHE_SUARA);
+  let utuh = await cache.match(permintaan.url, { ignoreVary: true });
+  if (!utuh) {
+    try {
+      const jawaban = await fetch(new Request(permintaan.url));
+      if (jawaban.status !== 200) return jawaban;
+      await simpan(cache, permintaan.url, jawaban);
+      utuh = jawaban;
+    } catch {
+      return Response.error();
+    }
+  }
+  const potongan = /^bytes=(\d+)-(\d*)$/.exec(permintaan.headers?.get('range') ?? '');
+  if (!potongan) return utuh;
+  const isi = await utuh.arrayBuffer();
+  const awal = Number(potongan[1]);
+  const akhir = Math.min(potongan[2] ? Number(potongan[2]) : isi.byteLength - 1, isi.byteLength - 1);
+  return new Response(isi.slice(awal, akhir + 1), {
+    status: 206,
+    headers: { 'Content-Type': 'audio/mp4', 'Content-Range': `bytes ${awal}-${akhir}/${isi.byteLength}`, 'Content-Length': String(akhir - awal + 1) },
+  });
+}
+
 self.addEventListener('install', (peristiwa) => {
   peristiwa.waitUntil(
     caches.open(NAMA_CACHE).then((cache) =>
@@ -130,8 +161,10 @@ self.addEventListener('fetch', (peristiwa) => {
   if (url.origin !== DASAR.origin) return;
   // Halaman cek mikrofon dan kebijakan privasi berdiri sendiri: jangan dijawab dengan kerangka aplikasi.
   if (url.href === alamat('cek-mikrofon.html') || url.href === alamat('privasi.html')) return;
-  // Rekaman suara: biarkan browser memintanya sendiri (Safari memutar audio lewat permintaan potongan/Range).
-  if (url.href.startsWith(alamat('suara/'))) return;
+  if (url.href.startsWith(alamat('suara/'))) {
+    peristiwa.respondWith(rekamanSuara(permintaan));
+    return;
+  }
   if (url.href.startsWith(FOLDER_KAMUS)) {
     peristiwa.respondWith(url.href === INDEKS_KAMUS ? daftarIsiKamus(permintaan) : potonganKamus(permintaan));
     return;

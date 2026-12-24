@@ -162,11 +162,6 @@ describe('service worker: melayani permintaan', () => {
     }
   });
 
-  it('rekaman suara tidak disentuh: Safari harus meminta potongannya langsung ke jaringan', () => {
-    const e = { request: minta('https://contoh.test/suara/zh-w-0000.m4a'), respondWith: vi.fn() };
-    muat('abc123', DAFTAR).pendengar.get('fetch')!(e);
-    expect(e.respondWith).not.toHaveBeenCalled();
-  });
 
   it('yang tidak ada di cache diambil dari jaringan; bila jaringan putus jadi galat jaringan biasa', async () => {
     const d = await terpasangLaluOffline();
@@ -320,5 +315,36 @@ describe('service worker: kamus Jepang disimpan saat dipakai (bukan pra-simpan)'
     const d = muat('v1', DAFTAR);
     putus(d);
     expect((await (await d.kirim('fetch', { request: minta(KAMUS_JA) }) as Promise<Response>)).type).toBe('error');
+  });
+});
+
+describe('service worker: rekaman suara', () => {
+  const SUARA = 'https://contoh.test/suara/zh-w-1.m4a';
+  const bunyi = async (): Promise<Response> => new Response('0123456789', { headers: { 'Content-Type': 'audio/mp4' } });
+  const putar = async (d: Dunia, range?: string): Promise<Response> =>
+    await d.kirim('fetch', { request: minta(SUARA, { headers: new Headers(range ? { range } : {}) }) }) as Response;
+
+  it('disimpan saat pertama diputar, lalu tetap terdengar tanpa internet dan bertahan saat versi berganti', async () => {
+    const d = muat('v1', DAFTAR, undefined, bunyi);
+    expect(await (await putar(d)).text()).toBe('0123456789');
+    await d.kirim('activate');
+    d.jaringan.mockImplementation(async () => { throw new TypeError('putus'); });
+    expect(await (await putar(d)).text()).toBe('0123456789');
+  });
+
+  it('permintaan potongan (Safari) dijawab 206 dari salinan utuh', async () => {
+    const d = muat('v1', DAFTAR, undefined, bunyi);
+    const sebagian = await putar(d, 'bytes=2-5');
+    expect([sebagian.status, sebagian.headers.get('Content-Range'), await sebagian.text()]).toEqual([206, 'bytes 2-5/10', '2345']);
+    const sisa = await putar(d, 'bytes=7-');
+    expect([sisa.headers.get('Content-Range'), await sisa.text()]).toEqual(['bytes 7-9/10', '789']);
+    expect(d.jaringan).toHaveBeenCalledTimes(1);
+  });
+
+  it('galat server tidak disimpan', async () => {
+    const d = muat('v1', DAFTAR, undefined, async () => new Response('tidak ada', { status: 404 }));
+    expect((await putar(d)).status).toBe(404);
+    d.jaringan.mockImplementation(bunyi);
+    expect((await putar(d)).status).toBe(200);
   });
 });

@@ -17,6 +17,8 @@ from mlx_audio.tts.utils import load_model
 
 # Kalimat instruksi ini yang terukur paling pelan: sekitar 3 huruf Hanzi atau kana per detik.
 PELAN = "Very slow speaking rate. Pause briefly between words. Articulate clearly."
+# Teks sangat pendek dengan instruksi pelan jadi melantur (ketawa, bunyi diulang-ulang), jadi instruksinya lain.
+SINGKAT = "Say it once, clearly, in a calm neutral voice. Read only the given word."
 PEMBICARA = {"zh-w": "serena", "zh-p": "uncle_fu", "en-w": "serena", "en-p": "aiden", "ja-w": "ono_anna", "ja-p": "uncle_fu"}
 FOLDER = "public/suara"
 DAFTAR = "src/base/constants/rekaman.json"
@@ -27,10 +29,15 @@ MODEL = os.environ.get("MODEL_SUARA", "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomV
 def batas_wajar(teks, bahasa):
     """Rentang lama yang masuk akal (detik): kurang berarti terburu-buru atau terpotong, lebih berarti mengulang-ulang."""
     if bahasa == "English":
-        kata = len(teks.split())
+        kata = len(teks.replace("-", " ").split())  # nomor telepon "oh-eight-one-two" = empat kata
         return kata / 4.5, 3 + kata * 0.9
     huruf = sum(c.isalnum() for c in teks)
     return huruf / 5, 3 + huruf * 0.6
+
+
+def instruksi(teks, bahasa):
+    pendek = len(teks.split()) <= 2 if bahasa == "English" else sum(c.isalnum() for c in teks) <= 4
+    return SINGKAT if pendek else PELAN
 
 
 def rekam(model, x, tujuan):
@@ -38,7 +45,7 @@ def rekam(model, x, tujuan):
     hasil_terbaik = None
     for percobaan in range(3):
         bunyi = []
-        for hasil in model.generate_custom_voice(text=x["teks"], speaker=PEMBICARA[x["suara"]], language=x["bahasa"], instruct=PELAN, temperature=0.9 - 0.2 * percobaan):
+        for hasil in model.generate_custom_voice(text=x["teks"], speaker=PEMBICARA[x["suara"]], language=x["bahasa"], instruct=instruksi(x["teks"], x["bahasa"]), temperature=0.9 - 0.2 * percobaan):
             laju = hasil.sample_rate
             bunyi.append(np.array(hasil.audio, dtype=np.float32))
         data = np.concatenate(bunyi)
@@ -72,7 +79,10 @@ def tulis_daftar(daftar):
 
 daftar = json.load(open(sys.argv[1]))
 os.makedirs(FOLDER, exist_ok=True)
-belum = [x for x in daftar if not os.path.exists(f"{FOLDER}/{x['kunci']}.m4a")]
+# Yang rekamannya sengaja dibuang karena meragukan tidak direkam lagi.
+LEWATI = "tools/suara/tanpa-rekaman.json"
+lewati = set(json.load(open(LEWATI))) if os.path.exists(LEWATI) else set()
+belum = [x for x in daftar if x["kunci"] not in lewati and not os.path.exists(f"{FOLDER}/{x['kunci']}.m4a")]
 if len(sys.argv) > 2:
     belum = belum[: int(sys.argv[2])]
 model = load_model(MODEL)

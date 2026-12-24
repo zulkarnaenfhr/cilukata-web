@@ -11,13 +11,15 @@ export interface Environment {
   /** Folder materi di bawah alamat dasar aplikasi (berakhiran garis miring). */
   folderData: string;
   /** Proyek Supabase untuk akun; null berarti tanpa akun (tes). Kunci "publishable" memang boleh ada di aplikasi. */
-  akun: { url: string; kunci: string } | null;
+  akun: { url: string; kunci: string; emailSiap?: boolean } | null;
 }
 
 /** Proyek Supabase Cilukata, dipakai bersama aplikasi iPhone. */
 export const AKUN_CILUKATA = {
   url: 'https://mzmnxqntzgkccxsdgkve.supabase.co',
   kunci: 'sb_publishable_0YjkSHB-BVR7ObYOmdPkYg_kQzOXh07',
+  // Pengirim email (SMTP) belum dipasang di proyek ini. Ubah ke true setelah dipasang.
+  emailSiap: false,
 };
 
 /** Pengaturan bawaan. */

@@ -58,6 +58,14 @@ export const WARNA = {
   adeganDaun: '#8CCB6E',
   adeganDaunTua: '#4C9A58',
   adeganBunga: '#F7B6CE',
+  /** Layar gelap Nonton (cerita anime). */
+  nontonMalam: '#1B1530',
+  nontonPanel: '#2A2145',
+  nontonPilih: '#3D3166',
+  nontonRedup: '#C7BFE6',
+  nontonBenar: '#4ADE80',
+  nontonBenarTua: '#14532D',
+  nontonSalah: '#F87171',
 } as const;
 
 /** Warna unit menurut urutan, lalu berulang: ungu, biru, magenta, nila. Semuanya terbaca dengan teks putih. */

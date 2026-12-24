@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 const folderProyek = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(folderProyek, 'dist');
 const CHROME_BAWAAN = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const JENIS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.wav': 'audio/wav' };
+const JENIS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.wav': 'audio/wav', '.m4a': 'audio/mp4' };
 
 /** Menunggu `ms` milidetik. */
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -99,7 +99,7 @@ async function utama() {
 
     // 0. Bila hasil bangun ini mewajibkan akun: tanpa masuk hanya layar masuk yang tampil, lalu dipasang sesi tiruan.
     await buka(alamat);
-    const wajibMasuk = await tunggu('layar awal', () => jalankan('document.querySelector("input[type=password]") ? "ya" : document.querySelector("h1") ? "tidak" : false')) === 'ya';
+    const wajibMasuk = await tunggu('layar awal', () => jalankan('document.querySelector(".masuk") ? "ya" : document.querySelector("h1") ? "tidak" : false')) === 'ya';
     periksa('bawaan: tampilan berbahasa Indonesia', await jalankan('document.documentElement.lang === "id" && /^(Masuk dulu|Mau belajar gimana\\?)/.test(document.querySelector("h1").textContent)'));
     // Sisa uji memeriksa teks Indonesia; pilihan disimpan supaya tidak bergantung pada bawaan.
     await jalankan(`localStorage.setItem('cilukata.tampilan.v1', ${JSON.stringify(JSON.stringify({ v: 1, data: { bahasa: 'id' } }))})`);

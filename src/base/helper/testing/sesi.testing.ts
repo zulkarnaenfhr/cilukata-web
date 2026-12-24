@@ -32,11 +32,14 @@ export class SuaraPalsu implements SpeechPort {
   private selesai: (() => void) | null = null;
   /** Ucapan terakhir diminta santai (Video Call). */
   santai: boolean | undefined;
+  /** Ucapan terakhir diminta memakai suara perangkat. */
+  perangkat: boolean | undefined;
   /** Suara rekaman tokoh pada ucapan terakhir. */
   suaraTokoh: string | undefined;
   /** Bahasa ucapan terakhir yang diminta (kosong bila tidak diberikan). */
   bahasaTerakhir: string | undefined;
-  speak(teks: string, opsi?: { pelan?: boolean; santai?: boolean; suara?: string; selesai?: () => void; bahasa?: string }): void {
+  speak(teks: string, opsi?: { pelan?: boolean; santai?: boolean; suara?: string; selesai?: () => void; bahasa?: string; perangkat?: boolean }): void {
+    this.perangkat = opsi?.perangkat;
     this.catatan.push(`${opsi?.pelan ? 'pelan' : 'speak'}:${teks}`);
     this.bahasaTerakhir = opsi?.bahasa;
     this.santai = opsi?.santai;
@@ -45,7 +48,7 @@ export class SuaraPalsu implements SpeechPort {
   }
   /** Menirukan mesin suara yang selesai membaca ucapan terakhir. */
   selesaiBicara(): void { const f = this.selesai; this.selesai = null; f?.(); }
-  speakAuto(teks: string): void { this.catatan.push(`auto:${teks}`); }
+  speakAuto(teks: string, _bahasa?: string, selesai?: () => void): void { this.catatan.push(`auto:${teks}`); this.selesai = selesai ?? null; }
   speakSequence(daftar: readonly string[]): void { this.catatan.push(`urut:${daftar.join('|')}`); }
   stop(): void { this.catatan.push('stop'); }
   hasVoice(bahasa: string): boolean { return this.suara.has(bahasa); }

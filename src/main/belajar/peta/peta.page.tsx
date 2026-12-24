@@ -3,7 +3,7 @@
 // di layar sempit panel menjadi lembar bawah. Padanan `HomeView` di iOS, termasuk
 // ajakan tes penempatan, kartu ujian akhir
 // unit, serta tombol Buku kesalahan dan Ulangan kosakata. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
-import { Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
+import { Ikon, Panda, Peringatan, PenandaMemuat } from '@base/components/atoms';
 import { KartuPemberitahuan, KotakTanya } from '@base/components/molecules';
 import { BilahMain, BilahStatistik, DaftarUnit, KartuBagian, AlbumStiker, PanelMulai, PemberitahuanAplikasi, RingkasanPeta, type ButirPelajaran } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templates';
@@ -131,6 +131,16 @@ function PetaIsi({ course }: { course: Course }) {
             aksi={{ teks: pesan('tes.ajakan.tombol'), onKlik: () => router.go('/tes-penempatan') }}
             onTutup={() => progress.dismissPlacement()} labelTutup={pesan('tes.ajakan.tutup')}
           />
+        ) : null}
+        <a className="peta__simak" href="#/menyimak">
+          <Ikon nama="speaker" ukuran={28} />
+          <span><strong>{pesan('simak.judul')}</strong><span className="teks-kedua">{pesan('simak.ajakan')}</span></span>
+        </a>
+        {session.language === 'mandarin' ? (
+          <a className="peta__simak" href="#/nada">
+            <Ikon nama="musik" ukuran={28} />
+            <span><strong>{pesan('nada.judul')}</strong><span className="teks-kedua">{pesan('nada.ajakan')}</span></span>
+          </a>
         ) : null}
         {pelajarBaru ? <div className="sapaan"><Panda ukuran={76} /><p className="judul">{pesan('peta.sapaan')}</p></div> : null}
         {course.sections.map((bagian) => {

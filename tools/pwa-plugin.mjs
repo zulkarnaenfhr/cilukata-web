@@ -22,7 +22,7 @@ export const DATA_OFFLINE = ['data/course.json', 'data/course_en.json', 'data/co
 export function perluOffline(jalur) {
   if (jalur === 'sw.js' || jalur.endsWith('.map') || path.basename(jalur).startsWith('.')) return false;
   if (jalur.startsWith('data/')) return DATA_OFFLINE.includes(jalur);
-  return jalur === 'index.html' || jalur === 'manifest.webmanifest' || jalur === 'manifest.en.webmanifest' || /^(assets|icons|sounds|licenses)\//.test(jalur);
+  return jalur === 'index.html' || jalur === 'manifest.webmanifest' || jalur === 'manifest.en.webmanifest' || /^(assets|icons|sounds|licenses|anime)\//.test(jalur);
 }
 
 /** Semua berkas di sebuah folder (jalur relatif dengan garis miring), terurut. */

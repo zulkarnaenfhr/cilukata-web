@@ -1,0 +1,29 @@
+/* Bagian Menyimak: daftar percakapan dan pemutar beranimasi. Warna hanya lewat variabel tema. */
+.layar.simak-daftar, .layar.simak { gap: 12px; padding: 16px 20px 32px; min-height: 100%; }
+.simak-daftar > .btn, .simak > .btn:first-child { align-self: flex-start; }
+.simak-daftar__bagian { display: flex; flex-direction: column; gap: 8px; }
+.simak-daftar__daftar, .simak__baris { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.simak-daftar__cerita { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px; border-radius: 16px; background: var(--kartu); color: var(--teks); text-decoration: none; box-shadow: 0 3px 0 var(--nonaktif); }
+.simak-daftar__judul { flex: 1; font-weight: 800; }
+
+.simak__panggung { position: relative; display: flex; justify-content: space-around; align-items: flex-end; gap: 8px; min-height: 230px; overflow: hidden; border-radius: 22px; }
+.simak__panggung > .adegan { position: absolute; inset: 0; width: 100%; height: 100%; }
+.simak__tokoh { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; padding-bottom: 8px; transition: transform 0.25s, filter 0.25s; }
+.simak__tokoh figcaption { padding: 2px 10px; border-radius: 999px; background: var(--kartu); font-size: 13px; font-weight: 800; }
+.simak__panggung:has([data-bicara="ya"]) .simak__tokoh[data-bicara="tidak"] { filter: saturate(0.55) brightness(0.93); }
+.simak__tokoh[data-bicara="ya"] { transform: scale(1.08); }
+.simak__alat { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.simak__alat > .btn { flex: 1 1 100%; }
+.simak__baris li { display: flex; flex-direction: column; gap: 6px; }
+.simak__ucapan { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 52px; padding: 10px 14px; border: 2px solid transparent; border-radius: 16px; background: var(--kartu); color: var(--teks); text-align: left; transition: border-color 0.2s; }
+.simak__baris li[data-aktif="ya"] .simak__ucapan { border-color: var(--pilihan); background: var(--pilihan-muda); }
+.simak__nama { font-size: 12px; font-weight: 800; color: var(--teks-kedua); }
+.simak__tutup { width: var(--lebar); height: 12px; border-radius: 6px; background: var(--nonaktif); }
+.tirukan { display: flex; flex-wrap: wrap; gap: 6px; }
+.tirukan__tombol { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border: 2px solid var(--nonaktif); border-radius: 999px; background: var(--kartu); color: var(--pilihan); font-size: 14px; font-weight: 800; }
+.tirukan__tombol[aria-pressed="true"] { border-color: var(--salah); color: var(--salah); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .simak__baris li { animation: simak-masuk 0.3s ease-out both; }
+  @keyframes simak-masuk { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0; } }
+}

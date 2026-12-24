@@ -243,14 +243,15 @@ export class SpeechService implements SpeechPort {
     return this.pemutar ? this.cari(suara, teks) : [];
   }
 
-  speak(teks: string, opsi: { pelan?: boolean; santai?: boolean; suara?: string; bahasa?: string; selesai?: () => void } = {}): void {
+  speak(teks: string, opsi: { pelan?: boolean; santai?: boolean; suara?: string; bahasa?: string; selesai?: () => void; perangkat?: boolean } = {}): void {
     if (!this.mesin || teks.trim() === '') return;
     try {
       this.segarkan();
       this.bersihkan();
       const laju = opsi.pelan ? KECEPATAN.pelan : opsi.santai ? KECEPATAN.telepon : KECEPATAN.normal;
       const bahasa = this.bahasaUntuk(teks, opsi.bahasa);
-      const rekaman = this.rekaman(teks, bahasa, opsi.suara);
+      // `perangkat`: pakai suara bawaan walau ada rekamannya.
+      const rekaman = opsi.perangkat ? [] : this.rekaman(teks, bahasa, opsi.suara);
       if (rekaman.some((b) => b.alamat)) { this.rangkai(rekaman, bahasa, opsi.pelan === true, opsi.selesai); return; }
       const antrean = (opsi.santai ? teksSuaraPerKalimat(teks) : [teks]).map((k) => this.siapkan(k, bahasa, laju));
       // Selesai (kalimat terakhir) atau terputus sama-sama berarti tokoh sudah berhenti bicara.
@@ -264,8 +265,8 @@ export class SpeechService implements SpeechPort {
     }
   }
 
-  speakAuto(teks: string, bahasa?: string): void {
-    if (this.autoAktif()) this.speak(teks, { bahasa });
+  speakAuto(teks: string, bahasa?: string, selesai?: () => void): void {
+    if (this.autoAktif()) this.speak(teks, { bahasa, selesai });
   }
 
   speakSequence(daftar: readonly string[], bahasa?: string): void {

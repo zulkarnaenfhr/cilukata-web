@@ -1,0 +1,1444 @@
+[
+ {
+  "nomor": 1,
+  "topik": "Perjalanan & keputusan mendadak",
+  "ringkas": "Siaran selesai larut malam. Peron kosong, dan kereta terakhir belum juga datang.",
+  "latar": "stasiun",
+  "judul": "終電[しゅうでん]",
+  "level": "N2",
+  "baris": [
+   {
+    "arti": "Tunggu, peronnya sepi. Tolong jangan bilang kita ketinggalan kereta terakhir!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "待[ま]って、ホームに誰[だれ]もいない。まさか終電[しゅうでん]を逃[のが]したなんて言[い]わないでよ！"
+   },
+   {
+    "arti": "Secara teknis, belum. Seharusnya tiba pukul 23.40, tapi tertahan gangguan sinyal dua stasiun dari sini.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "厳密[げんみつ]に言[い]えば、まだだ。十一時[じゅういちじ]四十分[よんじゅっぷん]に着[つ]く予定[よてい]だったけど、二[ふた]つ先[さき]の駅[えき]で信号[しんごう]故障[こしょう]があって、遅[おく]れてるんだ。"
+   },
+   {
+    "arti": "Dan tidak ada yang terpikir untuk mengumumkannya?",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "で、誰[だれ]もアナウンスしようと思[おも]わなかったの？"
+   },
+   {
+    "arti": "Sudah diumumkan. Kamu terlalu sibuk bertengkar dengan mesin minuman.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "したよ。君[きみ]は自販機[じはんき]と口論[こうろん]するのに忙[いそが]しかったけどね。"
+   },
+   {
+    "arti": "Mesin itu menelan koin terakhirku! Ya sudah, apa saja pilihan kita?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "最後[さいご]の小銭[こぜに]を飲[の]み込[こ]まれたんだもん！とにかく、どうする？"
+   },
+   {
+    "arti": "Ada bus pengganti, tapi hanya sampai Jembatan Midori. Kita harus jalan kaki empat kilometer sisanya.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "代行[だいこう]バスがあるけど、緑橋[みどりばし]までしか行[い]かないの。残[のこ]りの四[よん]キロは歩[ある]くことになるわ。"
+   },
+   {
+    "arti": "Atau kita tetap di sini. Katanya jalurnya akan bersih pukul 00.15.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "あるいは、ここで待[ま]つかだな。十二時[じゅうにじ]十五分[じゅうごふん]までには復旧[ふっきゅう]する見込[みこ]みだって。"
+   },
+   {
+    "arti": "Katanya? Itu tidak terlalu menenangkan.",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "見込[みこ]み？あんまり安心[あんしん]できないんだけど。"
+   },
+   {
+    "arti": "Kalau mereka salah, kita akan terdampar sampai jam lima. Aku lebih baik jalan kaki daripada tidur di bangku.",
+    "raut": "sedih",
+    "siapa": "hana",
+    "teks": "外[はず]れたら、五時[ごじ]まで足止[あしど]めよ。ベンチで寝[ね]るくらいなら、歩[ある]いたほうがまし。"
+   },
+   {
+    "arti": "Maaf merusak suasana, tapi busnya sudah berangkat waktu kalian berdebat.",
+    "raut": "keringat",
+    "siapa": "mochi",
+    "teks": "水[みず]を差[さ]すようで悪[わる]いけど、みんなが話[はな]し合[あ]ってる間[あいだ]に、バスはもう出[で]ちゃったよ。"
+   },
+   {
+    "arti": "Nah, sudah diputuskan. Siapa mau kopi kaleng?",
+    "raut": "senang",
+    "siapa": "kaito",
+    "teks": "よし、これで決[き]まりだな。缶[かん]コーヒー飲[の]む人[ひと]？"
+   }
+  ],
+  "kosakata": [
+   [
+    "終電[しゅうでん]",
+    "kereta terakhir"
+   ],
+   [
+    "信号[しんごう]故障[こしょう]",
+    "gangguan sinyal"
+   ],
+   [
+    "代行[だいこう]バス",
+    "bus pengganti"
+   ],
+   [
+    "復旧[ふっきゅう]",
+    "pulih kembali"
+   ],
+   [
+    "見込[みこ]み",
+    "perkiraan"
+   ],
+   [
+    "足止[あしど]め",
+    "tertahan di tempat"
+   ],
+   [
+    "水[みず]を差[さ]す",
+    "merusak suasana"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "電車[でんしゃ]はなぜまだ来[こ]ないのですか。",
+    "benar": "先[さき]の駅[えき]で信号[しんごう]が故障[こしょう]したから。",
+    "salah": [
+     "運転士[うんてんし]が来[こ]なかったから。",
+     "予定[よてい]より早[はや]く出[で]てしまったから。",
+     "代行[だいこう]バスを待[ま]っているから。"
+    ],
+    "kenapa": "Kaito: \"信号故障があって\" = ada gangguan sinyal dua stasiun dari sini.",
+    "bukti": [
+     1,
+     1
+    ]
+   },
+   {
+    "tanya": "代行[だいこう]バスの問題[もんだい]は何[なん]ですか。",
+    "benar": "途中[とちゅう]までしか行[い]かない。",
+    "salah": [
+     "五時[ごじ]まで出[で]ない。",
+     "料金[りょうきん]が高[たか]すぎる。",
+     "もう満員[まんいん]だ。"
+    ],
+    "kenapa": "\"緑橋までしか行かない\": sisa 4 km harus jalan kaki.",
+    "bukti": [
+     5,
+     5
+    ]
+   },
+   {
+    "baris": 6,
+    "kata": "復旧[ふっきゅう]",
+    "kecoh": [
+     "複雑[ふくざつ]",
+     "復習[ふくしゅう]",
+     "吸収[きゅうしゅう]"
+    ],
+    "kenapa": "復旧 (fukkyuu) = pulih kembali. Hati-hati, mirip 復習 (fukushuu) = mengulang pelajaran."
+   },
+   {
+    "tanya": "ソラはなぜ安心[あんしん]できないのですか。",
+    "benar": "復旧[ふっきゅう]の時間[じかん]はただの見込[みこ]みだから。",
+    "salah": [
+     "バスの運転手[うんてんしゅ]を信用[しんよう]していないから。",
+     "携帯[けいたい]の電池[でんち]が切[き]れそうだから。",
+     "アナウンスが聞[き]こえなかったから。"
+    ],
+    "kenapa": "\"見込み\" = perkiraan, bukan kepastian.",
+    "bukti": [
+     6,
+     7
+    ]
+   },
+   {
+    "baris": 9,
+    "kata": "水[みず]を差[さ]す",
+    "kecoh": [
+     "水[みず]を足[た]す",
+     "手[て]を差[さ]す",
+     "水[みず]を出[だ]す"
+    ],
+    "kenapa": "水を差す = menuang air ke dalam suasana, artinya merusak suasana."
+   },
+   {
+    "tanya": "最後[さいご]に、なぜ「これで決[き]まり」なのですか。",
+    "benar": "バスがもう出[で]てしまったから。",
+    "salah": [
+     "電車[でんしゃ]がすぐ来[く]るから。",
+     "誰[だれ]かが車[くるま]で迎[むか]えに来[く]るから。",
+     "ベンチで寝[ね]ることにしたから。"
+    ],
+    "kenapa": "Mochi: bus sudah berangkat, jadi pilihan tinggal menunggu.",
+    "bukti": [
+     9,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 2,
+  "topik": "Sains tidur & ingatan",
+  "ringkas": "Besok ujian. Sora begadang semalaman dan yakin ia sudah hafal semuanya.",
+  "latar": "perpustakaan",
+  "judul": "忘[わす]れる理由[りゆう]",
+  "level": "N2",
+  "baris": [
+   {
+    "arti": "Aku begadang semalaman! Tiga ratus kartu hafalan, tanpa tidur. Ujian besok tak akan berkutik.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "徹夜[てつや]したよ！単語[たんご]カード三百枚[さんびゃくまい]、睡眠[すいみん]ゼロ。明日[あした]の試験[しけん]なんて楽勝[らくしょう]！"
+   },
+   {
+    "arti": "Sora, itu mungkin hal paling kontraproduktif yang pernah kamu lakukan.",
+    "raut": "keringat",
+    "siapa": "hana",
+    "teks": "ソラ、それはたぶん今[いま]までで一番[いちばん]逆効果[ぎゃくこうか]なことよ。"
+   },
+   {
+    "arti": "Apa? Aku membaca setiap kartu dua kali!",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "はあ？カードは全部[ぜんぶ]二回[にかい]ずつ見[み]たんだよ！"
+   },
+   {
+    "arti": "Membaca tidak sama dengan menyimpan. Justru saat tidurlah otakmu memantapkan ingatan baru.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "目[め]を通[とお]すことと覚[おぼ]えることは別[べつ]よ。新[あたら]しい記憶[きおく]が定着[ていちゃく]するのは、眠[ねむ]っている間[あいだ]なの。"
+   },
+   {
+    "arti": "Dengan kata lain, kamu menulis satu esai utuh lalu menutup laptop tanpa menyimpannya.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "つまり、レポートを丸[まる]ごと書[か]いて、保存[ほぞん]せずにパソコンを閉[と]じたってことだ。"
+   },
+   {
+    "arti": "Jadi semua usaha itu sia-sia?",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "じゃあ、あの努力[どりょく]は全部[ぜんぶ]水[みず]の泡[あわ]ってこと？"
+   },
+   {
+    "arti": "Tidak sepenuhnya. Tidur siang sembilan puluh menit saja bisa menyelamatkan cukup banyak.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "全部[ぜんぶ]じゃないわ。九十分[きゅうじゅっぷん]の仮眠[かみん]でも、かなり取[と]り戻[もど]せる。"
+   },
+   {
+    "arti": "Dan lain kali, uji dirimu, jangan baca ulang. Membaca ulang terasa produktif, padahal cuma memberi ilusi bahwa kita tahu.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "それと、次[つぎ]は読[よ]み返[かえ]すより、自分[じぶん]でテストすること。読[よ]み返[かえ]すと勉強[べんきょう]した気[き]になるけど、わかったつもりになるだけだ。"
+   },
+   {
+    "arti": "Baik. Aku tidur dulu, lalu kalian kuis aku. Kalau aku kebablasan, kalian yang tanggung jawab.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "わかったよ。先[さき]に寝[ね]るから、そのあと二人[ふたり]で問題[もんだい]を出[だ]して。寝過[ねす]ごしたら、二人[ふたり]の責任[せきにん]だからね。"
+   },
+   {
+    "arti": "Dia tertidur begitu kepalanya menyentuh meja. Perlu kita beri tahu kalau ujiannya ditunda?",
+    "raut": "senang",
+    "siapa": "mochi",
+    "teks": "机[つくえ]に頭[あたま]がついた瞬間[しゅんかん]に寝[ね]ちゃった。試験[しけん]が延期[えんき]になったこと、教[おし]えたほうがいい？"
+   }
+  ],
+  "kosakata": [
+   [
+    "徹夜[てつや]",
+    "begadang semalaman"
+   ],
+   [
+    "逆効果[ぎゃくこうか]",
+    "hasilnya malah berlawanan"
+   ],
+   [
+    "定着[ていちゃく]",
+    "tertanam, mengendap"
+   ],
+   [
+    "水[みず]の泡[あわ]",
+    "sia-sia"
+   ],
+   [
+    "仮眠[かみん]",
+    "tidur sebentar"
+   ],
+   [
+    "つもり",
+    "anggapan, merasa sudah"
+   ],
+   [
+    "延期[えんき]",
+    "ditunda"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "睡眠[すいみん]は記憶[きおく]にどんな役割[やくわり]がありますか。",
+    "benar": "新[あたら]しい記憶[きおく]を定着[ていちゃく]させる。",
+    "salah": [
+     "古[ふる]い記憶[きおく]を消[け]す。",
+     "脳[のう]を完全[かんぜん]に止[と]める。",
+     "十時[じゅうじ]前[まえ]に寝[ね]た時[とき]だけ役[やく]に立[た]つ。"
+    ],
+    "kenapa": "Hana: ingatan baru \"定着する\" saat kita tidur.",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "baris": 3,
+    "kata": "定着[ていちゃく]",
+    "kecoh": [
+     "到着[とうちゃく]",
+     "愛着[あいちゃく]",
+     "停滞[ていたい]"
+    ],
+    "kenapa": "定着 (teichaku) = tertanam. Mirip 到着 (touchaku) = tiba."
+   },
+   {
+    "tanya": "カイトのたとえは何[なに]を表[あらわ]していますか。",
+    "benar": "勉強[べんきょう]したのに頭[あたま]に残[のこ]っていないこと。",
+    "salah": [
+     "パソコンが壊[こわ]れたこと。",
+     "締[し]め切[き]りを忘[わす]れたこと。",
+     "ソラの字[じ]が汚[きたな]いこと。"
+    ],
+    "kenapa": "Belajar tanpa tidur = menulis laporan lalu menutup laptop tanpa menyimpan.",
+    "bukti": [
+     4,
+     4
+    ]
+   },
+   {
+    "baris": 5,
+    "kata": "水[みず]の泡[あわ]",
+    "kecoh": [
+     "水[みず]の音[おと]",
+     "火[ひ]の粉[こ]",
+     "水[みず]の中[なか]"
+    ],
+    "kenapa": "水の泡 = buih air: usaha yang lenyap sia-sia."
+   },
+   {
+    "tanya": "ハナによると、徹夜[てつや]の努力[どりょく]はどうなりますか。",
+    "benar": "仮眠[かみん]すればある程度[ていど]取[と]り戻[もど]せる。",
+    "salah": [
+     "全部[ぜんぶ]無駄[むだ]になる。",
+     "寝[ね]るより効果[こうか]がある。",
+     "数学[すうがく]にだけ役[やく]に立[た]つ。"
+    ],
+    "kenapa": "\"全部じゃないわ……かなり取り戻せる\".",
+    "bukti": [
+     6,
+     6
+    ]
+   },
+   {
+    "tanya": "最後[さいご]にわかった意外[いがい]なことは何[なん]ですか。",
+    "benar": "試験[しけん]が延期[えんき]になっていた。",
+    "salah": [
+     "試験[しけん]が早[はや]まった。",
+     "ハナも徹夜[てつや]していた。",
+     "カードがなくなった。"
+    ],
+    "kenapa": "Mochi: \"試験が延期になった\" = ujiannya ditunda.",
+    "bukti": [
+     9,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 3,
+  "topik": "Ekonomi: inflasi & bisnis kecil",
+  "ringkas": "Semangkuk ramen favorit naik harga lagi. Sora siap protes ke pemilik kedai.",
+  "latar": "ramen",
+  "judul": "ラーメンの値段[ねだん]",
+  "level": "N2",
+  "baris": [
+   {
+    "arti": "Sembilan ratus lima puluh yen? Musim semi lalu tujuh ratus! Ini perampokan terang-terangan!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "九百五十円[きゅうひゃくごじゅうえん]？去年[きょねん]の春[はる]は七百円[ななひゃくえん]だったのに！これじゃぼったくりだよ！"
+   },
+   {
+    "arti": "Sebelum kamu menyerbu dapur, pikirkan apa yang mendorong harganya. Gandum, bahan bakar, dan sewa semuanya melonjak.",
+    "raut": "biasa",
+    "siapa": "kuroda",
+    "teks": "厨房[ちゅうぼう]に乗[の]り込[こ]む前[まえ]に、何[なに]が値段[ねだん]を押[お]し上[あ]げているのか考[かんが]えなさい。小麦[こむぎ]も燃料[ねんりょう]も家賃[やちん]も高騰[こうとう]しています。"
+   },
+   {
+    "arti": "Jadi pemiliknya tidak untung besar. Dia nyaris cuma balik modal.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "つまり、店主[てんしゅ]は大儲[おおもう]けどころか、なんとか採算[さいさん]が取[と]れている程度[ていど]なんだ。"
+   },
+   {
+    "arti": "Kalau begitu, kenapa tidak porsinya saja dikecilkan dan harganya dibiarkan?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "だったら、量[りょう]を減[へ]らして値段[ねだん]はそのままにすればいいじゃん。"
+   },
+   {
+    "arti": "Banyak perusahaan melakukan persis itu. Namanya shrinkflation, dan pelanggan biasanya kesal begitu sadar.",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "多[おお]くの会社[かいしゃ]がまさにそうしています。ステルス値上[ねあ]げと言[い]って、気[き]づいた客[きゃく]は反感[はんかん]を抱[いだ]きがちです。"
+   },
+   {
+    "arti": "Berbeda dengan Sora, yang langsung kesal dengan volume penuh.",
+    "raut": "sombong",
+    "siapa": "kaito",
+    "teks": "ソラは違[ちが]うけどね。すぐに、しかも全力[ぜんりょく]の大声[おおごえ]で反感[はんかん]を抱[いだ]く。"
+   },
+   {
+    "arti": "Tapi uang sakuku tidak naik! Kalau harga naik dan pemasukanku tidak, aku sebenarnya makin miskin.",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "でも、私[わたし]のお小遣[こづか]いは上[あ]がってないんだよ！物価[ぶっか]が上[あ]がって収入[しゅうにゅう]が変[か]わらないなら、実質[じっしつ]貧[まず]しくなってるってことじゃん。"
+   },
+   {
+    "arti": "Selamat. Kamu baru saja mendefinisikan turunnya daya beli, lebih baik dari kebanyakan murid saya.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "おめでとう。今[いま]、購買力[こうばいりょく]の低下[ていか]を定義[ていぎ]しましたね。私[わたし]の生徒[せいと]の大半[たいはん]にはできないことです。"
+   },
+   {
+    "arti": "Kalau begitu, aku mau negosiasi kenaikan. Ibuku tidak akan siap.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "それなら、昇給[しょうきゅう]の交渉[こうしょう]をしてくる。お母[かあ]さん、きっと不意[ふい]を突[つ]かれるよ。"
+   },
+   {
+    "arti": "Selagi kalian berceramah, mi kalian kuhabiskan. Anggap saja pajak tersembunyi.",
+    "raut": "senang",
+    "siapa": "mochi",
+    "teks": "みんながお説教[せっきょう]してる間[あいだ]に、ソラのラーメン食[た]べちゃった。隠[かく]れた税金[ぜいきん]だと思[おも]って。"
+   }
+  ],
+  "kosakata": [
+   [
+    "ぼったくり",
+    "harga mencekik, perampokan"
+   ],
+   [
+    "高騰[こうとう]",
+    "melonjak"
+   ],
+   [
+    "採算[さいさん]が取[と]れる",
+    "balik modal"
+   ],
+   [
+    "ステルス値上[ねあ]げ",
+    "kenaikan harga terselubung"
+   ],
+   [
+    "反感[はんかん]を抱[いだ]く",
+    "merasa kesal"
+   ],
+   [
+    "購買力[こうばいりょく]",
+    "daya beli"
+   ],
+   [
+    "不意[ふい]を突[つ]く",
+    "mengejutkan"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "ラーメンはなぜ値上[ねあ]がりしたのですか。",
+    "benar": "材料[ざいりょう]や燃料[ねんりょう]、家賃[やちん]が上[あ]がったから。",
+    "salah": [
+     "店主[てんしゅ]が大儲[おおもう]けしたいから。",
+     "新[あたら]しい料理人[りょうりにん]を雇[やと]ったから。",
+     "客[きゃく]が多[おお]すぎるから。"
+    ],
+    "kenapa": "Pak Kuroda: \"小麦も燃料も家賃も高騰しています\".",
+    "bukti": [
+     1,
+     1
+    ]
+   },
+   {
+    "baris": 2,
+    "kata": "採算[さいさん]",
+    "kecoh": [
+     "最善[さいぜん]",
+     "細心[さいしん]",
+     "参加[さんか]"
+    ],
+    "kenapa": "採算が取れる = untung-rugi seimbang, balik modal."
+   },
+   {
+    "tanya": "ステルス値上[ねあ]げとは何[なん]ですか。",
+    "benar": "値段[ねだん]はそのままで量[りょう]を減[へ]らすこと。",
+    "salah": [
+     "値段[ねだん]も量[りょう]も増[ふ]やすこと。",
+     "麺[めん]を長[なが]くゆでること。",
+     "席[せき]の数[かず]を減[へ]らすこと。"
+    ],
+    "kenapa": "Usul Sora (porsi dikurangi, harga tetap) itulah ステルス値上げ.",
+    "bukti": [
+     3,
+     4
+    ]
+   },
+   {
+    "tanya": "ソラはなぜ「貧[まず]しくなってる」と言[い]ったのですか。",
+    "benar": "物価[ぶっか]が上[あ]がっても収入[しゅうにゅう]が変[か]わらないから。",
+    "salah": [
+     "財布[さいふ]をなくしたから。",
+     "毎日[まいにち]ラーメンを二杯[にはい]食[た]べるから。",
+     "お小遣[こづか]いが減[へ]らされたから。"
+    ],
+    "kenapa": "\"物価が上がって収入が変わらない\" = daya beli turun.",
+    "bukti": [
+     6,
+     6
+    ]
+   },
+   {
+    "baris": 7,
+    "kata": "購買力[こうばいりょく]",
+    "kecoh": [
+     "協力[きょうりょく]",
+     "効率[こうりつ]",
+     "講義[こうぎ]"
+    ],
+    "kenapa": "購買力 (koubairyoku) = daya beli."
+   },
+   {
+    "tanya": "最後[さいご]にモチは何[なに]をしましたか。",
+    "benar": "ソラのラーメンを食[た]べた。",
+    "salah": [
+     "みんなの代金[だいきん]を払[はら]った。",
+     "店主[てんしゅ]と値段[ねだん]を交渉[こうしょう]した。",
+     "皿洗[さらあら]いを手伝[てつだ]った。"
+    ],
+    "kenapa": "Mochi: \"ソラのラーメン食べちゃった\".",
+    "bukti": [
+     9,
+     9
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 4,
+  "topik": "Etika kecerdasan buatan",
+  "ringkas": "Sekolah ingin memakai AI untuk menilai esai. Klub radio terbelah dua.",
+  "latar": "atap",
+  "judul": "屋上[おくじょう]の議論[ぎろん]",
+  "level": "N1",
+  "baris": [
+   {
+    "arti": "Aku sepenuhnya setuju. Algoritma tidak lelah dan tidak pilih kasih.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "僕[ぼく]は大賛成[だいさんせい]だ。アルゴリズムは疲[つか]れないし、えこひいきもしない。"
+   },
+   {
+    "arti": "Itu salah kaprah yang umum. Kalau ia dilatih dari penilaian yang bias, ia hanya akan mengulang bias itu dalam skala lebih besar.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "それはよくある誤解[ごかい]よ。偏[かたよ]った採点[さいてん]で学習[がくしゅう]させたら、その偏[かたよ]りをもっと大[おお]きな規模[きぼ]で再現[さいげん]するだけ。"
+   },
+   {
+    "arti": "Memang benar, tapi guru manusia juga bias. Setidaknya perangkat lunak bisa diaudit.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "それは認[みと]めるよ。でも人間[にんげん]の先生[せんせい]だって偏[かたよ]ってる。少[すく]なくともソフトなら監査[かんさ]できる。"
+   },
+   {
+    "arti": "Hanya kalau perusahaannya mau mengungkap cara kerjanya, dan kebanyakan berlindung di balik rahasia dagang.",
+    "raut": "tekad",
+    "siapa": "hana",
+    "teks": "会社[かいしゃ]が仕組[しく]みを開示[かいじ]する気[き]があればね。ほとんどの会社[かいしゃ]は企業[きぎょう]秘密[ひみつ]を盾[たて]にしてるわ。"
+   },
+   {
+    "arti": "Sebentar. Misalkan AI itu tidak meluluskanku secara tidak adil. Aku protes ke siapa, ruang server?",
+    "raut": "keringat",
+    "siapa": "sora",
+    "teks": "ちょっと待[ま]って。もし不当[ふとう]に落第点[らくだいてん]をつけられたら、誰[だれ]に異議[いぎ]を申[もう]し立[た]てるの？サーバー室[しつ]？"
+   },
+   {
+    "arti": "Tepat! Itulah inti masalahnya. Kalau tak ada yang bisa menjelaskan keputusan, tak ada yang bisa dimintai tanggung jawab.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "そのとおり！そこが問題[もんだい]の核心[かくしん]よ。誰[だれ]も判断[はんだん]を説明[せつめい]できないなら、誰[だれ]も責任[せきにん]を問[と]われない。"
+   },
+   {
+    "arti": "Baiklah, poin itu kuakui. Tapi menilai dua ratus esai secara manual membuat guru-guru kita kelelahan.",
+    "raut": "keringat",
+    "siapa": "kaito",
+    "teks": "わかった、その点[てん]は譲[ゆず]るよ。でも二百本[にひゃっぽん]の作文[さくぶん]を手作業[てさぎょう]で採点[さいてん]するのは、先生[せんせい]たちを疲弊[ひへい]させてる。"
+   },
+   {
+    "arti": "Kalau begitu kita ambil jalan tengah. Perangkat lunak menandai masalah, guru yang memutuskan.",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "じゃあ、歩[あゆ]み寄[よ]ろうよ。ソフトが問題点[もんだいてん]を指摘[してき]して、最終[さいしゅう]判断[はんだん]は先生[せんせい]が下[くだ]す。"
+   },
+   {
+    "arti": "Sora, itu luar biasa masuk akal. Kamu sehat?",
+    "raut": "sombong",
+    "siapa": "hana",
+    "teks": "ソラ、今[いま]のはずいぶん筋[すじ]が通[とお]ってたわね。大丈夫[だいじょうぶ]？"
+   },
+   {
+    "arti": "Aku kadang-kadang hebat. Lagi pula, aku tak akan membiarkan kalian berdebat sampai lewat makan malam.",
+    "raut": "sombong",
+    "siapa": "sora",
+    "teks": "私[わたし]だってたまには冴[さ]えてるの。それに、二人[ふたり]に夕飯[ゆうはん]過[す]ぎまで言[い]い争[あらそ]わせるつもりはなかったし。"
+   }
+  ],
+  "kosakata": [
+   [
+    "えこひいき",
+    "pilih kasih"
+   ],
+   [
+    "偏[かたよ]り",
+    "bias, kecondongan"
+   ],
+   [
+    "監査[かんさ]",
+    "audit"
+   ],
+   [
+    "盾[たて]にする",
+    "berlindung di balik"
+   ],
+   [
+    "異議[いぎ]を申[もう]し立[た]てる",
+    "mengajukan keberatan"
+   ],
+   [
+    "核心[かくしん]",
+    "inti masalah"
+   ],
+   [
+    "歩[あゆ]み寄[よ]る",
+    "saling mengalah"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "ハナはAIの採点[さいてん]にどんな危険[きけん]があると言[い]っていますか。",
+    "benar": "既存[きそん]の偏[かたよ]りを大[おお]きく広[ひろ]げてしまう。",
+    "salah": [
+     "すぐに疲[つか]れてしまう。",
+     "学校[がっこう]には高[たか]すぎる。",
+     "いつも先生[せんせい]より公平[こうへい]だ。"
+    ],
+    "kenapa": "\"その偏りをもっと大きな規模で再現する\" = bias lama ikut diperbesar.",
+    "bukti": [
+     1,
+     1
+    ]
+   },
+   {
+    "tanya": "ソフトの監査[かんさ]が難[むずか]しい理由[りゆう]は何[なん]ですか。",
+    "benar": "多[おお]くの会社[かいしゃ]が仕組[しく]みを公開[こうかい]しないから。",
+    "salah": [
+     "ソフトが複雑[ふくざつ]すぎるから。",
+     "監査[かんさ]に何年[なんねん]もかかるから。",
+     "法律[ほうりつ]で禁止[きんし]されているから。"
+    ],
+    "kenapa": "Perusahaan berlindung di balik 企業秘密 (rahasia dagang).",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "baris": 3,
+    "kata": "盾[たて]にしてる",
+    "kecoh": [
+     "肩[かた]にしてる",
+     "旗[はた]にしてる",
+     "手[て]にしてる"
+    ],
+    "kenapa": "〜を盾にする = menjadikan … tameng atau dalih."
+   },
+   {
+    "tanya": "「サーバー室[しつ]？」でソラは何[なに]を言[い]いたかったのですか。",
+    "benar": "機械[きかい]の判断[はんだん]には責任者[せきにんしゃ]がいない。",
+    "salah": [
+     "サーバー室[しつ]を見学[けんがく]したい。",
+     "パソコンが壊[こわ]れた。",
+     "サーバー室[しつ]がうるさい。"
+    ],
+    "kenapa": "Hana menegaskan: kalau tak ada yang bisa menjelaskan, tak ada yang bertanggung jawab.",
+    "bukti": [
+     4,
+     5
+    ]
+   },
+   {
+    "baris": 5,
+    "kata": "核心[かくしん]",
+    "kecoh": [
+     "各自[かくじ]",
+     "拡散[かくさん]",
+     "感心[かんしん]"
+    ],
+    "kenapa": "核心 (kakushin) = inti. Hati-hati dengan 感心 (kanshin) = kagum."
+   },
+   {
+    "tanya": "最後[さいご]にどんな案[あん]にまとまりましたか。",
+    "benar": "ソフトが指摘[してき]し、先生[せんせい]が最終[さいしゅう]判断[はんだん]をする。",
+    "salah": [
+     "ソフトは一切[いっさい]使[つか]わない。",
+     "ソフトだけで採点[さいてん]する。",
+     "生徒[せいと]が自分[じぶん]で採点[さいてん]する。"
+    ],
+    "kenapa": "\"ソフトが問題点を指摘して、最終判断は先生が下す\".",
+    "bukti": [
+     7,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 5,
+  "topik": "Lingkungan: suara di lautan",
+  "ringkas": "Mikrofon bawah air klub radio menangkap suara aneh dari dasar laut.",
+  "latar": "pantai",
+  "judul": "深海[しんかい]のこだま",
+  "level": "N1",
+  "baris": [
+   {
+    "arti": "Dengar ini. Mikrofon bawah air kubiarkan menyala semalaman, dan ia menangkap sesuatu yang luar biasa.",
+    "raut": "kaget",
+    "siapa": "hana",
+    "teks": "これ聴[き]いて。水中[すいちゅう]マイクを一晩中[ひとばんじゅう]回[まわ]しておいたら、とんでもないものを拾[ひろ]ったの。"
+   },
+   {
+    "arti": "Indah sekaligus bikin merinding. Itu paus?",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "胸[むね]に迫[せま]るほど美[うつく]しい……。これってクジラ？"
+   },
+   {
+    "arti": "Kemungkinan besar paus bungkuk. Nyanyiannya bisa terdengar ratusan kilometer, asalkan lautnya tenang.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "たぶんザトウクジラね。海[うみ]が静[しず]かでさえあれば、その歌[うた]は何百[なんびゃく]キロも届[とど]くの。"
+   },
+   {
+    "arti": "Padahal sekarang jarang begitu. Kapal kargo menghasilkan gemuruh rendah terus-menerus yang menenggelamkan suara mereka.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "でも最近[さいきん]の海[うみ]はめったに静[しず]かじゃない。貨物船[かもつせん]が絶[た]えず低[ひく]い轟音[ごうおん]を出[だ]して、歌[うた]をかき消[け]してしまうんだ。"
+   },
+   {
+    "arti": "Jadi seperti mencoba memanggil teman di stadion yang penuh sesak.",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "満員[まんいん]のスタジアムの端[はし]から端[はし]へ、友達[ともだち]に電話[でんわ]しようとするようなものだね。"
+   },
+   {
+    "arti": "Dan akibatnya lebih dari sekadar komunikasi. Paus mengandalkan suara untuk navigasi, mencari makan, dan menjaga anak mereka.",
+    "raut": "sedih",
+    "siapa": "hana",
+    "teks": "しかも影響[えいきょう]は会話[かいわ]だけじゃない。クジラは音[おと]を頼[たよ]りに進路[しんろ]を決[き]め、餌[えさ]を探[さが]し、子[こ]どもの居場所[いばしょ]を把握[はあく]するの。"
+   },
+   {
+    "arti": "Kabar baiknya, solusinya ternyata sederhana. Memperlambat kapal mengurangi bising sekaligus bahan bakar.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "いい知[し]らせは、対策[たいさく]が意外[いがい]と単純[たんじゅん]なことだ。船[ふね]の速度[そくど]を落[お]とせば、騒音[そうおん]も燃料[ねんりょう]も減[へ]る。"
+   },
+   {
+    "arti": "Tidak seperti plastik, kebisingan tidak menetap. Begitu dihentikan, langsung hilang.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "プラスチックと違[ちが]って、騒音[そうおん]は後[あと]に残[のこ]らない。出[だ]すのをやめた瞬間[しゅんかん]、消[き]えるの。"
+   },
+   {
+    "arti": "Kalau begitu siaran malam ini sudah jadi sendiri. Satu menit nyanyian paus, tanpa bicara sama sekali.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "じゃあ今夜[こんや]の放送[ほうそう]は決[き]まりだね。クジラの歌[うた]を一分間[いっぷんかん]、おしゃべりは一切[いっさい]なし。"
+   },
+   {
+    "arti": "Sora, diam satu menit penuh? Nah, itu baru terobosan ilmiah.",
+    "raut": "kaget",
+    "siapa": "mochi",
+    "teks": "ソラが丸[まる]一分[いっぷん]黙[だま]るって？それこそ科学[かがく]の大発見[だいはっけん]だよ。"
+   }
+  ],
+  "kosakata": [
+   [
+    "胸[むね]に迫[せま]る",
+    "menyentuh hati"
+   ],
+   [
+    "ザトウクジラ",
+    "paus bungkuk"
+   ],
+   [
+    "轟音[ごうおん]",
+    "gemuruh"
+   ],
+   [
+    "かき消[け]す",
+    "menenggelamkan (suara)"
+   ],
+   [
+    "頼[たよ]りに",
+    "dengan mengandalkan"
+   ],
+   [
+    "把握[はあく]",
+    "memahami, mengetahui posisi"
+   ],
+   [
+    "一切[いっさい]",
+    "sama sekali"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "クジラの歌[うた]が遠[とお]くまで届[とど]く条件[じょうけん]は何[なん]ですか。",
+    "benar": "海[うみ]が静[しず]かであること。",
+    "salah": [
+     "夜[よる]であること。",
+     "水温[すいおん]が高[たか]いこと。",
+     "船[ふね]が多[おお]いこと。"
+    ],
+    "kenapa": "\"海が静かでさえあれば\" = asal lautnya tenang.",
+    "bukti": [
+     2,
+     2
+    ]
+   },
+   {
+    "baris": 3,
+    "kata": "轟音[ごうおん]",
+    "kecoh": [
+     "合同[ごうどう]",
+     "豪雨[ごうう]",
+     "号令[ごうれい]"
+    ],
+    "kenapa": "轟音 (gouon) = gemuruh keras."
+   },
+   {
+    "tanya": "貨物船[かもつせん]は何[なに]が問題[もんだい]なのですか。",
+    "benar": "絶[た]え間[ま]ない騒音[そうおん]でクジラの声[こえ]がかき消[け]される。",
+    "salah": [
+     "クジラにぶつかってけがをさせる。",
+     "餌[えさ]を全部[ぜんぶ]運[はこ]んでしまう。",
+     "明[あか]かりでクジラを驚[おどろ]かせる。"
+    ],
+    "kenapa": "\"低い轟音を出して、歌をかき消してしまう\".",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "tanya": "クジラにとって音[おと]は何[なん]のために必要[ひつよう]ですか。",
+    "benar": "進路[しんろ]を決[き]め、餌[えさ]を探[さが]し、子[こ]どもを見守[みまも]るため。",
+    "salah": [
+     "歌[うた]で相手[あいて]を探[さが]すためだけ。",
+     "サメを追[お]い払[はら]うため。",
+     "水温[すいおん]を測[はか]るため。"
+    ],
+    "kenapa": "\"進路を決め、餌を探し、子どもの居場所を把握する\".",
+    "bukti": [
+     5,
+     5
+    ]
+   },
+   {
+    "baris": 5,
+    "kata": "把握[はあく]",
+    "kecoh": [
+     "破格[はかく]",
+     "拍手[はくしゅ]",
+     "白紙[はくし]"
+    ],
+    "kenapa": "把握 (haaku) = memahami atau mengetahui keberadaan sesuatu."
+   },
+   {
+    "tanya": "騒音[そうおん]の問題[もんだい]が解決[かいけつ]しやすいのはなぜですか。",
+    "benar": "船[ふね]を遅[おそ]くすれば減[へ]り、止[や]めればすぐ消[き]えるから。",
+    "salah": [
+     "クジラがすぐ慣[な]れるから。",
+     "プラスチックが音[おと]を吸収[きゅうしゅう]するから。",
+     "貨物船[かもつせん]が禁止[きんし]されたから。"
+    ],
+    "kenapa": "Kapal diperlambat, dan kebisingan tidak membekas seperti plastik.",
+    "bukti": [
+     6,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 6,
+  "topik": "Negosiasi & anggaran",
+  "ringkas": "Festival musim panas tinggal seminggu, dan anggarannya baru saja dipotong.",
+  "latar": "festival",
+  "judul": "予算[よさん]の少[すく]ない祭[まつ]り",
+  "level": "N1",
+  "baris": [
+   {
+    "arti": "Saya khawatir membawa kabar buruk. Dewan memangkas anggaran festival kalian sepertiga.",
+    "raut": "sedih",
+    "siapa": "kuroda",
+    "teks": "残念[ざんねん]な知[し]らせがあります。委員会[いいんかい]が祭[まつ]りの予算[よさん]を三分[さんぶん]の一[いち]削[けず]りました。"
+   },
+   {
+    "arti": "Sepertiga? Tinggal seminggu? Kami sudah bayar uang muka panggung!",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "三分[さんぶん]の一[いち]？あと一週間[いっしゅうかん]なのに？ステージの手付金[てつけきん]、もう払[はら]っちゃったんだよ！"
+   },
+   {
+    "arti": "Jangan panik. Apa yang tidak bisa ditawar, dan apa yang bisa kita relakan?",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "慌[あわ]てるのはよそう。譲[ゆず]れないものは何[なに]で、なくても困[こま]らないものは何[なに]だ？"
+   },
+   {
+    "arti": "Keselamatan dan tata suara itu pokok. Sebaliknya, kembang api memakan hampir separuh pengeluaran kita.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "安全[あんぜん]と音響[おんきょう]は欠[か]かせないわ。一方[いっぽう]で、花火[はなび]が出費[しゅっぴ]の半分[はんぶん]近[ちか]くを占[し]めてるの。"
+   },
+   {
+    "arti": "Langkahi dulu mayatku! Festival musim panas tanpa kembang api cuma orang berkeringat di lapangan.",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "それだけは絶対[ぜったい]だめ！花火[はなび]のない夏祭[なつまつ]りなんて、野原[のはら]で汗[あせ]をかいてる人[ひと]の集[あつ]まりだよ。"
+   },
+   {
+    "arti": "Kalau begitu, tawarkan sesuatu. Toko-toko di pelabuhan sedang sepi. Kira-kira apa yang mereka inginkan dari kalian?",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "では、交渉[こうしょう]の材料[ざいりょう]を用意[ようい]しなさい。港[みなと]沿[ぞ]いの商店[しょうてん]は苦戦[くせん]しています。彼[かれ]らは君[きみ]たちに何[なに]を求[もと]めるでしょう？"
+   },
+   {
+    "arti": "Publisitas. Kita punya dua belas ribu pendengar. Kita bisa menyebut mereka di siaran sebagai imbalan sponsor.",
+    "raut": "tekad",
+    "siapa": "kaito",
+    "teks": "宣伝[せんでん]です。僕[ぼく]たちにはリスナーが一万二千人[いちまんにせんにん]いる。協賛[きょうさん]と引[ひ]き換[か]えに、放送[ほうそう]で店[みせ]の名前[なまえ]を紹介[しょうかい]できます。"
+   },
+   {
+    "arti": "Itu sama-sama untung, asalkan ada hitam di atas putih. Janji lisan sering menguap.",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "書面[しょめん]にさえすれば、お互[たが]いに得[とく]をするわね。口約束[くちやくそく]はすぐ立[た]ち消[き]えになるから。"
+   },
+   {
+    "arti": "Urusan bicara serahkan padaku. Aku bisa menjual payung di gurun.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "交渉[こうしょう]は任[まか]せて。砂漠[さばく]で傘[かさ]だって売[う]ってみせる。"
+   },
+   {
+    "arti": "Saya tidak meragukannya. Pastikan saja Hana membaca detail kecilnya sebelum kalian berjabat tangan.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "疑[うたが]ってはいませんよ。ただ、握手[あくしゅ]する前[まえ]に、必[かなら]ずハナに細[こま]かい条件[じょうけん]を読[よ]んでもらいなさい。"
+   }
+  ],
+  "kosakata": [
+   [
+    "削[けず]る",
+    "memangkas"
+   ],
+   [
+    "手付金[てつけきん]",
+    "uang muka"
+   ],
+   [
+    "出費[しゅっぴ]",
+    "pengeluaran"
+   ],
+   [
+    "交渉[こうしょう]の材料[ざいりょう]",
+    "modal tawar"
+   ],
+   [
+    "協賛[きょうさん]",
+    "sponsor"
+   ],
+   [
+    "口約束[くちやくそく]",
+    "janji lisan"
+   ],
+   [
+    "立[た]ち消[き]え",
+    "batal begitu saja"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "悪[わる]い知[し]らせとは何[なん]ですか。",
+    "benar": "予算[よさん]が三分[さんぶん]の一[いち]削[けず]られた。",
+    "salah": [
+     "祭[まつ]りが中止[ちゅうし]になった。",
+     "ステージを他[ほか]の人[ひと]に取[と]られた。",
+     "来週[らいしゅう]大雨[おおあめ]が降[ふ]る。"
+    ],
+    "kenapa": "\"予算を三分の一削りました\".",
+    "bukti": [
+     0,
+     0
+    ]
+   },
+   {
+    "baris": 1,
+    "kata": "手付金[てつけきん]",
+    "kecoh": [
+     "賃金[ちんぎん]",
+     "筋金[すじがね]",
+     "手数料[てすうりょう]"
+    ],
+    "kenapa": "手付金 (tetsukekin) = uang muka."
+   },
+   {
+    "tanya": "出費[しゅっぴ]の半分[はんぶん]近[ちか]くを占[し]めるのは何[なん]ですか。",
+    "benar": "花火[はなび]",
+    "salah": [
+     "ステージ",
+     "音響[おんきょう]",
+     "警備[けいび]"
+    ],
+    "kenapa": "\"花火が出費の半分近くを占めてる\".",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "tanya": "商店[しょうてん]に何[なに]を差[さ]し出[だ]すつもりですか。",
+    "benar": "放送[ほうそう]での宣伝[せんでん]",
+    "salah": [
+     "無料[むりょう]の花火[はなび]チケット",
+     "祭[まつ]りの屋台[やたい]",
+     "入場料[にゅうじょうりょう]の半分[はんぶん]"
+    ],
+    "kenapa": "Kaito: menyebut nama toko di siaran sebagai ganti sponsor.",
+    "bukti": [
+     5,
+     6
+    ]
+   },
+   {
+    "baris": 7,
+    "kata": "口約束[くちやくそく]",
+    "kecoh": [
+     "口癖[くちぐせ]",
+     "口出[くちだ]し",
+     "早口[はやくち]"
+    ],
+    "kenapa": "口約束 = janji lisan, mudah 立ち消え (batal begitu saja)."
+   },
+   {
+    "tanya": "ハナはなぜ書面[しょめん]にこだわるのですか。",
+    "benar": "口約束[くちやくそく]は消[き]えやすいから。",
+    "salah": [
+     "店主[てんしゅ]が忘[わす]れっぽいから。",
+     "法律[ほうりつ]で決[き]まっているから。",
+     "書類[しょるい]を集[あつ]めるのが好[す]きだから。"
+    ],
+    "kenapa": "\"口約束はすぐ立ち消えになるから\".",
+    "bukti": [
+     7,
+     7
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 7,
+  "topik": "Sejarah & berpikir kritis",
+  "ringkas": "Peta harta karun berusia 300 tahun ditemukan di gudang sekolah. Asli, atau palsu?",
+  "latar": "kelas",
+  "judul": "偽[にせ]の地図[ちず]",
+  "level": "N1",
+  "baris": [
+   {
+    "arti": "Saksikan! Peta harta karun dari tahun 1692, terkubur di gudang selama ini!",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "見[み]よ！千六百九十二年[せんろっぴゃくきゅうじゅうにねん]の宝[たから]の地図[ちず]が、ずっと倉庫[そうこ]に眠[ねむ]ってたんだよ！"
+   },
+   {
+    "arti": "Temuan yang hebat. Namun, klaim luar biasa menuntut bukti luar biasa.",
+    "raut": "biasa",
+    "siapa": "kuroda",
+    "teks": "見事[みごと]な発見[はっけん]です。ただし、並外[なみはず]れた主張[しゅちょう]には、並外[なみはず]れた証拠[しょうこ]が必要[ひつよう]です。"
+   },
+   {
+    "arti": "Kertasnya tampak asli. Buatan tangan, dan tepinya menguning tidak merata.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "紙[かみ]は本物[ほんもの]っぽいな。手漉[てす]きだし、縁[ふち]の黄[き]ばみ方[かた]もまばらだ。"
+   },
+   {
+    "arti": "Kertas tua tidak membuktikan apa-apa. Pemalsu biasa merobek halaman kosong dari buku-buku lama.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "古[ふる]い紙[かみ]じゃ何[なん]の証明[しょうめい]にもならないわ。偽造[ぎぞう]する人[ひと]は、古本[ふるほん]から白紙[はくし]のページを破[やぶ]り取[と]るものよ。"
+   },
+   {
+    "arti": "Kamu perusak kesenangan! Bagaimana dengan tulisannya? Sempurna!",
+    "raut": "marah",
+    "siapa": "sora",
+    "teks": "ほんと興[きょう]ざめなんだから！じゃあ筆跡[ひっせき]は？完璧[かんぺき]じゃん！"
+   },
+   {
+    "arti": "Justru mencurigakan. Dan coba lihat pelabuhannya. Di situ ada mercusuar.",
+    "raut": "sombong",
+    "siapa": "hana",
+    "teks": "怪[あや]しいくらいにね。それに、港[みなと]を見[み]て。灯台[とうだい]が描[か]いてある。"
+   },
+   {
+    "arti": "Padahal mercusuar kita baru dibangun tahun 1871! Siapa pun yang menggambarnya keceplosan.",
+    "raut": "kaget",
+    "siapa": "kaito",
+    "teks": "でも、うちの灯台[とうだい]が建[た]ったのは千八百七十一年[せんはっぴゃくななじゅういちねん]だぞ！描[か]いたやつはボロを出[だ]したな。"
+   },
+   {
+    "arti": "Jeli sekali. Itulah yang disebut sejarawan anakronisme: sesuatu yang tidak cocok dengan zamannya.",
+    "raut": "senang",
+    "siapa": "kuroda",
+    "teks": "よく気[き]づきましたね。それが歴史家[れきしか]の言[い]う時代[じだい]錯誤[さくご]、つまりその時代[じだい]にあるはずのないものです。"
+   },
+   {
+    "arti": "Jadi tidak ada harganya. Padahal aku sudah memilih kapal pesiar.",
+    "raut": "sedih",
+    "siapa": "sora",
+    "teks": "じゃあ価値[かち]ゼロかあ。ヨットまで選[えら]んでたのに。"
+   },
+   {
+    "arti": "Justru sebaliknya. Seseorang bersusah payah menipu kita, dan saya sangat ingin tahu alasannya.",
+    "raut": "sombong",
+    "siapa": "kuroda",
+    "teks": "とんでもない。誰[だれ]かがわざわざ手間[てま]をかけて私[わたし]たちを欺[あざむ]こうとした。その理由[りゆう]が知[し]りたくてたまりません。"
+   },
+   {
+    "arti": "Jangan ada yang melihatku. Waktu itu aku masih muda dan bosan sekali.",
+    "raut": "keringat",
+    "siapa": "mochi",
+    "teks": "みんな、こっち見[み]ないで。若[わか]かったし、ものすごく暇[ひま]だったんだよ。"
+   }
+  ],
+  "kosakata": [
+   [
+    "並外[なみはず]れた",
+    "luar biasa"
+   ],
+   [
+    "手漉[てす]き",
+    "dibuat dengan tangan (kertas)"
+   ],
+   [
+    "偽造[ぎぞう]",
+    "pemalsuan"
+   ],
+   [
+    "筆跡[ひっせき]",
+    "tulisan tangan"
+   ],
+   [
+    "ボロを出[だ]す",
+    "ketahuan belangnya"
+   ],
+   [
+    "時代[じだい]錯誤[さくご]",
+    "anakronisme"
+   ],
+   [
+    "欺[あざむ]く",
+    "menipu"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "紙[かみ]が本物[ほんもの]らしく見[み]えるのはなぜですか。",
+    "benar": "手漉[てす]きで、縁[ふち]の黄[き]ばみがまばらだから。",
+    "salah": [
+     "王様[おうさま]の印[いん]があるから。",
+     "年号[ねんごう]が書[か]いてあるから。",
+     "博物館[はくぶつかん]から借[か]りたから。"
+    ],
+    "kenapa": "\"手漉きだし、縁の黄ばみ方もまばらだ\".",
+    "bukti": [
+     2,
+     2
+    ]
+   },
+   {
+    "baris": 3,
+    "kata": "偽造[ぎぞう]",
+    "kecoh": [
+     "寄贈[きぞう]",
+     "地蔵[じぞう]",
+     "木造[もくぞう]"
+    ],
+    "kenapa": "偽造 (gizou) = pemalsuan. Mirip 寄贈 (kizou) = sumbangan."
+   },
+   {
+    "tanya": "ハナはなぜ古[ふる]い紙[かみ]では証明[しょうめい]にならないと言[い]うのですか。",
+    "benar": "偽造者[ぎぞうしゃ]は古本[ふるほん]の白紙[はくし]を使[つか]うから。",
+    "salah": [
+     "古[ふる]い紙[かみ]は簡単[かんたん]に買[か]えるから。",
+     "紙[かみ]が薄[うす]すぎるから。",
+     "倉庫[そうこ]が湿[しめ]っぽいから。"
+    ],
+    "kenapa": "\"古本から白紙のページを破り取る\".",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "tanya": "地図[ちず]のどこにほころびがありましたか。",
+    "benar": "当時[とうじ]まだなかった灯台[とうだい]が描[か]かれていた。",
+    "salah": [
+     "字[じ]が下手[へた]だった。",
+     "港[みなと]の位置[いち]が違[ちが]っていた。",
+     "日付[ひづけ]がなかった。"
+    ],
+    "kenapa": "Mercusuar baru dibangun 1871, padahal petanya \"1692\".",
+    "bukti": [
+     5,
+     6
+    ]
+   },
+   {
+    "baris": 6,
+    "kata": "ボロを出[だ]した",
+    "kecoh": [
+     "ボールを出[だ]した",
+     "ボロを着[き]た",
+     "風呂[ふろ]を出[で]た"
+    ],
+    "kenapa": "ボロを出す = memperlihatkan kain lusuh, artinya ketahuan."
+   },
+   {
+    "tanya": "地図[ちず]を作[つく]ったのはたぶん誰[だれ]ですか。",
+    "benar": "モチ",
+    "salah": [
+     "黒田[くろだ]先生[せんせい]",
+     "倉庫[そうこ]の管理人[かんりにん]",
+     "カイト"
+    ],
+    "kenapa": "Mochi: \"若かったし、ものすごく暇だったんだよ\".",
+    "bukti": [
+     10,
+     10
+    ]
+   }
+  ]
+ },
+ {
+  "nomor": 8,
+  "topik": "Antariksa & keputusan sulit",
+  "ringkas": "Siaran langsung peluncuran roket. Sebelas menit sebelum lepas landas, ada yang janggal.",
+  "latar": "observatorium",
+  "judul": "打[う]ち上[あ]げの窓[まど]",
+  "level": "N1",
+  "baris": [
+   {
+    "arti": "Selamat malam, pendengar! Kami siaran langsung dari observatorium, roketnya dijadwalkan lepas landas sebelas menit lagi!",
+    "raut": "senang",
+    "siapa": "sora",
+    "teks": "リスナーの皆[みな]さん、こんばんは！天文台[てんもんだい]から生中継[なまちゅうけい]でお届[とど]けしています。ロケットはあと十一分[じゅういっぷん]で打[う]ち上[あ]げの予定[よてい]です！"
+   },
+   {
+    "arti": "Jangan terlalu pasti, Sora. Salah satu sensor tekanan menunjukkan angka yang tidak menentu.",
+    "raut": "keringat",
+    "siapa": "kaito",
+    "teks": "断言[だんげん]は控[ひか]えろ、ソラ。圧力[あつりょく]センサーの一[ひと]つが不安定[ふあんてい]な値[あたい]を示[しめ]してる。"
+   },
+   {
+    "arti": "Tangki bahan bakarnya, atau sensornya yang rusak?",
+    "raut": "kaget",
+    "siapa": "sora",
+    "teks": "燃料[ねんりょう]タンクの問題[もんだい]？それともセンサー自体[じたい]の不具合[ふぐあい]？"
+   },
+   {
+    "arti": "Itulah dilemanya. Tiga sensor lain stabil sempurna, yang mengarah ke sensor rusak.",
+    "raut": "biasa",
+    "siapa": "kaito",
+    "teks": "そこがジレンマなんだ。ほかの三[みっ]つは完全[かんぜん]に安定[あんてい]してるから、センサーの故障[こしょう]が疑[うたが]われる。"
+   },
+   {
+    "arti": "Tapi kalau peluncuran malam ini dibatalkan, jendela berikutnya baru terbuka dua puluh enam bulan lagi.",
+    "raut": "biasa",
+    "siapa": "hana",
+    "teks": "でも今夜[こんや]打[う]ち上[あ]げを中止[ちゅうし]したら、次[つぎ]のチャンスは二十六[にじゅうろっ]か月後[げつご]まで来[こ]ないのよ。"
+   },
+   {
+    "arti": "Dan justru saat itulah orang mengambil jalan pintas. Makin besar tekanan untuk lanjut, makin skeptis kita seharusnya.",
+    "raut": "tekad",
+    "siapa": "kuroda",
+    "teks": "そして、まさにそういう時[とき]に人[ひと]は手[て]を抜[ぬ]くのです。先[さき]へ進[すす]めという圧力[あつりょく]が強[つよ]いほど、疑[うたが]ってかかるべきです。"
+   },
+   {
+    "arti": "Tunggu, mereka membatalkannya! Direkturnya bilang lebih baik terlambat daripada menyesal.",
+    "raut": "kaget",
+    "siapa": "hana",
+    "teks": "待[ま]って、中止[ちゅうし]になった！責任者[せきにんしゃ]は、後悔[こうかい]するより遅[おく]れるほうがいいって。"
+   },
+   {
+    "arti": "Dan dia benar. Mereka baru menemukan retak rambut di katupnya. Seandainya diluncurkan, akibatnya akan dahsyat.",
+    "raut": "kaget",
+    "siapa": "kaito",
+    "teks": "その判断[はんだん]は正[ただ]しかった。バルブに髪[かみ]の毛[け]ほどの亀裂[きれつ]が見[み]つかったんだ。打[う]ち上[あ]げていたら、大惨事[だいさんじ]になっていた。"
+   },
+   {
+    "arti": "Pendengar, malam ini kalian tidak mendengar roket. Yang baru kalian dengar jauh lebih langka: orang yang cukup berani berkata tidak.",
+    "raut": "tekad",
+    "siapa": "sora",
+    "teks": "リスナーの皆[みな]さん、今夜[こんや]ロケットの音[おと]は聞[き]こえません。でも今[いま]聞[き]いたのは、もっと珍[めずら]しいもの。やめると言[い]える勇気[ゆうき]です。"
+   },
+   {
+    "arti": "Indah sekali kata-katanya. Kamu mengarangnya spontan?",
+    "raut": "senang",
+    "siapa": "hana",
+    "teks": "素敵[すてき]な言[い]い回[まわ]しね。とっさに思[おも]いついたの？"
+   },
+   {
+    "arti": "Tentu saja. Nah, tolong ada yang bantu aku mengisi sebelas menit berikutnya?",
+    "raut": "sombong",
+    "siapa": "sora",
+    "teks": "もちろん。さて、誰[だれ]か残[のこ]りの十一分[じゅういっぷん]を埋[う]めるのを手伝[てつだ]ってくれない？"
+   }
+  ],
+  "kosakata": [
+   [
+    "生中継[なまちゅうけい]",
+    "siaran langsung"
+   ],
+   [
+    "断言[だんげん]",
+    "memastikan, menyatakan dengan tegas"
+   ],
+   [
+    "不具合[ふぐあい]",
+    "kerusakan, tidak beres"
+   ],
+   [
+    "手[て]を抜[ぬ]く",
+    "mengambil jalan pintas"
+   ],
+   [
+    "亀裂[きれつ]",
+    "retakan"
+   ],
+   [
+    "大惨事[だいさんじ]",
+    "bencana besar"
+   ],
+   [
+    "とっさに",
+    "spontan, seketika"
+   ]
+  ],
+  "soal": [
+   {
+    "tanya": "センサーの故障[こしょう]が疑[うたが]われるのはなぜですか。",
+    "benar": "ほかの三[みっ]つのセンサーが安定[あんてい]しているから。",
+    "salah": [
+     "昨日[きのう]取[と]り付[つ]けたばかりだから。",
+     "燃料[ねんりょう]タンクが空[から]だから。",
+     "二十六[にじゅうろっ]か月前[げつまえ]にも起[お]きたから。"
+    ],
+    "kenapa": "\"ほかの三つは完全に安定してる\".",
+    "bukti": [
+     3,
+     3
+    ]
+   },
+   {
+    "tanya": "打[う]ち上[あ]げを急[いそ]ぐ圧力[あつりょく]があるのはなぜですか。",
+    "benar": "次[つぎ]の機会[きかい]が二年[にねん]以上[いじょう]先[さき]だから。",
+    "salah": [
+     "リスナーが待[ま]ちくたびれたから。",
+     "ライバルがもうすぐ打[う]ち上[あ]げるから。",
+     "燃料[ねんりょう]が明日[あした]の朝[あさ]に切[き]れるから。"
+    ],
+    "kenapa": "Kesempatan berikutnya 26 bulan lagi, lebih dari dua tahun.",
+    "bukti": [
+     4,
+     4
+    ]
+   },
+   {
+    "baris": 5,
+    "kata": "手[て]を抜[ぬ]く",
+    "kecoh": [
+     "手[て]を引[ひ]く",
+     "手[て]を拭[ふ]く",
+     "手[て]を振[ふ]る"
+    ],
+    "kenapa": "手を抜く = bekerja asal-asalan, mengambil jalan pintas."
+   },
+   {
+    "baris": 7,
+    "kata": "亀裂[きれつ]",
+    "kecoh": [
+     "規律[きりつ]",
+     "起立[きりつ]",
+     "切[き]れ端[はし]"
+    ],
+    "kenapa": "亀裂 (kiretsu) = retakan."
+   },
+   {
+    "tanya": "「打[う]ち上[あ]げていたら、大惨事[だいさんじ]になっていた」。実際[じっさい]はどうなりましたか。",
+    "benar": "打[う]ち上[あ]げず、惨事[さんじ]を避[さ]けられた。",
+    "salah": [
+     "打[う]ち上[あ]げて、大惨事[だいさんじ]になった。",
+     "打[う]ち上[あ]げは大成功[だいせいこう]だった。",
+     "今夜[こんや]遅[おそ]くに打[う]ち上[あ]げる。"
+    ],
+    "kenapa": "\"〜ていたら、〜ていた\" berandai-andai, kebalikan kenyataan: peluncuran dibatalkan.",
+    "bukti": [
+     6,
+     7
+    ]
+   },
+   {
+    "tanya": "ソラは放送[ほうそう]で何[なに]をたたえましたか。",
+    "benar": "中止[ちゅうし]を決[き]める勇気[ゆうき]",
+    "salah": [
+     "ロケットの速[はや]さ",
+     "リスナーの忠誠心[ちゅうせいしん]",
+     "センサーの正確[せいかく]さ"
+    ],
+    "kenapa": "\"やめると言える勇気\" = keberanian berkata tidak.",
+    "bukti": [
+     8,
+     8
+    ]
+   }
+  ]
+ }
+]

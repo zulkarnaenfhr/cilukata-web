@@ -580,3 +580,26 @@ describe('semua jenis soal di materi punya tampilan', () => {
     }
   }, 600_000);
 });
+
+describe('soal dengar beranimasi', () => {
+  const dengar: Exercise = { type: 'listen', key: 'zh:d1', audio: '爸爸', options: ['ayah', 'ibu'] };
+  const bicara = (akar: HTMLElement): string | null | undefined => akar.querySelector('.penyiar .tokoh')?.getAttribute('data-bicara');
+
+  it('penyiar menggerakkan mulut selama suara berbunyi, baik otomatis maupun dari tombol', () => {
+    vi.useFakeTimers();
+    const sesi = sesiUji();
+    const { container } = render(<SoalView soal={dengar} session={sesi} ubahDraf={() => {}} diperiksa={false} />);
+    expect(bicara(container)).toBe('tidak');
+    act(() => { vi.advanceTimersByTime(400); });
+    expect(sesi.suara.catatan).toContain('auto:爸爸');
+    expect(bicara(container)).toBe('ya');
+    act(() => sesi.suara.selesaiBicara());
+    expect(bicara(container)).toBe('tidak');
+    ketuk(container.querySelector('.tombol-suara'));
+    expect(bicara(container)).toBe('ya');
+    // Browser yang tidak pernah memberi tahu "selesai": mulut tetap berhenti sendiri.
+    act(() => { vi.advanceTimersByTime(20_000); });
+    expect(bicara(container)).toBe('tidak');
+    vi.useRealTimers();
+  });
+});
