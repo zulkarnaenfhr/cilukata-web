@@ -341,7 +341,7 @@ describe('soal bicara dengan pengenalan ucapan', () => {
     expect(pengenal.mulai).toEqual(['zh-CN']);
     expect(sesi.suara.catatan).toContain('stop');
     expect(akar.querySelector('.tombol-mik')?.textContent).toBe('Selesai bicara');
-    expect(akar.querySelector('.bicara__sementara')?.textContent).toBe('Mendengarkan...');
+    expect(akar.querySelector('.bicara__sementara')?.textContent).toBe('Mendengarkan... ketuk mikrofon kalau sudah selesai');
     await act(async () => { pengenal.teksSementara('你好'); });
     expect(akar.querySelector('.bicara__sementara')?.textContent).toBe('你好');
     klik(akar, 'Selesai bicara');

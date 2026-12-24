@@ -1,6 +1,6 @@
 // Tes pengenalan ucapan browser dengan mesin palsu: hasil, alternatif, izin ditolak, galat, dan pembatalan.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { JEDA_DIAM, MAKS_REKAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, kumpulkanUcapan, pembuatMesinBrowser, type MesinPengenal, type PeristiwaHasil } from './recognition.service';
+import { MAKS_REKAM, RecognitionService, TUNGGU_SELESAI, kumpulkanUcapan, pembuatMesinBrowser, type MesinPengenal, type PeristiwaHasil } from './recognition.service';
 
 /** Mesin palsu yang bisa digerakkan tes. */
 class MesinPalsu implements MesinPengenal {
@@ -104,14 +104,16 @@ describe('RecognitionService', () => {
     expect((await sesi.hasil).status).toBe('ok');
   });
 
-  it('tanpa suara: tidakAda (galat no-speech atau berakhir kosong)', async () => {
+  it('tanpa suara lalu pelajar mengetuk selesai: tidakAda (galat no-speech atau berakhir kosong)', async () => {
     const a = buat();
     const sa = a.layanan.listen('zh-CN');
+    sa.stop();
     a.mesin.onerror?.({ error: 'no-speech' });
     a.mesin.onend?.();
     expect(await sa.hasil).toEqual({ status: 'tidakAda' });
     const b = buat();
     const sb = b.layanan.listen('zh-CN');
+    sb.stop();
     b.mesin.onend?.();
     expect(await sb.hasil).toEqual({ status: 'tidakAda' });
   });
@@ -226,25 +228,11 @@ describe('RecognitionService: mesin yang diam (Safari dan iPhone)', () => {
   beforeEach(() => { vi.useFakeTimers(); });
   afterEach(() => { vi.useRealTimers(); });
 
-  it('pelajar selesai bicara tetapi mesin tidak berhenti sendiri: dihentikan, lalu hasilnya tetap dipakai', async () => {
-    const { layanan, mesin } = buat();
-    const sesi = layanan.listen('zh-CN');
-    mesin.hasil(['你好']);
-    vi.advanceTimersByTime(JEDA_DIAM);
-    expect(mesin.dihentikan).toBe(1);
-    // onend tidak pernah datang.
-    vi.advanceTimersByTime(TUNGGU_SELESAI);
-    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好'] });
-    expect(mesin.dibatalkan).toBe(1);
-  });
-
-  it('hasil yang terus datang menunda penghentian', () => {
+  it.each(['sesudah bicara', 'belum bicara'])('diam lama %s tidak menghentikan: hanya ketukan pelajar', (keadaan) => {
     const { layanan, mesin } = buat();
     layanan.listen('zh-CN');
-    mesin.hasil(['你']);
-    vi.advanceTimersByTime(JEDA_DIAM - 1);
-    mesin.hasil(['你好']);
-    vi.advanceTimersByTime(JEDA_DIAM - 1);
+    if (keadaan === 'sesudah bicara') mesin.hasil(['你好']);
+    vi.advanceTimersByTime(60000);
     expect(mesin.dihentikan).toBe(0);
   });
 
@@ -257,37 +245,12 @@ describe('RecognitionService: mesin yang diam (Safari dan iPhone)', () => {
     expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['谢谢'] });
   });
 
-  it('mesin tidak memberi apa pun: berakhir "tidakAda", bukan menggantung', async () => {
+  it('lupa diketuk dan mesin tidak memberi apa pun: batas pengaman, berakhir "tidakAda"', async () => {
     const { layanan, mesin } = buat();
     const sesi = layanan.listen('zh-CN');
-    vi.advanceTimersByTime(TUNGGU_BICARA + TUNGGU_SELESAI);
+    vi.advanceTimersByTime(MAKS_REKAM + TUNGGU_SELESAI);
     expect(await sesi.hasil).toEqual({ status: 'tidakAda' });
     expect(mesin.dihentikan).toBe(1);
-  });
-
-  it('mesin membatalkan sendiri sesudah mendengar sesuatu: ucapan tidak dibuang', async () => {
-    const { layanan, mesin } = buat();
-    const sesi = layanan.listen('zh-CN');
-    mesin.hasil(['你好']);
-    mesin.onerror?.({ error: 'aborted' });
-    mesin.onend?.();
-    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好'] });
-  });
-
-  it('mesin membatalkan sendiri tanpa mendengar apa pun: dilaporkan, bukan diam', async () => {
-    const { layanan, mesin } = buat();
-    const sesi = layanan.listen('zh-CN');
-    mesin.onerror?.({ error: 'aborted' });
-    mesin.onend?.();
-    expect(await sesi.hasil).toEqual({ status: 'tidakAda' });
-  });
-
-  it('mesin mengulang teks yang sama terus-menerus: tetap ditutup', async () => {
-    const { layanan, mesin } = buat();
-    const sesi = layanan.listen('zh-CN');
-    for (let i = 0; i < 6; i++) { mesin.hasil(['你好']); vi.advanceTimersByTime(500); }
-    vi.advanceTimersByTime(TUNGGU_SELESAI);
-    expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['你好'] });
   });
 
   it('hasil yang datang sesudah diminta berhenti tidak menunda penutupan', async () => {
@@ -325,21 +288,22 @@ describe('RecognitionService: batas lama merekam', () => {
     const { layanan, mesin } = buat();
     const sesi = layanan.listen('zh-CN');
     const kalimat = '我叫安迪今年十二岁住在雅加达喜欢看书画画';
-    // Teks bertambah tiap 1,5 detik, lebih cepat daripada jeda diam, selama 30 detik.
-    for (let i = 1; i <= 20; i++) { mesin.hasil([kalimat.slice(0, i)]); vi.advanceTimersByTime(1500); }
+    // Teks bertambah tiap 1,5 detik, lebih cepat daripada batas pengaman, lebih dari dua menit.
+    for (let i = 1; i <= 90; i++) { mesin.hasil([kalimat.slice(0, i)]); vi.advanceTimersByTime(1500); }
     expect(mesin.dihentikan).toBe(1);
     const hasil = await sesi.hasil;
     expect(hasil.status).toBe('ok');
-    // Yang dikirim adalah yang sudah terdengar sampai batas (20 detik + tenggang selesai).
+    // Yang dikirim adalah yang sudah terdengar sampai batas (batas pengaman + tenggang selesai).
     expect(hasil.status === 'ok' && hasil.heard[0]!.length).toBeGreaterThanOrEqual(13);
   });
 
-  it('batas lama merekam sekitar 20 detik, dan timernya ikut dibersihkan sesudah sesi selesai', async () => {
-    expect(MAKS_REKAM).toBe(20000);
+  it('batas pengaman dua menit, dan timernya ikut dibersihkan sesudah sesi selesai', async () => {
+    expect(MAKS_REKAM).toBe(120000);
     const mesin = new MesinPalsu();
     // Tanpa catatan perangkat: penyimpanan jsdom punya pewaktu sendiri yang mengganggu hitungan.
     const layanan = new RecognitionService(() => mesin, () => {});
     const sesi = layanan.listen('zh-CN');
+    sesi.stop();
     mesin.onend?.();
     await sesi.hasil;
     expect(vi.getTimerCount()).toBe(0);
@@ -391,27 +355,23 @@ describe('RecognitionService: pelajar belum selesai bicara tetapi mesin berhenti
     expect(semua[0]!.dibatalkan).toBe(1);
     semua[1]!.hasil([lanjutan]);
     expect(sementara.at(-1)).toBe(utuh);
-    vi.advanceTimersByTime(JEDA_DIAM);
+    sesi.stop();
     semua[1]!.onend?.();
     expect(await sesi.hasil).toEqual({ status: 'ok', heard: [utuh] });
     expect(semua).toHaveLength(2);
   });
 
-  it('jeda berpikir 2,5 detik di tengah kalimat tidak menghentikan', () => {
+  it.each([['no-speech', '我叫'], ['aborted', '我叫'], ['no-speech', ''], ['', '']])('mesin berhenti sendiri (%s, terdengar "%s"): tetap mendengarkan sampai diketuk', async (galat, ucapan) => {
     const { layanan, semua } = buatBeruntun();
-    layanan.listen('zh-CN');
-    semua[0]!.hasil(['我叫']);
-    vi.advanceTimersByTime(2500);
-    expect(semua[0]!.dihentikan).toBe(0);
-  });
-
-  it('berhenti karena diam (no-speech) sesudah mendengar sesuatu juga dilanjutkan', () => {
-    const { layanan, semua } = buatBeruntun();
-    layanan.listen('zh-CN');
-    semua[0]!.hasil(['我叫']);
-    semua[0]!.onerror?.({ error: 'no-speech' });
+    const sesi = layanan.listen('zh-CN');
+    if (ucapan) semua[0]!.hasil([ucapan]);
+    if (galat) semua[0]!.onerror?.({ error: galat });
     semua[0]!.onend?.();
     expect(semua).toHaveLength(2);
+    semua[1]!.hasil(['安迪']);
+    sesi.stop();
+    semua[1]!.onend?.();
+    expect(await sesi.hasil).toEqual({ status: 'ok', heard: [`${ucapan}安迪`] });
   });
 
   it.each(['gagal dimulai', 'ditolak'])('lanjutan %s: yang sudah terdengar tetap dikirim dan mikrofon tidak dianggap ditolak', async (cara) => {
@@ -428,8 +388,8 @@ describe('RecognitionService: pelajar belum selesai bicara tetapi mesin berhenti
     const { layanan, semua } = buatBeruntun();
     const sesi = layanan.listen('zh-CN');
     semua[0]!.hasil(['我叫']);
-    for (let i = 0; i < 40; i++) semua.at(-1)!.onend?.();
-    expect(semua.length).toBeLessThanOrEqual(11);
+    for (let i = 0; i < 100; i++) semua.at(-1)!.onend?.();
+    expect(semua.length).toBeLessThanOrEqual(41);
     expect(await sesi.hasil).toEqual({ status: 'ok', heard: ['我叫'] });
   });
 });

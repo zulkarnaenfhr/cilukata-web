@@ -6,7 +6,7 @@ import { act } from '@testing-library/react';
 import { bukaAlamat, ketuk, majuWaktu, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { sesiUji } from '@base/helper/testing/sesi.testing';
 import { tulisanJepang } from '@base/helper/util/furigana.util';
-import { JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
+import { RecognitionService, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
 import { LAMA_PIKIR } from './telepon.hook';
 
 beforeEach(() => { vi.useFakeTimers(); });
@@ -78,9 +78,10 @@ describe('Video Call Jepang dengan pengenal ucapan asli (Safari)', () => {
       expect(m.lang).toBe('ja-JP');
       expect(m.dimulai).toBe(1);
 
-      // Pelajar bicara, lalu diam. Safari tidak mengirim onend setelah stop.
+      // Pelajar bicara, lalu mengetuk selesai. Safari tidak mengirim onend setelah stop.
       act(() => { m.bicara(tulisanJepang(kalimat)); });
-      majuWaktu(JEDA_DIAM);
+      majuWaktu(1000);
+      ketuk(akar.querySelector('.tombol-mik'));
       expect(m.dihentikan).toBe(1);
       majuWaktu(TUNGGU_SELESAI);
       await mikrotask();
@@ -104,7 +105,8 @@ describe('Video Call Jepang dengan pengenal ucapan asli (Safari)', () => {
 
     ketuk(akar.querySelector('.tombol-mik'));
     act(() => { mesin[0]!.bicara('はい、わかりました'); });
-    majuWaktu(JEDA_DIAM);
+    majuWaktu(1000);
+    ketuk(akar.querySelector('.tombol-mik'));
     majuWaktu(TUNGGU_SELESAI);
     await mikrotask();
     majuWaktu(LAMA_PIKIR);
@@ -120,7 +122,8 @@ describe('Video Call Jepang dengan pengenal ucapan asli (Safari)', () => {
     act(() => { sesi.suara.selesaiBicara(); });
 
     ketuk(akar.querySelector('.tombol-mik'));
-    majuWaktu(TUNGGU_BICARA);
+    majuWaktu(10000);
+    ketuk(akar.querySelector('.tombol-mik'));
     majuWaktu(TUNGGU_SELESAI);
     await mikrotask();
 

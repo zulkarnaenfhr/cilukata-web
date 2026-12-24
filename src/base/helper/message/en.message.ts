@@ -191,7 +191,7 @@ export const PESAN_EN = {
   'bicara.mulai': 'Tap to speak',
   'bicara.selesai': "I'm done speaking",
   'bicara.ulangi': 'Again',
-  'bicara.mendengarkan': 'Listening...',
+  'bicara.mendengarkan': 'Listening... tap the mic when you are done',
   'bicara.tunggu': 'Wait...',
   'bicara.terdengar': 'I heard: {teks}',
   'bicara.tidakAda': "I didn't hear anything yet. Try again, closer to the microphone.",

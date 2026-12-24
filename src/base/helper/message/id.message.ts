@@ -195,7 +195,7 @@ export const PESAN = {
   'bicara.mulai': 'Ketuk untuk bicara',
   'bicara.selesai': 'Selesai bicara',
   'bicara.ulangi': 'Ulangi',
-  'bicara.mendengarkan': 'Mendengarkan...',
+  'bicara.mendengarkan': 'Mendengarkan... ketuk mikrofon kalau sudah selesai',
   'bicara.tunggu': 'Tunggu...',
   'bicara.terdengar': 'Terdengar: {teks}',
   'bicara.tidakAda': 'Belum ada suara yang tertangkap. Coba lagi, lebih dekat ke mikrofon.',

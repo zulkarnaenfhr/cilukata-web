@@ -39,19 +39,18 @@ export function pembuatMesinBrowser(win: Window = window): PembuatMesin | null {
   return Ctor ? () => new Ctor() : null;
 }
 
-/** Lama menunggu ucapan pertama sebelum mesin dihentikan (md). */
-export const TUNGGU_BICARA = 10000;
-/** Diam selama ini sesudah ucapan terakhir berarti pelajar sudah selesai bicara (md). Pelajar sering berpikir di tengah kalimat. */
-export const JEDA_DIAM = 3000;
-/** Paling banyak mesin dinyalakan lagi dalam satu giliran, kalau ia berhenti duluan. */
-const MAKS_LANJUT = 8;
+/** Paling banyak mesin dinyalakan lagi dalam satu giliran, kalau ia berhenti duluan (pengaman putaran tanpa henti). */
+const MAKS_LANJUT = 40;
 /** Lama menunggu `onend` sesudah mesin diminta berhenti (md). */
 export const TUNGGU_SELESAI = 2000;
 /** Sesudah `onstart`, selama ini menunggu `onaudiostart` sebelum mesin dianggap siap juga (md). */
 export const CADANGAN_SIAP = 1000;
 
-/** Paling lama satu kali merekam (md), walaupun teksnya terus bertambah. Sesudah itu yang sudah terdengar dikirim. */
-export const MAKS_REKAM = 20000;
+/**
+ * Yang menghentikan rekaman adalah ketukan pelajar, bukan diam: orang yang sedang berpikir belum selesai.
+ * Ini hanya pengaman kalau lupa diketuk (md). Sesudah itu yang sudah terdengar dikirim.
+ */
+export const MAKS_REKAM = 120000;
 
 /** Kunci catatan kejadian mikrofon di perangkat (dibaca `public/cek-mikrofon.html`). */
 export const KUNCI_CATATAN = 'cilukata.catatan-mik';
@@ -214,8 +213,6 @@ export class RecognitionService implements RecognitionPort {
       didengar = baru;
       tandaiSiap();
       if (!sebelum) this.catat('ada ucapan');
-      // Safari bisa mengirim teks yang sama berulang kali; hanya teks yang berubah yang berarti masih bicara.
-      if (!berhenti && utama !== sebelum) jadwalkan(JEDA_DIAM, hentikan);
       onSementara?.(utama);
     };
     const galatMasuk = (e: PeristiwaGalat): void => {
@@ -229,7 +226,7 @@ export class RecognitionService implements RecognitionPort {
     };
     const pasang = (): void => {
       mesin.lang = bahasa;
-      // Jangan berhenti di jeda pertama: kapan selesai ditentukan `JEDA_DIAM` atau ketukan pelajar.
+      // Jangan berhenti di jeda pertama: yang mengakhiri adalah ketukan pelajar.
       mesin.continuous = true;
       mesin.interimResults = true;
       mesin.maxAlternatives = 5;
@@ -252,7 +249,7 @@ export class RecognitionService implements RecognitionPort {
       copot();
       try { mesin.abort(); } catch { /* sudah berhenti */ }
       // Bahasa Inggris memisahkan kata dengan spasi; Mandarin dan Jepang tidak.
-      sebelumnya = [[{ transcript: `${didengar[0]}${/^(zh|ja)/.test(bahasa) ? '' : ' '}` }]];
+      if (didengar.length > 0) sebelumnya = [[{ transcript: `${didengar[0]}${/^(zh|ja)/.test(bahasa) ? '' : ' '}` }]];
       galat = null;
       try {
         mesin = this.buat!();
@@ -262,7 +259,8 @@ export class RecognitionService implements RecognitionPort {
       } catch { return false; }
     };
     const mesinBerhenti = (): void => {
-      const belumSelesai = !berhenti && didengar.length > 0 && (!galat || galat.status === 'tidakAda');
+      // Galat sungguhan (izin, jaringan, mikrofon) tidak diulang; diam dan "aborted" dari mesin diulang.
+      const belumSelesai = !berhenti && (!galat || galat.status === 'tidakAda' || galat.status === 'batal');
       if (belumSelesai && lanjutanKe < MAKS_LANJUT && lanjutkan()) return;
       tutup();
     };
@@ -275,7 +273,6 @@ export class RecognitionService implements RecognitionPort {
       selesai({ status: 'batal' });
     };
     this.buang = batalkan;
-    jadwalkan(TUNGGU_BICARA, hentikan);
     batas = setTimeout(hentikan, MAKS_REKAM);
     this.catat(`mulai ${bahasa}`);
     // Suara tokoh yang masih jalan (atau macet di iPhone) dipotong; `cancel` hanya bila memang sedang bicara.

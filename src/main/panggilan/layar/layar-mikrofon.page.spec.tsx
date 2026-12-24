@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act } from '@testing-library/react';
 import { bukaAlamat, ketuk, klik, majuWaktu, tutupSemua } from '@base/helper/testing/main-soal.testing';
 import { sesiUji } from '@base/helper/testing/sesi.testing';
-import { CADANGAN_SIAP, JEDA_DIAM, RecognitionService, TUNGGU_BICARA, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
+import { CADANGAN_SIAP, RecognitionService, TUNGGU_SELESAI, type MesinPengenal, type PeristiwaHasil } from '@service/recognition.service';
 import { LAMA_PIKIR } from './telepon.hook';
 
 beforeEach(() => { vi.useFakeTimers(); });
@@ -64,9 +64,11 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
       const m = mesin[giliran - 1]!;
       expect(m.dimulai).toBe(1);
 
-      // Pelajar bicara, lalu diam. Safari tidak mengirim onend setelah stop.
+      // Pelajar bicara, berpikir lama (mikrofon tetap mendengar), lalu mengetuk. Safari tidak mengirim onend setelah stop.
       act(() => { m.bicara(contoh); });
-      majuWaktu(JEDA_DIAM);
+      majuWaktu(10000);
+      expect(m.dihentikan).toBe(0);
+      ketuk(akar.querySelector('.tombol-mik'));
       expect(m.dihentikan).toBe(1);
       majuWaktu(TUNGGU_SELESAI);
       await mikrotask();
@@ -94,7 +96,8 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     act(() => { sesi.suara.selesaiBicara(); });
 
     ketuk(akar.querySelector('.tombol-mik'));
-    majuWaktu(TUNGGU_BICARA);
+    majuWaktu(10000);
+    ketuk(akar.querySelector('.tombol-mik'));
     majuWaktu(TUNGGU_SELESAI);
     await mikrotask();
 
@@ -141,7 +144,8 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     // Pemberitahuan suara yang datang terlambat (dan perkiraan lama bacaan) tidak mengganggu giliran ini.
     act(() => { sesi.suara.selesaiBicara(); });
     act(() => { mesin[0]!.bicara(contoh); });
-    majuWaktu(JEDA_DIAM);
+    majuWaktu(1000);
+    ketuk(akar.querySelector('.tombol-mik'));
     majuWaktu(TUNGGU_SELESAI);
     await mikrotask();
     majuWaktu(LAMA_PIKIR);
@@ -200,9 +204,11 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     const akar = await mulaiRekam();
     expect(status(akar)).toBe('Tunggu...');
     act(() => { mesin[0]!.onaudiostart?.(); });
-    expect(status(akar)).toBe('Mendengarkan...');
+    expect(status(akar)).toBe('Mendengarkan... ketuk mikrofon kalau sudah selesai');
     // Giliran berikutnya menunggu lagi.
-    act(() => { mesin[0]!.onend?.(); });
+    majuWaktu(1000);
+    ketuk(akar.querySelector('.tombol-mik'));
+    majuWaktu(TUNGGU_SELESAI);
     await mikrotask();
     ketuk(akar.querySelector('.tombol-mik'));
     expect(status(akar)).toBe('Tunggu...');
@@ -213,6 +219,6 @@ describe('Video Call dengan pengenal ucapan asli (Safari)', () => {
     act(() => { mesin[0]!.onstart?.(); });
     expect(status(akar)).toBe('Tunggu...');
     majuWaktu(CADANGAN_SIAP);
-    expect(status(akar)).toBe('Mendengarkan...');
+    expect(status(akar)).toBe('Mendengarkan... ketuk mikrofon kalau sudah selesai');
   });
 });
