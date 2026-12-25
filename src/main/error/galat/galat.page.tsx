@@ -1,5 +1,6 @@
 // Halaman saat memuat atau menggambar halaman lain gagal (mis. materi tidak bisa dimuat).
-import { Tombol, PanggungDesa, TokohDesa } from '@base/components/atoms';
+import { Tombol } from '@base/components/atoms';
+import { LayarPesan } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import { useHalaman } from '@base/hooks';
 import { pesan } from '@base/helper/message/id.message';
@@ -23,11 +24,10 @@ export function GalatPage({ galat, onCobaLagi }: { galat: unknown; onCobaLagi: (
   const teks = galat instanceof TypeError && GALAT_JARINGAN.test(mentah) ? pesan('galat.jaringan') : rincian(mentah);
   return (
     <TataLetakSatuKolom tengah akarRef={akar}>
-      <PanggungDesa tempat="taman" kelas="panggung-desa--pesan"><TokohDesa nama="monyet" ukuran={112} /></PanggungDesa>
-      <h1 tabIndex={-1}>{pesan('galat.judul')}</h1>
-      <p>{pesan('galat.isi')}</p>
-      <p className="teks-kedua">{teks}</p>
-      <Tombol onKlik={onCobaLagi}>{pesan('galat.cobaLagi')}</Tombol>
+      <LayarPesan tokoh="monyet" judul={pesan('galat.judul')} isi={pesan('galat.isi')}>
+        <p className="teks-kedua">{teks}</p>
+        <Tombol onKlik={onCobaLagi}>{pesan('galat.cobaLagi')}</Tombol>
+      </LayarPesan>
     </TataLetakSatuKolom>
   );
 }

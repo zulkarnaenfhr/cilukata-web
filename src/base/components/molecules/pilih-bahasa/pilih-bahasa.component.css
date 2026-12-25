@@ -1,0 +1,4 @@
+/* Gaya komponen pilih-bahasa: pil berisi pilihan bawaan browser. */
+.pil.pil--pilih { position: relative; padding: 0; margin-left: auto; }
+.pil--pilih select { appearance: none; min-height: 44px; padding: 0 34px 0 16px; border: 0; border-radius: 22px; background: transparent; color: var(--teks); font-size: 13px; font-weight: 700; }
+.pil--pilih > :not(select) { position: absolute; right: 12px; top: 0; bottom: 0; margin: auto 0; height: 14px; transform: rotate(-90deg); pointer-events: none; }

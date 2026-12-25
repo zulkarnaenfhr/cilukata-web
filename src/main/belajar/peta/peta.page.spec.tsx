@@ -52,8 +52,7 @@ describe('Peta belajar', () => {
     expect(within(akar).getByRole('navigation', { name: 'Menu utama' })).toBeTruthy();
     expect(within(akar).getByRole('link', { name: 'Belajar' }).getAttribute('aria-current')).toBe('page');
     expect(within(akar).getByRole('link', { name: 'Profil' }).getAttribute('href')).toBe('#/profil');
-    expect(within(akar).getByRole('img', { name: /target harian 0 dari 30 XP/ })).toBeTruthy();
-    expect(within(akar).getByRole('img', { name: 'Hari beruntun 0 hari' })).toBeTruthy();
+    expect(akar.querySelector('.beranda__angka')?.textContent).toBe('Hari ini 0 dari 30 XP0 hari beruntun');
     const sekarang = sesi.progress.currentLesson()!;
     ketuk(within(akar).getByRole('button', { name: `Lanjutkan pelajaran, ${sekarang.title}` }));
     expect(window.location.hash).toBe(`#/pelajaran/${encodeURIComponent(sekarang.id)}`);
@@ -121,7 +120,7 @@ describe('Peta belajar', () => {
     expect(panel.textContent).toContain('+5 XP');
     expect(panel.textContent).toContain('1×');
     expect(tombol(panel, 'Ulangi pelajaran')).toBeDefined();
-    expect((await buka(sesi)).akar.querySelector('.statistik')!.textContent).toContain('15');
+    expect((await buka(sesi)).akar.querySelector('.beranda__angka')!.textContent).toContain('15');
   });
 
   it('kartu terkunci: panel menyebut jumlah pelajaran sebelumnya, tanpa tombol Mulai; Esc menutup panel dan fokus kembali ke kartu', async () => {
@@ -173,17 +172,14 @@ describe('Peta belajar', () => {
 
   it('ganti bahasa: peta Inggris (364 pelajaran Mode Anak), pilihan tersimpan, tingkat CEFR tampil', async () => {
     const { akar, sesi } = await buka();
-    const inggris = screen.getByRole('button', { name: 'Inggris' });
-    expect(inggris.getAttribute('aria-pressed')).toBe('false');
-    ketuk(inggris);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Bahasa yang dipelajari' }), { target: { value: 'english' } });
     await tunggu(0);
     expect(sesi.progress.language).toBe('english');
     expect(jumlahPelajaran(akar)).toBe(364);
-    expect(akar.querySelector('.cincin__huruf')?.textContent).toBe('En');
+    expect((screen.getByRole('combobox') as HTMLSelectElement).value).toBe('english');
     const bagian = (await sesi.course()).sections[0]!;
     const b = await bukaAlamat(sesi, `/peta/${encodeURIComponent(bagian.id)}`);
     expect(b.akar.querySelector('.bagian__tingkat')?.textContent).toMatch(/^[ABC][12]$/);
-    expect(b.akar.querySelector('.bagian__hiasan')).toBeNull();
   });
 
   it('"Mulai dari bagian ini" di bagian bertingkat (Inggris): konfirmasi lalu pelajaran pertama bagian itu menjadi "Sekarang"', async () => {

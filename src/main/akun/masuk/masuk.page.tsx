@@ -1,7 +1,7 @@
 // Layar masuk yang wajib dilewati sebelum aplikasi terbuka: lewat Google, atau email dan kata sandi
 // (masuk, buat akun dengan kode email, lupa kata sandi).
-import { Panda, Peringatan, Tombol, PanggungDesa, TokohDesa } from '@base/components/atoms';
-import { PilihTampilan, TombolPasang } from '@base/components/molecules';
+import { Peringatan, Tombol, TokohDesa } from '@base/components/atoms';
+import { KepalaGambar, PilihTampilan, TombolPasang } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import { AkunError } from '@base/entity/akun.model';
 import { pesan } from '@base/helper/message/id.message';
@@ -71,11 +71,12 @@ export function MasukPage() {
   const perluSandi = tahap === 'masuk' || tahap === 'daftar' || tahap === 'sandiBaru';
 
   return (
-    <TataLetakSatuKolom tengah akarRef={akar} kelas="masuk">
+    <TataLetakSatuKolom akarRef={akar} kelas="masuk berlembar">
+      <KepalaGambar tempat="kota">
+        <TokohDesa nama="kelinci" ukuran={110} tunda={1} /><TokohDesa nama="panda" ukuran={140} /><TokohDesa nama="beruang" ukuran={110} tunda={2} />
+      </KepalaGambar>
+      <div className="lembar">
       <PilihTampilan bahasa={session.tampilan.bahasa} onPilih={(b) => session.tampilan.pilih(b)} />
-      <PanggungDesa tempat="taman" kelas="panggung-desa--pesan">
-        <TokohDesa nama="kura" ukuran={86} tunda={1} /><Panda ukuran={72} /><TokohDesa nama="kucing" ukuran={96} />
-      </PanggungDesa>
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan(JUDUL[tahap])}</h1>
       {tahap === 'masuk' || tahap === 'daftar' ? <p className="masuk__isi teks-kedua">{pesan('akun.masuk.isi')}</p> : null}
       {tahap === 'lupa' ? <p className="masuk__isi teks-kedua">{pesan('akun.lupa.isi')}</p> : null}
@@ -129,6 +130,7 @@ export function MasukPage() {
       <div className="masuk__bawah">
         <TombolPasang cara={pwa.caraPasang} pasang={pwa.pasang} />
         <p className="teks-kedua">{pesan('akun.privasi')} <a className="masuk__privasi" href={session.tampilan.bahasa === 'en' ? './privasi.html#english' : './privasi.html'}>{pesan('akun.privasi.tautan')}</a></p>
+      </div>
       </div>
     </TataLetakSatuKolom>
   );

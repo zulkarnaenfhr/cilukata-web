@@ -1,5 +1,5 @@
 /* Gaya tab Menulis. Warna hanya lewat variabel tema. */
-.bertab .tulis { gap: 14px; padding: 16px 16px 24px; }
+.tulis > .lembar { flex: 1; gap: 14px; }
 .tulis__legenda { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; font-size: 12px; font-weight: 600; color: var(--teks-kedua); }
 .tulis__legenda li { display: flex; align-items: center; gap: 5px; }
 .tulis__contoh { width: 16px; height: 16px; border: 1px solid var(--garis); border-radius: 4px; }

@@ -1,6 +1,6 @@
 // Halaman Buku kesalahan: daftar soal yang pernah salah dan latihan untuk 10 teratas. Padanan `MistakeBookView` iOS.
-import { Ikon, Kartu, Lencana, Panda, PenandaMemuat, TeksMarkdown, Tombol, PanggungDesa, TokohDesa } from '@base/components/atoms';
-import { TombolKembali } from '@base/components/molecules';
+import { Ikon, Kartu, Lencana, Panda, PenandaMemuat, TeksMarkdown, Tombol, TokohDesa } from '@base/components/atoms';
+import { TombolKembali, KepalaGambar } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course, Exercise } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
@@ -63,9 +63,9 @@ function DaftarBuku({ course, session, onLatihan }: { course: Course; session: R
   };
 
   return (
-    <TataLetakSatuKolom akarRef={akar} kelas="buku">
-      <div><TombolKembali cadangan={() => router.go('/peta')} /></div>
-      <PanggungDesa tempat="pustaka" kelas="panggung-desa--kepala"><TokohDesa nama="kura" ukuran={116} /></PanggungDesa>
+    <TataLetakSatuKolom akarRef={akar} kelas="buku berlembar">
+      <KepalaGambar tempat="pustaka" kembali={<TombolKembali bulat cadangan={() => router.go('/peta')} />}><TokohDesa nama="kura" ukuran={140} /></KepalaGambar>
+      <div className="lembar">
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan('buku.judul')}</h1>
       {daftar.length === 0 ? (
         <div className="buku__kosong"><Panda ukuran={96} suasana="senang" /><p>{pesan('buku.kosong')}</p></div>
@@ -80,6 +80,7 @@ function DaftarBuku({ course, session, onLatihan }: { course: Course; session: R
           </div>
         </>
       )}
+      </div>
     </TataLetakSatuKolom>
   );
 }

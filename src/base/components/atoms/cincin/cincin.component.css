@@ -1,6 +1,0 @@
-/* Gaya komponen cincin. Warna hanya lewat variabel tema. */
-.cincin { position: relative; width: 36px; height: 36px; flex: none; }
-.cincin svg { width: 36px; height: 36px; transform: rotate(-90deg); }
-.cincin__latar { stroke: var(--nonaktif); }
-.cincin__isi { stroke: var(--pilihan); }
-.cincin__huruf { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--huruf-hanzi); font-weight: 800; font-size: 15px; }

@@ -2,6 +2,9 @@
 .profil { display: flex; flex-direction: column; gap: 0; padding: 16px 16px 24px; }
 .profil__kolom { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .profil__kolom + .profil__kolom { margin-top: 20px; }
+.profil__utama { font-size: 25px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 14px; }
+.profil__bagian { padding-bottom: 20px; border-bottom: 1px solid var(--garis-muda); }
+.profil .judul { font-size: 16px; }
 .profil__bagian { display: flex; flex-direction: column; gap: 10px; }
 .profil__catatan { font-size: 14px; }
 .profil__kepala { display: flex; align-items: center; gap: 14px; }
@@ -25,7 +28,8 @@
 .kartu-nama__baris { display: flex; align-items: center; gap: 4px; }
 .kartu-nama__pinyin { font-size: 15px; font-weight: 600; color: var(--pilihan); }
 @media (min-width: 900px) {
-  .bertab .profil { max-width: 1000px; flex-direction: row; align-items: flex-start; gap: 32px; padding: 24px 24px 32px; }
+  .bertab .profil { max-width: 1000px; flex-direction: row; flex-wrap: wrap; align-content: flex-start; align-items: flex-start; column-gap: 32px; padding: 24px 24px 32px; }
+  .profil__utama { flex: 1 1 100%; }
   .profil__kolom { flex: 1; }
   .profil__kolom + .profil__kolom { margin-top: 0; }
 }

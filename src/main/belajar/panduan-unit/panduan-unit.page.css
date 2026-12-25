@@ -1,8 +1,10 @@
 /* Gaya halaman Panduan unit. */
-.panduan__bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; }
-.panduan__isi { display: flex; flex-direction: column; gap: 16px; padding: 0 16px 32px; }
-.panduan__spanduk { padding: 20px; border-radius: 20px; color: var(--putih); background: var(--warna-unit); display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
-.panduan__label { font-size: 14px; font-weight: 700; }
-.panduan__hiasan { font-family: var(--huruf-hanzi); font-weight: 900; font-size: 40px; opacity: 0.25; }
-.kartu-panduan { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.kartu-panduan h2 { font-family: var(--huruf-judul); font-size: 20px; font-weight: 800; }
+.panduan__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(18px + env(safe-area-inset-top)) 16px 8px; }
+.panduan__isi { display: flex; flex-direction: column; gap: 14px; padding: 8px 20px 18px; }
+.panduan__isi h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.4px; }
+.kartu.kartu-panduan { display: flex; flex-direction: column; gap: 8px; padding: 0; border: 0; border-radius: 0; background: none; }
+.kartu-panduan h2 { font-size: 16px; font-weight: 700; }
+.panduan .contoh { align-items: center; padding: 8px 0; border-bottom: 1px solid var(--garis-muda); border-radius: 0; background: none; }
+.panduan .contoh__teks { order: -1; }
+.panduan .contoh .tombol-suara { border: 1.5px solid var(--garis-muda); border-radius: 50%; background: var(--kartu); color: var(--teks); }
+.panduan .contoh__simpan { margin-left: 0; }

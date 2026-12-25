@@ -1,6 +1,6 @@
 // Halaman Kartu hafalan: ringkasan kata tersimpan, daftar, dan sesi mengulang berjadwal. Padanan `FlashcardsView` iOS.
-import { Ikon, Kartu as KartuKotak, Lencana, PenandaMemuat, Tombol } from '@base/components/atoms';
-import { LayarPesan, TombolKembali } from '@base/components/molecules';
+import { Ikon, Kartu as KartuKotak, Lencana, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
+import { LayarPesan, TombolKembali, KepalaGambar } from '@base/components/molecules';
 import { KartuUlang } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
@@ -26,6 +26,17 @@ interface Sesi {
   diulas: number;
   /** Naik tiap kartu, supaya kartu yang sama (diulang karena lupa) mulai tertutup lagi. */
   langkah: number;
+}
+
+/** Tanaman di pot: makin sering diingat makin tumbuh (tunas, daun, bunga). */
+function Pot({ tahap }: { tahap: 0 | 1 | 2 }) {
+  return (
+    <svg className="pot" width="60" height="54" viewBox="0 0 60 54" aria-hidden="true" focusable="false" data-tahap={tahap}>
+      <path className="pot__daun" d={['M30 46V34M30 38q-12-1-14-11q12-1 14 11', 'M30 46V22M30 36q-15-1-18-15q16-1 18 15M30 28q13-1 18-15q-16-1-18 15', 'M30 46V22M30 40q-13 0-17-11q13-2 17 11'][tahap]} />
+      {tahap === 2 ? <><circle className="pot__bunga" cx="30" cy="17" r="11" /><circle className="pot__putik" cx="30" cy="17" r="4.5" /></> : null}
+      <path className="pot__wadah" d="M16 44h28l-4 10H20z" />
+    </svg>
+  );
 }
 
 /** Isi halaman. */
@@ -59,10 +70,13 @@ function KartuIsi({ muatan }: { muatan: Kartu[] }) {
   const depan = sesi?.antre[0];
   return (
     <TataLetakBertab aktif="kamus" bahasa={session.language}>
-      <TataLetakSatuKolom akarRef={akar} kelas="hafalan">
+      <TataLetakSatuKolom akarRef={akar} kelas="hafalan berlembar">
         {/* Selama mengulang, tombol atas menutup sesi; layar "Selesai." punya tombol kembalinya sendiri. */}
-        {!sesi ? <div><TombolKembali cadangan={() => router.go('/kamus')} /></div>
-          : depan ? <div><Tombol gaya="kedua" kelas="btn--kecil" onKlik={() => setSesi(null)}><Ikon nama="silang" ukuran={20} />{pesan('umum.tutup')}</Tombol></div> : null}
+        <KepalaGambar tempat="kebun" kembali={!sesi ? <TombolKembali bulat cadangan={() => router.go('/kamus')} />
+          : depan ? <button type="button" className="bulat" aria-label={pesan('umum.tutup')} onClick={() => setSesi(null)}><Ikon nama="silang" /></button> : undefined}>
+          <TokohDesa nama="kelinci" ukuran={150} />
+        </KepalaGambar>
+        <div className="lembar">
         <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kartu.judul')}</h1>
         {sesi ? (
           depan ? (
@@ -88,17 +102,19 @@ function KartuIsi({ muatan }: { muatan: Kartu[] }) {
             <ul className="hafalan__daftar">
               {kartu.map((k) => (
                 <li key={idKata(k.word, k.py)} className="hafalan__baris">
+                  <Pot tahap={k.box === 0 ? 0 : k.box < 3 ? 1 : 2} />
                   <span className="hafalan__kata hanzi">{k.word}</span>
                   <span className="hafalan__teks"><span className="hafalan__py">{k.py}</span><span className="teks-kedua">{k.meaning}</span></span>
                   <Lencana gaya={k.box === 0 ? undefined : 'benar'}>{k.box === 0 ? pesan('kartu.baru') : pesan('kartu.level', { n: k.box })}</Lencana>
                   <button type="button" className="hafalan__hapus" aria-label={pesan('kartu.hapusKata', { kata: k.word })} onClick={() => library.remove(idKata(k.word, k.py))}>
-                    <Ikon nama="silang" ukuran={18} />
+                    <Ikon nama="silang" ukuran={16} />
                   </button>
                 </li>
               ))}
             </ul>
           </>
         )}
+        </div>
       </TataLetakSatuKolom>
     </TataLetakBertab>
   );

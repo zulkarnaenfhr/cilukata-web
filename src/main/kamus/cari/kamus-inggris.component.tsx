@@ -1,13 +1,13 @@
 // Kamus Inggris - Indonesia untuk kursus bahasa Inggris: kosakata dari semua pelajaran, dengan cara baca dan suara.
 import { PenandaMemuat, Tombol } from '@base/components/atoms';
 import { KolomCari, TombolSuara } from '@base/components/molecules';
-import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
+import { TataLetakBertab } from '@base/components/templates';
 import type { Course } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
 import { cariKataInggris, daftarKataInggris } from '@base/helper/util/kamus-inggris.util';
 import { useHalaman, usePemuat, useSession } from '@base/hooks';
 import { useMemo, useState } from 'react';
-import { TautanKartu } from '../../kartu-hafalan/tautan-kartu.component';
+import { BingkaiKamus, MenuKamus } from './bingkai-kamus.component';
 
 /** Halaman kamus Inggris: menunggu materi, lalu menampilkan daftarnya. */
 export function KamusInggris() {
@@ -27,11 +27,9 @@ function KamusInggrisIsi({ course }: { course: Course }) {
   const ubah = (v: string): void => { session.pencarian = v; setQ(v); };
 
   return (
-    <TataLetakBertab aktif="kamus" bahasa="english">
-      <TataLetakSatuKolom akarRef={akar} kelas="kamus">
-        <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kamus.inggris.judul')}</h1>
+    <BingkaiKamus akar={akar} bahasa="english" judul={pesan('kamus.inggris.judul')}>
         <KolomCari nilai={q} contoh={pesan('kamus.cari.contohInggris')} onUbah={ubah} />
-        {q === '' ? <TautanKartu /> : null}
+        {q === '' ? <MenuKamus /> : null}
         {q === '' ? <p className="teks-kedua">{pesan('kamus.inggris.jumlah', { n: daftar.length })}</p> : null}
         {daftar.length === 0 ? (
           <div className="kamus__pesan">
@@ -52,7 +50,6 @@ function KamusInggrisIsi({ course }: { course: Course }) {
             ))}
           </ul>
         )}
-      </TataLetakSatuKolom>
-    </TataLetakBertab>
+    </BingkaiKamus>
   );
 }

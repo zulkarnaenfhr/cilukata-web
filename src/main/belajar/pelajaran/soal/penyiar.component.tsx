@@ -2,7 +2,7 @@
 import { TokohPanggilan, type RupaTokoh } from '@base/components/atoms';
 import { gayaVar } from '@base/helper/util/css.util';
 
-const PANDA: RupaTokoh = { nama: 'Panda', kulit: '#FFFFFF', rambut: '#2F2F35', baju: '#075E55', rambutPanjang: false, kacamata: false, panda: true };
+const PANDA: RupaTokoh = { nama: 'Panda', panda: true };
 
 export function Penyiar({ bicara }: { bicara: boolean }) {
   return (

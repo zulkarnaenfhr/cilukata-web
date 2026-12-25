@@ -10,7 +10,7 @@ describe('DaftarUnit', () => {
   it('menyusun spanduk dan satu kartu per pelajaran; mengetuk kartu memanggil onPilih dengan pelajarannya', () => {
     const pilih = vi.fn();
     const { container } = render(
-      <DaftarUnit nama="Unit 1" judul="Salam" warna="#123456" selesai={1} onPilih={pilih}
+      <DaftarUnit nama="Unit 1" judul="Salam" selesai={1} onPilih={pilih}
         butir={[{ lesson: pel('a'), status: 'selesai', kata: null }, { lesson: pel('b'), status: 'sekarang', kata: null }]} />,
     );
     expect(container.querySelector('section')?.getAttribute('aria-label')).toBe('Unit 1: Salam');
@@ -21,9 +21,9 @@ describe('DaftarUnit', () => {
   });
 
   it('tombol Panduan hanya bila unit punya panduan', () => {
-    const { rerender } = render(<DaftarUnit nama="U" judul="J" warna="#000000" selesai={0} butir={[]} onPilih={() => {}} />);
+    const { rerender } = render(<DaftarUnit nama="U" judul="J" selesai={0} butir={[]} onPilih={() => {}} />);
     expect(screen.queryByRole('button', { name: /panduan/i })).toBeNull();
-    rerender(<DaftarUnit nama="U" judul="J" warna="#000000" selesai={0} butir={[]} onPilih={() => {}} onPanduan={() => {}} />);
+    rerender(<DaftarUnit nama="U" judul="J" selesai={0} butir={[]} onPilih={() => {}} onPanduan={() => {}} />);
     expect(screen.getByRole('button', { name: 'Buka panduan U' })).toBeTruthy();
   });
 

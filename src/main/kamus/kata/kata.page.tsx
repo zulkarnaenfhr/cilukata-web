@@ -1,7 +1,7 @@
 // Halaman detail satu kata: tulisan, pinyin, suara, arti, bacaan lain, aksara penyusun, contoh kalimat, dan kata
 // terkait. Padanan `EntryView` di iOS, tanpa simpan ke kartu hafalan.
-import { Ikon, Kartu, Lencana, PenandaMemuat, Tombol } from '@base/components/atoms';
-import { BarisHuruf, BarisKalimat, BarisKata, TombolKembali, TombolSuara } from '@base/components/molecules';
+import { Ikon, Kartu, Lencana, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
+import { BarisHuruf, BarisKalimat, BarisKata, TombolKembali, TombolSuara, KepalaGambar } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { artiInggris, artiSingkat } from '@base/entity/kamus.model';
 import { PESAN, pesan, type KunciPesan } from '@base/helper/message/id.message';
@@ -43,8 +43,9 @@ function KataIsi({ data }: { data: DataKata }) {
 
   return (
     <TataLetakBertab aktif="kamus">
-      <TataLetakSatuKolom akarRef={akar} kelas="detail">
-        <div className="detail__bar"><TombolKembali cadangan={() => router.go('/kamus')} /></div>
+      <TataLetakSatuKolom akarRef={akar} kelas="detail berlembar">
+        <KepalaGambar tempat="pustaka" kembali={<TombolKembali bulat cadangan={() => router.go('/kamus')} />} pil={pesan('kamus.judul')}><TokohDesa nama="beruang" ukuran={150} /></KepalaGambar>
+        <div className="lembar">
         <header className="detail__kepala">
           <div>
             <h1 className="detail__simp hanzi" lang="zh-CN" tabIndex={-1}>{entri.simp}</h1>
@@ -89,6 +90,7 @@ function KataIsi({ data }: { data: DataKata }) {
           </Bagian>
         ) : null}
         {terkait.length > 0 ? <Bagian judul={pesan('kamus.kataDengan', { kata: entri.simp })}>{terkait.map((e) => <BarisKata key={e.id} entri={e} />)}</Bagian> : null}
+        </div>
       </TataLetakSatuKolom>
     </TataLetakBertab>
   );

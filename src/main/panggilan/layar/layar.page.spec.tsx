@@ -542,13 +542,13 @@ describe('layar telepon: panggung dan reaksi tokoh', () => {
     klik(akar.querySelector('.telepon__contoh')!, 'Pakai');
   }
 
-  it.each([['lina/b1', 'kafe'], ['wangming/b1', 'asrama'], ['zhang/b1', 'kelas'], ['panda/b1', 'bambu']])(
+  it.each([['lina/b1', 'taman'], ['wangming/b1', 'kota'], ['zhang/b1', 'kelas'], ['panda/b1', 'pustaka']])(
     'panggilan %s: tokoh besar di depan latar %s, di luar bagian yang digulir', async (alamat, latar) => {
       const akar = await telepon(sesiUji(), `/panggilan/${alamat}`);
       const panggung = akar.querySelector('.telepon__panggung')!;
       expect(panggung.parentElement).toBe(akar.querySelector('main'));
-      expect(panggung.querySelector('.adegan')!.getAttribute('data-adegan')).toBe(latar);
-      expect(Number(panggung.querySelector('.tokoh svg')!.getAttribute('width'))).toBeGreaterThanOrEqual(220);
+      expect(panggung.querySelector('.desa__latar')!.getAttribute('data-tempat')).toBe(latar);
+      expect(Number(panggung.querySelector('.tokoh svg')!.getAttribute('width'))).toBeGreaterThanOrEqual(200);
       expect(panggung.querySelector('.tokoh svg')!.getAttribute('aria-hidden')).toBe('true');
     });
 

@@ -1,7 +1,7 @@
-// Spanduk satu unit di peta (menempel di atas saat digulir): nama unit, judul, jumlah selesai, dan tombol Panduan.
+// Kepala satu unit: tombol kembali dan Panduan, Hanzi unit, judul, nama unit, dan jumlah selesai.
 import { Ikon } from '@base/components/atoms';
 import { pesan } from '@base/helper/message/id.message';
-import { gayaVar } from '@base/helper/util/css.util';
+import type { ReactNode } from 'react';
 import './spanduk-unit.component.css';
 
 /** Pilihan spanduk. */
@@ -13,27 +13,30 @@ export interface PropsSpanduk {
   judul: string;
   selesai: number;
   total: number;
-  /** Warna unit (kode heksa dari tema). */
-  warna: string;
+  /** Tautan kembali ke tingkatnya. */
+  kembali?: ReactNode;
   /** Tombol Panduan hanya ada bila unit punya panduan. */
   onPanduan?: () => void;
 }
 
 /** Spanduk unit. */
-export function SpandukUnit({ nama, zh, judul, selesai, total, warna, onPanduan }: PropsSpanduk) {
+export function SpandukUnit({ nama, zh, judul, selesai, total, kembali, onPanduan }: PropsSpanduk) {
   return (
     <div className="unit__spanduk">
-      <div className="unit__kotak" style={gayaVar({ '--warna-unit': warna })}>
-        <div className="unit__teks">
-          <div className="unit__nama"><span>{nama}</span>{zh ? <span className="hanzi">{`· ${zh}`}</span> : null}</div>
-          <div className="unit__judul">{judul}</div>
-          <div className="unit__jumlah">{pesan('peta.unit.jumlah', { selesai, total })}</div>
-        </div>
+      <div className="unit__atas">
+        {kembali}
         {onPanduan ? (
-          <button type="button" className="unit__panduan" aria-label={pesan('peta.bukaPanduan', { unit: nama })} onClick={onPanduan}>
-            <Ikon nama="buku" ukuran={22} />{pesan('peta.panduan')}
+          <button type="button" className="pil unit__panduan" aria-label={pesan('peta.bukaPanduan', { unit: nama })} onClick={onPanduan}>
+            <Ikon nama="buku" ukuran={16} />{pesan('peta.panduan')}
           </button>
         ) : null}
+      </div>
+      <div className="unit__kepala">
+        {zh ? <span className="unit__huruf pajang">{zh}</span> : null}
+        <div>
+          <div className="unit__judul">{judul}</div>
+          <div className="unit__ket"><span className="unit__nama">{nama}</span>{', '}<span className="unit__jumlah">{pesan('peta.unit.jumlah', { selesai, total })}</span></div>
+        </div>
       </div>
     </div>
   );

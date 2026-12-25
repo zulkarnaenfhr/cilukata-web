@@ -1,6 +1,6 @@
 // Daftar percakapan untuk disimak (`/menyimak`), dikelompokkan per Bagian materi.
-import { Ikon, PenandaMemuat, PanggungDesa, TokohDesa } from '@base/components/atoms';
-import { TombolKembali } from '@base/components/molecules';
+import { Ikon, PenandaMemuat, TokohDesa } from '@base/components/atoms';
+import { KepalaGambar, TombolKembali } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
 import { label } from '@base/helper/message/label.message';
@@ -27,9 +27,9 @@ function Isi({ course }: { course: Course }) {
   const cerita = daftarCerita(course);
   const bagian = [...new Set(cerita.map((c) => c.bagian))];
   return (
-    <TataLetakSatuKolom akarRef={akar} kelas="simak-daftar">
-      <TombolKembali cadangan={() => router.go('/peta')} />
-      <PanggungDesa tempat="taman" kelas="panggung-desa--kepala"><TokohDesa nama="kelinci" ukuran={108} /><TokohDesa nama="beruang" ukuran={114} tunda={2} /></PanggungDesa>
+    <TataLetakSatuKolom akarRef={akar} kelas="simak-daftar berlembar">
+      <KepalaGambar tempat="taman" kembali={<TombolKembali bulat cadangan={() => router.go('/peta')} />}><TokohDesa nama="kelinci" ukuran={124} /><TokohDesa nama="beruang" ukuran={130} tunda={2} /></KepalaGambar>
+      <div className="lembar">
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan('simak.judul')}</h1>
       <p className="teks-kedua">{pesan('simak.isi')}</p>
       {bagian.map((b) => (
@@ -51,6 +51,7 @@ function Isi({ course }: { course: Course }) {
           </ul>
         </section>
       ))}
+      </div>
     </TataLetakSatuKolom>
   );
 }

@@ -1,7 +1,7 @@
 // Halaman detail satu aksara: animasi urutan goresan, bacaan, arti, radikal, komponen, asal-usul, dan kata yang
 // memuatnya. Padanan `HanziDetailView` di iOS.
-import { Ikon, Kartu, PenandaMemuat, Tombol } from '@base/components/atoms';
-import { AnimasiGoresan, BarisKata, TombolKembali, TombolSuara } from '@base/components/molecules';
+import { Ikon, Kartu, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
+import { AnimasiGoresan, BarisKata, TombolKembali, TombolSuara, KepalaGambar } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { komponenHuruf, type InfoHuruf } from '@base/entity/kamus.model';
 import { PESAN, pesan, type KunciPesan } from '@base/helper/message/id.message';
@@ -48,8 +48,9 @@ function HurufIsi({ data }: { data: DataHuruf }) {
 
   return (
     <TataLetakBertab aktif="kamus">
-      <TataLetakSatuKolom akarRef={akar} kelas="detail">
-        <div className="detail__bar"><TombolKembali cadangan={() => router.go('/kamus')} /></div>
+      <TataLetakSatuKolom akarRef={akar} kelas="detail berlembar">
+        <KepalaGambar tempat="pustaka" kembali={<TombolKembali bulat cadangan={() => router.go('/kamus')} />} pil={pesan('kamus.judul')}><TokohDesa nama="beruang" ukuran={150} /></KepalaGambar>
+        <div className="lembar">
         <h1 className="sr-saja" tabIndex={-1}>{info.ch}</h1>
         <div className="huruf__atas">
           <AnimasiGoresan key={info.ch} ch={info.ch} data={goresan} ukuran={170} />
@@ -82,6 +83,7 @@ function HurufIsi({ data }: { data: DataHuruf }) {
             {kata.map((e) => <BarisKata key={e.id} entri={e} />)}
           </section>
         ) : null}
+        </div>
       </TataLetakSatuKolom>
     </TataLetakBertab>
   );

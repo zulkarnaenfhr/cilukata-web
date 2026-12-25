@@ -40,16 +40,22 @@ export function cariPelajaran(course: Course, id: string): TemuanPelajaran | nul
   return null;
 }
 
-/** Kata yang diintipkan di kartu pelajaran: contoh pertama yang berupa satu kata (bukan kalimat), atau null. */
-export function kataIntip(lesson: Lesson): string | null {
+/** Contoh pelajaran yang berupa satu kata (bukan kalimat), tanpa kembar, paling banyak `n`. */
+export function kataContoh(lesson: Lesson, n: number): { hz: string; py?: string }[] {
   const layak = (s: string): boolean => {
     const t = s.trim();
     if (t === '') return false;
     const batas = adaKana(t) ? 6 : /[\u4e00-\u9fff]/.test(t) ? 4 : 14;
     return [...s].length <= batas && /^[\p{L} ']+$/u.test(s);
   };
+  const hasil = new Map<string, { hz: string; py?: string }>();
   for (const e of lesson.exercises) {
-    for (const x of e.examples ?? []) if (layak(x.hz)) return x.hz;
+    for (const x of e.examples ?? []) if (layak(x.hz) && !hasil.has(x.hz)) hasil.set(x.hz, { hz: x.hz, py: x.py });
   }
-  return null;
+  return [...hasil.values()].slice(0, n);
+}
+
+/** Kata yang diintipkan di kartu pelajaran: contoh satu kata pertama, atau null. */
+export function kataIntip(lesson: Lesson): string | null {
+  return kataContoh(lesson, 1)[0]?.hz ?? null;
 }

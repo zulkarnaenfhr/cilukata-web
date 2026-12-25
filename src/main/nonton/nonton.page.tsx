@@ -1,6 +1,7 @@
 // Nonton: daftar episode Starlight Radio Club, lalu satu episode: pembuka, menonton, soal, dan hasil dengan transkrip.
 // Padanan `ListeningHubView` dan `ListeningPlayerView` di iOS, untuk Inggris, Mandarin, dan Jepang.
-import { Ikon, PenandaMemuat, TeksFurigana, Tombol, PanggungDesa, TokohDesa } from '@base/components/atoms';
+import { Ikon, PenandaMemuat, TeksFurigana, Tombol, TokohDesa } from '@base/components/atoms';
+import { KepalaGambar } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
 import { bacaanJepang } from '@base/helper/util/furigana.util';
@@ -26,8 +27,9 @@ export function NontonPage() {
   const skor = bintangTersimpan();
   return (
     <TataLetakBertab aktif="panggilan" bahasa={session.language}>
-      <TataLetakSatuKolom akarRef={akar} kelas="nonton">
-        <PanggungDesa tempat="bioskop" kelas="panggung-desa--kepala"><TokohDesa nama="pinguin" ukuran={112} /></PanggungDesa>
+      <TataLetakSatuKolom akarRef={akar} kelas="nonton berlembar">
+        <KepalaGambar tempat="bioskop"><TokohDesa nama="pinguin" ukuran={120} /></KepalaGambar>
+        <div className="lembar">
         <h1 className="judul judul--besar" tabIndex={-1}>Starlight Radio Club</h1>
         <p className="teks-kedua">{pesan('nonton.pembuka')}</p>
         {!daftar ? <PenandaMemuat /> : (
@@ -49,6 +51,7 @@ export function NontonPage() {
             ))}
           </ul>
         )}
+        </div>
       </TataLetakSatuKolom>
     </TataLetakBertab>
   );

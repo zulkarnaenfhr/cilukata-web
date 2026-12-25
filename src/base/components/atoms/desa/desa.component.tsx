@@ -8,7 +8,7 @@ export type NamaLatar = keyof typeof LATAR;
 
 /** Latar selebar wadahnya; bagian bawah gambar selalu terlihat. */
 export function LatarDesa({ tempat }: { tempat: NamaLatar }) {
-  return <svg className="desa desa__latar" viewBox={`0 0 390 ${TINGGI_LATAR}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: LATAR[tempat] }} />;
+  return <svg className="desa desa__latar" data-tempat={tempat} viewBox={`0 0 390 ${TINGGI_LATAR}`} preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: LATAR[tempat] }} />;
 }
 
 /** Satu tokoh setengah badan; `bicara` menggerakkan mulutnya. */

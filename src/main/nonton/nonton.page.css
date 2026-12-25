@@ -1,9 +1,9 @@
-/* Nonton: layar gelap ala anime; daftar episode memakai gaya halaman biasa. */
-.layar.nonton { padding: 16px; min-height: var(--tinggi-isi); }
-.nonton__daftar { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 14px; }
-.nonton__kartu { display: flex; width: 100%; gap: 14px; align-items: center; text-align: left; padding: 10px; border: 2px solid var(--garis); border-radius: 18px; background: var(--kartu); color: var(--teks); cursor: pointer; font: inherit; }
-.nonton__kartu:hover { border-color: var(--teks); }
-.nonton__kartu img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; flex: none; }
+/* Nonton: gambar cerita di atas, kendali di lembar terang. Warna hanya lewat variabel tema. */
+.nonton > .lembar { flex: 1; }
+.nonton__daftar { list-style: none; margin: 0; padding: 0; display: grid; }
+.nonton__kartu { display: flex; width: 100%; gap: 14px; align-items: center; text-align: left; padding: 10px 0; border: 0; border-bottom: 1px solid var(--garis-muda); background: none; color: var(--teks); cursor: pointer; font: inherit; }
+.nonton__kartu:hover .nonton__judul { color: var(--pilihan); }
+.nonton__kartu img { width: 60px; height: 60px; object-fit: cover; border-radius: 14px; flex: none; }
 .nonton__kartu-isi { display: grid; gap: 2px; }
 .nonton__judul { font-weight: 900; font-size: 18px; }
 .nonton__level { font-weight: 800; font-size: 14px; color: var(--pilihan); margin: 0; }
@@ -11,35 +11,36 @@
 .nonton__bintang .nyala { color: var(--aksi); }
 .nonton__bintang--besar { font-size: 44px; margin: 0; }
 
-.nonton-layar { min-height: 100dvh; background: var(--nonton-malam); color: var(--putih); display: flex; flex-direction: column; max-width: 700px; margin: 0 auto; }
-.nonton-layar .nonton__level { color: var(--aksi); }
-.nonton-layar .teks-kedua, .nonton__redup { color: var(--nonton-redup); }
+.nonton-layar { min-height: 100dvh; background: var(--latar); color: var(--teks); display: flex; flex-direction: column; max-width: 700px; margin: 0 auto; }
+.nonton__redup { color: var(--teks-kedua); }
 .nonton__panggung { position: relative; }
 .nonton__panggung--kecil .panggung { aspect-ratio: 390 / 190; }
-.panggung { display: block; width: 100%; aspect-ratio: 390 / 320; background: var(--nonton-panel); }
+.panggung { display: block; width: 100%; aspect-ratio: 390 / 320; background: var(--pilihan-muda); }
 .panggung__kamera { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 .panggung__tokoh { transition: filter 0.3s; }
 .panggung__tokoh--redup { filter: brightness(0.84); }
 @media (prefers-reduced-motion: reduce) { .panggung__kamera, .panggung__tokoh { transition: none; } }
 
-.nonton__tutup, .nonton__bulat { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(20, 14, 40, 0.75); color: var(--putih); display: grid; place-items: center; cursor: pointer; flex: none; }
-.nonton__panggung .nonton__tutup { position: absolute; top: 12px; right: 12px; }
-.nonton__isi { padding: 18px; display: grid; gap: 14px; align-content: start; flex: 1; }
+.nonton__tutup, .nonton__bulat { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--kartu); color: var(--teks); box-shadow: 0 1px 2px var(--bayangan); display: grid; place-items: center; cursor: pointer; flex: none; }
+.nonton__panggung .nonton__tutup { position: absolute; top: calc(18px + env(safe-area-inset-top)); left: 16px; }
+.nonton__isi { position: relative; margin-top: -24px; border-radius: 24px 24px 0 0; background: var(--latar); padding: 22px 20px; display: grid; gap: 14px; align-content: start; flex: 1; text-align: center; }
+.nonton__isi .nonton__panel, .nonton__isi .nonton__pilihan { text-align: left; }
 .nonton__isi p { margin: 0; }
 .nonton__judul-besar { font-size: 30px; line-height: 1.25; margin: 0; }
 .nonton__tengah { text-align: center; }
-.nonton__panel { background: var(--nonton-panel); border-radius: 16px; padding: 4px 14px; }
+.nonton__panel { border: 1.5px solid var(--garis-muda); background: var(--kartu); border-radius: 14px; padding: 4px 14px; }
 .nonton__panel summary { min-height: 44px; display: flex; align-items: center; font-weight: 900; cursor: pointer; }
 .nonton__kosakata, .nonton__transkrip { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
-.nonton__kosakata button, .nonton__transkrip button { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; text-align: left; background: none; border: 0; color: var(--putih); font: inherit; padding: 6px 0; cursor: pointer; }
+.nonton__kosakata button, .nonton__transkrip button { display: flex; gap: 10px; align-items: baseline; width: 100%; min-height: 44px; text-align: left; background: none; border: 0; color: var(--teks); font: inherit; padding: 6px 0; cursor: pointer; }
 .nonton__kosakata button > span, .nonton__transkrip button { display: grid; gap: 2px; }
-.nonton__transkrip b { color: var(--aksi); }
+.nonton__transkrip b { color: var(--pilihan); }
 
 .nonton__adegan { display: flex; gap: 4px; }
-.nonton__adegan span { flex: 1; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
+.nonton__adegan span { flex: 1; height: 5px; border-radius: 3px; background: var(--garis-muda); }
 .nonton__adegan .nyala, .nonton__batang span { background: var(--aksi); }
-.nonton__siapa b { color: var(--aksi); font-size: 17px; }
-.nonton__subtitle { min-height: 88px; font-size: 18px; font-weight: 600; line-height: 1.6; }
+.nonton__siapa b { color: var(--pilihan); font-size: 15px; }
+.nonton__subtitle { min-height: 88px; font-family: var(--huruf-pajang); font-size: 24px; font-weight: 600; line-height: 1.6; }
+.nonton__subtitle .nonton__redup { font-family: var(--huruf-isi); font-size: 15px; }
 .nonton__gelombang { display: inline-flex; gap: 3px; align-items: center; height: 18px; vertical-align: middle; margin-right: 8px; }
 .nonton__gelombang i { width: 4px; height: 6px; border-radius: 2px; background: var(--aksi); }
 .nonton__gelombang.nyala i { animation: nonton-gelombang 0.6s ease-in-out infinite alternate; }
@@ -48,32 +49,32 @@
 .nonton__gelombang.nyala i:nth-child(4) { animation-delay: 0.45s; }
 @keyframes nonton-gelombang { to { height: 18px; } }
 .nonton__kendali { display: flex; align-items: center; }
-.nonton__kendali button { flex: 1; min-height: 54px; display: grid; justify-items: center; gap: 4px; background: none; border: 0; color: var(--putih); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-.nonton__kendali button[aria-pressed='true'] { color: var(--aksi); }
+.nonton__kendali button { flex: 1; min-height: 54px; display: grid; justify-items: center; gap: 4px; background: none; border: 0; color: var(--teks); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.nonton__kendali button[aria-pressed='true'] { color: var(--pilihan); }
 .nonton__kendali button:disabled { opacity: 0.35; cursor: default; }
-.nonton__kendali .nonton__putar { flex: none; width: 66px; height: 66px; border-radius: 50%; background: var(--aksi); color: var(--nonton-malam); place-items: center; margin: 0 6px; }
+.nonton__kendali .nonton__putar { flex: none; width: 72px; height: 72px; border-radius: 50%; background: var(--pilihan); color: var(--putih); place-items: center; margin: 0 6px; }
 
 .nonton__atas { display: flex; align-items: center; gap: 12px; padding: 10px 14px; }
-.nonton__batang { flex: 1; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.nonton__batang { flex: 1; height: 8px; border-radius: 4px; background: var(--garis-muda); overflow: hidden; }
 .nonton__batang span { display: block; height: 100%; transition: width 0.3s; }
 .nonton__tanya { font-size: 20px; line-height: 1.5; margin: 0; }
-.nonton__ulang { display: flex; gap: 10px; }
-.nonton__ulang button { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: var(--nonton-panel); color: var(--putih); font: inherit; font-weight: 800; cursor: pointer; }
+.nonton__ulang { display: flex; justify-content: center; gap: 10px; }
+.nonton__ulang button { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1.5px solid var(--garis-muda); background: var(--kartu); color: var(--teks); font: inherit; font-weight: 700; cursor: pointer; }
 .nonton__kalimat { font-size: 18px; font-weight: 600; line-height: 1.8; }
-.nonton__ketik { font: inherit; font-size: 19px; font-weight: 800; padding: 14px; border-radius: 14px; border: 0; color: var(--nonton-malam); }
-.nonton__petunjuk { font-family: ui-monospace, monospace; font-weight: 700; color: var(--aksi); }
+.nonton__ketik { font: inherit; font-size: 19px; font-weight: 700; padding: 14px; border-radius: 14px; border: 1.5px solid var(--garis); background: var(--kartu); color: var(--teks); }
+.nonton__petunjuk { font-family: ui-monospace, monospace; font-weight: 700; color: var(--pilihan); }
 .nonton__pilihan { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
-.nonton__opsi { width: 100%; text-align: left; padding: 14px; min-height: 56px; border-radius: 16px; border: 2px solid rgba(255, 255, 255, 0.25); background: var(--nonton-panel); color: var(--putih); font: inherit; font-size: 16px; font-weight: 700; line-height: 1.7; cursor: pointer; }
-.nonton__opsi.pilih { border-color: var(--aksi); background: var(--nonton-pilih); }
-.nonton__opsi.benar { border-color: var(--nonton-benar); background: var(--nonton-benar-tua); }
+.nonton__opsi { width: 100%; text-align: left; padding: 14px; min-height: 56px; border-radius: 14px; border: 1.5px solid var(--garis-muda); background: var(--kartu); color: var(--teks); font: inherit; font-size: 16px; font-weight: 700; line-height: 1.7; cursor: pointer; }
+.nonton__opsi.pilih { border-color: var(--pilihan); background: var(--pilihan-muda); }
+.nonton__opsi.benar { border-color: var(--benar); background: var(--benar-muda); }
 .nonton__opsi.coret { text-decoration: line-through; opacity: 0.45; }
 .nonton__opsi.mati { opacity: 0.45; }
-.nonton__kaki { padding: 18px; display: grid; gap: 12px; position: sticky; bottom: 0; background: var(--nonton-malam); }
-.nonton__kaki.ada { background: var(--nonton-panel); }
+.nonton__kaki { padding: 18px 20px; display: grid; gap: 12px; position: sticky; bottom: 0; background: var(--latar); }
+.nonton__kaki.ada { background: var(--kartu); border-top: 1px solid var(--garis-muda); }
 .nonton__umpan { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
 .nonton__umpan > div { display: grid; gap: 4px; }
 .nonton__putusan { font-size: 20px; font-weight: 900; }
-.nonton__putusan.baik { color: var(--nonton-benar); }
-.nonton__putusan.buruk { color: var(--nonton-salah); }
+.nonton__putusan.baik { color: var(--benar-tua); }
+.nonton__putusan.buruk { color: var(--salah-tua); }
 .nonton__tombol-dua { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.nonton-layar rt { font-size: 0.55em; color: var(--nonton-redup); }
+.nonton-layar rt { font-size: 0.55em; color: var(--teks-kedua); }

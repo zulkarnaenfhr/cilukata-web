@@ -57,7 +57,8 @@ export const PESAN_EN = {
   'desa.tempat.beruang': 'Bobo\'s House',
   'desa.tempat.katak': 'Koko\'s Stage',
   'peta.judul': 'Learning map',
-  'peta.belajar': 'Learning:',
+  'belajar.hariIni': 'Today {n} of {target} XP',
+  'belajar.beruntun': '{n}-day streak',
   'peta.bahasa': 'Language you are learning',
   'peta.sapaan': 'Some words are hiding. Take a peek.',
   'peta.beta': 'beta',
@@ -65,7 +66,7 @@ export const PESAN_EN = {
   'peta.ringkasan': 'Lesson summary',
   'peta.tutupRingkasan': 'Close lesson summary',
   'peta.pilihPelajaran': 'Choose a lesson on the left.',
-  'peta.panduan': 'Guide',
+  'peta.panduan': 'Unit guide',
   'peta.bukaPanduan': 'Open the {unit} guide',
   'peta.unit.aria': '{judul}: {sub}',
   'peta.unit.jumlah': '{selesai}/{total} lessons',
@@ -89,12 +90,6 @@ export const PESAN_EN = {
   'status.terkunci': 'Locked',
 
   // ---- statistik di atas peta ----
-  'statistik.target': 'Learning {bahasa}, daily goal {xp} of {target} XP',
-  'statistik.bahasa.mandarin': 'Mandarin',
-  'statistik.bahasa.english': 'English',
-  'statistik.bahasa.japanese': 'Japanese',
-  'statistik.beruntun': 'Day streak: {n}',
-  'statistik.xp': '{xp} XP',
 
   // ---- panel mulai pelajaran ----
   'mulai.aria': 'Start lesson {judul}',
@@ -109,6 +104,7 @@ export const PESAN_EN = {
   // ---- panduan unit ----
   'panduan.judulTab': '{unit} guide',
   'panduan.label': '{unit} guide',
+  'panduan.mulai': 'Start learning',
   'panduan.intro': 'Read this before or after you practise. Tap the sound button to hear the examples.',
   'panduan.tidakAda.judulTab': 'Guide not found',
   'panduan.tidakAda.judul': "This guide doesn't exist",
@@ -121,6 +117,7 @@ export const PESAN_EN = {
   'pelajaran.terkunci.isi': 'Finish the lesson before it first, or jump from the learning map.',
   'pelajaran.judulSr': 'Lesson: {judul}',
   'pelajaran.tutup': 'Close lesson',
+  'pelajaran.langkah': '{ke} of {dari}',
   'pelajaran.keluar.judul': 'Leave now?',
   'pelajaran.keluar.isi': "This lesson isn't saved yet.",
   'pelajaran.keluar.ya': 'Leave',
@@ -163,6 +160,7 @@ export const PESAN_EN = {
   'stiker.nama.bunga': 'Flower',
   'hasil.sempurna': 'You got them all!',
   'hasil.selesai': 'Done. You learned new words.',
+  'hasil.tempat': 'Practice at {tempat} done',
   'hasil.latihan': 'Practice done.',
   'hasil.xp': 'XP',
   'hasil.akurasi': 'Accuracy',
@@ -735,6 +733,8 @@ export const PESAN_EN = {
   'panggilan.mati.keduanya': 'Sound and microphone are off: the call uses text, choices, and typing.',
   'panggilan.mati.bicara': 'The microphone is not used: answer by choosing or typing.',
   'panggilan.mati.dengar': "Sound is off: your friend's words appear as text.",
+  'panggilan.mauDiMana': 'Where do you want to chat?',
+  'panggilan.mulai': 'Start chatting',
   'panggilan.pilihTokoh': 'Choose a friend to talk to',
   'panggilan.pilihTopik': 'Choose a topic',
   'panggilan.bercerita.judul': 'Storytelling · advanced',
@@ -752,6 +752,7 @@ export const PESAN_EN = {
   // ---- video call: layar telepon ----
   'panggilan.memanggil': 'Calling…',
   'panggilan.judulTelepon': 'Call with {nama}',
+  'simak.nomor': 'Conversation {n} of {total}',
   'simak.judul': 'Listening',
   'simak.ajakan': 'Listen to conversations, then test your ear',
   'simak.isi': 'Listen without the text first. Afterwards there is a listening quiz and repeat-after practice.',

@@ -21,7 +21,7 @@ export interface BahanHasil {
   latihan?: boolean;
   /** Stiker yang baru didapat (pertama kali pelajaran ini selesai). */
   stiker?: JenisStiker;
-  tuan?: Pick<TuanRumah, 'tokoh' | 'latar'>;
+  tuan?: Pick<TuanRumah, 'tokoh' | 'latar'> & Partial<Pick<TuanRumah, 'tempat'>>;
   onLanjut: () => void;
 }
 
@@ -58,7 +58,9 @@ export function HasilPage(b: BahanHasil) {
         {b.tuan && b.tuan.tokoh !== 'panda' ? <TokohDesa nama={b.tuan.tokoh} ukuran={140} bicara /> : null}
         <Panda ukuran={b.tuan && b.tuan.tokoh !== 'panda' ? 92 : 130} suasana="senang" />
       </PanggungDesa>
+      <div className="lembar hasil__lembar">
       <h1 ref={judul} className="judul judul--besar" tabIndex={-1}>{judulHasil(b.sempurna, b.latihan)}</h1>
+      {b.tuan?.tempat ? <p className="teks-kedua hasil__tempat">{pesan('hasil.tempat', { tempat: pesan(b.tuan.tempat) })}</p> : null}
       <div className="hasil__statistik">
         {b.xp !== null ? <Kotak judul={pesan('hasil.xp')} nilai={String(b.xp)} ikon="petir" lingkar="hasil__lingkar--aksi" /> : null}
         <Kotak judul={pesan('hasil.akurasi')} nilai={`${b.ketepatan}%`} ikon="sasaran" lingkar="hasil__lingkar--benar" />
@@ -71,6 +73,7 @@ export function HasilPage(b: BahanHasil) {
         </Kartu>
       ) : null}
       <Tombol onKlik={b.onLanjut}>{pesan('pelajaran.lanjut')}</Tombol>
+      </div>
       <Konfeti />
     </div>
   );

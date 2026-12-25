@@ -98,6 +98,9 @@ export class LessonRun {
   }
 
   /** Kemajuan 0..1 untuk batang kemajuan. */
+  /** Soal ke berapa dari berapa (soal ulangan tidak menambah hitungan). */
+  get counter(): { ke: number; dari: number } { return { ke: Math.min(this.doneCount + 1, this.baseCount), dari: this.baseCount }; }
+
   get progress(): number { return this.baseCount === 0 ? 0 : this.doneCount / this.baseCount; }
 
   /** XP sesi: 10 (5 bila ulangan) ditambah 5 bila tanpa salah. */

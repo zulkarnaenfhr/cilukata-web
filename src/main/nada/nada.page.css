@@ -1,9 +1,8 @@
 /* Latihan nada: empat tombol bergaris nada. Warna hanya lewat variabel tema. */
-.layar.nada { gap: 14px; padding: 16px 20px 32px; min-height: 100%; }
-.nada > .btn:first-child { align-self: flex-start; }
+.nada > .lembar { flex: 1; gap: 14px; }
 .nada__putar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .nada__pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.nada__pilihan button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 108px; padding: 10px; border: 2px solid var(--nonaktif); border-radius: 18px; background: var(--kartu); color: var(--teks); font-weight: 800; }
+.nada__pilihan button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 108px; padding: 10px; border: 1.5px solid var(--garis-muda); border-radius: 14px; background: var(--kartu); color: var(--teks); font-weight: 800; }
 .nada__pilihan button[data-keadaan="benar"] { border-color: var(--benar); background: var(--benar-muda); }
 .nada__pilihan button[data-keadaan="salah"] { border-color: var(--salah); background: var(--salah-muda); }
 .nada__pilihan svg { width: 56px; height: 56px; fill: none; stroke: var(--pilihan); stroke-width: 4; stroke-linecap: round; }

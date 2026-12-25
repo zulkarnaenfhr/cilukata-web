@@ -4,6 +4,7 @@ import type { Lesson } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
 import type { LessonStatus } from '@service/progress-store.service';
 import type { JenisStiker } from '@service/stiker.service';
+import type { ReactNode } from 'react';
 import './daftar-unit.component.css';
 
 /** Satu baris pelajaran siap tampil. */
@@ -21,7 +22,8 @@ export interface PropsDaftarUnit {
   nama: string;
   zh?: string;
   judul: string;
-  warna: string;
+  /** Tautan kembali ke tingkatnya. */
+  kembali?: ReactNode;
   selesai: number;
   butir: readonly ButirPelajaran[];
   onPilih: (lesson: Lesson) => void;
@@ -32,10 +34,10 @@ export interface PropsDaftarUnit {
 }
 
 /** Unit lengkap dengan kartu pelajarannya. */
-export function DaftarUnit({ nama, zh, judul, warna, selesai, butir, onPilih, onPanduan, ujian }: PropsDaftarUnit) {
+export function DaftarUnit({ nama, zh, judul, kembali, selesai, butir, onPilih, onPanduan, ujian }: PropsDaftarUnit) {
   return (
     <section className="unit" aria-label={pesan('peta.unit.aria', { judul: nama, sub: judul })}>
-      <SpandukUnit nama={nama} zh={zh} judul={judul} warna={warna} selesai={selesai} total={butir.length} onPanduan={onPanduan} />
+      <SpandukUnit nama={nama} zh={zh} judul={judul} kembali={kembali} selesai={selesai} total={butir.length} onPanduan={onPanduan} />
       <ul className="pelajaran">
         {butir.map((b) => (
           <li key={b.lesson.id} className="pelajaran__simpul">

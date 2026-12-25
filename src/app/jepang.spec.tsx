@@ -128,7 +128,7 @@ describe('layar', () => {
   it('pilih Jepang dari peta: unit tampil, tab Menulis dan Video Call ada, peringatan bila tak ada suara', async () => {
     const sesi = sesiUji();
     const { akar } = await bukaAlamat(sesi, '/peta');
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Jepang' })); });
+    await act(async () => { fireEvent.change(screen.getByRole('combobox', { name: 'Bahasa yang dipelajari' }), { target: { value: 'japanese' } }); });
     for (let i = 0; i < 20 && !akar.textContent!.includes('Hiragana'); i++) await act(async () => { await new Promise((r) => setTimeout(r, 5)); });
     expect(sesi.language).toBe('japanese');
     expect(akar.textContent).toContain('Hiragana: あ sampai そ');
