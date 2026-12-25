@@ -1,7 +1,7 @@
 // Layar pertama pada pemakaian pertama: "Siapa yang main?". Tidak bisa dilewati; aplikasi baru terbuka setelah mode
 // dipilih (lihat `app.component.tsx`). Padanan `ModePickerView` di iOS, tanpa PIN orang tua.
-import { Kartu, Panda } from '@base/components/atoms';
-import { PilihTampilan } from '@base/components/molecules';
+import { Ikon } from '@base/components/atoms';
+import { LayarPesan, PilihTampilan } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
 import { useHalaman, useSession } from '@base/hooks';
@@ -17,16 +17,16 @@ export function PilihModePage() {
   ];
   return (
     <TataLetakSatuKolom tengah akarRef={akar}>
-      <PilihTampilan bahasa={session.tampilan.bahasa} onPilih={(b) => session.tampilan.pilih(b)} />
-      <Panda ukuran={110} />
-      <h1 className="judul judul--besar" tabIndex={-1}>{pesan('mode.judul')}</h1>
-      {pilihan.map((p) => (
-        <Kartu key={p.id} tag="button" kelas="pilih-mode__kartu" onClick={p.pilih}>
-          <span className="judul">{p.judul}</span>
-          <span className="teks-kedua">{p.isi}</span>
-        </Kartu>
-      ))}
-      <p className="teks-kedua">{pesan('mode.catatan')}</p>
+      <LayarPesan tempat="kota" tokoh="panda" judul={pesan('mode.judul')}>
+        {pilihan.map((p) => (
+          <button key={p.id} type="button" className="pilih-mode__kartu" onClick={p.pilih}>
+            <span><b>{p.judul}</b><span className="teks-kedua">{p.isi}</span></span>
+            <Ikon nama="kembali" ukuran={16} />
+          </button>
+        ))}
+        <p className="teks-kedua">{pesan('mode.catatan')}</p>
+        <PilihTampilan bahasa={session.tampilan.bahasa} onPilih={(b) => session.tampilan.pilih(b)} />
+      </LayarPesan>
     </TataLetakSatuKolom>
   );
 }

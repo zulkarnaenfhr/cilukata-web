@@ -3,17 +3,16 @@
 // pelajaran). Di layar lebar (>= 900 px) daftar di kiri dan panel mulai di kanan; di layar sempit panel menjadi
 // lembar bawah. Aturan data ada di `ProgressStore`; halaman ini hanya menyusun tampilan.
 import { BatangKemajuan, Ikon, Kartu, PanggungDesa, Panda, Peringatan, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
-import { KartuPemberitahuan, KotakTanya } from '@base/components/molecules';
-import { BilahStatistik, DaftarUnit, KartuBagian, AlbumStiker, PanelMulai, PemberitahuanAplikasi, RingkasanPeta, type ButirPelajaran } from '@base/components/organisms';
+import { KartuPemberitahuan, KotakTanya, PilihBahasa } from '@base/components/molecules';
+import { DaftarUnit, KartuBagian, AlbumStiker, PanelMulai, PemberitahuanAplikasi, RingkasanPeta, type ButirPelajaran } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakIndukRincian } from '@base/components/templates';
 import { allLessons, isGraded, type Course, type CourseUnit, type Lesson } from '@base/entity/course.model';
-import { warnaUnit } from '@base/helper/constants/tema.constants';
-import { TUAN_RUMAH } from '../warga.constant';
+import { TUAN_RUMAH, tuanRumah } from '../warga.constant';
 import { pesan } from '@base/helper/message/id.message';
 import { label } from '@base/helper/message/label.message';
 import { teksPeringatanSuara } from '@base/helper/message/peringatan-suara.message';
 import { tingkatBeta } from '@base/helper/util/tingkat.util';
-import { kataIntip } from '@base/helper/util/unit.util';
+import { kataContoh, kataIntip } from '@base/helper/util/unit.util';
 import { useHalaman, useLangganan, usePemuat, usePwa, useRouter, useSession, useTanya } from '@base/hooks';
 import { resolvePeta } from '@resolver/peta.resolver';
 import { lulusUjian, ujianTersedia } from '@service/exam.service';
@@ -22,15 +21,7 @@ import { albumStiker, stikerUntuk } from '@service/stiker.service';
 import { entriBuku } from '@service/review.service';
 import { kataUlangan } from '@service/vocab-review.service';
 import { useCallback, useEffect, useMemo, useReducer, useState, type KeyboardEvent } from 'react';
-import { PilihBahasa } from './pilih-bahasa.component';
 import './peta.page.css';
-
-/** Pelajaran yang sedang dipilih beserta unit dan warnanya. */
-interface Pilihan {
-  lesson: Lesson;
-  unit: CourseUnit;
-  warna: string;
-}
 
 /** Teks nilai terbaik di kartu ujian. */
 function nilaiUjian(terbaik: number | undefined): string {
@@ -55,7 +46,7 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
   const unit = semuaUnit.find((u) => u.id === idUnit);
   const bagian = course.sections.find((s) => (unit ? s.units.includes(unit) : s.id === idBagian));
   const akar = useHalaman<HTMLElement>(unit ? label(unit.subtitle) : bagian ? label(bagian.title) : pesan('peta.judul'));
-  const [dipilih, setDipilih] = useState<Pilihan | null>(null);
+  const [dipilih, setDipilih] = useState<Lesson | null>(null);
   const { tanya, dialog } = useTanya();
   const pwa = usePwa();
   // Daftar suara baru siap beberapa saat setelah halaman dibuka; peringatan digambar ulang setelah itu.
@@ -83,7 +74,7 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
   }, []);
 
   // Panel yang baru dibuka menerima fokus pada judulnya.
-  const idDipilih = dipilih?.lesson.id;
+  const idDipilih = dipilih?.id;
   useEffect(() => {
     if (idDipilih) akar.current?.querySelector<HTMLElement>('.peta__detail [data-fokus]')?.focus({ preventScroll: true });
   }, [idDipilih, akar]);
@@ -93,7 +84,7 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
 
   /** Menutup panel mulai dan mengembalikan fokus ke kartu asal. */
   const tutupPanel = (): void => {
-    const id = dipilih?.lesson.id;
+    const id = dipilih?.id;
     setDipilih(null);
     if (id) cariKartu(id)?.focus({ preventScroll: true });
   };
@@ -113,7 +104,6 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
     if (setuju) progress.jump(pertama);
   }, [tanya, progress]);
 
-  const pilih = useCallback((p: Pilihan) => setDipilih(p), []);
   // Jumlah soal buku yang bisa ditampilkan (bahasa dan mode ini).
   const jumlahSalah = useMemo(() => entriBuku(progress.mistakes, course).length, [course, versi, progress]);
   // Kartu ulangan kosakata yang menunggu.
@@ -126,10 +116,17 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
   /** Beranda: lanjutkan, latihan tambahan, dan daftar tingkat. */
   const beranda = () => (
     <>
-      <PanggungDesa tempat="taman">
-        <TokohDesa nama="kura" ukuran={72} tunda={1} /><TokohDesa nama="kucing" ukuran={84} /><TokohDesa nama="monyet" ukuran={74} tunda={2} />
-      </PanggungDesa>
-      <PilihBahasa bahasa={session.language} onPilih={(b) => { if (session.language !== b) { session.setLanguage(b); router.go('/peta'); } }} />
+      <div className="kepala-gambar">
+        <PanggungDesa tempat="taman" kelas="panggung-desa--beranda">
+          <TokohDesa nama="kura" ukuran={72} tunda={1} /><TokohDesa nama="kucing" ukuran={84} /><TokohDesa nama="monyet" ukuran={74} tunda={2} />
+        </PanggungDesa>
+        <div className="atas">
+          <span className="pil pil--judul" aria-hidden="true">{pesan('nav.belajar')}</span>
+          <PilihBahasa bahasa={session.language} onPilih={(b) => { if (session.language !== b) { session.setLanguage(b); router.go('/peta'); } }} />
+        </div>
+      </div>
+      <div className="lembar">
+      <p className="beranda__angka"><span>{pesan('belajar.hariIni', { n: progress.todayXP, target: progress.dailyGoal })}</span><span>{pesan('belajar.beruntun', { n: progress.displayStreak })}</span></p>
       <PemberitahuanAplikasi {...pwa} pembaruan={false} />
       {tampilkanAjakan(course, progress) ? (
         <KartuPemberitahuan
@@ -184,6 +181,7 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
         })}
       </ul>
       {sekarang ? <p className="peta__penutup">{pesan('peta.penutup')}</p> : null}
+      </div>
     </>
   );
 
@@ -195,11 +193,16 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
     const tuan = TUAN_RUMAH[course.sections.indexOf(s) % TUAN_RUMAH.length]!;
     return (
       <>
-        <PanggungDesa tempat={tuan.latar} kelas="panggung-desa--tingkat"><TokohDesa nama={tuan.tokoh} ukuran={132} /></PanggungDesa>
+        <div className="kepala-gambar">
+          <PanggungDesa tempat={tuan.latar} kelas="panggung-desa--tingkat"><TokohDesa nama={tuan.tokoh} ukuran={132} /></PanggungDesa>
+          <div className="atas">
+            <a className="bulat belajar__kembali" href="#/peta" aria-label={pesan('nav.belajar')}><Ikon nama="kembali" ukuran={20} /></a>
+            <span className="pil">{pesan(tuan.tempat)}</span>
+          </div>
+        </div>
+        <div className="lembar">
         <KartuBagian
           judul={label(s.title)} tingkat={s.level && label(s.level)} beta={tingkatBeta(s.level)} subjudul={label(s.subtitle)}
-          selesai={selesaiDari(semua)} total={semua.length}
-          hiasan={s.zh && session.language !== 'english' ? s.zh : undefined}
           onMulaiDariSini={terkunci && s.level && pertama ? () => { void mulaiDariBagian(label(s.title), label(s.level!), pertama); } : undefined}
         />
         <ul className="tingkat">
@@ -221,22 +224,23 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
             );
           })}
         </ul>
+        </div>
       </>
     );
   };
 
   /** Satu unit: pelajarannya. */
   const daftarPelajaran = (u: CourseUnit) => {
-    const warna = warnaUnit(semuaUnit.indexOf(u));
     const butir: ButirPelajaran[] = u.lessons.map((lesson) => ({
       lesson, status: progress.status(lesson), kata: kataIntip(lesson),
       stiker: progress.isCompleted(lesson) ? stikerUntuk(progress.posisi(lesson)) : undefined,
     }));
     return (
       <DaftarUnit
-        nama={label(u.title)} zh={u.zh === label(u.subtitle) ? undefined : u.zh} judul={label(u.subtitle)} warna={warna}
+        nama={label(u.title)} zh={u.zh === label(u.subtitle) ? undefined : u.zh} judul={label(u.subtitle)}
+        kembali={bagian ? <a className="bulat belajar__kembali" href={`#/peta/${encodeURIComponent(bagian.id)}`} aria-label={label(bagian.title)}><Ikon nama="kembali" ukuran={20} /></a> : null}
         selesai={progress.completedCount(u)} butir={butir}
-        onPilih={(lesson) => pilih({ lesson, unit: u, warna })}
+        onPilih={setDipilih}
         ujian={ujianTersedia(u, progress) ? {
           nilai: nilaiUjian(progress.examBest[u.id]), lulus: lulusUjian(progress.examBest[u.id] ?? 0),
           onBuka: () => router.go(`/ujian/${encodeURIComponent(u.id)}`),
@@ -257,9 +261,6 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
         judul={<h1 className="sr-saja" tabIndex={-1}>{unit ? label(unit.subtitle) : bagian ? label(bagian.title) : pesan('peta.judul')}</h1>}
         kepala={(
           <>
-            {bagian ? (
-              <a className="belajar__kembali" href={unit ? `#/peta/${encodeURIComponent(bagian.id)}` : '#/peta'}><Ikon nama="kembali" ukuran={20} />{unit ? label(bagian.title) : pesan('nav.belajar')}</a>
-            ) : <BilahStatistik language={progress.language} todayXP={progress.todayXP} dailyGoal={progress.dailyGoal} streak={progress.displayStreak} xp={progress.xp} />}
             <PemberitahuanAplikasi {...pwa} petunjukPasang={false} />
             {session.voiceMissing ? <Peringatan>{teksPeringatanSuara(session.language, session.speech.supported)}</Peringatan> : null}
           </>
@@ -270,13 +271,13 @@ function PetaIsi({ course, bagian: idBagian, unit: idUnit }: { course: Course; b
         ) : null}
         rincian={dipilih ? (
           <PanelMulai
-            judul={label(dipilih.lesson.title)} subjudul={label(dipilih.lesson.subtitle)} ikon={dipilih.lesson.icon}
-            unit={`${label(dipilih.unit.title)} · ${label(dipilih.unit.subtitle)}`} warna={dipilih.warna}
-            jumlahSoal={dipilih.lesson.exercises.filter(isGraded).length}
-            terbuka={progress.isUnlocked(dipilih.lesson)} selesai={progress.isCompleted(dipilih.lesson)} kali={progress.timesCompleted(dipilih.lesson)}
-            dilewati={progress.isUnlocked(dipilih.lesson) ? 0 : progress.lessonsToSkip(dipilih.lesson).length}
-            onMulai={() => main(dipilih.lesson)}
-            onLompat={() => { const l = dipilih.lesson; void lompat(l).then((jadi) => { if (jadi) main(l); }); }}
+            judul={label(dipilih.title)} subjudul={label(dipilih.subtitle)} tokoh={tuanRumah(course, dipilih).tokoh}
+            kata={kataContoh(dipilih, 3)}
+            jumlahSoal={dipilih.exercises.filter(isGraded).length}
+            terbuka={progress.isUnlocked(dipilih)} selesai={progress.isCompleted(dipilih)} kali={progress.timesCompleted(dipilih)}
+            dilewati={progress.isUnlocked(dipilih) ? 0 : progress.lessonsToSkip(dipilih).length}
+            onMulai={() => main(dipilih)}
+            onLompat={() => { const l = dipilih; void lompat(l).then((jadi) => { if (jadi) main(l); }); }}
             onTutup={tutupPanel}
           />
         ) : <RingkasanPeta judul={sekarang ? label(sekarang.title) : null} onLanjut={() => { if (sekarang) main(sekarang); }}><AlbumStiker album={album} /></RingkasanPeta>}

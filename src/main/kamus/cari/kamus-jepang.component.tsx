@@ -3,14 +3,13 @@
 // tidak pantas (`service/kamus-jepang.service.ts`).
 import { PenandaMemuat, Tombol } from '@base/components/atoms';
 import { KolomCari, TombolSuara } from '@base/components/molecules';
-import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import type { EntriKataJepang } from '@base/entity/kamus-jepang.model';
 import { pesan } from '@base/helper/message/id.message';
 import { cariKataJepang } from '@base/helper/util/kamus-jepang.util';
 import { useHalaman, useSession } from '@base/hooks';
 import { saringAnakJepang } from '@service/kamus-jepang.service';
 import { useEffect, useMemo, useState } from 'react';
-import { TautanKartu } from '../../kartu-hafalan/tautan-kartu.component';
+import { BingkaiKamus, MenuKamus } from './bingkai-kamus.component';
 
 /** Keadaan pemuatan: berhasil dengan daftar, atau gagal. */
 type Keadaan = { data: EntriKataJepang[] } | { galat: true } | null;
@@ -34,9 +33,7 @@ export function KamusJepang() {
   }, [session, ulang]);
 
   return (
-    <TataLetakBertab aktif="kamus" bahasa="japanese">
-      <TataLetakSatuKolom akarRef={akar} kelas="kamus">
-        <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kamus.judul')}</h1>
+    <BingkaiKamus akar={akar} bahasa="japanese" judul={pesan('kamus.judul')}>
         {keadaan && 'galat' in keadaan ? (
           <div className="kamus__pesan" role="alert">
             <p>{pesan('kamus.jepang.galat')}</p>
@@ -45,8 +42,7 @@ export function KamusJepang() {
         ) : null}
         {keadaan && 'data' in keadaan ? <KamusJepangIsi daftar={keadaan.data} /> : null}
         {keadaan === null ? <PenandaMemuat /> : null}
-      </TataLetakSatuKolom>
-    </TataLetakBertab>
+    </BingkaiKamus>
   );
 }
 
@@ -63,7 +59,7 @@ function KamusJepangIsi({ daftar }: { daftar: EntriKataJepang[] }) {
   return (
     <>
       <KolomCari nilai={q} contoh={pesan('kamus.jepang.cari')} onUbah={ubah} />
-      {kosong ? <TautanKartu /> : null}
+      {kosong ? <MenuKamus /> : null}
       {kosong ? (
         <>
           <p className="teks-kedua">{pesan('kamus.jepang.jumlah', { n: tersedia.length })}</p>

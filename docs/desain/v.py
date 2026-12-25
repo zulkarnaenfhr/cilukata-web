@@ -275,7 +275,7 @@ def _kedai(t):
 def _kelas(t):
     lantai = t - 60
     return (kotak(0, 0, 390, t, "#C6D9D0") + kotak(22, t - 270, 232, 150, "#24453F", 10, 'stroke="#8A6248" stroke-width="7"')
-            + f'<text x="46" y="{t - 170}" font-family="Plus Jakarta Sans,sans-serif" font-size="30" font-weight="700" fill="#EDF3EF">mā má</text><text x="152" y="{t - 170}" font-family="Plus Jakarta Sans,sans-serif" font-size="30" font-weight="700" fill="#F3CB84">mǎ mà</text>'
+            + f'<text x="98" y="{t - 170}" font-family="Plus Jakarta Sans Variable,sans-serif" font-size="30" font-weight="700" fill="#EDF3EF">mā má</text><text x="98" y="{t - 134}" font-family="Plus Jakarta Sans Variable,sans-serif" font-size="30" font-weight="700" fill="#F3CB84">mǎ mà</text>'
             + kotak(286, t - 250, 80, 108, "#D5E6E8", 40) + f'<path d="M326 {t - 250}v108M286 {t - 190}h80" stroke="#F4F4F1" stroke-width="5"/>'
             + kotak(0, lantai, 390, 60, "#A77B55") + kotak(0, lantai, 390, 8, "#C49A70"))
 

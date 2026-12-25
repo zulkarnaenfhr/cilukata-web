@@ -62,7 +62,7 @@ function Latih({ bahan }: { bahan: BahanTulis }) {
   return (
     <TataLetakBertab aktif="menulis">
       <TataLetakSatuKolom akarRef={akar} kelas="latih">
-        <div className="latih__bar"><TombolKembali cadangan={() => router.go('/menulis')} /></div>
+        <div className="latih__bar"><TombolKembali bulat cadangan={() => router.go('/menulis')} /><span className="pil">{pesan('nav.menulis')}</span></div>
         <h1 className="sr-saja" tabIndex={-1}>{ch}</h1>
         <div className="latih__info">
           <TombolSuara speech={session.speech} teks={ch} ukuran={48} bahasa={session.voiceLanguage} />

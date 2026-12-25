@@ -22,3 +22,4 @@
   .latih > * { grid-column: 2; margin-bottom: 8px; }
   .latih > .latih__papan { grid-column: 1; grid-row: 1 / -1; align-self: start; margin-bottom: 0; }
 }
+.latih__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

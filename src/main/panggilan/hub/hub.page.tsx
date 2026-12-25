@@ -1,7 +1,7 @@
 // Tab Video Call: pilih teman bicara dan topik, lalu mulai panggilan. Padanan `CallHubView` di iOS, tanpa AI dan
 // tanpa kamera. Cerita panjang yang punya babak tersimpan menawarkan "Lanjut" atau "Mulai dari awal".
-import { Ikon, Kartu, PenandaMemuat, PanggungDesa, TokohDesa } from '@base/components/atoms';
-import { BarisTopik, KartuTokoh } from '@base/components/molecules';
+import { Ikon, Kartu, PenandaMemuat, PanggungDesa, TokohDesa, TokohPanggilan, Tombol } from '@base/components/atoms';
+import { BarisTopik, KartuTokoh, PilihBahasa } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { JUMLAH_BABAK, type Tokoh } from '@base/entity/panggilan.model';
 import { pesan } from '@base/helper/message/id.message';
@@ -83,34 +83,41 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
     </li>
   );
 
+  // Kartu ajakan: obrolan bebas bila ada, selain itu topik terbuka pertama yang belum selesai.
+  const unggulan = muatan.bebas ?? [...muatan.unit, ...muatan.bercerita].find((t) => t.terbuka && !progress.callDone(t.id));
+
   return (
     <TataLetakBertab aktif="panggilan" bahasa={muatan.bahasa}>
       <TataLetakSatuKolom akarRef={akar} kelas="hub">
-        <PanggungDesa tempat="malam" kelas="panggung-desa--kepala"><TokohDesa nama="kelinci" ukuran={96} tunda={1} /><TokohDesa nama="kucing" ukuran={112} /><TokohDesa nama="beruang" ukuran={100} tunda={2} /></PanggungDesa>
-        <h1 className="judul judul--besar" tabIndex={-1}>{pesan('panggilan.judul')}</h1>
-        <div className="hub__kepala">
-          <Ikon nama="video" ukuran={32} />
-          <div>
-            <p className="hub__ajakan judul">{pesan(anak ? 'panggilan.kepala.anak' : 'panggilan.kepala')}</p>
-            <p>{pesan('panggilan.ajakan', { bahasa: pesan(`suara.bahasa.${muatan.bahasa}`) })}</p>
+        <div className="kepala-gambar">
+          <PanggungDesa tempat="kota" kelas="panggung-desa--hub"><TokohDesa nama="kucing" ukuran={84} tunda={1} /><TokohDesa nama="kura" ukuran={90} /><TokohDesa nama="monyet" ukuran={84} tunda={2} /></PanggungDesa>
+          <div className="atas">
+            <span className="hub__merek">Cilukata</span>
+            <PilihBahasa bahasa={session.language} onPilih={(b) => session.setLanguage(b)} />
           </div>
         </div>
-        <Kartu kelas="hub__status">
-          <h2 className="hub__status-judul">{pesan(anak ? 'panggilan.status.anak.judul' : 'panggilan.status.judul')}</h2>
-          <p className="teks-kedua">{keteranganStatus(anak, muatan.bahasa)}</p>
-        </Kartu>
-        {mati ? <p className="hub__mati">{mati}</p> : null}
-        <a className="hub__nonton" href="#/nonton">
-          <Ikon nama="main" ukuran={24} />
-          <span><b>{pesan('nonton.judul')}</b><span className="teks-kedua">{pesan('nonton.isi')}</span></span>
-        </a>
-
-        <h2 className="judul">{pesan('panggilan.pilihTokoh')}</h2>
-        <ul className="hub__tokoh">
+        <div className="lembar">
+        <div>
+          <h1 className="hub__judul" tabIndex={-1}>{pesan('panggilan.mauDiMana')}</h1>
+          <p className="teks-kedua"><span className="hub__ajakan">{pesan(anak ? 'panggilan.kepala.anak' : 'panggilan.kepala')}</span>{'. '}{pesan('panggilan.ajakan', { bahasa: pesan(`suara.bahasa.${muatan.bahasa}`) })}</p>
+        </div>
+        <ul className="hub__tokoh" aria-label={pesan('panggilan.pilihTokoh')}>
           {muatan.tokoh.map((t) => (
             <li key={t.id}><KartuTokoh tokoh={t} terpilih={t.id === tokoh.id} onPilih={() => { session.tokohPanggilan = t.id; setIdTokoh(t.id); }} /></li>
           ))}
         </ul>
+        {unggulan ? (
+          <Kartu kelas="hub__unggulan">
+            <span className="foto hub__foto" aria-hidden="true"><TokohPanggilan tokoh={tokoh} ukuran={56} hiasan /></span>
+            <span><strong>{unggulan.judul}</strong><span className="teks-kedua">{unggulan.keterangan}</span></span>
+            <Tombol onKlik={() => buka(unggulan)}><Ikon nama="video" ukuran={20} />{pesan('panggilan.mulai')}</Tombol>
+          </Kartu>
+        ) : null}
+        {mati ? <p className="hub__mati">{mati}</p> : null}
+        <a className="hub__nonton" href="#/nonton">
+          <span className="foto" aria-hidden="true"><Ikon nama="main" ukuran={24} /></span>
+          <span><b>{pesan('nonton.judul')}</b><span className="teks-kedua">{pesan('nonton.isi')}</span></span>
+        </a>
 
         <h2 className="judul">{pesan('panggilan.pilihTopik')}</h2>
         {muatan.bebas ? <ul className="hub__topik">{baris(muatan.bebas, 0, 'percakapan', '')}</ul> : null}
@@ -122,6 +129,11 @@ function Hub({ muatan }: { muatan: MuatanPanggilan }) {
           </>
         ) : null}
         <ul className="hub__topik">{muatan.unit.map((t, i) => baris(t, i, 'video', pesan('panggilan.kunciTopik')))}</ul>
+        <div className="hub__status">
+          <h2 className="hub__status-judul">{pesan(anak ? 'panggilan.status.anak.judul' : 'panggilan.status.judul')}</h2>
+          <p className="teks-kedua">{keteranganStatus(anak, muatan.bahasa)}</p>
+        </div>
+        </div>
       </TataLetakSatuKolom>
       {pilihan ? (
         <PilihCerita

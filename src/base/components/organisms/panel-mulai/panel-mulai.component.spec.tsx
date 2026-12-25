@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { PanelMulai, type PropsPanelMulai } from './panel-mulai.component';
 
 const dasar: PropsPanelMulai = {
-  judul: 'Salam', subjudul: 'Sapaan dasar', ikon: 'book.fill', unit: 'Unit 1 · Salam', warna: '#123456', jumlahSoal: 8,
+  judul: 'Salam', subjudul: 'Sapaan dasar', tokoh: 'kura', kata: [{ hz: '好', py: 'hǎo' }], jumlahSoal: 8,
   terbuka: true, selesai: false, kali: 0, dilewati: 0, onMulai: () => {}, onLompat: () => {}, onTutup: () => {},
 };
 

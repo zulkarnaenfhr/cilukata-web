@@ -1,7 +1,7 @@
 // Halaman Ulangan kosakata: depan kata dan suara, balik cara baca dan arti, lalu penilaian diri. Antrean diisi sekali
 // saat dibuka; yang lupa kembali ke akhir antrean. Padanan `VocabReviewView` di iOS.
-import { Ikon, PenandaMemuat, Tombol } from '@base/components/atoms';
-import { LayarPesan } from '@base/components/molecules';
+import { Ikon, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
+import { LayarPesan, KepalaGambar } from '@base/components/molecules';
 import { KartuUlang } from '@base/components/organisms';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course } from '@base/entity/course.model';
@@ -43,8 +43,9 @@ function UlanganIsi({ course }: { course: Course }) {
 
   const depan = antre[0];
   return (
-    <TataLetakSatuKolom akarRef={akar} kelas="kosakata">
-      {depan ? <div><Tombol gaya="kedua" kelas="btn--kecil" onKlik={tutup}><Ikon nama="silang" ukuran={20} />{pesan('umum.tutup')}</Tombol></div> : null}
+    <TataLetakSatuKolom akarRef={akar} kelas="kosakata berlembar">
+      <KepalaGambar tempat="kebun" kembali={depan ? <button type="button" className="bulat" aria-label={pesan('umum.tutup')} onClick={tutup}><Ikon nama="silang" /></button> : undefined}><TokohDesa nama="kelinci" ukuran={150} /></KepalaGambar>
+      <div className="lembar">
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kosakata.judul')}</h1>
       {depan ? (
         <KartuUlang key={langkah} sisa={antre.length} kata={depan.word} py={depan.py} arti={depan.meaning} speech={session.speech} suaraDepan onNilai={nilai} />
@@ -53,6 +54,7 @@ function UlanganIsi({ course }: { course: Course }) {
           <Tombol onKlik={tutup}>{pesan('umum.kembali')}</Tombol>
         </LayarPesan>
       )}
+      </div>
     </TataLetakSatuKolom>
   );
 }

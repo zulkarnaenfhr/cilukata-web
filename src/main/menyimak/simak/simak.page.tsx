@@ -1,6 +1,6 @@
 // Pemutar satu percakapan (`/menyimak/:id`): para pembicara digambar sebagai tokoh yang bergantian bicara. Teksnya
 // tersembunyi dulu supaya telinga yang bekerja; sesudah selesai ada tes dengar dan latihan tirukan.
-import { AdeganPanggilan, PenandaMemuat, TeksFurigana, TokohPanggilan, Tombol, type NamaAdegan, type RupaTokoh } from '@base/components/atoms';
+import { LatarDesa, PenandaMemuat, TeksFurigana, TokohPanggilan, Tombol, type NamaLatar, type RupaTokoh } from '@base/components/atoms';
 import { LayarPesan, Sakelar, TombolKembali } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import { languageInfo } from '@base/entity/app-language.model';
@@ -17,18 +17,12 @@ import { TesDengar } from '../../panggilan/layar/tes-dengar.component';
 import { Tirukan } from './tirukan.component';
 import '../menyimak.page.css';
 
-const LATAR: readonly NamaAdegan[] = ['asrama', 'kafe', 'kelas', 'taman', 'bambu'];
+const LATAR: readonly NamaLatar[] = ['taman', 'kedai', 'kelas', 'kota', 'pustaka'];
 
 /** Rupa tokoh menurut urutan bicara dan jenis suaranya. */
 function rupa(nama: string, urutan: number): RupaTokoh {
-  const wanita = suaraPembicara(nama) === 'w';
-  return {
-    nama, panda: false, kacamata: urutan === 2,
-    kulit: ['#F6D2B0', '#EFC9A6', '#F8D9C0'][urutan % 3]!,
-    rambut: ['#2B2B2B', '#8A5A2B', '#3B2A20'][urutan % 3]!,
-    baju: ['#1CB0F6', '#FF86D0', '#5B5F97'][(urutan + (wanita ? 1 : 0)) % 3]!,
-    rambutPanjang: wanita,
-  };
+  const hewan = suaraPembicara(nama) === 'w' ? (['kelinci', 'kucing', 'katak'] as const) : (['monyet', 'beruang', 'pinguin'] as const);
+  return { nama, hewan: hewan[urutan % 3]! };
 }
 
 export function SimakPage({ id }: { id: string }) {
@@ -53,13 +47,13 @@ function Cari({ course, id }: { course: Course; id: string }) {
     );
   }
   return (
-    <TataLetakSatuKolom akarRef={akar} kelas="simak">
-      <Pemutar key={id} cerita={semua[nomor]!} latar={LATAR[nomor % LATAR.length]!} berikut={semua[nomor + 1]?.id} />
+    <TataLetakSatuKolom akarRef={akar} kelas="simak berlembar">
+      <Pemutar key={id} nomor={nomor + 1} total={semua.length} cerita={semua[nomor]!} latar={LATAR[nomor % LATAR.length]!} berikut={semua[nomor + 1]?.id} />
     </TataLetakSatuKolom>
   );
 }
 
-function Pemutar({ cerita, latar, berikut }: { cerita: CeritaSimak; latar: NamaAdegan; berikut?: string }) {
+function Pemutar({ cerita, latar, berikut, nomor, total }: { cerita: CeritaSimak; latar: NamaLatar; berikut?: string; nomor: number; total: number }) {
   const session = useSession();
   const router = useRouter();
   const tunda = useTunda();
@@ -104,10 +98,9 @@ function Pemutar({ cerita, latar, berikut }: { cerita: CeritaSimak; latar: NamaA
   const didengar = cerita.baris.map((b) => ({ hz: b.hz, py: b.py, id: b.id }));
   return (
     <>
-      <TombolKembali cadangan={() => router.go('/menyimak')} />
-      <h1 className="judul judul--besar" tabIndex={-1}>{label(cerita.judul)}</h1>
       <div className="simak__panggung">
-        <AdeganPanggilan nama={latar} />
+        <LatarDesa tempat={latar} />
+        <div className="atas"><TombolKembali bulat cadangan={() => router.go('/menyimak')} /><span className="pil">{pesan('simak.nomor', { n: nomor, total })}</span></div>
         {pembicara.map((nama, i) => {
           const bicara = aktif !== null && cerita.baris[aktif]!.speaker === nama;
           return (
@@ -119,6 +112,8 @@ function Pemutar({ cerita, latar, berikut }: { cerita: CeritaSimak; latar: NamaA
           );
         })}
       </div>
+      <div className="lembar">
+      <h1 className="simak__judul" tabIndex={-1}>{label(cerita.judul)}</h1>
       <div className="simak__alat">
         {aktif === null
           ? <Tombol onKlik={() => putar(0, true)}>{pesan(tuntas ? 'simak.lagi' : 'simak.putar')}</Tombol>
@@ -151,6 +146,7 @@ function Pemutar({ cerita, latar, berikut }: { cerita: CeritaSimak; latar: NamaA
           </li>
         ))}
       </ol>
+      </div>
     </>
   );
 }

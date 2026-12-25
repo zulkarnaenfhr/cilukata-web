@@ -2,15 +2,14 @@
 // (padanan `DictionaryView` di iOS). Kursus Inggris: kosakata dari materi (`kamus-inggris.component.tsx`).
 // Kursus Jepang: kamus kata Jepang (`kamus-jepang.component.tsx`, data `kamus_ja.json`).
 // Riwayat, tulisan tangan, dan pembaca teks belum ada di web; kartu hafalan punya halaman sendiri (`/kartu`).
-import { PenandaMemuat, Tombol, PanggungDesa, TokohDesa } from '@base/components/atoms';
+import { PenandaMemuat, Tombol } from '@base/components/atoms';
 import { BarisKata, KolomCari } from '@base/components/molecules';
-import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import type { EntriKamus } from '@base/entity/kamus.model';
 import { pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { useHalaman, useLangganan, useSession } from '@base/hooks';
 import { dariHash } from '@base/helper/util/rute.util';
 import { useEffect, useState } from 'react';
-import { TautanKartu } from '../../kartu-hafalan/tautan-kartu.component';
+import { BingkaiKamus, MenuKamus } from './bingkai-kamus.component';
 import { KamusInggris } from './kamus-inggris.component';
 import { KamusJepang } from './kamus-jepang.component';
 import './cari.page.css';
@@ -67,14 +66,11 @@ function CariMandarin() {
 
   const mencari = !kosong && hasil?.q !== q;
   return (
-    <TataLetakBertab aktif="kamus">
-      <TataLetakSatuKolom akarRef={akar} kelas="kamus">
-        <PanggungDesa tempat="pustaka" kelas="panggung-desa--kepala"><TokohDesa nama="panda" ukuran={112} /><TokohDesa nama="pipit" ukuran={70} tunda={1} /></PanggungDesa>
-        <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kamus.judul')}</h1>
+    <BingkaiKamus akar={akar} judul={pesan('kamus.judul')}>
         <KolomCari nilai={q} contoh={pesan('kamus.cari.contoh')} onUbah={setQ} />
         <div role="status">{mencari ? <p className="teks-kedua">{pesan('kamus.mencari')}</p> : null}</div>
 
-        {kosong ? <TautanKartu /> : null}
+        {kosong ? <MenuKamus /> : null}
         {kosong ? (
           <section className="kamus__tips" aria-labelledby="kamus-tips">
             <h2 id="kamus-tips" className="judul">{pesan('kamus.tips')}</h2>
@@ -107,7 +103,6 @@ function CariMandarin() {
           </ul>
         ) : null}
         {mencari && !hasil?.daftar?.length ? <PenandaMemuat /> : null}
-      </TataLetakSatuKolom>
-    </TataLetakBertab>
+    </BingkaiKamus>
   );
 }

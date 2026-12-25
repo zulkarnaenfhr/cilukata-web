@@ -28,6 +28,10 @@ export const WARNA = {
   /** Hiasan saja, bukan untuk teks. */
   headphone: '#FF8A1F',
   putih: '#FFFFFF',
+  /** Tombol dan bilah yang melayang di atas gambar tempat. */
+  bayangan: '#152A2F2E',
+  jejak: '#FFFFFF73',
+  langitMalam: '#1C2642',
   /** Gambar tokoh Video Call (hiasan). */
   mata: '#2B2B2B',
   mulut: '#7A2E2E',
@@ -35,30 +39,6 @@ export const WARNA = {
   pipi: '#FF9EB5',
   bulu: '#2F2F35',
   /** Latar di belakang tokoh Video Call (hiasan): kamar asrama, kafe, kelas, hutan bambu, dan taman. */
-  adeganAsrama: '#FCE3BD',
-  adeganKafe: '#F2CDB4',
-  adeganKelas: '#DCEFE2',
-  adeganLangit: '#BFE6FF',
-  adeganKabut: '#E2F4DA',
-  adeganLantai: '#C99A6B',
-  adeganKayu: '#A9744F',
-  adeganKayuTua: '#7A4F33',
-  adeganKain: '#6FA8DC',
-  adeganMerah: '#E8747C',
-  adeganPapan: '#2F6B57',
-  adeganKapur: '#E8F4EC',
-  adeganLampu: '#FFE08A',
-  adeganDaun: '#8CCB6E',
-  adeganDaunTua: '#4C9A58',
-  adeganBunga: '#F7B6CE',
-  /** Layar gelap Nonton (cerita anime). */
-  nontonMalam: '#10262A',
-  nontonPanel: '#183338',
-  nontonPilih: '#24474D',
-  nontonRedup: '#B9CFCD',
-  nontonBenar: '#4ADE80',
-  nontonBenarTua: '#14532D',
-  nontonSalah: '#F87171',
 } as const;
 
 /** Warna unit menurut urutan, lalu berulang: hijau tua, bata, ungu tua, tinta. Semuanya terbaca dengan teks putih. */
@@ -67,12 +47,12 @@ export const WARNA_UNIT: readonly string[] = ['#0F5257', '#A84A34', '#5B4B7A', '
 /** Warna avatar pembicara di percakapan: terbaca sebagai huruf putih di lingkaran dan sebagai nama di gelembung putih. */
 export const WARNA_AVATAR: readonly string[] = ['#1F5E8C', '#8E3B62', '#175232', '#7E3424', '#7A5200', '#152A2F'];
 
-/** Keluarga huruf (huruf bawaan perangkat, tanpa unduhan; huruf desain dipakai bila sudah terpasang). */
+/** Keluarga huruf. Plus Jakarta Sans ikut dibangun (main.tsx); yang lain huruf bawaan perangkat. */
 export const HURUF = {
   /** Judul. */
-  judul: '"Plus Jakarta Sans", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+  judul: '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
   /** Isi dan keterangan. */
-  isi: '"Plus Jakarta Sans", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+  isi: '"Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   /** Hanzi besar sebagai hiasan layar (berkait). */
   pajang: '"Noto Serif SC", "Songti SC", "Hiragino Mincho ProN", STSong, serif',
   /** Hanzi. */

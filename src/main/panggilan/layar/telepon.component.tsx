@@ -1,6 +1,6 @@
 // Layar telepon: berdering, percakapan (tokoh, teks ucapan, dan cara menjawab), jeda babak, dan ringkasan.
 // Tanpa kamera. Mikrofon hanya muncul bila pengenalan ucapan boleh dipakai (tidak pernah di Mode Anak).
-import { AdeganPanggilan, adeganTokoh, Ikon, TeksFurigana, TeksMarkdown, TokohPanggilan, Tombol } from '@base/components/atoms';
+import { Ikon, LatarDesa, latarTokoh, TeksFurigana, TeksMarkdown, TokohPanggilan, Tombol } from '@base/components/atoms';
 import { TombolMik, TombolSuara } from '@base/components/molecules';
 import { BawahPelajaran, IsiPelajaran, TataLetakPelajaran } from '@base/components/templates';
 import { languageInfo } from '@base/entity/app-language.model';
@@ -85,11 +85,14 @@ export function LayarTelepon(bahan: BahanTelepon) {
     return (
       <TataLetakPelajaran akarRef={akar}>
         <div className="telepon__dering" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
-          <span className="telepon__lingkar">{gambar(150)}</span>
+          <LatarDesa tempat="malam" />
           <h1 className="judul judul--besar">{nama}</h1>
           <p role="status">{pesan('panggilan.memanggil')}</p>
           <p className="telepon__topik">{pesan('panggilan.topik', { topik: topik.judul })}</p>
-          <Tombol gaya="berbahaya" onKlik={() => { t.akhiri(); keDaftar(); }}>{pesan('panggilan.akhiri')}</Tombol>
+          <span className="telepon__lingkar">{gambar(230)}</span>
+          <button type="button" className="telepon__putus" onClick={() => { t.akhiri(); keDaftar(); }}>
+            <span><Ikon nama="silang" ukuran={28} /></span>{pesan('panggilan.akhiri')}
+          </button>
         </div>
       </TataLetakPelajaran>
     );
@@ -139,16 +142,16 @@ export function LayarTelepon(bahan: BahanTelepon) {
   return (
     <TataLetakPelajaran akarRef={akar} kelas="telepon">
       <header className="telepon__kepala">
-        <div className="telepon__siapa">
-          <h1 className="judul" tabIndex={-1}>{nama}</h1>
-          <p className="teks-kedua"><span role="timer">{jamTelepon(lama)}</span> · {pesan(`panggilan.jenis.${t.jenis}`)}</p>
+        <div className="pil telepon__siapa">
+          <h1 tabIndex={-1}>{nama}</h1>
+          <p><span role="timer">{jamTelepon(lama)}</span> · {pesan(`panggilan.jenis.${t.jenis}`)}</p>
         </div>
         <button type="button" className="telepon__alih" aria-pressed={teks} aria-label={pesan('panggilan.teksUcapan')} onClick={() => setTeks(!teks)}>{pesan('panggilan.teks')}</button>
         <button type="button" className="telepon__alih" aria-pressed={arti} onClick={() => setArti(!arti)}>{pesan('panggilan.arti')}</button>
       </header>
       {/* Panggung di luar bagian yang digulir: temannya selalu terlihat, seperti video call. */}
       <div className="telepon__panggung" style={gayaVar({ '--warna-tokoh': tokoh.warna })}>
-        <AdeganPanggilan nama={adeganTokoh(tokoh)} />
+        <LatarDesa tempat={latarTokoh(tokoh)} />
         <div className="telepon__teman">{gambar(260)}</div>
         <DaftarMisi misi={t.misi} />
       </div>
@@ -232,17 +235,16 @@ function Jawab({ telepon: t, bahasa, bahasaSuara, session, jepang, onAkhiri }: {
       ) : null}
       {t.galat ? <p className="telepon__galat" role="alert">{pesan(t.galat)}</p> : null}
       {t.merekam ? <p className="telepon__sementara hanzi" role="status">{t.sementara || pesan(t.siap ? 'bicara.mendengarkan' : 'bicara.tunggu')}</p> : null}
-      {t.mikAda ? <TombolMik merekam={t.merekam} sudahBicara={false} disabled={!t.bisaBicara} onKlik={t.ketukMik} /> : null}
       <div className="telepon__kendali">
         <button type="button" className="telepon__tombol" aria-expanded={bantuan && giliranmu} disabled={!giliranmu || saran.length === 0} onClick={() => setBantuan(!bantuan)}>
           <Ikon nama="lampu" ukuran={20} />{pesan('panggilan.bantuan')}
         </button>
+        {t.mikAda ? <TombolMik merekam={t.merekam} sudahBicara={false} disabled={!t.bisaBicara} onKlik={t.ketukMik} /> : null}
         {t.mikAda ? (
           <button type="button" className="telepon__tombol" aria-expanded={ketik} onClick={() => setKetik(!ketik)}>
             <Ikon nama="papanKetik" ukuran={20} />{pesan('panggilan.ketik')}
           </button>
         ) : null}
-        <Tombol kelas="btn--kecil" gaya="berbahaya" onKlik={onAkhiri}>{pesan('panggilan.akhiri')}</Tombol>
       </div>
       {kolom ? (
         <form className="telepon__form" onSubmit={kirim}>
@@ -258,6 +260,7 @@ function Jawab({ telepon: t, bahasa, bahasaSuara, session, jepang, onAkhiri }: {
         </form>
       ) : null}
       {t.mikAda && !(bantuan && giliranmu) ? <p className="telepon__privasi">{pesan('bicara.privasi')}</p> : null}
+      <button type="button" className="telepon__akhiri" onClick={onAkhiri}>{pesan('panggilan.akhiri')}</button>
     </>
   );
 }

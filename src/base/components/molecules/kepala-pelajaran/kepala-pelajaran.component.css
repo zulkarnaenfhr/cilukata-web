@@ -1,5 +1,7 @@
-/* Gaya komponen kepala-pelajaran. Warna hanya lewat variabel tema. */
-.pel__atas { display: flex; align-items: center; gap: 6px; padding: 4px 20px 0 6px; }
-.pel__tutup { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: transparent; color: var(--teks-kedua); border-radius: 50%; }
-.pel__judul { padding: 8px 20px 0; font-size: 14px; font-weight: 800; color: var(--teks-kedua); }
-.pel__lewati { flex: none; min-width: 64px; min-height: 44px; padding: 0; border: 0; background: transparent; font-weight: 700; color: var(--teks-kedua); }
+/* Gaya komponen kepala-pelajaran. Warna hanya lewat variabel tema. Kepala melayang di atas panggung soal. */
+.pel__atas { position: absolute; left: 16px; right: 16px; top: calc(18px + env(safe-area-inset-top)); z-index: 4; display: flex; align-items: center; gap: 12px; }
+.pel__tutup { width: 44px; height: 44px; }
+.pel__atas .batang { flex: 1; height: 8px; background: var(--jejak); }
+.pel__atas .batang > * { background: var(--aksi); }
+.pel__pemanasan .pel__judul { position: absolute; left: 16px; top: calc(70px + env(safe-area-inset-top)); z-index: 4; margin: 0; }
+.pel__lewati { flex: none; justify-content: center; min-width: 64px; }

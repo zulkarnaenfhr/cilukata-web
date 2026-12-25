@@ -33,7 +33,7 @@ export interface PropsSesiSoal {
   /** Hanya untuk sesi pelajaran. */
   lesson?: Lesson;
   /** Hewan dan tempat di atas soal; tanpa ini dipakai panda di pustaka. */
-  tuan?: Pick<TuanRumah, 'tokoh' | 'latar'>;
+  tuan?: Pick<TuanRumah, 'tokoh' | 'latar'> & Partial<Pick<TuanRumah, 'tempat'>>;
   /** Judul tab dan judul untuk pembaca layar. */
   judul: string;
   /** Sesi ditutup: keluar di tengah, "Lewati" pemanasan, atau "Lanjut" di layar hasil. */
@@ -202,14 +202,16 @@ export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup,
   return (
     <TataLetakPelajaran akarRef={akar}>
       <h1 className="sr-saja">{kind === 'lesson' ? pesan('pelajaran.judulSr', { judul }) : judul}</h1>
-      <KepalaPelajaran
-        nilai={kemajuan} onTutup={() => { void keluar(onTutup); }}
-        onLewati={kind === 'warmup' ? () => { session.speech.stop(); onTutup(); } : undefined}
-      />
-      <IsiPelajaran isiRef={isiRef}>
+      <div className="pel__panggung">
         <PanggungDesa tempat={tuan.latar} kelas="panggung-desa--soal" reaksi={umpan ? (umpan.benar ? 'senang' : 'bingung') : undefined}>
-          <TokohDesa nama={tuan.tokoh} ukuran={132} bicara={umpan?.benar === true} />
+          <TokohDesa nama={tuan.tokoh} ukuran={172} bicara={umpan?.benar === true || soal?.type === 'listen'} />
         </PanggungDesa>
+        <KepalaPelajaran
+          nilai={kemajuan} langkah={run.counter} onTutup={() => { void keluar(onTutup); }}
+          onLewati={kind === 'warmup' ? () => { session.speech.stop(); onTutup(); } : undefined}
+        />
+      </div>
+      <IsiPelajaran isiRef={isiRef}>
         {soal ? <SoalView key={langkah} soal={soal} session={session} ubahDraf={setDraf} diperiksa={umpan !== null} lewatiBicara={lewatiKarenaMik} /> : null}
       </IsiPelajaran>
       <BawahPelajaran umpan={umpan !== null}>

@@ -4,10 +4,8 @@ import { Ikon, PenandaMemuat, Kartu, TeksMarkdown, Tombol } from '@base/componen
 import { BarisContoh } from '@base/components/organisms';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { CourseUnit, GuideEntry } from '@base/entity/course.model';
-import { warnaUnit } from '@base/helper/constants/tema.constants';
 import { pesan } from '@base/helper/message/id.message';
 import { label } from '@base/helper/message/label.message';
-import { gayaVar } from '@base/helper/util/css.util';
 import { adaAksara } from '@base/helper/util/teks.util';
 import { useHalaman, usePemuat, useRouter, useSession, useSimpanKata } from '@base/hooks';
 import { resolvePanduanUnit } from '@resolver/panduan-unit.resolver';
@@ -19,7 +17,7 @@ export function PanduanUnitPage({ unitId }: { unitId: string }) {
   const session = useSession();
   const data = usePemuat(() => resolvePanduanUnit(session, unitId), [session, unitId]);
   if (!data) return <PenandaMemuat />;
-  return data.temu ? <PanduanIsi unit={data.temu.unit} indeks={data.temu.indeks} /> : <PanduanTidakAda />;
+  return data.temu ? <PanduanIsi unit={data.temu.unit} /> : <PanduanTidakAda />;
 }
 
 /** Tombol kecil kembali ke peta. */
@@ -56,8 +54,9 @@ function KartuPanduan({ g }: { g: GuideEntry }) {
 }
 
 /** Isi panduan untuk satu unit. */
-function PanduanIsi({ unit, indeks }: { unit: CourseUnit; indeks: number }) {
+function PanduanIsi({ unit }: { unit: CourseUnit }) {
   const session = useSession();
+  const router = useRouter();
   const akar = useHalaman<HTMLElement>(pesan('panduan.judulTab', { unit: label(unit.title) }));
   // Bacaan yang masih jalan dihentikan saat halaman ditinggalkan.
   useEffect(() => () => session.speech.stop(), [session]);
@@ -68,17 +67,18 @@ function PanduanIsi({ unit, indeks }: { unit: CourseUnit; indeks: number }) {
   const baris = pesan('panduan.label', { unit: label(unit.title) }) + (!hanzi && unit.zh && unit.zh !== judul ? ` · ${unit.zh}` : '');
   return (
     <TataLetakSatuKolom kelas="panduan" akarRef={akar}>
-      <div className="panduan__bar"><TombolTutup /></div>
+      <div className="panduan__bar">
+        <button type="button" className="bulat" aria-label={pesan('umum.tutup')} onClick={() => router.go('/peta')}><Ikon nama="kembali" ukuran={20} /></button>
+        <span className="pil" aria-hidden="true">{pesan('peta.panduan')}</span>
+      </div>
       <div className="panduan__isi">
-        <div className="panduan__spanduk" style={gayaVar({ '--warna-unit': warnaUnit(indeks) })}>
-          <div>
-            <div className="panduan__label">{baris}</div>
-            <h1 className="judul" tabIndex={-1}>{judul}</h1>
-          </div>
-          {hanzi ? <span className="panduan__hiasan hanzi" aria-hidden="true">{hanzi}</span> : null}
+        <div>
+          <div className="teks-kedua">{baris}</div>
+          <h1 className="judul" tabIndex={-1}>{judul}</h1>
         </div>
         <p className="teks-kedua">{pesan('panduan.intro')}</p>
         {(unit.guide ?? []).map((g, i) => <KartuPanduan key={i} g={g} />)}
+        <Tombol onKlik={() => router.go(`/unit/${encodeURIComponent(unit.id)}`)}>{pesan('panduan.mulai')}</Tombol>
       </div>
     </TataLetakSatuKolom>
   );

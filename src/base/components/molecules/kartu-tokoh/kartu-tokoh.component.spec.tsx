@@ -21,6 +21,6 @@ describe('KartuTokoh', () => {
 
   it('temannya digambar cukup besar untuk dikenali', () => {
     const { container } = render(<KartuTokoh tokoh={TOKOH} terpilih={false} onPilih={() => {}} />);
-    expect(container.querySelector('.tokoh svg')!.getAttribute('width')).toBe('96');
+    expect(container.querySelector('.tokoh svg')!.getAttribute('width')).toBe('80');
   });
 });

@@ -61,7 +61,8 @@ export const PESAN = {
   'desa.tempat.beruang': 'Rumah Bobo',
   'desa.tempat.katak': 'Panggung Koko',
   'peta.judul': 'Peta belajar',
-  'peta.belajar': 'Belajar:',
+  'belajar.hariIni': 'Hari ini {n} dari {target} XP',
+  'belajar.beruntun': '{n} hari beruntun',
   'peta.bahasa': 'Bahasa yang dipelajari',
   'peta.sapaan': 'Ada kata yang ngumpet. Coba intip.',
   'peta.beta': 'beta',
@@ -69,7 +70,7 @@ export const PESAN = {
   'peta.ringkasan': 'Ringkasan pelajaran',
   'peta.tutupRingkasan': 'Tutup ringkasan pelajaran',
   'peta.pilihPelajaran': 'Pilih pelajaran di sebelah kiri.',
-  'peta.panduan': 'Panduan',
+  'peta.panduan': 'Panduan unit',
   'peta.bukaPanduan': 'Buka panduan {unit}',
   'peta.unit.aria': '{judul}: {sub}',
   'peta.unit.jumlah': '{selesai}/{total} pelajaran',
@@ -93,12 +94,6 @@ export const PESAN = {
   'status.terkunci': 'Terkunci',
 
   // ---- statistik di atas peta ----
-  'statistik.target': 'Belajar {bahasa}, target harian {xp} dari {target} XP',
-  'statistik.bahasa.mandarin': 'bahasa Mandarin',
-  'statistik.bahasa.english': 'bahasa Inggris',
-  'statistik.bahasa.japanese': 'bahasa Jepang',
-  'statistik.beruntun': 'Hari beruntun {n} hari',
-  'statistik.xp': '{xp} XP',
 
   // ---- panel mulai pelajaran ----
   'mulai.aria': 'Mulai pelajaran {judul}',
@@ -113,6 +108,7 @@ export const PESAN = {
   // ---- panduan unit ----
   'panduan.judulTab': 'Panduan {unit}',
   'panduan.label': 'Panduan {unit}',
+  'panduan.mulai': 'Mulai belajar',
   'panduan.intro': 'Baca sebelum atau sesudah berlatih. Ketuk ikon suara untuk mendengar contohnya.',
   'panduan.tidakAda.judulTab': 'Panduan tidak ada',
   'panduan.tidakAda.judul': 'Panduan ini tidak ada',
@@ -125,6 +121,7 @@ export const PESAN = {
   'pelajaran.terkunci.isi': 'Selesaikan pelajaran sebelumnya dulu, atau lompat dari peta belajar.',
   'pelajaran.judulSr': 'Pelajaran: {judul}',
   'pelajaran.tutup': 'Tutup pelajaran',
+  'pelajaran.langkah': '{ke} dari {dari}',
   'pelajaran.keluar.judul': 'Keluar dulu?',
   'pelajaran.keluar.isi': 'Pelajaran ini belum tersimpan.',
   'pelajaran.keluar.ya': 'Keluar',
@@ -167,6 +164,7 @@ export const PESAN = {
   'stiker.nama.bunga': 'Bunga',
   'hasil.sempurna': 'Semua ketahuan!',
   'hasil.selesai': 'Selesai. Kata barumu bertambah.',
+  'hasil.tempat': 'Latihan di {tempat} selesai',
   'hasil.latihan': 'Latihan selesai.',
   'hasil.xp': 'XP',
   'hasil.akurasi': 'Akurasi',
@@ -738,6 +736,8 @@ export const PESAN = {
   'panggilan.mati.keduanya': 'Suara dan mikrofon sedang tidak dipakai: panggilan memakai teks, pilihan, dan ketikan.',
   'panggilan.mati.bicara': 'Mikrofon tidak dipakai: jawab dengan memilih atau mengetik.',
   'panggilan.mati.dengar': 'Suara sedang dimatikan: ucapan tokoh tampil sebagai teks.',
+  'panggilan.mauDiMana': 'Mau ngobrol di mana?',
+  'panggilan.mulai': 'Mulai ngobrol',
   'panggilan.pilihTokoh': 'Pilih teman bicara',
   'panggilan.pilihTopik': 'Pilih topik',
   'panggilan.bercerita.judul': 'Bercerita · tingkat lanjut',
@@ -755,6 +755,7 @@ export const PESAN = {
   // ---- video call: layar telepon ----
   'panggilan.memanggil': 'Memanggil…',
   'panggilan.judulTelepon': 'Panggilan {nama}',
+  'simak.nomor': 'Percakapan {n} dari {total}',
   'simak.judul': 'Menyimak',
   'simak.ajakan': 'Dengarkan percakapan, lalu uji telingamu',
   'simak.isi': 'Dengarkan dulu tanpa teks. Sesudah selesai ada tes dengar dan latihan tirukan.',

@@ -5,13 +5,14 @@
 .kartu-pelajaran[data-status="sekarang"] .batu { border-color: var(--aksi); background: var(--kartu); color: var(--teks); box-shadow: 0 0 0 4px var(--pilihan-muda); }
 .kartu-pelajaran[data-status="terbuka"] .batu { border-color: var(--pilihan); color: var(--pilihan); }
 .batu__stiker { position: absolute; bottom: -10px; right: -10px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--putih); box-shadow: 0 1px 2px var(--garis); }
-.papan-nama { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
-.kartu-pelajaran__teks { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
-.kartu-pelajaran__judul { font-size: 16px; font-weight: 700; line-height: 1.3; }
-.kartu-pelajaran__kanan { flex: none; display: grid; place-items: center; min-width: 36px; max-width: 96px; color: var(--pilihan); }
-.kata-intip { display: inline-block; padding: 2px 4px; overflow: hidden; color: var(--teks); font-weight: 700; font-size: 16px; white-space: nowrap; max-width: 100%; text-overflow: ellipsis; }
-.kata-intip--hanzi { font-family: var(--huruf-hanzi); font-size: 21px; font-weight: 600; }
-/* Kata yang belum didapat disembunyikan di balik kotak tanda tanya. */
-.kata-intip--tutup { width: 36px; height: 36px; padding: 0; border: 1.5px dashed var(--garis); border-radius: 10px; font-size: 0; line-height: 32px; text-align: center; }
-.kata-intip--tutup::after { content: "?"; color: var(--pilihan); font-size: 18px; font-weight: 800; }
-.kartu-pelajaran[data-status="terkunci"] .kartu-pelajaran__kanan, .kartu-pelajaran[data-status="dilewati"] .kartu-pelajaran__kanan { color: var(--teks-nonaktif); }
+.kartu-pelajaran:not([data-status="selesai"]) .batu > :not(.batu__stiker) { display: none; }
+.papan-nama { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; }
+.kartu-pelajaran__teks { display: contents; }
+.kartu-pelajaran__judul { grid-column: 1; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.kartu-pelajaran__teks .lencana { grid-column: 2; grid-row: 1 / span 2; padding: 0; background: none; color: var(--teks-kedua); font-size: 13px; }
+.kartu-pelajaran__teks .lencana svg { display: none; }
+.kartu-pelajaran[data-status="terkunci"] .lencana { display: none; }
+.kartu-pelajaran__kanan { grid-column: 1; min-width: 0; overflow: hidden; }
+.kartu-pelajaran__kanan > svg { display: none; }
+.kata-intip { display: block; overflow: hidden; color: var(--teks-kedua); font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+.kata-intip--hanzi { font-family: var(--huruf-hanzi); font-size: 15px; }

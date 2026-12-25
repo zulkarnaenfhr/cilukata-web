@@ -30,3 +30,21 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 @media (prefers-reduced-motion: no-preference) {
   html, * { scroll-behavior: smooth; }
 }
+/* Panggung dan lembar: gambar tempat di atas, isi di lembar bersudut bulat yang menimpa bagian bawahnya. */
+.lembar { position: relative; z-index: 3; margin-top: -24px; padding: 20px 20px 18px; border-radius: 24px 24px 0 0; background: var(--latar); }
+/* Kendali yang melayang di atas gambar tempat. */
+.kepala-gambar { position: relative; }
+@media (min-width: 560px) { .kepala-gambar { width: 100%; max-width: 460px; margin-inline: auto; } }
+/* Halaman berkepala gambar: tanpa jarak tepi, isinya di lembar. */
+.layar.berlembar { display: flex; flex-direction: column; gap: 0; padding: 0; min-height: var(--tinggi-isi); }
+.berlembar > .lembar { display: flex; flex-direction: column; gap: 12px; }
+.berlembar .panggung-desa--pesan { display: none; }
+.foto { display: flex; flex: none; justify-content: center; align-items: flex-end; width: 48px; height: 48px; overflow: hidden; border-radius: 14px; background: var(--pilihan-muda); }
+.atas { position: absolute; left: 16px; right: 16px; top: calc(18px + env(safe-area-inset-top)); z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bulat { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--kartu); color: var(--teks); box-shadow: 0 1px 2px var(--bayangan); text-decoration: none; }
+.pil { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--kartu); color: var(--teks); font-size: 13px; font-weight: 700; text-decoration: none; }
+@media (min-width: 560px) { .lembar { width: 100%; max-width: 460px; margin-inline: auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lembar { animation: lembar-masuk 0.45s ease-out backwards; }
+  @keyframes lembar-masuk { from { transform: translateY(18px); opacity: 0.3; } }
+}

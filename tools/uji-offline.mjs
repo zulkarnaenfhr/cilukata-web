@@ -138,13 +138,13 @@ async function utama() {
 
     // Materi Jepang tingkat lanjut: tidak ikut pra-simpan; diambil dan disimpan saat bahasa Jepang dibuka.
     periksa('materi Jepang N4 tidak ikut pra-simpan', !berkas.some((b) => b.startsWith('data/course_ja_')));
-    const pilihBahasa = (nama) => jalankan(`[...document.querySelectorAll(".bahasa button")].find(b => b.textContent === "${nama}").click()`);
+    const pilihBahasa = (id) => jalankan(`(() => { const s = document.querySelector(".pil--pilih select"); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, "${id}"); s.dispatchEvent(new Event("change", { bubbles: true })); })()`);
     const adaN4 = adaTingkat('ja-s5');
-    await tunggu('peta sebelum ganti bahasa', () => jalankan('!!document.querySelector(".bahasa button")'));
-    await pilihBahasa('Jepang');
+    await tunggu('peta sebelum ganti bahasa', () => jalankan('!!document.querySelector(".pil--pilih select")'));
+    await pilihBahasa('japanese');
     await tunggu('peta jepang dengan N4', () => jalankan(adaN4));
     periksa('materi Jepang N4 tersimpan saat dipakai', await tunggu('cache materi', () => jalankan('caches.open("materi-cilukata").then(c => c.keys()).then(k => k.some(r => r.url.includes("course_ja_n4.json?v=")))')));
-    await pilihBahasa('Mandarin');
+    await pilihBahasa('mandarin');
     await tunggu('peta mandarin', () => jalankan(adaTingkat('s1')));
 
     // 2. Server dimatikan: aplikasi tetap terbuka dari cache (peta dan Profil).
@@ -167,7 +167,7 @@ async function utama() {
     await tunggu('hub lagi', () => jalankan('!!document.querySelector(".baris-topik")'));
     await jalankan('location.hash = "#/panggilan/lina/b1"');
     await tunggu('dering', () => jalankan('!!document.querySelector(".telepon__dering")'));
-    const dering = await jalankan('(() => { const d = document.querySelector(".telepon__dering"); return { bawah: Math.round(d.querySelector(".btn").getBoundingClientRect().bottom), gulir: d.parentElement.scrollHeight - d.parentElement.clientHeight }; })()');
+    const dering = await jalankan('(() => { const d = document.querySelector(".telepon__dering"); return { bawah: Math.round(d.querySelector(".telepon__putus").getBoundingClientRect().bottom), gulir: d.parentElement.scrollHeight - d.parentElement.clientHeight }; })()');
     periksa('ponsel miring: layar berdering muat tanpa gulir', dering.bawah <= 360 && dering.gulir <= 0, `bawah tombol ${dering.bawah}px, lebih ${dering.gulir}px`);
     await tunggu('telepon miring', () => jalankan('!!document.querySelector(".telepon__hz")?.textContent'), 30000);
     const miring = await jalankan(`(() => {
@@ -190,7 +190,7 @@ async function utama() {
     periksa('sesudah "Keluar" kembali ke peta', await tunggu('peta sesudah keluar', () => jalankan(`location.hash === "#/peta" && ${adaPeta}`)));
 
     // Bahasa Jepang: materinya ikut pra-simpan, jadi bisa dipilih dan dimainkan walau belum pernah dibuka saat online.
-    await jalankan('[...document.querySelectorAll(".bahasa button")].find(b => b.textContent === "Jepang").click()');
+    await pilihBahasa('japanese');
     periksa('offline: peta bahasa Jepang tampil', await tunggu('peta jepang', () => jalankan(adaTingkat('ja-s1'))));
     periksa('offline: unit N4 yang pernah dimuat tetap ada di peta', await tunggu('N4 offline', () => jalankan(adaN4)));
     await jalankan('location.hash = "#/pelajaran/ja-b1l1"');

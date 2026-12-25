@@ -1,4 +1,4 @@
-// Layar singkat dengan panda, judul, keterangan, dan tombol: keterangan sebelum mulai, hasil, dan "Selesai.".
+// Layar singkat dengan gambar tempat, satu tokoh, lalu lembar berisi judul, keterangan, dan tombol: keterangan sebelum mulai, hasil, dan "Selesai.".
 // Judulnya menerima fokus saat muncul supaya pembaca layar membacakannya.
 import { Panda, PanggungDesa, TokohDesa, type NamaLatar, type NamaTokoh } from '@base/components/atoms';
 import { useEffect, useRef, type ReactNode } from 'react';
@@ -27,12 +27,13 @@ export function LayarPesan({ judul, isi, suasana = 'senang', tempat = 'taman', t
   return (
     <div className="layar-pesan">
       <PanggungDesa tempat={tempat} kelas="panggung-desa--pesan">
-        {tokoh ? <TokohDesa nama={tokoh} ukuran={120} /> : null}
-        <Panda ukuran={tokoh ? 76 : 100} suasana={suasana} />
+        {tokoh ? <TokohDesa nama={tokoh} ukuran={170} /> : <Panda ukuran={130} suasana={suasana} />}
       </PanggungDesa>
+      <div className="layar-pesan__lembar">
       <Judul ref={kepala} className="judul judul--besar" tabIndex={-1} data-fokus>{judul}</Judul>
       {isi ? <p className="layar-pesan__isi">{isi}</p> : null}
       {children}
+      </div>
     </div>
   );
 }

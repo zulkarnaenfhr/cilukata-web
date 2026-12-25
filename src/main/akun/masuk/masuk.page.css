@@ -1,5 +1,7 @@
 /* Layar masuk: formulir satu kolom, dirapatkan supaya muat satu layar HP. */
-.layar.masuk { gap: 10px; padding: 16px 24px; }
+.masuk > .lembar { flex: 1; align-items: center; gap: 10px; }
+@media (max-height: 800px) { .masuk .panggung-desa--penuh { height: 180px; } }
+@media (max-height: 500px) { .masuk .panggung-desa--penuh { display: none; } }
 .masuk__pilihan { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px; }
 .masuk__tautan--utama { font-weight: 800; color: var(--pilihan); }
 .masuk__kabar:empty { position: absolute; }

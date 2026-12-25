@@ -1,5 +1,6 @@
 // Titik masuk aplikasi: memasang tema, membuat sesi browser, dan menggambar React di elemen `#app`.
 import '@assets/styles/app.css';
+import '@fontsource-variable/plus-jakarta-sans';
 import { pasangTema } from '@base/helper/constants/tema.constants';
 import { buatSesiBrowser } from '@service/browser-session.service';
 import { StrictMode } from 'react';

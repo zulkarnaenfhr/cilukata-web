@@ -23,6 +23,7 @@
 @keyframes desa-uap { 0% { transform: translateY(4px); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: translateY(-10px); opacity: 0; } }
 /* Panggung: latar penuh, tokoh berbaris di bawah. */
 .panggung-desa { position: relative; flex: none; height: 180px; overflow: hidden; }
+.panggung-desa--penuh .panggung-desa__warga { bottom: 24px; }
 .panggung-desa__warga { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
 .panggung-desa[data-reaksi="senang"] .desa__tokoh { animation: desa-lompat 0.5s ease-out 2; }
 .panggung-desa[data-reaksi="bingung"] .desa__tokoh { animation: desa-miring 0.8s ease-in-out; transform: rotate(-7deg); transform-origin: bottom center; }
@@ -34,9 +35,11 @@
 /* Kepala halaman tab: kartu panggung di atas judul. */
 .panggung-desa--kepala { height: 150px; border-radius: 20px; }
 @media (max-height: 500px) { .panggung-desa--kepala { display: none; } }
+/* Kepala selebar layar (lihat molekul KepalaGambar). */
+.panggung-desa--penuh { height: 240px; }
 /* Layar lebar: panggung menjadi kartu di tengah supaya gambar latarnya tidak membesar dan terpotong. */
 @media (min-width: 560px) { .panggung-desa { width: 100%; max-width: 460px; margin-inline: auto; border-radius: 20px; } }
-@media (max-height: 500px) { .panggung-desa { height: 110px; } .panggung-desa .desa__tokoh { height: 88px; width: auto; } }
+@media (max-height: 500px) { .panggung-desa { height: 110px; } .panggung-desa .desa__tokoh { height: 88px; width: auto; } .panggung-desa--penuh { height: 120px; } }
 @media (prefers-reduced-motion: reduce) {
   .desa, .desa *, .panggung-desa__warga { animation: none !important; }
 }

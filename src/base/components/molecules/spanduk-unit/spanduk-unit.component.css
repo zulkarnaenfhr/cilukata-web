@@ -1,15 +1,13 @@
 /* Gaya komponen spanduk-unit. Warna hanya lewat variabel tema. */
-.unit__spanduk { position: sticky; top: 0; z-index: 2; background: var(--latar); padding: 8px 16px; }
-.unit__kotak { display: flex; align-items: stretch; border-radius: 16px; min-height: 84px; color: var(--putih); background: var(--warna-unit); }
-.unit__teks { flex: 1; min-width: 0; padding: 12px 10px 12px 16px; }
-.unit__nama { display: flex; gap: 6px; font-size: 14px; font-weight: 800; }
-/* "Unit 1" tidak boleh pecah dua baris; nama unit di sebelahnya yang membungkus. */
-.unit__nama > span:first-child { flex: none; white-space: nowrap; }
-.unit__judul { font-size: 17px; font-weight: 800; line-height: 1.25; }
-.unit__jumlah { font-size: 13px; font-weight: 700; }
-.unit__panduan { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 76px; border: 0; border-left: 2px solid rgba(255, 255, 255, 0.4); border-radius: 0 16px 16px 0; background: transparent; color: var(--putih); font-size: 12px; font-weight: 700; }
-/* Layar sangat pendek: spanduk dirapatkan supaya tidak menutupi kartu pelajaran. */
+.unit__spanduk { padding: calc(18px + env(safe-area-inset-top)) 16px 44px; background: var(--pilihan); color: var(--putih); }
+.unit__atas { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.unit__panduan { margin-left: auto; }
+.unit__kepala { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.unit__huruf { flex: none; max-width: 45%; font-size: 44px; line-height: 1.15; overflow-wrap: anywhere; }
+.unit__judul { font-size: 22px; font-weight: 800; line-height: 1.25; }
+.unit__ket { font-size: 13px; }
 @media (max-height: 400px) {
-  .unit__spanduk { padding-top: 4px; padding-bottom: 4px; }
-  .unit__teks { padding-top: 6px; padding-bottom: 6px; }
+  .unit__spanduk { padding-top: 8px; padding-bottom: 32px; }
+  .unit__kepala { margin-top: 4px; }
+  .unit__huruf { font-size: 28px; }
 }

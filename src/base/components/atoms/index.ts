@@ -1,7 +1,5 @@
 // Atoms: unsur terkecil tanpa pengetahuan materi dan tanpa komponen lain di dalamnya.
-export * from './adegan-panggilan';
 export * from './batang-kemajuan';
-export * from './cincin';
 export * from './desa';
 export * from './goresan-jalan';
 export * from './ikon';
@@ -17,5 +15,4 @@ export * from './stiker';
 export * from './teks-markdown';
 export * from './toast';
 export * from './teks-furigana';
-export * from './tokoh-panggilan';
 export * from './tombol';

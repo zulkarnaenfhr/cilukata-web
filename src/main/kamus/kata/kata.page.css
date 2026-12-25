@@ -1,6 +1,5 @@
 /* Gaya halaman detail kamus (kata dan aksara). Warna hanya lewat variabel tema. */
-.bertab .detail { gap: 18px; padding: 12px 16px 24px; }
-.detail__bar { display: flex; }
+.detail > .lembar { flex: 1; gap: 18px; }
 .detail__kepala { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .detail__simp { font-size: 48px; font-weight: 500; line-height: 1.2; }
 .detail__py { font-size: 22px; font-weight: 600; color: var(--pilihan); }
