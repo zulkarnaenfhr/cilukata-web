@@ -64,7 +64,7 @@ function Buntu({ terkunci }: { terkunci: boolean }) {
   const akar = useHalaman<HTMLElement>(judul);
   return (
     <TataLetakSatuKolom akarRef={akar} tengah>
-      <LayarPesan judul={judul} isi={pesan(terkunci ? 'panggilan.kunciTopik' : 'panggilan.belumAda.isi')} suasana="berpikir">
+      <LayarPesan ikon="kunci" judul={judul} isi={pesan(terkunci ? 'panggilan.kunciTopik' : 'panggilan.belumAda.isi')}>
         <Tombol onKlik={() => router.go('/panggilan')}>{pesan('panggilan.keDaftar')}</Tombol>
       </LayarPesan>
     </TataLetakSatuKolom>

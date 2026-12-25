@@ -6,7 +6,6 @@ export * from './ikon';
 export * from './kartu';
 export * from './kisi-hanzi';
 export * from './lencana';
-export * from './panda';
 export * from './penanda-memuat';
 export * from './peringatan';
 export * from './saklar-geser';

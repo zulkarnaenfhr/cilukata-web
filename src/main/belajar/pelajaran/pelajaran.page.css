@@ -2,9 +2,8 @@
 .soal { display: flex; flex-direction: column; gap: 14px; }
 /* Panggung soal di atas, soalnya di lembar yang menimpa bagian bawah gambar. */
 .pel__panggung { position: relative; flex: none; }
-.panggung-desa--soal { height: clamp(190px, 38dvh, 390px); }
-.panggung-desa--soal .desa__tokoh { height: 58%; width: auto; }
-.panggung-desa--soal .panggung-desa__warga { top: 0; bottom: 19%; }
+.panggung-desa.panggung-desa--soal { height: clamp(190px, 42dvh, 380px); }
+.panggung-desa--soal .desa__tokoh { height: 55%; width: auto; }
 .pel__panggung ~ .pel__isi { position: relative; z-index: 3; margin-top: -24px; padding: 20px 20px 18px; border-radius: 24px 24px 0 0; background: var(--latar); }
 .pel__panggung ~ .pel__isi + .pel__bawah { border-top: 0; padding-top: 8px; }
 /* Mulut tuan rumah hanya bergerak saat kalimat soal berbunyi atau jawaban benar. */

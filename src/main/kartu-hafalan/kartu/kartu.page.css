@@ -1,12 +1,14 @@
 /* Gaya halaman Kartu hafalan: kata-kata sebagai tanaman pot. Warna hanya lewat variabel tema. */
 .hafalan > .lembar { flex: 1; gap: 14px; }
-.hafalan__ringkas { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
-.hafalan__daftar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.hafalan__baris { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border: 1.5px solid var(--garis-muda); border-radius: 14px; background: var(--kartu); text-align: center; }
+.hafalan__bawah { margin-top: auto; }
+.hafalan__daftar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hafalan__baris { padding: 10px 6px; border: 1.5px solid var(--garis-muda); border-radius: 14px; background: var(--kartu); text-align: center; font-size: 13px; overflow-wrap: anywhere; }
+.hafalan__baris summary { display: flex; flex-direction: column; align-items: center; gap: 4px; list-style: none; cursor: pointer; }
+.hafalan__baris summary::-webkit-details-marker { display: none; }
+.hafalan__baris > span { display: block; }
 .hafalan__kata { font-size: 19px; }
-.hafalan__teks { display: flex; flex-direction: column; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
 .hafalan__py { font-weight: 600; color: var(--pilihan); }
-.hafalan__hapus { position: absolute; top: 0; right: 0; display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--teks-kedua); }
+.hafalan__hapus { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--teks-kedua); }
 .pot { overflow: visible; }
 .pot__daun { fill: var(--benar); stroke: var(--benar-tua); stroke-width: 2; }
 .pot__bunga { fill: var(--salah); }

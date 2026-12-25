@@ -100,7 +100,7 @@ describe('XP, ketepatan, dan penyimpanan', () => {
     expect(p.timesCompleted(pelajaran)).toBe(1);
   });
 
-  it('hanya sesi pelajaran yang memberi XP dan menandai selesai', () => {
+  it('hanya sesi pelajaran yang memberi poin dan menandai selesai', () => {
     const p = toko();
     const pelajaran = allLessons(materiNyata('mandarin'))[0]!;
     for (const kind of ['review', 'warmup', 'exam', 'placement'] as const) {

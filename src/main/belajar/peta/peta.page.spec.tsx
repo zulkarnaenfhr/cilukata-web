@@ -52,7 +52,7 @@ describe('Peta belajar', () => {
     expect(within(akar).getByRole('navigation', { name: 'Menu utama' })).toBeTruthy();
     expect(within(akar).getByRole('link', { name: 'Belajar' }).getAttribute('aria-current')).toBe('page');
     expect(within(akar).getByRole('link', { name: 'Profil' }).getAttribute('href')).toBe('#/profil');
-    expect(akar.querySelector('.beranda__angka')?.textContent).toBe('Hari ini 0 dari 30 XP0 hari beruntun');
+    expect(akar.querySelector('.beranda__angka')?.textContent).toBe('Hari ini 0 dari 30 poin0 hari beruntun');
     const sekarang = sesi.progress.currentLesson()!;
     ketuk(within(akar).getByRole('button', { name: `Lanjutkan pelajaran, ${sekarang.title}` }));
     expect(window.location.hash).toBe(`#/pelajaran/${encodeURIComponent(sekarang.id)}`);
@@ -102,14 +102,14 @@ describe('Peta belajar', () => {
     const panel = akar.querySelector('.mulai')!;
     expect(akar.querySelector('.peta')!.classList.contains('peta--lembar')).toBe(true);
     expect(panel.textContent).toContain(l.title);
-    expect(panel.textContent).toContain('+10 XP');
+    expect(panel.textContent).toContain('+10 poin');
     expect(panel.textContent).toMatch(/\d+ soal/);
     expect(document.activeElement?.textContent).toBe(l.title);
     ketuk(tombol(panel, 'Mulai')!);
     expect(window.location.hash).toContain('/pelajaran/');
   });
 
-  it('pelajaran yang sudah selesai: "Ulangi pelajaran", +5 XP, dan hitungan kali selesai', async () => {
+  it('pelajaran yang sudah selesai: "Ulangi pelajaran", +5 poin, dan hitungan kali selesai', async () => {
     const { akar, sesi } = await bukaUnit();
     const l = sesi.progress.currentLesson()!;
     await act(async () => { sesi.progress.finish(l, 15); });
@@ -117,7 +117,7 @@ describe('Peta belajar', () => {
     const panel = akar.querySelector('.mulai')!;
     expect(kartu(akar)[0]!.dataset.status).toBe('selesai');
     expect(kartu(akar)[1]!.dataset.status).toBe('sekarang');
-    expect(panel.textContent).toContain('+5 XP');
+    expect(panel.textContent).toContain('+5 poin');
     expect(panel.textContent).toContain('1×');
     expect(tombol(panel, 'Ulangi pelajaran')).toBeDefined();
     expect((await buka(sesi)).akar.querySelector('.beranda__angka')!.textContent).toContain('15');
@@ -135,12 +135,12 @@ describe('Peta belajar', () => {
     expect(document.activeElement).toBe(terkunci);
   });
 
-  it('lompat: konfirmasi dulu; Batal tidak mengubah apa pun; Ya menandai yang sebelumnya dilewati tanpa XP lalu membuka pelajaran', async () => {
+  it('lompat: konfirmasi dulu; Batal tidak mengubah apa pun; Ya menandai yang sebelumnya dilewati tanpa poin lalu membuka pelajaran', async () => {
     const { akar, sesi, target, kartuTarget } = await bukaPelajaran(4);
     ketuk(kartuTarget);
     ketuk(tombol(akar.querySelector('.mulai')!, 'Lompat ke sini')!);
     let dlg = screen.getByRole('alertdialog');
-    expect(dlg.textContent).toContain(`Kamu akan melewati 4 pelajaran dan langsung mulai "${target.title}". Yang dilewati tidak memberi XP, tetapi tetap bisa dikerjakan kapan saja.`);
+    expect(dlg.textContent).toContain(`Kamu akan melewati 4 pelajaran dan langsung mulai "${target.title}". Yang dilewati tidak memberi poin, tetapi tetap bisa dikerjakan kapan saja.`);
     expect(document.activeElement?.textContent).toBe('Batal');
     ketuk(within(dlg).getByRole('button', { name: 'Batal' }));
     await tunggu(0);

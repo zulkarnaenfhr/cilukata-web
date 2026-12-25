@@ -1,6 +1,6 @@
 // Halaman Kartu hafalan: ringkasan kata tersimpan, daftar, dan sesi mengulang berjadwal. Padanan `FlashcardsView` iOS.
-import { Ikon, Kartu as KartuKotak, Lencana, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
-import { LayarPesan, TombolKembali, KepalaGambar } from '@base/components/molecules';
+import { Ikon, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
+import { TombolKembali, KepalaGambar } from '@base/components/molecules';
 import { KartuUlang } from '@base/components/organisms';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
@@ -68,50 +68,63 @@ function KartuIsi({ muatan }: { muatan: Kartu[] }) {
   };
 
   const depan = sesi?.antre[0];
+  const tombolKembali = !sesi ? <TombolKembali bulat cadangan={() => router.go('/kamus')} />
+    : depan ? <button type="button" className="bulat" aria-label={pesan('umum.tutup')} onClick={() => setSesi(null)}><Ikon nama="silang" /></button> : undefined;
+  const kosong = !sesi && kartu.length === 0;
   return (
     <TataLetakBertab aktif="kamus" bahasa={session.language}>
       <TataLetakSatuKolom akarRef={akar} kelas="hafalan berlembar">
         {/* Selama mengulang, tombol atas menutup sesi; layar "Selesai." punya tombol kembalinya sendiri. */}
-        <KepalaGambar tempat="kebun" kembali={!sesi ? <TombolKembali bulat cadangan={() => router.go('/kamus')} />
-          : depan ? <button type="button" className="bulat" aria-label={pesan('umum.tutup')} onClick={() => setSesi(null)}><Ikon nama="silang" /></button> : undefined}>
-          <TokohDesa nama="kelinci" ukuran={150} />
+        <KepalaGambar tempat={kosong ? 'pustaka' : 'kebun'} tinggi={kosong ? 330 : 290} kembali={tombolKembali} pil={sesi || kosong ? undefined : pesan('kartu.judul')}>
+          <TokohDesa nama={kosong ? 'panda' : 'kelinci'} ukuran={kosong ? 180 : 156} />
         </KepalaGambar>
         <div className="lembar">
-        <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kartu.judul')}</h1>
         {sesi ? (
           depan ? (
-            <KartuUlang key={sesi.langkah} sisa={sesi.antre.length} kata={depan.word} py={depan.py} arti={depan.meaning} speech={session.speech} onNilai={nilai} />
+            <>
+              <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kartu.judul')}</h1>
+              <KartuUlang key={sesi.langkah} sisa={sesi.antre.length} kata={depan.word} py={depan.py} arti={depan.meaning} speech={session.speech} onNilai={nilai} />
+            </>
           ) : (
-            <LayarPesan tempat="kebun" tokoh="kelinci" tingkat={2} judul={pesan('ulang.selesai')} isi={pesan('ulang.hasil', { n: sesi.diulas })}>
-              <Tombol onKlik={() => setSesi(null)}>{pesan('umum.kembali')}</Tombol>
-            </LayarPesan>
+            <>
+              <h1 className="judul judul--besar" tabIndex={-1}>{pesan('ulang.selesai')}</h1>
+              <p className="teks-kedua">{pesan('ulang.hasil', { n: sesi.diulas })}</p>
+              <Tombol kelas="hafalan__bawah" onKlik={() => setSesi(null)}>{pesan('umum.kembali')}</Tombol>
+            </>
           )
-        ) : kartu.length === 0 ? (
-          <LayarPesan tempat="kebun" tokoh="kelinci" tingkat={2} judul={pesan('kartu.jumlah', { n: 0 })} isi={pesan('kartu.kosong')} suasana="berpikir">
-            <Tombol onKlik={() => router.go('/kamus')}>{pesan('kartu.cari')}</Tombol>
-          </LayarPesan>
+        ) : kosong ? (
+          <>
+            <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kartu.kosong.judul')}</h1>
+            <p className="teks-kedua">{pesan('kartu.kosong')}</p>
+            <Tombol kelas="hafalan__bawah" onKlik={() => router.go('/panggilan')}><Ikon nama="video" ukuran={20} />{pesan('kartu.ngobrol')}</Tombol>
+            <Tombol gaya="teks" onKlik={() => router.go('/kamus')}>{pesan('kartu.cari')}</Tombol>
+          </>
         ) : (
           <>
-            <KartuKotak kelas="hafalan__ringkas">
-              <p className="judul">{pesan('kartu.perlu', { n: jatuhTempo.length })}</p>
-              <p className="teks-kedua">{pesan('kartu.jumlah', { n: kartu.length })}</p>
-              <Tombol disabled={jatuhTempo.length === 0} onKlik={() => mulai(jatuhTempo)}>{pesan('kartu.mulai')}</Tombol>
-              <Tombol gaya="kedua" onKlik={() => mulai(session.shuffle(kartu))}>{pesan('kartu.semua')}</Tombol>
-            </KartuKotak>
-            <h2 className="judul">{pesan('kartu.daftar')}</h2>
-            <ul className="hafalan__daftar">
+            <div>
+              <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kartu.perlu', { n: jatuhTempo.length })}</h1>
+              <p className="teks-kedua">{pesan('kartu.layu')}</p>
+            </div>
+            <ul className="hafalan__daftar" aria-label={pesan('kartu.jumlah', { n: kartu.length })}>
               {kartu.map((k) => (
-                <li key={idKata(k.word, k.py)} className="hafalan__baris">
-                  <Pot tahap={k.box === 0 ? 0 : k.box < 3 ? 1 : 2} />
-                  <span className="hafalan__kata hanzi">{k.word}</span>
-                  <span className="hafalan__teks"><span className="hafalan__py">{k.py}</span><span className="teks-kedua">{k.meaning}</span></span>
-                  <Lencana gaya={k.box === 0 ? undefined : 'benar'}>{k.box === 0 ? pesan('kartu.baru') : pesan('kartu.level', { n: k.box })}</Lencana>
-                  <button type="button" className="hafalan__hapus" aria-label={pesan('kartu.hapusKata', { kata: k.word })} onClick={() => library.remove(idKata(k.word, k.py))}>
-                    <Ikon nama="silang" ukuran={16} />
-                  </button>
+                <li key={idKata(k.word, k.py)}>
+                  <details className="hafalan__baris">
+                    <summary>
+                      <Pot tahap={k.box === 0 ? 0 : k.box < 3 ? 1 : 2} />
+                      <span className="hafalan__kata hanzi">{k.word}</span>
+                      <span className="teks-kedua">{pesan(k.due <= sekarang ? 'kartu.haus' : k.box < 3 ? 'kartu.tumbuh' : 'kartu.hafal')}</span>
+                    </summary>
+                    <span className="hafalan__py">{k.py}</span>
+                    <span className="teks-kedua">{k.meaning}</span>
+                    <button type="button" className="hafalan__hapus" aria-label={pesan('kartu.hapusKata', { kata: k.word })} onClick={() => library.remove(idKata(k.word, k.py))}>
+                      <Ikon nama="silang" ukuran={16} />
+                    </button>
+                  </details>
                 </li>
               ))}
             </ul>
+            <Tombol kelas="hafalan__bawah" disabled={jatuhTempo.length === 0} onKlik={() => mulai(jatuhTempo)}>{pesan('kartu.mulai', { n: jatuhTempo.length })}</Tombol>
+            <Tombol gaya="teks" onKlik={() => mulai(session.shuffle(kartu))}>{pesan('kartu.semua')}</Tombol>
           </>
         )}
         </div>

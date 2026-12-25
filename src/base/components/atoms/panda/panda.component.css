@@ -1,6 +1,0 @@
-/* Gaya komponen panda. Warna hanya lewat variabel tema. */
-.panda { display: inline-flex; flex: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .panda svg { animation: goyang 2.2s ease-in-out infinite alternate; }
-  @keyframes goyang { to { transform: translateY(-3%); } }
-}

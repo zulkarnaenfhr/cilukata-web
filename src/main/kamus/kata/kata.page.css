@@ -3,7 +3,8 @@
 .detail__kepala { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
 .detail__simp { font-size: 48px; font-weight: 500; line-height: 1.2; }
 .detail__py { font-size: 22px; font-weight: 600; color: var(--pilihan); }
-.detail__suara { display: flex; flex: none; flex-direction: column; gap: 10px; }
+.detail__suara { display: flex; flex: none; align-self: flex-start; gap: 10px; }
+.detail .tombol-suara { border: 1.5px solid var(--garis-muda); border-radius: 50%; background: var(--kartu); color: var(--teks); }
 .detail__lencana { display: flex; flex-wrap: wrap; gap: 8px; }
 .detail__arti { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
 .detail__label { font-size: 12px; font-weight: 800; color: var(--pilihan); }

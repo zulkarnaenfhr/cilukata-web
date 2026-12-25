@@ -1,6 +1,6 @@
 // Nonton: daftar episode Starlight Radio Club, lalu satu episode: pembuka, menonton, soal, dan hasil dengan transkrip.
 // Padanan `ListeningHubView` dan `ListeningPlayerView` di iOS, untuk Inggris, Mandarin, dan Jepang.
-import { Ikon, PenandaMemuat, TeksFurigana, Tombol, TokohDesa } from '@base/components/atoms';
+import { FotoHewan, Ikon, PenandaMemuat, TeksFurigana, Tombol, TokohDesa } from '@base/components/atoms';
 import { KepalaGambar } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import { pesan } from '@base/helper/message/id.message';
@@ -9,13 +9,16 @@ import { useHalaman, usePemuat, useRouter, useSession } from '@base/hooks';
 import { useEffect, useRef, useState } from 'react';
 import { Panggung } from './panggung.component';
 import {
-  aksenTokoh, bintang, bintangTersimpan, bukti, gambarLatar, muatEpisode, namaTokoh, pemeran, periksaKetik, simpanBintang, xpNonton,
+  aksenTokoh, bintang, bintangTersimpan, bukti, muatEpisode, namaTokoh, pemeran, periksaKetik, simpanBintang, xpNonton,
   type Episode, type Soal,
 } from './nonton.data';
 import './nonton.page.css';
 
 const acak = <T,>(a: readonly T[]): T[] => [...a].sort(() => Math.random() - 0.5);
 const pilihanSoal = (s: Soal): string[] => (s.benar ? acak([s.benar, ...s.salah!]) : s.kecoh ? acak([s.kata!, ...s.kecoh]) : []);
+
+/** Foto di baris episode, bergantian. */
+const WARGA = ['kucing', 'kelinci', 'beruang', 'kura', 'monyet', 'pipit'] as const;
 
 /** Daftar episode. */
 export function NontonPage() {
@@ -28,24 +31,26 @@ export function NontonPage() {
   return (
     <TataLetakBertab aktif="panggilan" bahasa={session.language}>
       <TataLetakSatuKolom akarRef={akar} kelas="nonton berlembar">
-        <KepalaGambar tempat="bioskop"><TokohDesa nama="pinguin" ukuran={120} /></KepalaGambar>
+        <KepalaGambar tempat="bioskop" tinggi={300}>
+          <TokohDesa nama="pinguin" ukuran={108} />
+          <span className="nonton__layar-putih">Starlight Radio Club{daftar ? <span>{pesan('nonton.cerita', { n: daftar.length })}</span> : null}</span>
+        </KepalaGambar>
         <div className="lembar">
-        <h1 className="judul judul--besar" tabIndex={-1}>Starlight Radio Club</h1>
-        <p className="teks-kedua">{pesan('nonton.pembuka')}</p>
+        <h1 className="sr-saja" tabIndex={-1}>Starlight Radio Club</h1>
         {!daftar ? <PenandaMemuat /> : (
           <ul className="nonton__daftar">
-            {daftar.map((e) => (
+            {daftar.map((e, i) => (
               <li key={e.nomor}>
                 <button type="button" className="nonton__kartu" onClick={() => router.go(`/nonton/${e.nomor}`)}>
-                  <img src={gambarLatar(e.latar)} alt="" />
+                  <FotoHewan nama={WARGA[i % WARGA.length]!} ukuran={58} />
                   <span className="nonton__kartu-isi">
-                    <span className="nonton__level">Episode {e.nomor} · {e.level}</span>
                     <span className="nonton__judul"><TeksFurigana teks={e.judul} /></span>
-                    <span className="teks-kedua">{e.topik}</span>
+                    <span className="teks-kedua">{e.level} · {e.topik}</span>
                     <span className="nonton__bintang" aria-label={pesan('nonton.bintang', { n: skor[`${kode}-${e.nomor}`] ?? 0 })}>
                       {[1, 2, 3].map((n) => <span key={n} className={n <= (skor[`${kode}-${e.nomor}`] ?? 0) ? 'nyala' : ''}>★</span>)}
                     </span>
                   </span>
+                  <Ikon nama="main" ukuran={18} />
                 </button>
               </li>
             ))}

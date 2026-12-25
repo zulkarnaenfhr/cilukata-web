@@ -44,7 +44,7 @@ describe('tanggal', () => {
 });
 
 describe('hari beruntun (perbaikan iOS)', () => {
-  it('belajar tanpa XP dihitung sekali sehari, tersimpan, dan putus setelah dua hari', () => {
+  it('belajar tanpa poin dihitung sekali sehari, tersimpan, dan putus setelah dua hari', () => {
     const s = new MemoryStorage();
     buka(s, 'Asia/Jakarta', 14, 9).recordStudy();
     const p = buka(s, 'Asia/Jakarta', 15, 9);
@@ -161,7 +161,7 @@ describe('penguncian, lompat, dan status (materi nyata)', () => {
     expect(semua.every((l) => p.isUnlocked(l))).toBe(true);
   });
 
-  it('lompat menandai yang sebelumnya dilewati tanpa XP, tujuan terbuka, setelahnya tetap terkunci', () => {
+  it('lompat menandai yang sebelumnya dilewati tanpa poin, tujuan terbuka, setelahnya tetap terkunci', () => {
     const p = baru(zh);
     const target = semua[20]!;
     expect(p.isUnlocked(target)).toBe(false);

@@ -6,7 +6,7 @@ import { BarisTopik } from './baris-topik.component';
 describe('BarisTopik', () => {
   it('terbuka bisa diketuk dan menuliskan kemajuan serta tanda selesai', () => {
     const pilih = vi.fn();
-    render(<BarisTopik judul="Teman Baru" keterangan="Unit 2" terkunci={false} selesai kemajuan="Lanjut babak 2 dari 5" ikon="video" warna="#6B3FE0" onPilih={pilih} />);
+    render(<BarisTopik judul="Teman Baru" keterangan="Unit 2" terkunci={false} selesai kemajuan="Lanjut babak 2 dari 5" hewan="kura" onPilih={pilih} />);
     const tombol = screen.getByRole('button', { name: /Teman Baru/ });
     expect(tombol.textContent).toContain('Lanjut babak 2 dari 5');
     expect(tombol.textContent).toContain('Selesai');
@@ -16,7 +16,7 @@ describe('BarisTopik', () => {
 
   it('terkunci mati dan alasannya tertulis', () => {
     const pilih = vi.fn();
-    render(<BarisTopik judul="Keluarga" keterangan="Selesaikan dulu" terkunci selesai={false} ikon="video" warna="#6B3FE0" onPilih={pilih} />);
+    render(<BarisTopik judul="Keluarga" keterangan="Selesaikan dulu" terkunci selesai={false} hewan="kura" onPilih={pilih} />);
     const tombol = screen.getByRole<HTMLButtonElement>('button');
     expect(tombol.disabled).toBe(true);
     expect(tombol.textContent).toContain('Terkunci');

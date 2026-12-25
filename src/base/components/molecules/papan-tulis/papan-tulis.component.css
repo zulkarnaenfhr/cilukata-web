@@ -4,6 +4,8 @@
 .papan .goresan--tinta { fill: var(--teks); }
 .papan .goresan--jadi { fill: var(--benar); }
 .papan .goresan--bayang { fill: var(--nonaktif); }
+.papan__mulai { fill: var(--salah); }
+.papan__halo { fill: var(--aksi); opacity: 0.3; }
 .papan__jari { fill: none; stroke: var(--pilihan); stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
 .papan__jari--salah { stroke: var(--salah); }
 .papan__keadaan { font-size: 14px; color: var(--teks-kedua); }

@@ -72,8 +72,8 @@ export function MasukPage() {
 
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="masuk berlembar">
-      <KepalaGambar tempat="kota">
-        <TokohDesa nama="kelinci" ukuran={110} tunda={1} /><TokohDesa nama="panda" ukuran={140} /><TokohDesa nama="beruang" ukuran={110} tunda={2} />
+      <KepalaGambar tempat="kota" tinggi={400}>
+        <TokohDesa nama="kelinci" ukuran={110} tunda={1} /><TokohDesa nama="panda" ukuran={160} /><TokohDesa nama="beruang" ukuran={120} tunda={2} />
       </KepalaGambar>
       <div className="lembar">
       <PilihTampilan bahasa={session.tampilan.bahasa} onPilih={(b) => session.tampilan.pilih(b)} />

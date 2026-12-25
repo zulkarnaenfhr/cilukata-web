@@ -1,4 +1,4 @@
-// Tes organisme PanelMulai: pelajaran terbuka, selesai (Ulangi, +5 XP), dan terkunci (Lompat ke sini).
+// Tes organisme PanelMulai: pelajaran terbuka, selesai (Ulangi, +5 poin), dan terkunci (Lompat ke sini).
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { PanelMulai, type PropsPanelMulai } from './panel-mulai.component';
@@ -9,21 +9,21 @@ const dasar: PropsPanelMulai = {
 };
 
 describe('PanelMulai', () => {
-  it('pelajaran terbuka: judul sebagai tujuan fokus, jumlah soal, +10 XP, dan tombol Mulai', () => {
+  it('pelajaran terbuka: judul sebagai tujuan fokus, jumlah soal, +10 poin, dan tombol Mulai', () => {
     const mulai = vi.fn();
     const { container } = render(<PanelMulai {...dasar} onMulai={mulai} />);
     expect(container.querySelector('[data-fokus]')?.textContent).toBe('Salam');
     expect(container.textContent).toContain('8 soal');
-    expect(container.textContent).toContain('+10 XP');
+    expect(container.textContent).toContain('+10 poin');
     fireEvent.click(screen.getByRole('button', { name: 'Mulai' }));
     expect(mulai).toHaveBeenCalled();
     expect(screen.queryByRole('button', { name: 'Lompat ke sini' })).toBeNull();
   });
 
-  it('pelajaran selesai: Ulangi pelajaran, +5 XP, dan hitungan kali selesai', () => {
+  it('pelajaran selesai: Ulangi pelajaran, +5 poin, dan hitungan kali selesai', () => {
     const { container } = render(<PanelMulai {...dasar} selesai kali={2} />);
     expect(screen.getByRole('button', { name: 'Ulangi pelajaran' })).toBeTruthy();
-    expect(container.textContent).toContain('+5 XP');
+    expect(container.textContent).toContain('+5 poin');
     expect(container.textContent).toContain('2×');
   });
 

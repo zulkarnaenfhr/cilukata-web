@@ -17,8 +17,8 @@ function sesiJam() {
 describe('Kartu hafalan', () => {
   it('kosong: ajakan menyimpan dan tombol ke kamus', async () => {
     const { akar } = await bukaAlamat(sesiJam(), '/kartu');
-    expect(akar.textContent).toContain('Simpan kata dari kamus atau materi pelajaran');
-    klik(akar, 'Cari kata');
+    expect(akar.textContent).toContain('Belum ada kata tersimpan');
+    klik(akar, 'Cari di kamus');
     await waitFor(() => expect(window.location.hash).toBe('#/kamus'));
   });
 
@@ -32,11 +32,11 @@ describe('Kartu hafalan', () => {
     expect(sesi.library.semuaKartu()).toMatchObject([{ word: '好', py: 'hǎo', asal: 'kamus', box: 0 }]);
 
     const kamus = await bukaAlamat(sesi, '/kamus');
-    await waitFor(() => expect(kamus.akar.querySelector('.tautan-kartu')?.textContent).toContain('1 perlu diulas'));
+    await waitFor(() => expect(kamus.akar.querySelector('.tautan-kartu')?.textContent).toContain('1 kata perlu diulang'));
 
     const hal = await bukaAlamat(sesi, '/kartu');
-    expect(hal.akar.textContent).toContain('1 kartu perlu diulas');
-    klik(hal.akar, 'Mulai ulasan');
+    expect(hal.akar.textContent).toContain('1 kata perlu diulang');
+    klik(hal.akar, 'Ulangi 1 kata');
     klik(hal.akar, 'Tampilkan jawaban');
     klik(hal.akar, 'Lupa');
     expect(hal.akar.textContent).toContain('1 tersisa');
@@ -47,9 +47,9 @@ describe('Kartu hafalan', () => {
     expect(sesi.progress.streak).toBe(1);
     expect(sesi.progress.xp).toBe(0);
     klik(hal.akar, 'Kembali');
-    expect(hal.akar.textContent).toContain('0 kartu perlu diulas');
-    expect((screen.getByRole('button', { name: 'Mulai ulasan' }) as HTMLButtonElement).disabled).toBe(true);
-    expect(hal.akar.textContent).toContain('Level 1');
+    expect(hal.akar.textContent).toContain('0 kata perlu diulang');
+    expect((screen.getByRole('button', { name: 'Ulangi 0 kata' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(hal.akar.textContent).toContain('Tumbuh');
     ketuk(within(hal.akar).getByRole('button', { name: 'Hapus 好 dari kartu hafalan' }));
     expect(sesi.library.semuaKartu()).toEqual([]);
   });

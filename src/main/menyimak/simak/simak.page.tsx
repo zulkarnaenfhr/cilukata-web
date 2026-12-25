@@ -40,7 +40,7 @@ function Cari({ course, id }: { course: Course; id: string }) {
   if (nomor < 0) {
     return (
       <TataLetakSatuKolom akarRef={akar} tengah>
-        <LayarPesan judul={pesan('simak.tidakAda')} isi="" suasana="berpikir">
+        <LayarPesan judul={pesan('simak.tidakAda')} isi="">
           <Tombol onKlik={() => router.go('/menyimak')}>{pesan('simak.keDaftar')}</Tombol>
         </LayarPesan>
       </TataLetakSatuKolom>

@@ -1,11 +1,12 @@
 // Latihan nada Mandarin (`/nada`): satu suku kata dibunyikan, pelajar memilih nadanya dari bentuk garisnya.
-import { Ikon, Peringatan, Tombol, TokohDesa } from '@base/components/atoms';
-import { TombolKembali, KepalaGambar } from '@base/components/molecules';
-import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
-import { pesan } from '@base/helper/message/id.message';
+import { Ikon, PanggungDesa, Peringatan, Tombol, TokohDesa } from '@base/components/atoms';
+import { TombolKembali, KepalaGambar, KepalaPelajaran } from '@base/components/molecules';
+import { BawahPelajaran, IsiPelajaran, TataLetakBertab, TataLetakPelajaran, TataLetakSatuKolom } from '@base/components/templates';
+import { pesan, type KunciPesan } from '@base/helper/message/id.message';
 import { useHalaman, useRouter, useSession } from '@base/hooks';
 import { useState } from 'react';
 import { SOAL_NADA, type SoalNada } from './soal-nada.constant';
+import '../belajar/pelajaran/pelajaran.page.css';
 import './nada.page.css';
 
 const JUMLAH = 10;
@@ -43,10 +44,51 @@ export function NadaPage() {
     else if (benar > 0) session.progress.addXP(benar);
   };
 
+  if (soal && kini) {
+    return (
+      <TataLetakPelajaran akarRef={akar} kelas="nada">
+        <div className="pel__panggung">
+          <PanggungDesa tempat="taman" tinggi={390} kelas="panggung-desa--soal"><TokohDesa nama="pipit" ukuran={190} /></PanggungDesa>
+          <KepalaPelajaran nilai={nomor / soal.length} langkah={{ ke: nomor + 1, dari: soal.length }} onTutup={() => setSoal(null)} />
+        </div>
+        <IsiPelajaran>
+          <div className="nada__kepala">
+            <h1 className="soal__petunjuk" tabIndex={-1}>{pesan('nada.tanya')}</h1>
+            {[false, true].map((pelan) => (
+              <button key={String(pelan)} type="button" className="bulat" aria-label={pesan(pelan ? 'panggilan.ulangPelan' : 'panggilan.ulang')} onClick={() => putar(kini, pelan)}>
+                <Ikon nama={pelan ? 'kura' : 'speaker'} ukuran={20} />
+              </button>
+            ))}
+          </div>
+          {!session.speech.hasVoice('zh-CN') ? <Peringatan>{pesan('nada.tanpaSuara')}</Peringatan> : null}
+          <div className="nada__pilihan">
+            {GARIS.map((d, i) => {
+              const n = i + 1;
+              const keadaan = !dipilih ? 'normal' : n === kini.nada ? 'benar' : n === dipilih ? 'salah' : 'normal';
+              return (
+                <button key={n} type="button" data-keadaan={keadaan} disabled={dipilih !== 0} onClick={() => pilih(n)}>
+                  <svg viewBox="0 0 40 40" aria-hidden="true"><path d={d} pathLength={1} /></svg>
+                  {pesan(`nada.bentuk.${n}` as KunciPesan)}
+                </button>
+              );
+            })}
+          </div>
+          {dipilih ? (
+            <div className="nada__jawaban" role="status">
+              <p className="judul">{pesan(dipilih === kini.nada ? 'soal.benar' : 'soal.salah')}</p>
+              <p className="nada__hz hanzi" lang="zh-CN">{kini.hz} <span>{kini.py}</span></p>
+            </div>
+          ) : null}
+        </IsiPelajaran>
+        {dipilih ? <BawahPelajaran><Tombol onKlik={lanjut}>{pesan('panggilan.lanjut')}</Tombol></BawahPelajaran> : null}
+      </TataLetakPelajaran>
+    );
+  }
+
   return (
     <TataLetakBertab aktif="belajar" bahasa={session.language}>
       <TataLetakSatuKolom akarRef={akar} kelas="nada berlembar">
-        <KepalaGambar tempat="taman" kembali={<TombolKembali bulat cadangan={() => router.go('/peta')} />}><TokohDesa nama="pipit" ukuran={150} /></KepalaGambar>
+        <KepalaGambar tempat="taman" tinggi={390} kembali={<TombolKembali bulat cadangan={() => router.go('/peta')} />}><TokohDesa nama="pipit" ukuran={190} /></KepalaGambar>
         <div className="lembar">
         <h1 className="judul judul--besar" tabIndex={-1}>{pesan('nada.judul')}</h1>
         {!session.speech.hasVoice('zh-CN') ? <Peringatan>{pesan('nada.tanpaSuara')}</Peringatan> : null}
@@ -55,40 +97,10 @@ export function NadaPage() {
             <p className="teks-kedua">{pesan('nada.isi')}</p>
             <Tombol onKlik={mulai}>{pesan('nada.mulai')}</Tombol>
           </>
-        ) : !kini ? (
+        ) : (
           <>
             <p className="judul" role="status">{pesan('panggilan.tesHasil', { benar, n: soal.length })}</p>
             <Tombol onKlik={mulai}>{pesan('nada.ulangi')}</Tombol>
-          </>
-        ) : (
-          <>
-            <p className="teks-kedua">{pesan('nada.soal', { i: nomor + 1, n: soal.length })}</p>
-            <div className="nada__putar">
-              {[false, true].map((pelan) => (
-                <Tombol key={String(pelan)} gaya="kedua" onKlik={() => putar(kini, pelan)}>
-                  <Ikon nama={pelan ? 'kura' : 'speaker'} ukuran={22} />{pesan(pelan ? 'panggilan.ulangPelan' : 'panggilan.ulang')}
-                </Tombol>
-              ))}
-            </div>
-            <div className="nada__pilihan">
-              {GARIS.map((d, i) => {
-                const n = i + 1;
-                const keadaan = !dipilih ? 'normal' : n === kini.nada ? 'benar' : n === dipilih ? 'salah' : 'normal';
-                return (
-                  <button key={n} type="button" data-keadaan={keadaan} disabled={dipilih !== 0} onClick={() => pilih(n)}>
-                    <svg viewBox="0 0 40 40" aria-hidden="true"><path d={d} pathLength={1} /></svg>
-                    {pesan('nada.ke', { n })}
-                  </button>
-                );
-              })}
-            </div>
-            {dipilih ? (
-              <div className="nada__jawaban" role="status">
-                <p className="judul">{pesan(dipilih === kini.nada ? 'soal.benar' : 'soal.salah')}</p>
-                <p className="nada__hz hanzi" lang="zh-CN">{kini.hz} <span>{kini.py}</span></p>
-                <Tombol onKlik={lanjut}>{pesan('panggilan.lanjut')}</Tombol>
-              </div>
-            ) : null}
           </>
         )}
         </div>

@@ -1,7 +1,7 @@
 /* Gaya komponen kolom-cari. Warna hanya lewat variabel tema. */
-.kolom-cari { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 4px 0 12px; border: 2px solid var(--garis); border-radius: 14px; background: var(--kartu); color: var(--teks-kedua); }
+.kolom-cari { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 4px 0 14px; border: 1.5px solid var(--garis-muda); border-radius: 14px; background: var(--kartu); color: var(--teks-kedua); }
 .kolom-cari:focus-within { border-color: var(--pilihan); }
-.kolom-cari__isian { flex: 1; min-width: 0; height: 48px; border: 0; outline: none; background: transparent; color: var(--teks); font: inherit; font-size: 18px; -webkit-appearance: none; appearance: none; }
+.kolom-cari__isian { flex: 1; min-width: 0; height: 48px; border: 0; outline: none; background: transparent; color: var(--teks); font: inherit; font-size: 16px; -webkit-appearance: none; appearance: none; }
 .kolom-cari__isian::placeholder { color: var(--teks-kedua); }
 .kolom-cari__isian::-webkit-search-cancel-button { -webkit-appearance: none; }
 .kolom-cari__isian:focus-visible { outline: none; }

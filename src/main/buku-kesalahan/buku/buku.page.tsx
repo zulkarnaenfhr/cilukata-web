@@ -1,5 +1,5 @@
 // Halaman Buku kesalahan: daftar soal yang pernah salah dan latihan untuk 10 teratas. Padanan `MistakeBookView` iOS.
-import { Ikon, Kartu, Lencana, Panda, PenandaMemuat, TeksMarkdown, Tombol, TokohDesa } from '@base/components/atoms';
+import { Ikon, Kartu, Lencana, PenandaMemuat, TeksMarkdown, Tombol, TokohDesa } from '@base/components/atoms';
 import { TombolKembali, KepalaGambar } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course, Exercise } from '@base/entity/course.model';
@@ -68,7 +68,7 @@ function DaftarBuku({ course, session, onLatihan }: { course: Course; session: R
       <div className="lembar">
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan('buku.judul')}</h1>
       {daftar.length === 0 ? (
-        <div className="buku__kosong"><Panda ukuran={96} suasana="senang" /><p>{pesan('buku.kosong')}</p></div>
+        <div className="buku__kosong"><span className="buku__ikon"><Ikon nama="buku" ukuran={22} /></span><p>{pesan('buku.kosong')}</p></div>
       ) : (
         <>
           <ul className="buku__daftar" aria-label={pesan('buku.daftar')}>

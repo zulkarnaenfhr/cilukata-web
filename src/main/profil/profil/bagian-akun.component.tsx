@@ -19,16 +19,17 @@ export function emailSamar(email: string): string {
   return `${nama.slice(0, 1)}***@${domain}`;
 }
 
+/** Keluar akun setelah konfirmasi; ditanya lagi bila masih ada kemajuan yang belum tersimpan. */
+export async function keluarAkun(akun: AkunPort, tanya: PropsBagianAkun['tanya']): Promise<void> {
+  const setuju = await tanya({ judul: pesan('akun.keluar.judul'), pesan: pesan('akun.keluar.isi'), ya: pesan('akun.keluar.ya'), batal: pesan('umum.batal') });
+  if (!setuju || await akun.keluar()) return;
+  const tetap = await tanya({ judul: pesan('akun.keluar.judul'), pesan: pesan('akun.keluar.belum'), ya: pesan('akun.keluar.ya'), batal: pesan('umum.batal'), berbahaya: true });
+  if (tetap) await akun.keluar(true);
+}
+
 /** Bagian akun. */
 export function BagianAkun({ akun, samarkan, tanya }: PropsBagianAkun) {
   const [galat, setGalat] = useState('');
-
-  const keluar = async (): Promise<void> => {
-    const setuju = await tanya({ judul: pesan('akun.keluar.judul'), pesan: pesan('akun.keluar.isi'), ya: pesan('akun.keluar.ya'), batal: pesan('umum.batal') });
-    if (!setuju || await akun.keluar()) return;
-    const tetap = await tanya({ judul: pesan('akun.keluar.judul'), pesan: pesan('akun.keluar.belum'), ya: pesan('akun.keluar.ya'), batal: pesan('umum.batal'), berbahaya: true });
-    if (tetap) await akun.keluar(true);
-  };
 
   const hapus = async (): Promise<void> => {
     const setuju = await tanya({ judul: pesan('akun.hapus.judul'), pesan: pesan('akun.hapus.isi'), ya: pesan('akun.hapus.ya'), batal: pesan('umum.batal'), berbahaya: true });
@@ -45,7 +46,6 @@ export function BagianAkun({ akun, samarkan, tanya }: PropsBagianAkun) {
         <p className="teks-kedua" role="status">{pesan(`akun.status.${akun.status}`)}</p>
         {akun.status === 'pindah' ? <Tombol onKlik={() => { void akun.pakaiDiSini(); }}>{pesan('akun.pakaiDiSini')}</Tombol> : null}
         {galat ? <Peringatan>{galat}</Peringatan> : null}
-        <Tombol gaya="kedua" onKlik={() => { void keluar(); }}>{pesan('akun.keluar')}</Tombol>
         <Tombol gaya="berbahaya" onKlik={() => { void hapus(); }}>{pesan('akun.hapus')}</Tombol>
       </Kartu>
     </section>

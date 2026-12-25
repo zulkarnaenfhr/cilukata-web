@@ -13,6 +13,8 @@ export const WARNA = {
   pilihanMuda: '#EDF5F3',
   /** Aksi dan hadiah. Jangan dipakai untuk teks atau ikon di latar terang. */
   aksi: '#E9A23B',
+  /** Latar bulat ikon peringatan. */
+  aksiMuda: '#F6E3C2',
   benar: '#24733F',
   benarTua: '#175232',
   benarMuda: '#E2F3E6',
@@ -23,6 +25,8 @@ export const WARNA = {
   garis: '#7C918E',
   /** Garis pemisah dan tepi kartu (hiasan). */
   garisMuda: '#DDE4E2',
+  /** Tepi tombol bergaris. */
+  garisTombol: '#C5D0CD',
   nonaktif: '#E6EBEA',
   teksNonaktif: '#52666A',
   /** Hiasan saja, bukan untuk teks. */
@@ -46,6 +50,11 @@ export const WARNA_UNIT: readonly string[] = ['#0F5257', '#A84A34', '#5B4B7A', '
 
 /** Warna avatar pembicara di percakapan: terbaca sebagai huruf putih di lingkaran dan sebagai nama di gelembung putih. */
 export const WARNA_AVATAR: readonly string[] = ['#1F5E8C', '#8E3B62', '#175232', '#7E3424', '#7A5200', '#152A2F'];
+
+/** Latar kotak potret tiap hewan (warna dari desain). */
+export const WARNA_FOTO: Readonly<Record<string, string>> = {
+  kucing: '#F1DCC6', kura: '#D3E3D4', beruang: '#D5E2EC', monyet: '#F6E3C2', kelinci: '#F0D6CD', katak: '#DCD7EA', panda: '#D6E6E6', pipit: '#F6E3C2', pinguin: '#D5E2EC',
+};
 
 /** Keluarga huruf. Plus Jakarta Sans ikut dibangun (main.tsx); yang lain huruf bawaan perangkat. */
 export const HURUF = {

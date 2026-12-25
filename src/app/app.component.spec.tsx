@@ -65,7 +65,7 @@ describe('aturan tata letak (CSS)', () => {
     expect(css).toMatch(/\.latih__papan \.kisi\s*\{[^}]*width:\s*min\(300px,[^;]*100dvh/);
     const miring = cssMedia(css, '(orientation: landscape) and (max-height: 500px)');
     expect(miring).toMatch(/\.latih__papan \.kisi\s*\{[^}]*width:\s*min\(300px,[^;]*100dvh/);
-    expect(miring).toMatch(/\.bertab \.latih\s*\{[^}]*display:\s*grid/);
+    expect(miring).toMatch(/\.layar\.latih\s*\{[^}]*display:\s*grid/);
     expect(miring).toMatch(/\.layar\.latihan\s*\{[^}]*display:\s*grid/);
   });
 

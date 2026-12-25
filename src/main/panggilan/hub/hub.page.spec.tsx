@@ -7,12 +7,6 @@ import { within } from '@testing-library/react';
 
 afterEach(tutupSemua);
 
-/** Baris topik yang judulnya memuat `judul`. */
-function baris(akar: HTMLElement, judul: string): HTMLButtonElement {
-  const b = [...akar.querySelectorAll<HTMLButtonElement>('.baris-topik')].find((x) => x.querySelector('.baris-topik__judul')?.textContent === judul);
-  if (!b) throw new Error(`Topik "${judul}" tidak ada`);
-  return b;
-}
 const judulTopik = (akar: HTMLElement): string[] => [...akar.querySelectorAll('.baris-topik__judul')].map((e) => e.textContent!);
 
 /** Mengetuk lalu menunggu pindah halaman. */
@@ -66,7 +60,8 @@ describe('Video Call: hub', () => {
     expect(akar.textContent).toContain('lebih sederhana daripada di iPhone');
     await ketukTunggu([...akar.querySelectorAll('.kartu-tokoh')][1]);
     expect(akar.querySelector('.kartu-tokoh[aria-pressed="true"]')!.textContent).toContain('Li Na');
-    await ketukTunggu(baris(akar, 'Obrolan bebas'));
+    expect(akar.querySelector('.hub__unggulan')!.textContent).toContain('Obrolan bebas');
+    await ketukTunggu(tombolBerteks(akar, 'Mulai ngobrol'));
     expect(window.location.hash).toBe('#/panggilan/lina/free');
   });
 

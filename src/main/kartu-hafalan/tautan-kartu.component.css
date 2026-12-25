@@ -1,5 +1,6 @@
 /* Baris menu di Kamus (Kartu hafalan dan latihan lain). Warna hanya lewat variabel tema. */
 .tautan-kartu { display: flex; align-items: center; gap: 14px; min-height: 64px; border-bottom: 1px solid var(--garis-muda); color: var(--teks); text-decoration: none; }
-.tautan-kartu__judul { flex: 1; font-weight: 800; }
-.tautan-kartu__ket { font-size: 13px; color: var(--teks-kedua); }
+.tautan-kartu { min-height: 62px; }
+.tautan-kartu__judul { display: grid; flex: 1; font-weight: 700; }
+.tautan-kartu__ket { font-size: 13px; font-weight: 400; color: var(--teks-kedua); }
 .tautan-kartu > .ikon { rotate: 180deg; color: var(--teks-kedua); }

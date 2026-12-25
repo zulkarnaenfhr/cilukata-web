@@ -38,7 +38,7 @@ describe('Tes penempatan', () => {
     klik(peta.akar, 'Coba tes penempatan');
     await waitFor(() => expect(window.location.hash).toBe('#/tes-penempatan'));
     const { akar } = await bukaAlamat(sesi, '/tes-penempatan');
-    expect(akar.textContent).toContain('Tiap soal dijawab satu kali, tanpa XP.');
+    expect(akar.textContent).toContain('Tiap soal dijawab satu kali, tanpa poin.');
     klik(akar, 'Mulai tes');
     for (let i = 0; i < 6; i++) jawab(akar, sekarang(akar), i !== 0); // satu salah: masih lulus
     for (let i = 0; i < 6; i++) jawab(akar, sekarang(akar), i > 1); // dua salah: berhenti

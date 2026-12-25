@@ -110,9 +110,11 @@ export function PapanTulis({ ch, data, mode, ukuran, onSelesai }: PropsPapanTuli
           })}
         </g>
         {petunjuk > 0 && !tamat ? <GoresanJalan key={`${selesai}-${petunjuk}`} outline={data.outlines[selesai]!} median={data.medians[selesai]!} /> : null}
+        {/* Titik mulai goresan berikutnya saat menjiplak. */}
+        {mode === 'jiplak' && !tamat ? <><circle className="papan__halo" cx={data.medians[selesai]![0]!.x} cy={data.medians[selesai]![0]!.y} r="62" /><circle className="papan__mulai" cx={data.medians[selesai]![0]!.x} cy={data.medians[selesai]![0]!.y} r="30" /></> : null}
         {goresan.length > 1 ? <path className={`papan__jari${keliru ? ' papan__jari--salah' : ''}`} d={pathGaris(goresan)} /> : null}
       </KisiHanzi>
-      <p className="papan__keadaan" role="status">{keadaan}</p>
+      <p className="papan__keadaan"><span role="status">{keadaan}</span>{mode === 'jiplak' && !tamat && !keliru ? pesan('tulis.titikMerah') : null}</p>
     </div>
   );
 }

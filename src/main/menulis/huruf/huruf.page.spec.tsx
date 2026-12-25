@@ -4,8 +4,6 @@ import { bukaAlamat, ketuk, tutupSemua } from '@base/helper/testing/main-soal.te
 import { sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { alamatTulis } from '@base/helper/util/alamat-kamus.util';
 import { screen, waitFor } from '@testing-library/react';
-import fs from 'node:fs';
-import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 afterEach(async () => { vi.restoreAllMocks(); await tutupSemua(); });
@@ -16,8 +14,10 @@ describe('latihan satu aksara', () => {
     const sesi = sesiUji();
     const data = (await sesi.kamus.strokes('人'))!;
     await bukaAlamat(sesi, alamatTulis('人'));
+    await waitFor(() => screen.getByRole('img', { name: 'Papan menulis 人' }), { timeout: 3000 });
+    ketuk(screen.getByRole('button', { name: 'Lihat contoh' }));
     await waitFor(() => screen.getByRole('img', { name: 'Urutan goresan 人, 2 goresan' }), { timeout: 3000 });
-    ketuk(screen.getByRole('radio', { name: 'Dari ingatan' }));
+    ketuk(screen.getByRole('button', { name: 'Tulis dari ingatan' }));
     const papan = screen.getByRole('img', { name: 'Papan menulis 人' });
     for (const m of data.medians) gores(papan, m);
     expect(screen.getByText('Tepat semua.')).toBeTruthy();
@@ -43,8 +43,8 @@ describe('latihan satu aksara Jepang (data goresan nyata)', () => {
     expect(sesi.modes.restricted).toBe(true);
     const data = (await sesi.goresanJepang()).strokes('あ')!;
     await bukaAlamat(sesi, alamatTulis('あ'));
-    await waitFor(() => screen.getByRole('img', { name: 'Urutan goresan あ, 3 goresan' }), { timeout: 3000 });
-    ketuk(screen.getByRole('radio', { name: 'Dari ingatan' }));
+    await waitFor(() => screen.getByRole('img', { name: 'Papan menulis あ' }), { timeout: 3000 });
+    ketuk(screen.getByRole('button', { name: 'Tulis dari ingatan' }));
     const papan = screen.getByRole('img', { name: 'Papan menulis あ' });
     // Goresan yang salah: garis mendatar di bagian bawah kotak, jauh dari goresan pertama.
     gores(papan, [{ x: 100, y: 1000 }, { x: 900, y: 1000 }]);
@@ -62,8 +62,8 @@ describe('latihan satu aksara Jepang (data goresan nyata)', () => {
     sesi.progress.setLanguage('japanese');
     const data = (await sesi.goresanJepang()).strokes('日')!;
     await bukaAlamat(sesi, alamatTulis('日'));
-    await waitFor(() => screen.getByRole('img', { name: 'Urutan goresan 日, 4 goresan' }), { timeout: 3000 });
-    ketuk(screen.getByRole('radio', { name: 'Dari ingatan' }));
+    await waitFor(() => screen.getByRole('img', { name: 'Papan menulis 日' }), { timeout: 3000 });
+    ketuk(screen.getByRole('button', { name: 'Tulis dari ingatan' }));
     const papan = screen.getByRole('img', { name: 'Papan menulis 日' });
     for (const m of data.medians) gores(papan, m);
     expect(screen.getByText('Tepat semua.')).toBeTruthy();
@@ -75,41 +75,5 @@ describe('latihan satu aksara Jepang (data goresan nyata)', () => {
     sesi.progress.setLanguage('japanese');
     const { akar } = await bukaAlamat(sesi, alamatTulis('龍'));
     await waitFor(() => expect(akar.textContent).toContain('belum punya data goresan'), { timeout: 3000 });
-  });
-});
-
-/** Isi blok aturan CSS untuk satu selektor di berkas latihan satu aksara (tanpa tanda kurung kurawal). */
-function aturanCss(selektor: string): string {
-  const css = fs.readFileSync(path.join(process.cwd(), 'src/main/menulis/huruf/huruf.page.css'), 'utf8');
-  const cocok = css.match(new RegExp(`(^|\\n)${selektor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`));
-  if (!cocok) throw new Error(`aturan ${selektor} tidak ada`);
-  return cocok[2]!;
-}
-
-describe('tombol tahap (Lihat, Jiplak, Dari ingatan) tidak terpotong di layar sempit', () => {
-  // Lebar 320 sampai 1920 px: tiga kolom sama lebar, dan teks dibungkus.
-  it('tiga kolom sama lebar dan kolom tidak melar mengikuti isi teks', () => {
-    expect(aturanCss('.latih__tahap .grup-pilihan')).toMatch(/grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\)/);
-  });
-
-  it('tombol cukup tinggi untuk disentuh (minimal 44 px)', () => {
-    expect(Number(/min-height:\s*(\d+)px/.exec(aturanCss('.latih__tahap .grup-pilihan__butir'))?.[1])).toBeGreaterThanOrEqual(44);
-  });
-
-  it('teks tombol dibungkus, tidak dipotong dengan elipsis atau disembunyikan', () => {
-    const judul = aturanCss('.latih__tahap .grup-pilihan__judul');
-    expect(judul).not.toMatch(/white-space:\s*nowrap/);
-    expect(judul).not.toMatch(/text-overflow/);
-    expect(judul).not.toMatch(/overflow:\s*hidden/);
-    expect(judul).toMatch(/overflow-wrap:\s*anywhere/);
-    expect(Number(/font-size:\s*(\d+)px/.exec(judul)?.[1])).toBeLessThanOrEqual(16);
-  });
-
-  it('tombol tahap tetap bertuliskan teks yang sama di halaman', async () => {
-    pasangUkuranKisi();
-    await bukaAlamat(sesiUji(), alamatTulis('人'));
-    await waitFor(() => screen.getByRole('radio', { name: 'Dari ingatan' }), { timeout: 3000 });
-    const tahap = screen.getAllByRole('radio').map((r) => r.querySelector('.grup-pilihan__judul')?.textContent);
-    expect(tahap).toEqual(['Lihat', 'Jiplak', 'Dari ingatan']);
   });
 });

@@ -1,5 +1,5 @@
 // Kerangka tab Kamus yang dipakai ketiga kursus: gambar pustaka, judul, isi, lalu menu latihan di halaman awal.
-import { Ikon, TokohDesa } from '@base/components/atoms';
+import { FotoHewan, Ikon, TokohDesa } from '@base/components/atoms';
 import { KepalaGambar } from '@base/components/molecules';
 import { TataLetakBertab, TataLetakSatuKolom } from '@base/components/templates';
 import type { AppLanguage } from '@base/entity/app-language.model';
@@ -13,7 +13,7 @@ export function BingkaiKamus({ akar, bahasa, judul, children }: { akar: Ref<HTML
   return (
     <TataLetakBertab aktif="kamus" bahasa={bahasa}>
       <TataLetakSatuKolom akarRef={akar} kelas="kamus berlembar">
-        <KepalaGambar tempat="pustaka"><TokohDesa nama="panda" ukuran={150} /><TokohDesa nama="pipit" ukuran={86} tunda={1} /></KepalaGambar>
+        <KepalaGambar tempat="pustaka"><TokohDesa nama="panda" ukuran={150} /></KepalaGambar>
         <div className="lembar">
           <h1 className="judul judul--besar" tabIndex={-1}>{judul}</h1>
           {children}
@@ -28,17 +28,17 @@ export function MenuKamus() {
   const session = useSession();
   const course = usePemuat(() => session.course().catch(() => null), [session, session.language, session.modes.mode]);
   const baris = [
-    ...(session.language === 'english' ? [] : [['#/menulis', 'katak', pesan('nav.menulis')] as const]),
-    ['#/menyimak', 'pipit', pesan('simak.judul')] as const,
-    ...(course && tesTersedia(course) ? [['#/tes-penempatan', 'kura', pesan('tes.judul')] as const] : []),
+    ...(session.language === 'english' ? [] : [['#/menulis', 'katak', pesan('nav.menulis'), pesan('kamus.menu.tulis')] as const]),
+    ['#/menyimak', 'monyet', pesan('simak.judul'), pesan('kamus.menu.simak')] as const,
+    ...(course && tesTersedia(course) ? [['#/tes-penempatan', 'kura', pesan('tes.judul'), pesan('kamus.menu.tes')] as const] : []),
   ];
   return (
     <nav className="kamus__menu" aria-label={pesan('belajar.tambahan')}>
       <TautanKartu />
-      {baris.map(([alamat, hewan, teks]) => (
+      {baris.map(([alamat, hewan, teks, ket]) => (
         <a key={alamat} className="tautan-kartu" href={alamat}>
-          <span className="foto" aria-hidden="true"><TokohDesa nama={hewan} ukuran={54} /></span>
-          <span className="tautan-kartu__judul">{teks}</span>
+          <FotoHewan nama={hewan} />
+          <span className="tautan-kartu__judul">{teks}<span className="tautan-kartu__ket">{ket}</span></span>
           <Ikon nama="kembali" ukuran={16} />
         </a>
       ))}

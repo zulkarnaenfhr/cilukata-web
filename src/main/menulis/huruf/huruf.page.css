@@ -1,25 +1,22 @@
 /* Gaya latihan satu aksara. Warna hanya lewat variabel tema. */
-.bertab .latih { gap: 14px; padding: 12px 16px 24px; }
-.latih__bar { display: flex; }
-.latih__info { display: flex; align-items: center; gap: 12px; }
+.layar.latih { gap: 12px; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+.latih__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.latih__bar .tombol-suara { border-radius: 50%; background: var(--kartu); color: var(--teks); border: 1.5px solid var(--garis-muda); }
+.latih__info { display: flex; align-items: center; gap: 14px; margin-top: 20px; }
 .latih__info > div { flex: 1; min-width: 0; }
-.latih__py { font-size: 20px; font-weight: 600; color: var(--pilihan); }
-.latih__arti { font-size: 15px; }
-.latih__jumlah { font-size: 15px; font-weight: 800; color: var(--teks-kedua); white-space: nowrap; }
-/* Tiga tombol tahap sama lebar (minmax 0 supaya kolom tidak melar karena teks), teks dibungkus bila sempit (320 px). */
-.latih__tahap .grup-pilihan { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.latih__tahap .grup-pilihan__butir { min-height: 48px; padding: 6px; justify-content: center; align-content: center; }
-.latih__tahap .grup-pilihan__judul { font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+.latih__hz { font-size: 40px; line-height: 1; }
+.latih__py { font-size: 17px; font-weight: 700; color: var(--pilihan); }
+.latih__arti { font-size: 14px; }
 .latih__papan { display: flex; justify-content: center; }
 /* Sisi papan (lihat, jiplak, ingatan; juga di sesi latihan) mengikuti tinggi layar supaya papan selalu utuh.
    Goresan tetap dipetakan benar karena papan membaca ukurannya sendiri. */
 .latih__papan .kisi { width: min(300px, max(200px, calc(100dvh - 300px))); }
-.latih__petunjuk { text-align: center; }
+.latih__petunjuk { text-align: center; font-size: 14px; }
+.latih__bawah { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
 /* Ponsel dimiringkan: papan di kiri setinggi layar, keterangan dan tombol di kanan. */
 @media (orientation: landscape) and (max-height: 500px) {
   .latih__papan .kisi { width: min(300px, calc(var(--tinggi-isi, 100dvh - env(safe-area-inset-bottom)) - 44px)); }
-  .bertab .latih { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; align-content: start; gap: 0 16px; padding: 8px 16px; }
+  .layar.latih { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; align-content: start; gap: 0 16px; padding: 8px 16px; }
   .latih > * { grid-column: 2; margin-bottom: 8px; }
   .latih > .latih__papan { grid-column: 1; grid-row: 1 / -1; align-self: start; margin-bottom: 0; }
 }
-.latih__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

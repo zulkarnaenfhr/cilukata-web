@@ -30,10 +30,10 @@ function BelumTerbuka() {
   const router = useRouter();
   const akar = useHalaman<HTMLElement>(pesan('ujian.tidakAda.judul'));
   return (
-    <TataLetakSatuKolom tengah akarRef={akar}>
-      <h1 tabIndex={-1}>{pesan('ujian.tidakAda.judul')}</h1>
-      <p>{pesan('ujian.tidakAda.isi')}</p>
-      <Tombol onKlik={() => router.go('/peta')}>{pesan('umum.kePeta')}</Tombol>
+    <TataLetakSatuKolom akarRef={akar}>
+      <LayarPesan ikon="kunci" tempat="kelas" tokoh="kura" judul={pesan('ujian.tidakAda.judul')} isi={pesan('ujian.tidakAda.isi')}>
+        <Tombol onKlik={() => router.go('/peta')}>{pesan('umum.kePeta')}</Tombol>
+      </LayarPesan>
     </TataLetakSatuKolom>
   );
 }
@@ -101,7 +101,7 @@ function Hasil({ hasil, onSelesai, onUlangi }: { hasil: HasilUjian; onSelesai: (
   const akar = useHalaman<HTMLElement>(judul);
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="ujian">
-      <LayarPesan tempat="kelas" tokoh="kura" judul={judul} suasana={lulus ? 'senang' : 'berpikir'} isi={percent === null ? pesan('ujian.takDijawab') : undefined}>
+      <LayarPesan tempat="kelas" tokoh="kura" judul={judul} isi={percent === null ? pesan('ujian.takDijawab') : undefined}>
         {percent !== null ? <p className="ujian__nilai">{percent}%</p> : null}
         {weak.length > 0 ? (
           <Kartu kelas="ujian__lemah">

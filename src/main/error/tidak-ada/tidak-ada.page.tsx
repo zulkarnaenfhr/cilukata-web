@@ -11,8 +11,8 @@ export function TidakAdaPage() {
   const akar = useHalaman<HTMLElement>(pesan('router.tidakAda.judulTab'));
   return (
     <TataLetakSatuKolom tengah akarRef={akar}>
-      <LayarPesan tempat="kota" tokoh="monyet" judul={pesan('router.tidakAda.judul')} isi={pesan('router.tidakAda.isi')}>
-        <Tombol onKlik={() => router.go('/peta')}>{pesan('umum.kePeta')}</Tombol>
+      <LayarPesan ikon="awas" tempat="kota" tinggi={500} tokoh="monyet" judul={pesan('router.tidakAda.judul')} isi={pesan('router.tidakAda.isi')}>
+        <Tombol onKlik={() => router.go('/peta')}>{pesan('router.tidakAda.tombol')}</Tombol>
       </LayarPesan>
     </TataLetakSatuKolom>
   );

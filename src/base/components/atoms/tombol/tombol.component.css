@@ -6,7 +6,8 @@
   font-family: var(--huruf-judul); font-size: 16px; font-weight: 700; text-align: center;
 }
 .btn--utama { background: var(--pilihan); color: var(--putih); border-color: var(--pilihan); }
-.btn--kedua { background: var(--kartu); color: var(--teks); border-color: var(--garis); }
+.btn--kedua { background: var(--kartu); color: var(--teks); border-color: var(--garis-tombol); }
+.btn--teks { background: none; color: var(--pilihan); border-color: transparent; }
 .btn--berbahaya { background: var(--kartu); color: var(--salah-tua); border-color: var(--salah); }
 .btn:disabled { background: var(--nonaktif); color: var(--teks-nonaktif); border-color: var(--nonaktif); cursor: not-allowed; }
 .btn--kecil { width: auto; min-height: 44px; padding: 6px 14px; font-size: 14px; }

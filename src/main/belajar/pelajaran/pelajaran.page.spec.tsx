@@ -39,12 +39,12 @@ describe('kerangka layar pelajaran', () => {
     expect(document.title).toBe('Pelajaran uji - Cilukata');
   });
 
-  it('tombol tutup menanyakan dulu: "Lanjut main" tetap di pelajaran, "Keluar" kembali ke peta tanpa menyimpan', async () => {
+  it('tombol tutup menanyakan dulu: "Lanjut belajar" tetap di pelajaran, "Keluar" kembali ke peta tanpa menyimpan', async () => {
     const sesi = sesiKecil([pil()]);
     const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
     ketuk(akar.querySelector<HTMLButtonElement>('.pel__tutup'));
     expect(akar.querySelector('[role="alertdialog"]')?.textContent).toContain('Pelajaran ini belum tersimpan.');
-    klik(akar, 'Lanjut main');
+    klik(akar, 'Lanjut belajar');
     expect(akar.querySelector('[role="alertdialog"]')).toBeNull();
     expect(window.location.hash).toBe('#/pelajaran/t-1');
     ketuk(akar.querySelector<HTMLButtonElement>('.pel__tutup'));
@@ -277,7 +277,7 @@ describe('hasil pelajaran', () => {
     expect(akar.querySelector('h1')?.textContent).toBe('Semua ketahuan!');
     expect(document.activeElement).toBe(akar.querySelector('h1'));
     const kotak = [...akar.querySelectorAll('.hasil__kotak')].map((k) => k.getAttribute('aria-label'));
-    expect(kotak).toEqual(['XP 15', 'Akurasi 100%', 'Waktu 0:30']);
+    expect(kotak).toEqual(['Poin 15', 'Akurasi 100%', 'Waktu 0:30']);
     expect(sesi.progress.xp).toBe(15);
     expect(sesi.progress.isCompleted({ id: 't-1' })).toBe(true);
     expect(sesi.progress.todayXP).toBe(15);
@@ -306,16 +306,16 @@ describe('hasil pelajaran', () => {
     jawab(akar, pil(), true);
     expect(akar.querySelector('h1')?.textContent).toBe('Selesai. Kata barumu bertambah.');
     const kotak = [...akar.querySelectorAll('.hasil__kotak')].map((k) => k.getAttribute('aria-label'));
-    expect(kotak).toEqual(['XP 10', 'Akurasi 50%', 'Waktu 0:00']);
+    expect(kotak).toEqual(['Poin 10', 'Akurasi 50%', 'Waktu 0:00']);
     expect(sesi.progress.isUnlocked({ id: 't-2' })).toBe(true);
   });
 
-  it('mengulang pelajaran yang sudah selesai memberi XP lebih kecil (5 + 5)', async () => {
+  it('mengulang pelajaran yang sudah selesai memberi poin lebih kecil (5 + 5)', async () => {
     const sesi = sesiKecil([pil()]);
     sesi.progress.finish({ id: 't-1' }, 15);
     const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');
     jawab(akar, pil(), true);
-    expect(akar.querySelector('.hasil__kotak')?.getAttribute('aria-label')).toBe('XP 10');
+    expect(akar.querySelector('.hasil__kotak')?.getAttribute('aria-label')).toBe('Poin 10');
     expect(sesi.progress.xp).toBe(25);
   });
 
@@ -376,7 +376,7 @@ describe('pelajaran nyata (info, pilihan, dengar)', () => {
       }
       expect(adaHasil(akar), l.id).toBe(true);
       expect(sesi.progress.isCompleted(l)).toBe(true);
-      expect(akar.querySelector('.hasil__kotak')?.getAttribute('aria-label')).toBe('XP 15');
+      expect(akar.querySelector('.hasil__kotak')?.getAttribute('aria-label')).toBe('Poin 15');
       expect(bernilai).toBeGreaterThan(0);
     }
   });
@@ -401,13 +401,13 @@ describe('tombol "kembali" di tengah pelajaran', () => {
     return { akar, sesi, maju: kemajuan(akar) };
   }
 
-  it('bertanya dulu; "Lanjut main" membiarkan pelajaran apa adanya', async () => {
+  it('bertanya dulu; "Lanjut belajar" membiarkan pelajaran apa adanya', async () => {
     const { akar, maju } = await diTengahPelajaran();
     await pindah(() => window.history.back());
     expect(tanya(akar)?.textContent).toContain('Keluar dulu?');
     expect(window.location.hash).toBe('#/pelajaran/t-1');
     expect(kemajuan(akar)).toBe(maju);
-    klik(akar, 'Lanjut main');
+    klik(akar, 'Lanjut belajar');
     expect(tanya(akar)).toBeNull();
     // Berlaku juga untuk kali berikutnya.
     await pindah(() => window.history.back());

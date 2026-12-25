@@ -24,7 +24,7 @@ describe('Buku kesalahan', () => {
     expect(peta.akar).toBeTruthy();
   });
 
-  it('daftar lalu latihan: tanpa XP, hasil "Latihan selesai.", dua kali benar mengeluarkan soal', async () => {
+  it('daftar lalu latihan: tanpa poin, hasil "Latihan selesai.", dua kali benar mengeluarkan soal', async () => {
     const sesi = sesiKecil(SOAL);
     sesi.progress.noteAnswer('zh:k1', false);
     const { akar } = await bukaAlamat(sesi, '/buku');
@@ -65,7 +65,7 @@ describe('Buku kesalahan', () => {
 });
 
 describe('Pemanasan', () => {
-  it('tampil sebelum pelajaran baru, sekali sehari; selesai langsung masuk pelajaran tanpa XP', async () => {
+  it('tampil sebelum pelajaran baru, sekali sehari; selesai langsung masuk pelajaran tanpa poin', async () => {
     const sesi = sesiKecil(SOAL);
     sesi.progress.noteAnswer('zh:k1', false);
     const { akar } = await bukaAlamat(sesi, '/pelajaran/t-1');

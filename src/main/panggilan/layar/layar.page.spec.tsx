@@ -271,7 +271,7 @@ describe('layar telepon: selesai', () => {
     expect(document.activeElement).toBe(ringkasan.querySelector('h1'));
     expect(ringkasan.textContent).toContain('再见！ Zàijiàn!');
     expect(ringkasan.textContent).toContain(`${jawaban} jawaban`);
-    expect(ringkasan.textContent).toContain(`+${Math.min(30, jawaban * 3)} XP`);
+    expect(ringkasan.textContent).toContain(`+${Math.min(30, jawaban * 3)} poin`);
     expect(sesi.progress.callDone('b1')).toBe(true);
     expect(sesi.progress.xp).toBe(Math.min(30, jawaban * 3));
     const selesai = tombolBerteks(akar, 'Selesai')!;
@@ -444,7 +444,7 @@ describe('layar telepon: cerita panjang', () => {
     selesaiBicara(sesi);
     const dua = sampaiSelesai(sesi, akar);
     klik(akar, 'Berhenti dulu');
-    expect(akar.querySelector('.ringkasan')!.textContent).toContain(`+${Math.min(30, (satu + dua) * 3)} XP`);
+    expect(akar.querySelector('.ringkasan')!.textContent).toContain(`+${Math.min(30, (satu + dua) * 3)} poin`);
     expect(sesi.progress.xp).toBe(Math.min(30, (satu + dua) * 3));
   });
 

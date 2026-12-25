@@ -56,7 +56,7 @@ describe('Router', () => {
     window.location.hash = '#/ngawur';
     const { akar } = siapkan([]);
     await tunggu(1);
-    expect(akar.textContent).toContain('ngumpet');
+    expect(akar.textContent).toContain('Halaman ini tidak ada');
     // tombol di halaman "tidak ketemu" butuh router dari konteks, jadi harus lewat Router yang sama
     fireEvent.click(akar.querySelector('button')!);
     await tunggu(5);

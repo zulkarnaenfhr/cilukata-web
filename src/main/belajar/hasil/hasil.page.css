@@ -2,8 +2,7 @@
 .hasil { flex: 1; display: flex; flex-direction: column; min-height: 0; position: relative; overflow-x: hidden; overflow-y: auto; }
 /* Isi tidak diperas saat layar pendek; yang tidak muat digulir. */
 .hasil > :not(.konfeti) { flex-shrink: 0; }
-.panggung-desa--hasil { height: clamp(190px, 38dvh, 320px); }
-.panggung-desa--hasil .panggung-desa__warga { bottom: 19%; }
+.panggung-desa.panggung-desa--hasil { height: clamp(190px, 38dvh, 320px); }
 .hasil__lembar { display: flex; flex: 1 0 auto; flex-direction: column; gap: 14px; }
 .hasil__tempat { margin: -10px 0 0; font-size: 13px; }
 .hasil__statistik { display: flex; gap: 10px; width: 100%; padding: 0 0; }
@@ -26,8 +25,8 @@
 /* Layar pendek (HP mendatar): panda dan jarak diperkecil supaya tombol Lanjut cepat terlihat. */
 @media (max-height: 500px) {
   .hasil__lembar { gap: 12px; }
-  .panggung-desa--hasil { height: 120px; }
-  .panggung-desa--hasil .panda svg { width: 64px; height: 74px; }
+  .panggung-desa.panggung-desa--hasil { height: 120px; }
+  .panggung-desa--hasil .desa__tokoh { height: 74px; width: auto; }
   /* Tombol menempel di bawah layar, jadi terlihat tanpa menggulir. */
   .hasil .btn { position: sticky; bottom: 0; }
 }

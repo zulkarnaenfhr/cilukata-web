@@ -7,14 +7,16 @@ export interface PropsKepalaGambar {
   tempat: NamaLatar;
   kembali?: ReactNode;
   pil?: string;
+  /** Tinggi gambar menurut desain; bawaan 240. */
+  tinggi?: number;
   /** Tokoh yang berdiri di gambar. */
   children: ReactNode;
 }
 
-export function KepalaGambar({ tempat, kembali, pil, children }: PropsKepalaGambar) {
+export function KepalaGambar({ tempat, tinggi, kembali, pil, children }: PropsKepalaGambar) {
   return (
     <div className="kepala-gambar">
-      <PanggungDesa tempat={tempat} kelas="panggung-desa--penuh">{children}</PanggungDesa>
+      <PanggungDesa tempat={tempat} tinggi={tinggi} kelas="panggung-desa--penuh">{children}</PanggungDesa>
       {kembali || pil ? <div className="atas">{kembali}{pil ? <span className="pil">{pil}</span> : null}</div> : null}
     </div>
   );

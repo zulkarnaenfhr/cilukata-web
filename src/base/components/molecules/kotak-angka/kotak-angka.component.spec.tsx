@@ -5,8 +5,8 @@ import { KotakAngka } from './kotak-angka.component';
 
 describe('KotakAngka', () => {
   it('kelompok bernama "label: nilai" dan menampilkan angkanya', () => {
-    render(<KotakAngka ikon="berlian" nilai="1.250" label="Total XP" />);
-    expect(screen.getByRole('group', { name: 'Total XP: 1.250' })).toBeTruthy();
+    render(<KotakAngka ikon="berlian" nilai="1.250" label="Total poin" />);
+    expect(screen.getByRole('group', { name: 'Total poin: 1.250' })).toBeTruthy();
     expect(screen.getByText('1.250').textContent).toBe('1.250');
   });
 });

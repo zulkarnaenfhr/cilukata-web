@@ -8,9 +8,9 @@
 .tulis__contoh--kuasai, .tulis__huruf--kuasai { background: var(--benar-muda); }
 .tulis__bebas { display: flex; flex-direction: column; gap: 8px; }
 .tulis__baris { display: flex; gap: 10px; }
-.tulis__isian { flex: 1; min-width: 0; height: 52px; padding: 0 12px; border: 2px solid var(--garis); border-radius: 12px; background: var(--kartu); color: var(--teks); font-size: 18px; }
+.tulis__isian { flex: 1; min-width: 0; height: 50px; padding: 0 14px; border: 1.5px solid var(--garis-muda); border-radius: 14px; background: var(--kartu); color: var(--teks); font-size: 16px; }
 .tulis__tolak { font-size: 15px; font-weight: 600; color: var(--salah-tua); }
-.tulis__unit { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 2px solid var(--garis); border-radius: 16px; background: var(--kartu); }
+.tulis__unit { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1.5px solid var(--garis-muda); border-radius: 16px; background: var(--kartu); }
 .tulis__kepala { display: flex; align-items: center; gap: 10px; }
 .tulis__kepala > div { flex: 1; min-width: 0; }
 .tulis__label { font-size: 13px; font-weight: 800; color: var(--warna-unit); }
@@ -23,5 +23,5 @@
 .tulis__kelompok { font-size: 13px; font-weight: 700; color: var(--teks-kedua); }
 /* Kelompok lima: kotak besar sebaris penuh supaya mudah diketuk. */
 .tulis__kisi { grid-template-columns: repeat(5, minmax(0, 76px)); justify-content: space-between; }
-.tulis__huruf { aspect-ratio: 1; font-size: 28px; border-width: 2px; border-radius: 14px; }
+.tulis__huruf { aspect-ratio: 1; font-size: 28px; border: 1.5px solid var(--garis-muda); border-radius: 14px; }
 .tulis__semua { min-height: 40px; border: 0; background: none; color: var(--pilihan); font-size: 14px; font-weight: 800; }

@@ -1,6 +1,6 @@
 // Layar hasil sesudah pelajaran selesai: XP, ketepatan, waktu, dan konfeti. Padanan `LessonCompleteView` iOS.
 // Ditampilkan oleh halaman Pelajaran (bukan rute sendiri).
-import { Ikon, Kartu, Panda, PanggungDesa, Stiker, TokohDesa, Tombol } from '@base/components/atoms';
+import { Ikon, Kartu, PanggungDesa, Stiker, TokohDesa, Tombol } from '@base/components/atoms';
 import { WARNA } from '@base/helper/constants/tema.constants';
 import type { TuanRumah } from '../warga.constant';
 import { judulHasil, pesan, type KunciPesan } from '@base/helper/message/id.message';
@@ -54,9 +54,9 @@ export function HasilPage(b: BahanHasil) {
   useEffect(() => { judul.current?.focus({ preventScroll: true }); }, []);
   return (
     <div className="hasil">
-      <PanggungDesa tempat={b.tuan?.latar ?? 'pustaka'} kelas="panggung-desa--hasil" reaksi="senang">
-        {b.tuan && b.tuan.tokoh !== 'panda' ? <TokohDesa nama={b.tuan.tokoh} ukuran={140} bicara /> : null}
-        <Panda ukuran={b.tuan && b.tuan.tokoh !== 'panda' ? 92 : 130} suasana="senang" />
+      <PanggungDesa tempat={b.tuan?.latar ?? 'pustaka'} tinggi={320} kelas="panggung-desa--hasil" reaksi="senang">
+        {b.tuan && b.tuan.tokoh !== 'panda' ? <TokohDesa nama={b.tuan.tokoh} ukuran={180} bicara /> : null}
+        <TokohDesa nama="panda" ukuran={b.tuan && b.tuan.tokoh !== 'panda' ? 130 : 170} />
       </PanggungDesa>
       <div className="lembar hasil__lembar">
       <h1 ref={judul} className="judul judul--besar" tabIndex={-1}>{judulHasil(b.sempurna, b.latihan)}</h1>

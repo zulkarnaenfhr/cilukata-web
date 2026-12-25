@@ -1,7 +1,7 @@
 // Isi panel samping peta di layar lebar sebelum ada pelajaran yang dipilih: pelajaran berikutnya, lalu isi tambahan
 // dari halaman (album stiker).
 // Di layar sempit panel ini tidak tampil; albumnya ada di Profil.
-import { Kartu, Panda, Tombol } from '@base/components/atoms';
+import { Kartu, Tombol, TokohDesa } from '@base/components/atoms';
 import { pesan } from '@base/helper/message/id.message';
 import type { ReactNode } from 'react';
 import './ringkasan-peta.component.css';
@@ -21,7 +21,7 @@ export function RingkasanPeta({ judul, children, onLanjut }: PropsRingkasanPeta)
     <div className="ringkasan-peta">
       {judul ? (
         <Kartu kelas="ringkasan-peta__kartu">
-          <Panda ukuran={96} />
+          <TokohDesa nama="panda" ukuran={115} />
           <div>
             <p className="teks-kedua">{pesan('peta.ringkasan.berikut')}</p>
             <h2 className="ringkasan-peta__judul">{judul}</h2>

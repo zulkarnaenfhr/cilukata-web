@@ -44,7 +44,7 @@ function KataIsi({ data }: { data: DataKata }) {
   return (
     <TataLetakBertab aktif="kamus">
       <TataLetakSatuKolom akarRef={akar} kelas="detail berlembar">
-        <KepalaGambar tempat="pustaka" kembali={<TombolKembali bulat cadangan={() => router.go('/kamus')} />} pil={pesan('kamus.judul')}><TokohDesa nama="beruang" ukuran={150} /></KepalaGambar>
+        <KepalaGambar tempat="pustaka" tinggi={300} kembali={<TombolKembali bulat cadangan={() => router.go('/kamus')} />} pil={pesan('kamus.judul')}><TokohDesa nama="beruang" ukuran={170} /></KepalaGambar>
         <div className="lembar">
         <header className="detail__kepala">
           <div>

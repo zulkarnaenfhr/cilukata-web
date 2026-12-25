@@ -203,8 +203,8 @@ export function SesiSoal({ kind, soal: daftar, cadangan, lesson, judul, onTutup,
     <TataLetakPelajaran akarRef={akar}>
       <h1 className="sr-saja">{kind === 'lesson' ? pesan('pelajaran.judulSr', { judul }) : judul}</h1>
       <div className="pel__panggung">
-        <PanggungDesa tempat={tuan.latar} kelas="panggung-desa--soal" reaksi={umpan ? (umpan.benar ? 'senang' : 'bingung') : undefined}>
-          <TokohDesa nama={tuan.tokoh} ukuran={172} bicara={umpan?.benar === true || soal?.type === 'listen'} />
+        <PanggungDesa tempat={tuan.latar} tinggi={380} kelas="panggung-desa--soal" reaksi={umpan ? (umpan.benar ? 'senang' : 'bingung') : undefined}>
+          <TokohDesa nama={tuan.tokoh} ukuran={200} bicara={umpan?.benar === true || soal?.type === 'listen'} />
         </PanggungDesa>
         <KepalaPelajaran
           nilai={kemajuan} langkah={run.counter} onTutup={() => { void keluar(onTutup); }}

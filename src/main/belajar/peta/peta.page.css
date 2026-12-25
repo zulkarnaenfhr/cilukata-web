@@ -2,9 +2,6 @@
 .pil--judul { font-size: 18px; font-weight: 800; }
 .peta .lembar { display: flex; flex-direction: column; gap: 14px; }
 .beranda__angka { display: flex; justify-content: space-between; gap: 12px; color: var(--teks-kedua); font-size: 13px; }
-.panggung-desa--beranda { height: 200px; }
-.panggung-desa--tingkat { height: 290px; }
-@media (min-width: 560px) and (min-height: 501px) { .panggung-desa--tingkat { height: 290px; } }
 .belajar__bawah { padding: 10px 16px; border-top: 1px solid var(--garis-muda); background: var(--latar); }
 .sapaan { display: flex; align-items: center; gap: 12px; }
 .sapaan .judul { font-size: 19px; }
@@ -32,4 +29,3 @@
 .tingkat__panah { flex: none; display: flex; color: var(--teks-kedua); }
 .tingkat__baris:not([data-terkunci="ya"]) .tingkat__panah { transform: scaleX(-1); }
 .peta__penutup { padding: 24px; text-align: center; color: var(--teks-kedua); }
-@media (max-height: 500px) { .panggung-desa--tingkat, .panggung-desa--beranda { height: 150px; } }

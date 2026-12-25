@@ -1,6 +1,6 @@
 // Sesi terpandu untuk beberapa aksara: lihat, jiplak, lalu dari ingatan, satu per satu. Padanan `WritingSessionView` di
 // iOS; layarnya penuh (tanpa navigasi bawah).
-import { BatangKemajuan, Ikon, Panda, PenandaMemuat, Tombol } from '@base/components/atoms';
+import { BatangKemajuan, Ikon, PenandaMemuat, Tombol, TokohDesa } from '@base/components/atoms';
 import { AnimasiGoresan, HasilTulis, PapanTulis, TombolSuara } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import { artiSingkat } from '@base/entity/kamus.model';
@@ -93,7 +93,7 @@ function Sesi({ bahan, dilewati }: { bahan: BahanTulis[]; dilewati: readonly str
       {catatan}
       {tamat ? (
         <div className="latihan__tamat">
-          <Panda ukuran={120} suasana="senang" />
+          <TokohDesa nama="panda" ukuran={144} />
           <h1 className="judul judul--besar" tabIndex={-1}>{pesan('tulis.sesi.tamat')}</h1>
           <p className="latihan__aksara hanzi" lang={session.voiceLanguage}>{bahan.map((b) => b.ch).join('')}</p>
           <p className="teks-kedua">{semuaSalah === 0 ? pesan('tulis.sesi.semuaTepat') : pesan('tulis.sesi.meleset', { n: semuaSalah })}</p>

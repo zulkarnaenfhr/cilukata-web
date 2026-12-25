@@ -56,7 +56,7 @@ describe('kata ulangan', () => {
     }
   });
 
-  it('jadwal tersimpan tanpa XP, data rusak ditolak, dan atur ulang menghapusnya', () => {
+  it('jadwal tersimpan tanpa poin, data rusak ditolak, dan atur ulang menghapusnya', () => {
     const { p, storage } = buat(materi.zh, 0);
     p.reviewVocab('人|rén', 'ingat');
     expect(p.xp).toBe(0);

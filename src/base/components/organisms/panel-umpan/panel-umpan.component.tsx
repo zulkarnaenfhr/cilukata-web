@@ -1,5 +1,5 @@
 // Panel benar/salah di bawah layar pelajaran. Padanan `FeedbackPanel` di iOS.
-import { Ikon, Panda, SrSaja, TeksMarkdown, Tombol } from '@base/components/atoms';
+import { Ikon, SrSaja, TeksMarkdown, Tombol } from '@base/components/atoms';
 import { daftarPujian, judulUmpan, pesan } from '@base/helper/message/id.message';
 import { adaAksara } from '@base/helper/util/teks.util';
 import { useState } from 'react';
@@ -27,11 +27,10 @@ export function PanelUmpan({ benar, akanUlang, jawaban, penjelasan, acak, onLanj
   return (
     <section className={`umpan umpan--${benar ? 'benar' : 'salah'}`} aria-label={pesan(benar ? 'umpan.benar' : 'umpan.salah')}>
       <div className="umpan__baris">
-        <span className="umpan__tanda" aria-hidden="true"><Ikon nama={benar ? 'periksa' : 'silang'} ukuran={20} /></span>
+        <span className="umpan__tanda" aria-hidden="true"><Ikon nama={benar ? 'periksa' : 'awas'} ukuran={20} /></span>
         <h2 className="umpan__judul" tabIndex={-1} data-fokus>
           <SrSaja>{pesan(benar ? 'umpan.benarSr' : 'umpan.salahSr')}</SrSaja>{judulUmpan(benar, akanUlang, pujian)}
         </h2>
-        <Panda ukuran={52} suasana={benar ? 'senang' : 'berpikir'} />
       </div>
       {!benar && jawaban ? (
         <div className="umpan__jawaban"><strong>{pesan('umpan.jawabanBenar')}</strong>{' '}<span className={adaAksara(jawaban) ? 'hanzi' : ''}>{jawaban}</span></div>

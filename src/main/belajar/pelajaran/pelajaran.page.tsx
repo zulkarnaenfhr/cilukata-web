@@ -1,6 +1,7 @@
 // Halaman pelajaran: memuat pelajaran, menampilkan pemanasan 1 menit bila syaratnya terpenuhi, lalu pelajarannya.
 // Jalannya soal ada di `SesiSoal`. Padanan `LessonFlowView` di iOS.
 import { PenandaMemuat, Tombol } from '@base/components/atoms';
+import { LayarPesan } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { Course, Lesson } from '@base/entity/course.model';
 import { tuanRumah } from '../warga.constant';
@@ -44,10 +45,10 @@ function PesanPelajaran({ terkunci }: { terkunci: boolean }) {
   const judul = pesan(terkunci ? 'pelajaran.terkunci.judul' : 'pelajaran.tidakAda.judul');
   const akar = useHalaman<HTMLElement>(judul);
   return (
-    <TataLetakSatuKolom tengah akarRef={akar}>
-      <h1 tabIndex={-1}>{judul}</h1>
-      <p>{pesan(terkunci ? 'pelajaran.terkunci.isi' : 'pelajaran.tidakAda.isi')}</p>
-      <Tombol onKlik={() => router.go('/peta')}>{pesan('umum.kePeta')}</Tombol>
+    <TataLetakSatuKolom akarRef={akar}>
+      <LayarPesan ikon="kunci" tempat="kota" tokoh="monyet" judul={judul} isi={pesan(terkunci ? 'pelajaran.terkunci.isi' : 'pelajaran.tidakAda.isi')}>
+        <Tombol onKlik={() => router.go('/peta')}>{pesan('umum.kePeta')}</Tombol>
+      </LayarPesan>
     </TataLetakSatuKolom>
   );
 }

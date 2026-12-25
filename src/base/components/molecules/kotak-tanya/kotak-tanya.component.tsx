@@ -44,7 +44,7 @@ export function KotakTanya({ pilihan, onJawab }: KeadaanTanya) {
         <h2 id={`${id}j`}>{pilihan.judul}</h2>
         <p id={`${id}p`}>{pilihan.pesan}</p>
         <Tombol gaya={pilihan.berbahaya ? 'berbahaya' : 'utama'} onKlik={() => onJawab(true)}>{pilihan.ya}</Tombol>
-        <Tombol gaya="kedua" onKlik={() => onJawab(false)}>{pilihan.batal ?? pesan('umum.batal')}</Tombol>
+        <Tombol gaya={pilihan.berbahaya ? 'utama' : 'kedua'} kelas={pilihan.berbahaya ? 'dialog__aman' : undefined} onKlik={() => onJawab(false)}>{pilihan.batal ?? pesan('umum.batal')}</Tombol>
       </div>
     </div>
   );

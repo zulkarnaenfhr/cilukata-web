@@ -44,13 +44,13 @@ function UlanganIsi({ course }: { course: Course }) {
   const depan = antre[0];
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="kosakata berlembar">
-      <KepalaGambar tempat="kebun" kembali={depan ? <button type="button" className="bulat" aria-label={pesan('umum.tutup')} onClick={tutup}><Ikon nama="silang" /></button> : undefined}><TokohDesa nama="kelinci" ukuran={150} /></KepalaGambar>
+      <KepalaGambar tempat="kebun" tinggi={290} kembali={depan ? <button type="button" className="bulat" aria-label={pesan('umum.tutup')} onClick={tutup}><Ikon nama="silang" /></button> : undefined}><TokohDesa nama="kelinci" ukuran={156} /></KepalaGambar>
       <div className="lembar">
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan('kosakata.judul')}</h1>
       {depan ? (
         <KartuUlang key={langkah} sisa={antre.length} kata={depan.word} py={depan.py} arti={depan.meaning} speech={session.speech} suaraDepan onNilai={nilai} />
       ) : (
-        <LayarPesan tempat="kebun" tokoh="kelinci" tingkat={2} judul={pesan('ulang.selesai')} isi={pesan('ulang.hasil', { n: diulas })} suasana="senang">
+        <LayarPesan tempat="kebun" tokoh="kelinci" tingkat={2} judul={pesan('ulang.selesai')} isi={pesan('ulang.hasil', { n: diulas })}>
           <Tombol onKlik={tutup}>{pesan('umum.kembali')}</Tombol>
         </LayarPesan>
       )}

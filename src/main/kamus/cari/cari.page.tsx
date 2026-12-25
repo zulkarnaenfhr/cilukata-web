@@ -72,15 +72,15 @@ function CariMandarin() {
 
         {kosong ? <MenuKamus /> : null}
         {kosong ? (
-          <section className="kamus__tips" aria-labelledby="kamus-tips">
-            <h2 id="kamus-tips" className="judul">{pesan('kamus.tips')}</h2>
+          <details className="kamus__tips">
+            <summary>{pesan('kamus.tips')}</summary>
             <dl>
               {TIPS.map(([nama, isi]) => (
                 <div key={nama} className="kamus__tip"><dt>{pesan(nama)}</dt><dd>{pesan(isi)}</dd></div>
               ))}
             </dl>
             <p className="teks-kedua kamus__sumber">{pesan('kamus.sumber')}</p>
-          </section>
+          </details>
         ) : null}
 
         {!kosong && hasil && hasil.daftar === null && !mencari ? (

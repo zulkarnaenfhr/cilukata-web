@@ -1,5 +1,5 @@
 // Kotak tautan ke Kartu hafalan di halaman Kamus, dengan jumlah kartu yang perlu diulas.
-import { Ikon, TokohDesa } from '@base/components/atoms';
+import { FotoHewan, Ikon } from '@base/components/atoms';
 import { pesan } from '@base/helper/message/id.message';
 import { useLangganan, usePemuat, useSession } from '@base/hooks';
 import { resolveKartu } from '@resolver/kartu.resolver';
@@ -14,9 +14,8 @@ export function TautanKartu() {
   const ket = !kartu ? '' : kartu.length === 0 ? pesan('kartu.tautan.kosong') : pesan('kartu.tautan.perlu', { n: kartu.filter((k) => k.due <= sekarang).length });
   return (
     <a className="tautan-kartu" href="#/kartu">
-      <span className="foto" aria-hidden="true"><TokohDesa nama="kelinci" ukuran={54} /></span>
-      <span className="tautan-kartu__judul">{pesan('kartu.judul')}</span>
-      <span className="tautan-kartu__ket">{ket}</span>
+      <FotoHewan nama="kelinci" />
+      <span className="tautan-kartu__judul">{pesan('kartu.judul')}<span className="tautan-kartu__ket">{ket}</span></span>
       <Ikon nama="kembali" ukuran={16} />
     </a>
   );

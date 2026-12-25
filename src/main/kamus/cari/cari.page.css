@@ -1,8 +1,8 @@
 /* Gaya halaman Kamus. Warna hanya lewat variabel tema. */
 .kamus > .lembar { flex: 1; }
 .kamus__menu { display: flex; flex-direction: column; }
-.kamus__tips { display: flex; flex-direction: column; gap: 8px; }
-.kamus__tips dl { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.kamus__tips summary { min-height: 44px; display: flex; align-items: center; color: var(--teks-kedua); font-weight: 600; font-size: 13px; cursor: pointer; }
+.kamus__tips dl { margin: 0 0 8px; display: flex; flex-direction: column; gap: 6px; }
 .kamus__tip { display: flex; gap: 8px; }
 .kamus__tip dt { flex: none; width: 96px; font-weight: 800; color: var(--pilihan); }
 .kamus__tip dd { margin: 0; color: var(--teks-kedua); }

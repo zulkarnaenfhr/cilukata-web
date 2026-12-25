@@ -2,8 +2,8 @@
 import type { ReactNode } from 'react';
 import './tombol.component.css';
 
-/** Gaya tombol: utama (kuning), kedua (putih), berbahaya (putih bergaris merah). */
-export type GayaTombol = 'utama' | 'kedua' | 'berbahaya';
+/** Gaya tombol: utama (kuning), kedua (putih), berbahaya (putih bergaris merah), teks (tanpa kotak). */
+export type GayaTombol = 'utama' | 'kedua' | 'berbahaya' | 'teks';
 
 /** Pilihan tombol. */
 export interface PropsTombol {

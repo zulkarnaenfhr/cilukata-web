@@ -21,7 +21,7 @@ export function BagianMingguan({ laporan, bahasaTampilan }: { laporan: LaporanMi
             <li key={h.tanggal} style={gayaVar({ '--tinggi': `${Math.round((h.xp / puncak) * 100)}%` })}>
               <i aria-hidden="true" />
               <span>{namaHari.format(new Date(`${h.tanggal}T00:00:00Z`))}</span>
-              <span className="sr-saja">{h.xp} XP</span>
+              <span className="sr-saja">{pesan('umum.poin', { n: h.xp })}</span>
             </li>
           ))}
         </ul>

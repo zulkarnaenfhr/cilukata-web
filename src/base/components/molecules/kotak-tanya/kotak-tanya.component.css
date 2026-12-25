@@ -2,3 +2,5 @@
 .dialog-latar { position: fixed; inset: 0; z-index: 20; display: grid; place-items: safe end center; overflow-y: auto; background: rgba(12, 36, 39, 0.45); }
 .dialog-kotak { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); background: var(--latar); border-radius: 24px 24px 0 0; }
 .dialog-kotak h2 { font-family: var(--huruf-judul); font-size: 20px; font-weight: 800; }
+.dialog-kotak > .dialog__aman { order: -1; }
+.dialog-kotak > h2, .dialog-kotak > p { order: -2; }

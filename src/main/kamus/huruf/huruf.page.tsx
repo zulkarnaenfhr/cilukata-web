@@ -49,7 +49,7 @@ function HurufIsi({ data }: { data: DataHuruf }) {
   return (
     <TataLetakBertab aktif="kamus">
       <TataLetakSatuKolom akarRef={akar} kelas="detail berlembar">
-        <KepalaGambar tempat="pustaka" kembali={<TombolKembali bulat cadangan={() => router.go('/kamus')} />} pil={pesan('kamus.judul')}><TokohDesa nama="beruang" ukuran={150} /></KepalaGambar>
+        <KepalaGambar tempat="pustaka" tinggi={300} kembali={<TombolKembali bulat cadangan={() => router.go('/kamus')} />} pil={pesan('kamus.judul')}><TokohDesa nama="beruang" ukuran={170} /></KepalaGambar>
         <div className="lembar">
         <h1 className="sr-saja" tabIndex={-1}>{info.ch}</h1>
         <div className="huruf__atas">

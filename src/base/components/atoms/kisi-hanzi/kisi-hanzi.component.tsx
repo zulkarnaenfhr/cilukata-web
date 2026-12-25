@@ -24,7 +24,7 @@ export function KisiHanzi({ ukuran, label, kelas, children, ...atribut }: PropsK
       role="img" aria-label={label}
     >
       <path className="kisi__garis" d={`M${s / 2} 0V${s}M0 ${s / 2}H${s}M0 0L${s} ${s}M${s} 0L0 ${s}`} />
-      <rect className="kisi__tepi" x="4" y="4" width={s - 8} height={s - 8} />
+      <rect className="kisi__tepi" x="4" y="4" width={s - 8} height={s - 8} rx="52" />
       {children}
     </svg>
   );

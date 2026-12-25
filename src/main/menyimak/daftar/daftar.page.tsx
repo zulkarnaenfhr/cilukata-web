@@ -28,7 +28,7 @@ function Isi({ course }: { course: Course }) {
   const bagian = [...new Set(cerita.map((c) => c.bagian))];
   return (
     <TataLetakSatuKolom akarRef={akar} kelas="simak-daftar berlembar">
-      <KepalaGambar tempat="taman" kembali={<TombolKembali bulat cadangan={() => router.go('/peta')} />}><TokohDesa nama="kelinci" ukuran={124} /><TokohDesa nama="beruang" ukuran={130} tunda={2} /></KepalaGambar>
+      <KepalaGambar tempat="taman" tinggi={320} kembali={<TombolKembali bulat cadangan={() => router.go('/peta')} />}><TokohDesa nama="kelinci" ukuran={156} /><TokohDesa nama="beruang" ukuran={162} tunda={2} /></KepalaGambar>
       <div className="lembar">
       <h1 className="judul judul--besar" tabIndex={-1}>{pesan('simak.judul')}</h1>
       <p className="teks-kedua">{pesan('simak.isi')}</p>

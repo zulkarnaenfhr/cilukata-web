@@ -24,7 +24,7 @@ export function GalatPage({ galat, onCobaLagi }: { galat: unknown; onCobaLagi: (
   const teks = galat instanceof TypeError && GALAT_JARINGAN.test(mentah) ? pesan('galat.jaringan') : rincian(mentah);
   return (
     <TataLetakSatuKolom tengah akarRef={akar}>
-      <LayarPesan tokoh="monyet" judul={pesan('galat.judul')} isi={pesan('galat.isi')}>
+      <LayarPesan ikon="awas" tokoh="monyet" judul={pesan('galat.judul')} isi={pesan('galat.isi')}>
         <p className="teks-kedua">{teks}</p>
         <Tombol onKlik={onCobaLagi}>{pesan('galat.cobaLagi')}</Tombol>
       </LayarPesan>

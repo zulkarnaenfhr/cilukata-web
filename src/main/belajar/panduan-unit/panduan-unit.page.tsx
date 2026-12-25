@@ -2,6 +2,7 @@
 // Padanan `GuideView` di iOS. Dibuka dari tombol "Panduan" di spanduk unit.
 import { Ikon, PenandaMemuat, Kartu, TeksMarkdown, Tombol } from '@base/components/atoms';
 import { BarisContoh } from '@base/components/organisms';
+import { LayarPesan } from '@base/components/molecules';
 import { TataLetakSatuKolom } from '@base/components/templates';
 import type { CourseUnit, GuideEntry } from '@base/entity/course.model';
 import { pesan } from '@base/helper/message/id.message';
@@ -30,10 +31,10 @@ function TombolTutup() {
 function PanduanTidakAda() {
   const akar = useHalaman<HTMLElement>(pesan('panduan.tidakAda.judulTab'));
   return (
-    <TataLetakSatuKolom tengah akarRef={akar}>
-      <h1 tabIndex={-1}>{pesan('panduan.tidakAda.judul')}</h1>
-      <p>{pesan('panduan.tidakAda.isi')}</p>
-      <TombolTutup />
+    <TataLetakSatuKolom akarRef={akar}>
+      <LayarPesan ikon="awas" tempat="kota" tokoh="monyet" judul={pesan('panduan.tidakAda.judul')} isi={pesan('panduan.tidakAda.isi')}>
+        <TombolTutup />
+      </LayarPesan>
     </TataLetakSatuKolom>
   );
 }

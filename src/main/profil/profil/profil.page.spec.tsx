@@ -45,10 +45,10 @@ describe('Profil: ringkasan', () => {
     expect(akar.querySelector('.profil__avatar')?.textContent).toBe('P');
     expect(akar.querySelector('.profil__tingkat')?.textContent).toBe('Pelajar Mandarin · Pemula 入门');
     expect(peran(akar, 'group', 'Hari beruntun: 0')).toBeTruthy();
-    expect(peran(akar, 'group', 'Total XP: 0')).toBeTruthy();
+    expect(peran(akar, 'group', 'Total poin: 0')).toBeTruthy();
     expect(peran(akar, 'group', 'Pelajaran selesai: 0/580')).toBeTruthy();
     expect(peran(akar, 'progressbar', 'Target harian').getAttribute('aria-valuenow')).toBe('0');
-    expect(akar.textContent).toContain('0 / 30 XP hari ini');
+    expect(akar.textContent).toContain('0 / 30 poin hari ini');
   });
 
   it('statistik mengikuti kemajuan: XP, hari beruntun, pelajaran selesai, target harian, tingkat', async () => {
@@ -60,7 +60,7 @@ describe('Profil: ringkasan', () => {
     sesi.progress.recordStudy();
     const { akar } = await buka(sesi);
     expect(peran(akar, 'group', 'Pelajaran selesai: 13/634')).toBeTruthy();
-    expect(peran(akar, 'group', 'Total XP: 195')).toBeTruthy();
+    expect(peran(akar, 'group', 'Total poin: 195')).toBeTruthy();
     expect(peran(akar, 'group', 'Hari beruntun: 1')).toBeTruthy();
     expect(akar.querySelector('.profil__tingkat')?.textContent).toBe('Pelajar Mandarin · Dasar 初级');
     expect(peran(akar, 'progressbar', 'Target harian').getAttribute('aria-valuenow')).toBe('100');
@@ -265,7 +265,7 @@ describe('Profil: cadangan kemajuan', () => {
     await tunggu(10);
   }
 
-  /** Cadangan benar untuk sesi lain: 2 pelajaran selesai dan 40 XP. */
+  /** Cadangan benar untuk sesi lain: 2 pelajaran selesai dan 40 poin. */
   function cadanganContoh(ubah: (c: Record<string, unknown>) => void = () => {}): string {
     const lain = sesiUji();
     lain.progress.finish({ id: 'b1-u1-l1' }, 25);
@@ -297,13 +297,13 @@ describe('Profil: cadangan kemajuan', () => {
     await pilihBerkas(akar, cadanganContoh());
     const dialog = screen.getByRole('alertdialog');
     expect(dialog.textContent).toContain('Ganti kemajuan sekarang?');
-    expect(dialog.textContent).toContain('40 XP dan 2 pelajaran selesai, dibuat 1 Desember 2026');
+    expect(dialog.textContent).toContain('40 poin dan 2 pelajaran selesai, dibuat 1 Desember 2026');
     expect(sesi.progress.xp).toBe(500); // belum berubah sebelum setuju
     await ketukTunggu(within(dialog).getByRole('button', { name: 'Ya, ganti' }));
     await tunggu(10);
     expect(sesi.progress.xp).toBe(40);
     expect(sesi.progress.userName).toBe('Dari Lain');
-    expect(peran(akar, 'group', 'Total XP: 40')).toBeTruthy();
+    expect(peran(akar, 'group', 'Total poin: 40')).toBeTruthy();
     expect(akar.textContent).toContain('Kemajuan dipulihkan dari berkas cadangan.');
   });
 
@@ -413,7 +413,7 @@ describe('Profil: atur ulang dan tentang', () => {
     expect(sesi.progress.isCompleted({ id: 'b1-u1-l1' })).toBe(false);
     expect(sesi.progress.userName).toBe('Rani');
     expect(sesi.showPinyin).toBe(false);
-    expect(peran(akar, 'group', 'Total XP: 0')).toBeTruthy();
+    expect(peran(akar, 'group', 'Total poin: 0')).toBeTruthy();
     expect(akar.textContent).toContain('Kemajuan sudah diatur ulang.');
   });
 

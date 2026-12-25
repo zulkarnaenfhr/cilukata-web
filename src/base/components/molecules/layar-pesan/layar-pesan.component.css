@@ -1,8 +1,15 @@
 /* Gaya komponen layar-pesan. Warna hanya lewat variabel tema. */
 .layar:has(> .layar-pesan) { padding: 0; }
 .layar-pesan { display: flex; flex: 1; flex-direction: column; width: 100%; }
-.layar-pesan > .panggung-desa--pesan { max-width: 460px; height: min(340px, 40dvh); border-radius: 0; }
-.layar-pesan__lembar { position: relative; display: flex; flex: 1; flex-direction: column; gap: 12px; width: 100%; max-width: 460px; margin: -24px auto 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--latar); }
+.layar-pesan > .panggung-desa--pesan { max-width: 460px; border-radius: 0; }
+.layar-pesan__lembar { text-align: left; position: relative; display: flex; flex: 1; flex-direction: column; gap: 12px; width: 100%; max-width: 460px; margin: -24px auto 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; background: var(--latar); }
 .layar-pesan__lembar > .btn, .layar-pesan__lembar > .kartu { align-self: stretch; }
-.layar-pesan__isi { line-height: 1.55; color: var(--teks-kedua); }
+.layar-pesan__isi { font-size: 14px; line-height: 1.55; color: var(--teks-kedua); }
+div.layar-pesan__teks { display: flex; flex-direction: column; gap: 6px; }
+.layar-pesan__kepala { display: flex; align-items: flex-start; gap: 12px; }
+.layar-pesan__kepala .judul { font-size: 20px; }
+.layar-pesan__ikon { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--aksi-muda); }
+.layar-pesan__ikon[data-ikon="kunci"], .layar-pesan__ikon[data-ikon="kamus"] { background: var(--pilihan-muda); }
+/* Tombol utama di bawah lembar, seperti di desain. */
+.layar-pesan__lembar > .btn:not(.btn ~ .btn) { margin-top: auto; }
 @media (max-height: 500px) { .layar-pesan__lembar { margin-top: 0; } }
