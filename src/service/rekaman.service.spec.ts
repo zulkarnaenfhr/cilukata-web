@@ -126,8 +126,7 @@ describe('rekaman suara Video Call', () => {
     const daftar = new Set<string>(JSON.parse(fs.readFileSync('src/base/constants/rekaman.json', 'utf8')));
     // Sengaja memakai suara perangkat: hasil rekamannya meragukan (lihat tools/suara/periksa.py).
     const lewati = new Set<string>(JSON.parse(fs.readFileSync('tools/suara/tanpa-rekaman.json', 'utf8')));
-    // Bahasa Jepang dikecualikan sementara sampai rekamannya selesai dan sudah diperiksa.
-    const kurang = [...semua].filter(([kunci, v]) => !v.suara.startsWith('ja-') && !lewati.has(kunci) && (!daftar.has(kunci) || !fs.existsSync(`public/suara/${kunci}.m4a`)));
+    const kurang = [...semua].filter(([kunci]) => !lewati.has(kunci) && (!daftar.has(kunci) || !fs.existsSync(`public/suara/${kunci}.m4a`)));
     expect(kurang.map(([, v]) => v.teks).slice(0, 5)).toEqual([]);
   });
 });
