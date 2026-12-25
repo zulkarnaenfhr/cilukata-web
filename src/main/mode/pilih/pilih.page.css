@@ -1,4 +1,4 @@
 /* Gaya layar pilih mode: dua baris pilihan. */
 .pilih-mode__kartu { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--garis-muda); background: none; color: var(--teks); text-align: left; cursor: pointer; }
-.pilih-mode__kartu > span { display: grid; flex: 1; }
+.pilih-mode__kartu > span:first-child { display: grid; flex: 1; }
 .pilih-mode__kartu > .ikon { rotate: 180deg; color: var(--teks-kedua); }
