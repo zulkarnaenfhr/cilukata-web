@@ -77,6 +77,8 @@ export class Session {
   /** Peringatan "tidak ada suara" di layar pelajaran sudah ditampilkan sekali. */
   voiceWarningShown = false;
   private readonly fetcher: DataFetcher | undefined;
+  /** Sesi percobaan tanpa akun (lihat `sesiTamu`). */
+  tamu = false;
   private readonly penyimpananBrowser: PersistentStorageApi | undefined;
   /** Tabel pinyin bila sudah dimuat (lihat `loadPinyin`). */
   private pinyin: PinyinTable | null = null;
@@ -116,6 +118,15 @@ export class Session {
     this.petunjukPasang = deps.petunjukPasang ?? new PetunjukPasang(storage);
     this.notif = deps.notif ?? NOTIF_KOSONG;
     this.akun = deps.akun?.(this.progress, this.library) ?? AKUN_KOSONG;
+  }
+
+  /** Sesi untuk mencoba tanpa akun: Mode Anak (isi aman, tanpa mikrofon), disimpan di memori saja lalu dibuang. */
+  sesiTamu(): Session {
+    const tamu = new Session({ speech: this.speech, sound: this.sound, random: this.random, now: this.now, ...(this.fetcher ? { fetcher: this.fetcher } : {}) });
+    tamu.tamu = true;
+    tamu.modes.chooseKids();
+    tamu.tampilan.pilih(this.tampilan.bahasa);
+    return tamu;
   }
 
   /** Tampilkan pinyin (atau cara baca) di bawah teks. Tersimpan bersama kemajuan; diatur di Profil. */

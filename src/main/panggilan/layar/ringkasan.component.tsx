@@ -21,11 +21,13 @@ export interface PropsRingkasan {
   jumlah: number;
   /** Latihan tambahan sesudah panggilan (tes dengar). */
   latihan?: ReactNode;
+  /** Tulisan tombol penutup; bawaan "Selesai". */
+  tombol?: string;
   onSelesai: () => void;
 }
 
 /** Layar ringkasan. */
-export function Ringkasan({ gambar, judul, catatan, koreksi, penutup, rangkuman, lama, jumlah, latihan, onSelesai }: PropsRingkasan) {
+export function Ringkasan({ gambar, judul, catatan, koreksi, penutup, rangkuman, lama, jumlah, latihan, tombol, onSelesai }: PropsRingkasan) {
   const kepala = useRef<HTMLHeadingElement>(null);
   useEffect(() => { kepala.current?.focus({ preventScroll: true }); }, []);
   return (
@@ -47,7 +49,7 @@ export function Ringkasan({ gambar, judul, catatan, koreksi, penutup, rangkuman,
         <Lencana gaya="hadiah"><Ikon nama="petir" ukuran={14} />{pesan('panggilan.xp', { n: xpPanggilan(jumlah) })}</Lencana>
       </p>
       {latihan}
-      <Tombol onKlik={onSelesai}>{pesan('panggilan.selesai')}</Tombol>
+      <Tombol onKlik={onSelesai}>{tombol ?? pesan('panggilan.selesai')}</Tombol>
     </div>
   );
 }

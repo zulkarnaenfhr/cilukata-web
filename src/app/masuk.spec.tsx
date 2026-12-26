@@ -1,9 +1,9 @@
 // Tes aplikasi utuh: wajib masuk sebelum apa pun, lalu lanjut ke aplikasi.
-import { cleanup, fireEvent, render, screen, act } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, act, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AkunError, type AkunPort } from '@base/entity/akun.model';
 import { pakaiBahasaTampilan } from '@base/helper/message/tampilan.message';
-import { sesiUji } from '@base/helper/testing/sesi.testing';
+import { sesiUji, tunggu } from '@base/helper/testing/sesi.testing';
 import { AKUN_KOSONG } from '@base/entity/akun.model';
 import { App } from './app.component';
 
@@ -113,5 +113,49 @@ describe('wajib masuk', () => {
     tulis('Kata sandi (minimal 8)', 'rahasia-benar');
     await kirim();
     expect(masukSandi).toHaveBeenCalledWith('ortu@contoh.id', 'rahasia-benar');
+  });
+});
+
+describe('coba tanpa masuk', () => {
+  afterEach(() => { window.location.hash = ''; vi.useRealTimers(); });
+
+  it('tombol di layar masuk memulai telepon panda; menutupnya kembali ke layar masuk tanpa menyimpan apa pun', async () => {
+    const { akun } = akunTiruan();
+    const sesi = sesiUji({ akun: () => akun, pengunjungBaru: true });
+    render(<App sesi={sesi} />);
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Coba telepon panda dulu' })); });
+    await tunggu(50);
+    expect(screen.getByText('Memanggil…')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /Xiongxiong/ })).toBeTruthy();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Akhiri' })); });
+    await tunggu(50);
+    expect(screen.getByRole('heading', { name: 'Masuk dulu, yuk' })).toBeTruthy();
+    expect(sesi.modes.hasChosen).toBe(false);
+    expect(sesi.progress.xp).toBe(0);
+  });
+
+  it('sesudah menjawab, ringkasannya mengajak masuk', { timeout: 15000 }, async () => {
+    const { akun } = akunTiruan();
+    const sesi = sesiUji({ akun: () => akun, pengunjungBaru: true });
+    window.location.hash = '#/coba';
+    render(<App sesi={sesi} />);
+    // Menunggu dering selesai: lamanya ikut waktu memuat materi, jadi ditunggu sampai kolom jawaban muncul.
+    await waitFor(() => expect(document.querySelector('.telepon__kolom')).toBeTruthy(), { timeout: 8000 });
+    await act(async () => { sesi.suara.selesaiBicara(); });
+    expect(screen.queryByRole('button', { name: /mikrofon|bicara/i })).toBeNull();
+    fireEvent.change(document.querySelector('.telepon__kolom')!, { target: { value: '你好' } });
+    await act(async () => { fireEvent.submit(document.querySelector('.telepon__form')!); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Akhiri' })); });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Masuk untuk lanjut' })); });
+    await tunggu(50);
+    expect(screen.getByRole('heading', { name: 'Masuk dulu, yuk' })).toBeTruthy();
+    expect(sesi.progress.xp).toBe(0);
+  });
+
+  it('alamat lain tetap wajib masuk', () => {
+    window.location.hash = '#/panggilan/panda/b1';
+    const { akun } = akunTiruan();
+    render(<App sesi={sesiUji({ akun: () => akun, pengunjungBaru: true })} />);
+    expect(screen.getByRole('heading', { name: 'Masuk dulu, yuk' })).toBeTruthy();
   });
 });

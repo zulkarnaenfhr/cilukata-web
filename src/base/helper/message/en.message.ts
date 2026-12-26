@@ -370,6 +370,8 @@ export const PESAN_EN = {
   'akun.masuk.judul': 'Sign in first',
   'akun.masuk.isi': 'Use a Google account or email, so your progress is saved.',
   'akun.google': 'Sign in with Google',
+  'coba.tombol': 'Try a call with the panda',
+  'coba.masuk': 'Sign in to continue',
   'akun.google.dalamAplikasi': 'Google sign-in does not work inside this app. Open this page in Safari or Chrome.',
   'akun.punyaEmail': 'Already have an email account?',
   'akun.atau': 'or use email',

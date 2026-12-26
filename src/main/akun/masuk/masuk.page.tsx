@@ -84,6 +84,7 @@ export function MasukPage() {
 
       {tahap === 'masuk' || tahap === 'daftar' ? (
         <div className="masuk__google">
+          {tahap === 'masuk' ? <Tombol onKlik={() => { window.location.hash = '#/coba'; }}>{pesan('coba.tombol')}</Tombol> : null}
           {pwa.caraPasang === 'dalam-aplikasi' ? <Peringatan>{pesan('akun.google.dalamAplikasi')}</Peringatan> : null}
           <Tombol gaya="kedua" disabled={sibuk} onKlik={() => { void jalankan(() => akun.masukGoogle()); }}>{pesan('akun.google')}</Tombol>
           {pakaiEmail ? <p className="masuk__atau teks-kedua">{pesan('akun.atau')}</p> : null}

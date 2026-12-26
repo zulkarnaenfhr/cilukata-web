@@ -124,7 +124,7 @@ export function LayarTelepon(bahan: BahanTelepon) {
               ? pesan('panggilan.belumTamat', { n: session.progress.storyChapter(topik.id) ?? 1 })
               : pesan(DADAH[muatan.bahasa])}
             koreksi={penutup ? g.koreksi : ''} penutup={penutup ? kartu() : null}
-            rangkuman={g?.rangkuman ?? []} lama={jamTelepon(lama)} jumlah={t.jumlah} onSelesai={keDaftar}
+            rangkuman={g?.rangkuman ?? []} lama={jamTelepon(lama)} jumlah={t.jumlah} onSelesai={keDaftar} {...(session.tamu ? { tombol: pesan('coba.masuk') } : {})}
             latihan={(
               <>
                 <p className="ringkasan__misi">{pesan('misi.hasil', { n: jumlahMisi(t.misi) })}</p>

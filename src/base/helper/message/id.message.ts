@@ -374,6 +374,8 @@ export const PESAN = {
   'akun.masuk.judul': 'Masuk dulu, yuk',
   'akun.masuk.isi': 'Pakai akun Google atau email, supaya kemajuanmu tersimpan.',
   'akun.google': 'Masuk dengan Google',
+  'coba.tombol': 'Coba telepon panda dulu',
+  'coba.masuk': 'Masuk untuk lanjut',
   'akun.google.dalamAplikasi': 'Google tidak bisa dipakai dari dalam aplikasi ini. Buka halaman ini di Safari atau Chrome.',
   'akun.punyaEmail': 'Sudah punya akun email?',
   'akun.atau': 'atau pakai email',

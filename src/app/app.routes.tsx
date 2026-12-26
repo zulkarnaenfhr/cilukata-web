@@ -31,6 +31,8 @@ export const RUTE_APLIKASI: readonly Rute[] = [
   { pola: '/peta/:bagian', tampil: (param) => <PetaPage bagian={param.bagian ?? ''} /> },
   { pola: '/unit/:unit', tampil: (param) => <PetaPage unit={param.unit ?? ''} /> },
   { pola: '/panggilan', tampil: () => <HubPanggilanPage /> },
+  // Tautan percobaan yang dibagikan: bagi yang sudah masuk, langsung ke daftar telepon.
+  { pola: '/coba', tampil: () => <HubPanggilanPage /> },
   { pola: '/panggilan/:tokoh/:topik', tampil: (param) => <LayarPanggilanPage tokoh={param.tokoh ?? ''} topik={param.topik ?? ''} /> },
   { pola: '/panggilan/:tokoh/:topik/:babak', tampil: (param) => <LayarPanggilanPage tokoh={param.tokoh ?? ''} topik={param.topik ?? ''} babak={param.babak ?? ''} /> },
   { pola: '/nonton', tampil: () => <NontonPage /> },
