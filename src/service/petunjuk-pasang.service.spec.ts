@@ -55,8 +55,9 @@ describe('cara memasang', () => {
     expect(buat(UA_IPHONE, 5, true).cara).toBe('terpasang');
   });
 
-  it('browser di dalam Instagram atau TikTok diarahkan ke Safari atau Chrome', () => {
+  it('browser di dalam Instagram, Threads, atau TikTok diarahkan ke Safari atau Chrome', () => {
     expect(buat(`${UA_IPHONE} Instagram 300.0`).cara).toBe('dalam-aplikasi');
+    expect(buat(`${UA_IPHONE} Barcelona 355.0.0`).cara).toBe('dalam-aplikasi');
     expect(buat(`${UA_ANDROID} musical_ly_2023 BytedanceWebview`).cara).toBe('dalam-aplikasi');
   });
 

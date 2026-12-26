@@ -28,9 +28,9 @@ export function lingkunganDariJendela(win: Window = window): LingkunganPasang {
   };
 }
 
-/** Browser di dalam aplikasi lain (Instagram, TikTok, dan sejenisnya) tidak bisa memasang aplikasi. */
+/** Browser di dalam aplikasi lain (Instagram, Threads alias "Barcelona", TikTok, dan sejenisnya) tidak bisa memasang aplikasi. */
 export function dalamAplikasi(userAgent: string): boolean {
-  return /Instagram|FBAN|FBAV|FB_IAB|Line\/|musical_ly|BytedanceWebview|TikTok|WhatsApp|Snapchat|MicroMessenger|; wv\)/.test(userAgent);
+  return /Instagram|Barcelona|FBAN|FBAV|FB_IAB|Line\/|musical_ly|BytedanceWebview|TikTok|WhatsApp|Snapchat|MicroMessenger|; wv\)/.test(userAgent);
 }
 
 /** Bentuk simpanan: petunjuk sudah ditutup. */
