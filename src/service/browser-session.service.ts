@@ -77,7 +77,7 @@ export function buatSesiBrowser(bahan: BahanBrowser = {}): SesiBrowser {
   const akun = proyek
     ? (progress: Session['progress'], library: Session['library']): AkunPort =>
       (akunNyata = new AkunService({
-        server: new SupabaseServer(proyek.url, proyek.kunci), storage, progress, library, emailSiap: proyek.emailSiap,
+        server: new SupabaseServer(proyek.url, proyek.kunci, proyek.google), storage, progress, library, emailSiap: proyek.emailSiap,
         peramban: {
           alamat: () => win.location.href,
           buka: (url) => win.location.assign(url),

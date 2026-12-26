@@ -1,4 +1,5 @@
 // Tes akun dengan server tiruan: masuk, menyamakan kemajuan tanpa menimpa diam-diam, pindah perangkat, keluar, hapus.
+import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { AkunError } from '@base/entity/akun.model';
 import { MemoryStorage } from '@base/security/storage.service';
@@ -20,8 +21,8 @@ function serverTiruan() {
     masuk: async (email) => { jaringan(); return sesi(email); },
     perpanjang: async (r) => sesi(r.slice(2)),
     googleAktif: async () => { jaringan(); return keadaan.google; },
-    alamatGoogle: (kembali, tantangan) => `https://server/google?kembali=${encodeURIComponent(kembali)}&t=${tantangan}`,
-    tukarKode: async (kode, pembukti) => { jaringan(); if (!pembukti || kode === 'basi') throw new AkunError('kode'); return sesi('g@contoh.id'); },
+    alamatGoogle: (kembali, sidikNonce) => `https://server/google?kembali=${encodeURIComponent(kembali)}&n=${sidikNonce}`,
+    tukarToken: async (token, nonce) => { jaringan(); if (!nonce || token === 'basi') throw new AkunError('kode'); return sesi('g@contoh.id'); },
     lupa: async () => {},
     setSandi: async () => {},
     keluar: async () => {},
@@ -225,15 +226,15 @@ describe('AkunService: masuk lewat Google', () => {
     return { akun, peramban, progress, storage };
   }
 
-  it('membuka halaman Google dengan tantangan, dan menyimpan pembuktinya', async () => {
+  it('membuka halaman Google dengan sidik nonce, dan menyimpan nonce aslinya', async () => {
     const s = serverTiruan();
-    const a = diBrowser(s, 'https://app.contoh/?x=1#/profil');
+    const a = diBrowser(s, 'https://app.contoh/index.html?x=1#/profil');
     await a.akun.masukGoogle();
     const tujuan = new URL(a.peramban.buka.mock.calls[0]![0] as string);
     expect(tujuan.searchParams.get('kembali')).toBe('https://app.contoh/');
-    expect(tujuan.searchParams.get('t')).toMatch(/^[A-Za-z0-9_-]{43}$/);
-    const pembukti = a.storage.getItem('cilukata.akun-pkce.v1');
-    expect(pembukti).toMatch(/^[A-Za-z0-9_-]{64}$/);
+    const nonce = a.storage.getItem('cilukata.akun-google.v1')!;
+    expect(nonce).toMatch(/^[A-Za-z0-9_-]{64}$/);
+    expect(tujuan.searchParams.get('n')).toBe(createHash('sha256').update(nonce).digest('hex'));
   });
 
   it('Google belum dinyalakan atau tanpa internet: tidak meninggalkan aplikasi', async () => {
@@ -246,11 +247,11 @@ describe('AkunService: masuk lewat Google', () => {
     expect(a.peramban.buka).not.toHaveBeenCalled();
   });
 
-  it('kembali dari Google membawa kode: masuk, kemajuan tersimpan, kode dibuang dari alamat', async () => {
+  it('kembali dari Google membawa token: masuk, kemajuan tersimpan, token dibuang dari alamat', async () => {
     const s = serverTiruan();
     const storage = new MemoryStorage();
     await diBrowser(s, 'https://app.contoh/', storage).akun.masukGoogle();
-    const b = diBrowser(s, 'https://app.contoh/?code=abc', storage);
+    const b = diBrowser(s, 'https://app.contoh/#id_token=abc&authuser=0', storage);
     isi(b.progress, 30);
     const jalan = b.akun.mulai();
     expect(b.akun.memuat).toBe(true);
@@ -262,9 +263,8 @@ describe('AkunService: masuk lewat Google', () => {
   });
 
   it.each([
-    'https://app.contoh/?error=access_denied&error_description=batal',
     'https://app.contoh/#error=access_denied',
-    'https://app.contoh/?code=basi',
+    'https://app.contoh/#id_token=basi',
   ])('gagal di Google (%s): tetap di layar masuk dengan sebabnya', async (alamat) => {
     const s = serverTiruan();
     const storage = new MemoryStorage();
@@ -277,8 +277,8 @@ describe('AkunService: masuk lewat Google', () => {
     expect(b.peramban.ganti).toHaveBeenCalledWith('https://app.contoh/');
   });
 
-  it('kode di alamat tanpa pernah menekan tombol Google diabaikan', async () => {
-    const b = diBrowser(serverTiruan(), 'https://app.contoh/?code=titipan');
+  it('token di alamat tanpa pernah menekan tombol Google diabaikan', async () => {
+    const b = diBrowser(serverTiruan(), 'https://app.contoh/#id_token=titipan');
     await b.akun.mulai();
     expect(b.akun.masuk).toBe(false);
     expect(b.peramban.ganti).not.toHaveBeenCalled();
@@ -286,26 +286,28 @@ describe('AkunService: masuk lewat Google', () => {
 });
 
 describe('SupabaseServer', () => {
-  it('Google: cek dinyalakan tanpa isi permintaan, alamat PKCE, dan penukaran kode', async () => {
+  it('Google: cek dinyalakan tanpa isi permintaan, alamat langsung ke Google, dan penukaran token', async () => {
     const ambil = vi.fn(async (a: string | URL | Request) => new Response(JSON.stringify(
       String(a).endsWith('settings') ? { external: { google: true } } : { access_token: 't', refresh_token: 'r', user: { id: 'u1', email: 'g@contoh.id' } },
     )));
-    const s = new SupabaseServer('https://p', 'k', ambil as typeof fetch);
+    const s = new SupabaseServer('https://p', 'k', 'id-google', ambil as typeof fetch);
     expect(await s.googleAktif()).toBe(true);
     expect((ambil.mock.calls[0] as unknown as [string, RequestInit])[1].body).toBeUndefined();
-    const q = new URL(s.alamatGoogle('https://app/', 'abc')).searchParams;
-    expect([q.get('provider'), q.get('redirect_to'), q.get('code_challenge'), q.get('code_challenge_method')]).toEqual(['google', 'https://app/', 'abc', 's256']);
-    expect((await s.tukarKode('kode', 'bukti')).email).toBe('g@contoh.id');
+    const tujuan = new URL(s.alamatGoogle('https://app/', 'abc'));
+    expect(tujuan.host).toBe('accounts.google.com');
+    const q = tujuan.searchParams;
+    expect([q.get('client_id'), q.get('redirect_uri'), q.get('response_type'), q.get('nonce')]).toEqual(['id-google', 'https://app/', 'id_token', 'abc']);
+    expect((await s.tukarToken('token', 'acak')).email).toBe('g@contoh.id');
     const [alamat, opsi] = ambil.mock.calls[1] as unknown as [string, RequestInit];
-    expect(alamat).toBe('https://p/auth/v1/token?grant_type=pkce');
-    expect(JSON.parse(opsi.body as string)).toEqual({ auth_code: 'kode', code_verifier: 'bukti' });
+    expect(alamat).toBe('https://p/auth/v1/token?grant_type=id_token');
+    expect(JSON.parse(opsi.body as string)).toEqual({ provider: 'google', id_token: 'token', nonce: 'acak' });
   });
 
   const jawab = (status: number, isiBalasan: unknown): typeof fetch => vi.fn(async () => new Response(JSON.stringify(isiBalasan), { status }));
 
   it('masuk mengirim kunci publik dan membaca sesi', async () => {
     const ambil = jawab(200, { access_token: 't', refresh_token: 'r', expires_in: 3600, user: { id: 'u1', email: 'A@Contoh.id' } });
-    const sesi = await new SupabaseServer('https://p.supabase.co', 'kunci', ambil, () => 1000).masuk('a@contoh.id', 'rahasia');
+    const sesi = await new SupabaseServer('https://p.supabase.co', 'kunci', 'id-google', ambil, () => 1000).masuk('a@contoh.id', 'rahasia');
     expect(sesi).toEqual({ accessToken: 't', refreshToken: 'r', expiresAt: 3_601_000, userId: 'u1', email: 'a@contoh.id' });
     const [alamat, opsi] = vi.mocked(ambil).mock.calls[0]!;
     expect(alamat).toBe('https://p.supabase.co/auth/v1/token?grant_type=password');
@@ -313,12 +315,12 @@ describe('SupabaseServer', () => {
   });
 
   it('daftar yang perlu konfirmasi email mengembalikan null', async () => {
-    expect(await new SupabaseServer('https://p', 'k', jawab(200, { id: 'u1', email: 'a@contoh.id' })).daftar('a@contoh.id', 'x')).toBeNull();
+    expect(await new SupabaseServer('https://p', 'k', 'id-google', jawab(200, { id: 'u1', email: 'a@contoh.id' })).daftar('a@contoh.id', 'x')).toBeNull();
   });
 
   it('galat dipetakan dari error_code, dan jaringan putus menjadi offline', async () => {
-    await expect(new SupabaseServer('https://p', 'k', jawab(400, { error_code: 'invalid_credentials' })).masuk('a', 'b')).rejects.toMatchObject({ jenis: 'salah' });
-    await expect(new SupabaseServer('https://p', 'k', async () => { throw new TypeError('putus'); }).lupa('a')).rejects.toMatchObject({ jenis: 'offline' });
+    await expect(new SupabaseServer('https://p', 'k', 'id-google', jawab(400, { error_code: 'invalid_credentials' })).masuk('a', 'b')).rejects.toMatchObject({ jenis: 'salah' });
+    await expect(new SupabaseServer('https://p', 'k', 'id-google', async () => { throw new TypeError('putus'); }).lupa('a')).rejects.toMatchObject({ jenis: 'offline' });
     expect(sebabGalat(403, { error_code: 'email_address_not_authorized' })).toBe('emailDitolak');
     expect(sebabGalat(429, null)).toBe('terlaluSering');
     expect(sebabGalat(500, {})).toBe('server');

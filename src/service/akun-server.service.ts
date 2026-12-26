@@ -24,10 +24,10 @@ export interface ServerAkun {
   perpanjang(refreshToken: string): Promise<SesiAkun>;
   /** True bila masuk lewat Google sudah dinyalakan di proyek. */
   googleAktif(): Promise<boolean>;
-  /** Alamat halaman masuk Google (PKCE). */
-  alamatGoogle(kembali: string, tantangan: string): string;
-  /** Menukar kode yang dibawa pulang dari Google menjadi sesi. */
-  tukarKode(kode: string, pembukti: string): Promise<SesiAkun>;
+  /** Alamat halaman masuk Google; Google mengembalikan ID token ke `kembali`. */
+  alamatGoogle(kembali: string, sidikNonce: string): string;
+  /** Menukar ID token dari Google menjadi sesi. */
+  tukarToken(idToken: string, nonce: string): Promise<SesiAkun>;
   lupa(email: string): Promise<void>;
   setSandi(sandi: string, token: string): Promise<void>;
   keluar(token: string): Promise<void>;
@@ -74,6 +74,7 @@ export class SupabaseServer implements ServerAkun {
   constructor(
     private readonly url: string,
     private readonly kunci: string,
+    private readonly google: string,
     private readonly ambil: typeof fetch = (a, b) => fetch(a, b),
     private readonly sekarang: () => number = () => Date.now(),
   ) {}
@@ -129,14 +130,17 @@ export class SupabaseServer implements ServerAkun {
     return isi?.external?.google === true;
   }
 
-  alamatGoogle(kembali: string, tantangan: string): string {
+  alamatGoogle(kembali: string, sidikNonce: string): string {
+    // Langsung ke Google, bukan lewat Supabase, supaya yang tampil di sana alamat situs ini (bukan `*.supabase.co`).
     // `prompt=select_account`: di HP bersama, pengguna bisa memilih akun Google yang mana.
-    const q = new URLSearchParams({ provider: 'google', redirect_to: kembali, code_challenge: tantangan, code_challenge_method: 's256', prompt: 'select_account' });
-    return `${this.url}/auth/v1/authorize?${q}`;
+    const q = new URLSearchParams({
+      client_id: this.google, redirect_uri: kembali, response_type: 'id_token', scope: 'openid email profile', nonce: sidikNonce, prompt: 'select_account',
+    });
+    return `https://accounts.google.com/o/oauth2/v2/auth?${q}`;
   }
 
-  async tukarKode(kode: string, pembukti: string): Promise<SesiAkun> {
-    return this.wajibSesi(await this.kirim('auth/v1/token?grant_type=pkce', { auth_code: kode, code_verifier: pembukti }), '');
+  async tukarToken(idToken: string, nonce: string): Promise<SesiAkun> {
+    return this.wajibSesi(await this.kirim('auth/v1/token?grant_type=id_token', { provider: 'google', id_token: idToken, nonce }), '');
   }
 
   async lupa(email: string): Promise<void> { await this.kirim('auth/v1/recover', { email }); }

@@ -18,8 +18,8 @@ const KOLOM = ['completed', 'skipped', 'xp', 'streak', 'lastStudyKey', 'dailyXP'
 export const JEDA_SIMPAN = 2000;
 /** Token diperpanjang bila sisa umurnya kurang dari ini (md). */
 const SISA_TOKEN = 60_000;
-/** Pembukti PKCE disimpan di sini selama pengguna berada di halaman Google. */
-const KUNCI_PKCE = storageKey('akun-pkce');
+/** Nonce disimpan di sini selama pengguna berada di halaman Google. */
+const KUNCI_NONCE = storageKey('akun-google');
 
 /** Yang disimpan di perangkat (`cilukata.akun.v1`). */
 interface DataAkun {
@@ -185,28 +185,30 @@ export class AkunService implements AkunPort {
     if (!peramban) throw new AkunError('server');
     // Diperiksa dulu supaya pengguna tidak terdampar di halaman galat Supabase (atau galat browser saat tanpa internet).
     if (!await server.googleAktif()) throw new AkunError('googleMati');
-    const pembukti = base64Alamat(globalThis.crypto.getRandomValues(new Uint8Array(48)));
-    const tantangan = base64Alamat(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(pembukti))));
-    storage.setItem(KUNCI_PKCE, pembukti);
-    const kini = new URL(peramban.alamat());
+    // Google hanya diberi SHA-256-nya; Supabase mencocokkannya dengan nonce asli, jadi token titipan orang lain ditolak.
+    const nonce = base64Alamat(globalThis.crypto.getRandomValues(new Uint8Array(48)));
+    const sidikNonce = [...new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', new TextEncoder().encode(nonce)))]
+      .map((b) => b.toString(16).padStart(2, '0')).join('');
+    storage.setItem(KUNCI_NONCE, nonce);
     this.galatGoogle = null;
-    peramban.buka(server.alamatGoogle(`${kini.origin}${kini.pathname}`, tantangan));
+    // Folder aplikasi, tanpa `index.html`: Google hanya menerima alamat yang terdaftar persis.
+    peramban.buka(server.alamatGoogle(new URL('./', peramban.alamat()).href, sidikNonce));
   }
 
   /** Menyelesaikan masuk bila halaman ini dibuka sebagai balasan dari Google; null bila bukan. */
   private pulangDariGoogle(): Promise<void> | null {
     const { server, storage, peramban } = this.bahan;
-    const pembukti = storage.getItem(KUNCI_PKCE);
-    if (!peramban || !pembukti) return null;
+    const nonce = storage.getItem(KUNCI_NONCE);
+    if (!peramban || !nonce) return null;
     const url = new URL(peramban.alamat());
-    const kode = url.searchParams.get('code');
-    const ditolak = url.searchParams.has('error') || url.hash.startsWith('#error=');
-    if (!kode && !ditolak) return null;
-    storage.removeItem(KUNCI_PKCE);
-    for (const k of ['code', 'error', 'error_code', 'error_description']) url.searchParams.delete(k);
-    if (url.hash.startsWith('#error=')) url.hash = '';
+    // Balasan Google ada di belakang `#`: `id_token` bila berhasil, `error` bila batal.
+    const balasan = new URLSearchParams(url.hash.slice(1));
+    const token = balasan.get('id_token');
+    if (!token && !balasan.has('error')) return null;
+    storage.removeItem(KUNCI_NONCE);
+    url.hash = '';
     peramban.ganti(url.toString());
-    if (!kode) {
+    if (!token) {
       this.galatGoogle = 'googleGagal';
       this.beritahu();
       return this.selaraskan();
@@ -214,7 +216,7 @@ export class AkunService implements AkunPort {
     // Ditandai sebelum menunggu apa pun, supaya layar masuk tidak sempat muncul.
     this.memeriksa = true;
     this.beritahu();
-    return server.tukarKode(kode, pembukti).then(
+    return server.tukarToken(token, nonce).then(
       (sesi) => this.terima(sesi),
       (galat: unknown) => {
         this.galatGoogle = galat instanceof AkunError && galat.jenis === 'offline' ? 'offline' : 'googleGagal';

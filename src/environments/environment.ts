@@ -11,15 +11,17 @@ export interface Environment {
   /** Folder materi di bawah alamat dasar aplikasi (berakhiran garis miring). */
   folderData: string;
   /** Proyek Supabase untuk akun; null berarti tanpa akun (tes). Kunci "publishable" memang boleh ada di aplikasi. */
-  akun: { url: string; kunci: string; emailSiap?: boolean } | null;
+  akun: { url: string; kunci: string; google: string; emailSiap?: boolean } | null;
 }
 
 /** Proyek Supabase Cilukata, dipakai bersama aplikasi iPhone. */
 export const AKUN_CILUKATA = {
   url: 'https://mzmnxqntzgkccxsdgkve.supabase.co',
   kunci: 'sb_publishable_0YjkSHB-BVR7ObYOmdPkYg_kQzOXh07',
-  // Pengirim email (SMTP) belum dipasang di proyek ini. Ubah ke true setelah dipasang.
-  emailSiap: false,
+  // OAuth Client ID Google (publik). Alamat situs harus terdaftar di "Authorized redirect URIs" client ini.
+  google: '856882385060-f80ma78cpti2bo2a11g40aho8b1ikq0p.apps.googleusercontent.com',
+  // Pengirim email (SMTP Gmail) sudah dipasang. false menyembunyikan daftar dan lupa kata sandi.
+  emailSiap: true,
 };
 
 /** Pengaturan bawaan. */
